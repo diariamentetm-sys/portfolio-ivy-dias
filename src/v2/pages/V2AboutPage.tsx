@@ -38,10 +38,7 @@ const TIMELINE_PANEL_COLORS = [
   v2Theme.colors.pink,
 ] as const;
 
-const TIMELINE_MEDIA: Record<
-  string,
-  { src: string; alt: string; caption?: string }
-> = {
+const TIMELINE_STICKERS: Record<string, { src: string; alt: string }> = {
   "DC Creative": {
     src: "/images/v2/timeline/dc-creative.png",
     alt: "Figurinha: Ivy criança com paleta e pincel",
@@ -49,27 +46,42 @@ const TIMELINE_MEDIA: Record<
   "MJV Technology & Innovation": {
     src: "/images/v2/timeline/mjv.png",
     alt: "Figurinha: equipe MJV",
-    caption: "minha mãe jura que não é montagem",
   },
   "Banco BV": {
-    src: "/images/v2/timeline/bv.png",
-    alt: "Figurinha: Ivy com carro amarelo",
+    src: "/images/v2/timeline/feirao-bv.png",
+    alt: "Figurinha: Ivy no Feirão BV com carro coberto de post-its",
+  },
+  "Genial & Banco Pan": {
+    src: "/images/v2/timeline/banco-pan.png",
+    alt: "Figurinha: go!PAN — conversível azul",
+  },
+  "Banco Pan": {
+    src: "/images/v2/timeline/banco-pan.png",
+    alt: "Figurinha: go!PAN — conversível azul",
+  },
+  "Claro Brasil": {
+    src: "/images/v2/timeline/claro.png",
+    alt: "Figurinha: Claro Talk Show",
+  },
+  Stix: {
+    src: "/images/v2/timeline/stix.png?v=3",
+    alt: "Figurinha: Ivy na Stix — workshop com quadro de soluções e post-its",
+  },
+  Vaibes: {
+    src: "/images/v2/timeline/vaibes-sticker.png",
+    alt: "Figurinha: Ivy com senha A287 na espera",
   },
 };
 
-function timelineMediaFor(company: string) {
+function timelineStickerFor(company: string) {
   return (
-    TIMELINE_MEDIA[company] ??
-    Object.entries(TIMELINE_MEDIA).find(([name]) =>
-      company.toLowerCase().includes(name.toLowerCase()) ||
-      name.toLowerCase().includes(company.toLowerCase()),
+    TIMELINE_STICKERS[company] ??
+    Object.entries(TIMELINE_STICKERS).find(
+      ([name]) =>
+        company.toLowerCase().includes(name.toLowerCase()) ||
+        name.toLowerCase().includes(company.toLowerCase()),
     )?.[1]
   );
-}
-
-function timelineMonogram(company: string) {
-  const letter = company.trim().charAt(0);
-  return letter ? letter.toUpperCase() : "?";
 }
 
 function timelineItemKey(company: string, period: string) {
@@ -77,7 +89,7 @@ function timelineItemKey(company: string, period: string) {
 }
 
 /**
- * @description v2 About — bio + languages grid + brand marquee + trajetória.
+ * @description v2 About — bio, formação, línguas, marcas, trajetória + frentes.
  */
 export function V2AboutPage() {
   const { locale, t } = useLocale();
@@ -88,14 +100,16 @@ export function V2AboutPage() {
   const copy =
     locale === "en"
       ? {
-          title: "About | Ivy DC v2 (preview)",
-          description: "About Ivy Dias — isolated v2 preview, not indexed.",
-          back: "Back to v2 home",
+          title: "About | Ivy DC",
+          description:
+            "About Ivy Dias — CX, Service Design and product experience.",
+          back: "Back to home",
         }
       : {
-          title: "Sobre | Ivy DC v2 (preview)",
-          description: "Sobre Ivy Dias — preview v2 isolado, sem indexação.",
-          back: "Voltar à home v2",
+          title: "Sobre | Ivy DC",
+          description:
+            "Sobre Ivy Dias — CX, Service Design e experiência de produto.",
+          back: "Voltar à home",
         };
 
   /* One-stage journey: past → present, masked panels in the same space. */
@@ -105,7 +119,8 @@ export function V2AboutPage() {
   );
   const timelineTrackRef = useRef<HTMLDivElement>(null);
   const [activeTimelineIndex, setActiveTimelineIndex] = useState(0);
-  const activeTimelineItem = timelineItems[activeTimelineIndex] ?? timelineItems[0];
+  const activeTimelineItem =
+    timelineItems[activeTimelineIndex] ?? timelineItems[0];
   const activeTimelineKey = activeTimelineItem
     ? timelineItemKey(activeTimelineItem.company, activeTimelineItem.period)
     : "";
@@ -149,6 +164,12 @@ export function V2AboutPage() {
     window.scrollTo({ top: targetY, behavior: "smooth" });
     setActiveTimelineIndex(index);
   };
+
+  const sectionGapStyle = {
+    marginTop: "calc(var(--v2-space-5) + var(--v2-about-section-gap))",
+    paddingTop: "var(--v2-space-4)",
+    borderTop: `1px solid color-mix(in srgb, ${ink} 14%, transparent)`,
+  } as const;
 
   return (
     <div className="v2-root" style={{ background: stageColor, minHeight: "100svh" }}>
@@ -205,12 +226,27 @@ export function V2AboutPage() {
           </p>
 
           <section
+            className="v2-about-education"
+            aria-labelledby="v2-about-education"
+            style={sectionGapStyle}
+          >
+            <p id="v2-about-education" className="v2-about-education__label">
+              {t.about.educationLabel}
+            </p>
+            <ul className="v2-about-education__list">
+              {t.about.education.map((item) => (
+                <li key={item.school} className="v2-about-education__card">
+                  <h3 className="v2-about-education__school">{item.school}</h3>
+                  <p className="v2-about-education__degree">{item.degree}</p>
+                  <p className="v2-about-education__period">{item.period}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section
             aria-labelledby="v2-about-languages"
-            style={{
-              marginTop: "var(--v2-space-5)",
-              paddingTop: "var(--v2-space-4)",
-              borderTop: `1px solid color-mix(in srgb, ${ink} 14%, transparent)`,
-            }}
+            style={sectionGapStyle}
           >
             <p
               id="v2-about-languages"
@@ -258,7 +294,7 @@ export function V2AboutPage() {
 
           <p
             style={{
-              margin: "50px 0 var(--v2-space-3)",
+              margin: "calc(50px + var(--v2-about-section-gap)) 0 var(--v2-space-3)",
               fontSize: 12,
               letterSpacing: "0.08em",
               textTransform: "uppercase",
@@ -288,14 +324,22 @@ export function V2AboutPage() {
           >
             <div className="v2-about-timeline">
               <div className="v2-about-timeline-section__head">
-                <p className="v2-about-timeline-section__eyebrow">{t.nav.timeline}</p>
-                <h2 id="v2-about-timeline" className="v2-about-timeline-section__title">
+                <p className="v2-about-timeline-section__eyebrow">
+                  {t.nav.timeline}
+                </p>
+                <h2
+                  id="v2-about-timeline"
+                  className="v2-about-timeline-section__title"
+                >
                   {t.timeline.title}
                 </h2>
               </div>
 
               <div className="v2-about-timeline__body">
-                <nav className="v2-about-timeline__years" aria-label={t.nav.timeline}>
+                <nav
+                  className="v2-about-timeline__years"
+                  aria-label={t.nav.timeline}
+                >
                   {timelineItems.map((item, index) => {
                     const key = timelineItemKey(item.company, item.period);
                     const active = key === activeTimelineKey;
@@ -311,7 +355,9 @@ export function V2AboutPage() {
                         aria-current={active ? "true" : undefined}
                         onClick={() => scrollToTimelineIndex(index)}
                       >
-                        <h3 className="v2-about-timeline__year-label">{item.period}</h3>
+                        <h3 className="v2-about-timeline__year-label">
+                          {item.period}
+                        </h3>
                       </button>
                     );
                   })}
@@ -323,7 +369,7 @@ export function V2AboutPage() {
                     const active = index === activeTimelineIndex;
                     const panelColor =
                       TIMELINE_PANEL_COLORS[index % TIMELINE_PANEL_COLORS.length];
-                    const media = timelineMediaFor(item.company);
+                    const sticker = timelineStickerFor(item.company);
                     return (
                       <article
                         key={key}
@@ -333,37 +379,30 @@ export function V2AboutPage() {
                             : "v2-about-timeline__panel"
                         }
                         style={
-                          { "--v2-timeline-panel": panelColor } as CSSProperties
+                          {
+                            "--v2-timeline-panel": panelColor,
+                          } as CSSProperties
                         }
                         aria-hidden={active ? undefined : true}
+                        tabIndex={active ? 0 : undefined}
                       >
                         <div className="v2-about-timeline__copy">
-                          <h2 className="v2-about-timeline__company">{item.company}</h2>
+                          {sticker ? (
+                            <img
+                              className="v2-about-timeline__sticker"
+                              src={sticker.src}
+                              alt={sticker.alt}
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          ) : null}
+                          <h2 className="v2-about-timeline__company">
+                            {item.company}
+                          </h2>
                           <p className="v2-about-timeline__role">{item.role}</p>
-                          <p className="v2-about-timeline__scope">{item.scope}</p>
-                        </div>
-
-                        <div className="v2-about-timeline__media">
-                          {media ? (
-                            <figure className="v2-about-timeline__figure">
-                              <img
-                                className="v2-about-timeline__photo"
-                                src={media.src}
-                                alt={media.alt}
-                                loading="eager"
-                                decoding="async"
-                              />
-                              {media.caption ? (
-                                <figcaption className="v2-about-timeline__caption">
-                                  {media.caption}
-                                </figcaption>
-                              ) : null}
-                            </figure>
-                          ) : (
-                            <span className="v2-about-timeline__mono" aria-hidden>
-                              {timelineMonogram(item.company)}
-                            </span>
-                          )}
+                          <p className="v2-about-timeline__scope">
+                            {item.scope}
+                          </p>
                         </div>
                       </article>
                     );
@@ -383,6 +422,25 @@ export function V2AboutPage() {
             boxSizing: "border-box",
           }}
         >
+          <section
+            className="v2-about-fronts-section"
+            aria-labelledby="v2-about-fronts"
+            style={sectionGapStyle}
+          >
+            <h2 id="v2-about-fronts" className="v2-about-fronts-section__title">
+              {t.about.frontsTitle}
+            </h2>
+            <ul className="v2-about-fronts">
+              {t.specialties.items.map((item) => (
+                <li key={item.num} className="v2-about-fronts__card">
+                  <p className="v2-about-fronts__num">{item.num}</p>
+                  <h3 className="v2-about-fronts__title">{item.title}</h3>
+                  <p className="v2-about-fronts__desc">{item.desc}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
           <p style={{ marginTop: "var(--v2-space-5)" }}>
             <button
               type="button"
