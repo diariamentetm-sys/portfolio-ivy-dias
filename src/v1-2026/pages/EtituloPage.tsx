@@ -11,6 +11,7 @@ import { TripleDiamond } from "../../components/cases/TripleDiamond";
 import {
   HandwritingTitle,
   ScratchColumns,
+  ScratchDivider,
 } from "../../components/cases/WorkshopCraft";
 import { CaseStudyLayout } from "../../components/layout/CaseStudyLayout";
 import { useContent } from "../../content/ContentContext";
@@ -179,6 +180,68 @@ export function EtituloPage() {
               sourceLabel={page.sections.s02.verbatimsSourceLabel}
             />
           </div>
+        </div>
+
+        <ScratchDivider />
+
+        <div className="mt-2">
+          <HandwritingTitle>{page.sections.s02.lensesTitle}</HandwritingTitle>
+          <p className="mt-4 max-w-3xl body-md">{page.sections.s02.lensesBody}</p>
+
+          <p className="eyebrow mt-10">{page.sections.s02.heuristicLabel}</p>
+          <HandwritingTitle>{page.sections.s02.heuristicTitle}</HandwritingTitle>
+          <p className="mt-3 max-w-3xl body-md">
+            {page.sections.s02.heuristicBody}
+          </p>
+          <div className="mt-6">
+            <ScratchColumns
+              columns={2}
+              sticky
+              stickyColors={ASIS_STICKY_PINKS}
+              items={caseData.heuristicIssues}
+            />
+          </div>
+
+          <p className="eyebrow mt-12">
+            {page.sections.s02.communicationLabel}
+          </p>
+          <HandwritingTitle>
+            {page.sections.s02.communicationTitle}
+          </HandwritingTitle>
+          <p className="mt-3 max-w-3xl body-md">
+            {page.sections.s02.communicationBody}
+          </p>
+          <div className="mt-6 grid gap-8 md:grid-cols-2 md:gap-10">
+            {caseData.communicationLenses.map((item) => (
+              <div key={item.t}>
+                <HandwritingTitle>{item.t}</HandwritingTitle>
+                <p className="body-md" style={{ margin: "0.75rem 0 0" }}>
+                  {item.d}
+                </p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-4 text-sm leading-relaxed text-neutral-600">
+            {page.sections.s02.communicationRef}
+          </p>
+
+          <p className="eyebrow mt-12">{page.sections.s02.marketLabel}</p>
+          <HandwritingTitle>{page.sections.s02.marketTitle}</HandwritingTitle>
+          <p className="mt-3 max-w-3xl body-md">
+            {page.sections.s02.marketBody}
+          </p>
+          <div className="mt-6">
+            <ScratchColumns
+              columns={2}
+              sticky
+              stickyColors={ASIS_STICKY_PINKS}
+              items={caseData.marketPractices}
+            />
+          </div>
+
+          <p className="mt-10 max-w-3xl body-md font-medium text-neutral-950">
+            {page.sections.s02.lensesClose}
+          </p>
         </div>
       </CaseBlockSection>
 

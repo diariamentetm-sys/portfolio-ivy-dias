@@ -269,6 +269,9 @@ function buildEtituloLocale(locale: Locale): ProjectLocaleContent {
           page.s02.mapTitle,
           `${page.s02.momentLane} · ${page.s02.painLane} · ${page.s02.emotionLane}`,
           page.s02.verbatimsTitle,
+          page.s02.lensesTitle,
+          page.s02.lensesBody,
+          page.s02.lensesClose,
         ]),
       },
       {

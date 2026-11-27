@@ -1017,6 +1017,11 @@ export type EtituloVerbatim = {
   emotion: string;
 };
 
+export type EtituloImmersionLens = {
+  t: string;
+  d: string;
+};
+
 export type EtituloCaseDataContent = {
   overviewImgAlt: string;
   impacto: Impacto[];
@@ -1027,6 +1032,9 @@ export type EtituloCaseDataContent = {
   oportunidades: Oportunidade[];
   asIsJourney: EtituloAsIsPhase[];
   verbatims: EtituloVerbatim[];
+  heuristicIssues: EtituloImmersionLens[];
+  communicationLenses: EtituloImmersionLens[];
+  marketPractices: EtituloImmersionLens[];
 };
 
 export const etituloCaseDataContent: Record<Locale, EtituloCaseDataContent> = {
@@ -1417,6 +1425,92 @@ export const etituloCaseDataContent: Record<Locale, EtituloCaseDataContent> = {
         emotion: "😓",
       },
     ],
+    heuristicIssues: [
+      {
+        t: "Controle e liberdade do usuário",
+        d: "Fluxos rígidos e pouco espaço para o eleitor corrigir o caminho sem recomeçar.",
+      },
+      {
+        t: "Prevenção de erros",
+        d: "Campos e validações pouco claros aumentam o risco de falha no cadastro.",
+      },
+      {
+        t: "Flexibilidade e eficiência de uso",
+        d: "Caminhos pouco acelerados para quem já conhece o serviço — e pouco guiados para quem não conhece.",
+      },
+      {
+        t: "Recuperação diante de erros",
+        d: "Mensagens e estados de falha não ajudam o eleitor a entender o que fazer em seguida.",
+      },
+      {
+        t: "Consistência e padrões",
+        d: "Padrões de interface e linguagem variam entre etapas, elevando a carga cognitiva.",
+      },
+      {
+        t: "Reconhecimento em vez de memorização",
+        d: "O fluxo depende demais da memória de dados pessoais e de passos anteriores.",
+      },
+      {
+        t: "Design estético e minimalista",
+        d: "Excesso de ruído e falta de hierarquia dificultam o foco no que importa.",
+      },
+      {
+        t: "Ajuda e documentação",
+        d: "Suporte contextual insuficiente — o eleitor precisa sair do app para se orientar.",
+      },
+    ],
+    communicationLenses: [
+      {
+        t: "Linguagem inclusiva para flexão de gênero",
+        d: "Ao optar por formas neutras, abrangentes e representativas de tratamento, a escrita inclusiva respeita a identidade e expressão de gênero de todas as pessoas, sem exclusões.",
+      },
+      {
+        t: "Simplificação de termos",
+        d: "A troca de termos, frases e a simplificação de nomenclaturas facilitam a leitura e o entendimento concreto e fluido de qualquer pessoa que use o e-Título.",
+      },
+    ],
+    marketPractices: [
+      {
+        t: "Aadhaar · Índia",
+        d: "Maior sistema de identidade digital do mundo — unificação de identidade, autenticação biométrica segura e adesão melhorada.",
+      },
+      {
+        t: "i-Voting · Estônia",
+        d: "Votação remota com identidade digital — login seguro via SSO, autenticação simplificada e potencial de modelo híbrido.",
+      },
+      {
+        t: "DNIe · Espanha",
+        d: "Documento eletrônico para serviços públicos — implementação progressiva, autenticação forte e padronização nacional.",
+      },
+      {
+        t: "Conecte SUS",
+        d: "Centraliza informação do cidadão — integração fluida de dados e onboarding simplificado.",
+      },
+      {
+        t: "Moovit",
+        d: "Mobilidade urbana — mapas e guias interativos com experiência simplificada dentro do app.",
+      },
+      {
+        t: "Meu INSS",
+        d: "Login único (SSO) e SMS, vínculo automático com o histórico e guia interativo dos serviços.",
+      },
+      {
+        t: "Caixa Tem",
+        d: "Inclusão bancária — interface acessível para baixa familiaridade digital e mensagens claras sobre pendências.",
+      },
+      {
+        t: "Assistentes de voz",
+        d: "Google Assistant / Siri — consultas por comando de voz, abrindo acesso para pessoas com deficiência visual.",
+      },
+      {
+        t: "Nubank",
+        d: "Onboarding guiado e didático, com revisão de dados em tempo real para evitar rejeições.",
+      },
+      {
+        t: "DNE",
+        d: "Carteirinha digital do estudante — acesso flexível, sem senha obrigatória, validação facial e sessão contínua.",
+      },
+    ],
   },
   en: {
     overviewImgAlt:
@@ -1802,6 +1896,92 @@ export const etituloCaseDataContent: Record<Locale, EtituloCaseDataContent> = {
         emotion: "😓",
       },
     ],
+    heuristicIssues: [
+      {
+        t: "User control and freedom",
+        d: "Rigid flows leave little room for voters to correct course without restarting.",
+      },
+      {
+        t: "Error prevention",
+        d: "Unclear fields and validations raise the risk of registration failure.",
+      },
+      {
+        t: "Flexibility and efficiency of use",
+        d: "Paths are neither accelerated for experts nor guided enough for first-timers.",
+      },
+      {
+        t: "Help users recover from errors",
+        d: "Failure states and messages do not help voters understand what to do next.",
+      },
+      {
+        t: "Consistency and standards",
+        d: "Interface and language patterns shift across steps, raising cognitive load.",
+      },
+      {
+        t: "Recognition rather than recall",
+        d: "The flow depends too heavily on memory of personal data and prior steps.",
+      },
+      {
+        t: "Aesthetic and minimalist design",
+        d: "Visual noise and weak hierarchy make it harder to focus on what matters.",
+      },
+      {
+        t: "Help and documentation",
+        d: "Contextual help is insufficient — voters leave the app to get oriented.",
+      },
+    ],
+    communicationLenses: [
+      {
+        t: "Inclusive language for gender inflection",
+        d: "By choosing neutral, broad, and representative forms of address, inclusive writing respects every person’s gender identity and expression — without exclusions.",
+      },
+      {
+        t: "Simplification of terms",
+        d: "Swapping terms and simplifying nomenclature makes reading easier — and the understanding of anyone using e-Título more concrete and fluid.",
+      },
+    ],
+    marketPractices: [
+      {
+        t: "Aadhaar · India",
+        d: "The world’s largest digital-identity system — unified identity, secure biometrics, and improved enrollment.",
+      },
+      {
+        t: "i-Voting · Estonia",
+        d: "Remote voting with digital identity — secure SSO login, simpler authentication, and hybrid-model potential.",
+      },
+      {
+        t: "DNIe · Spain",
+        d: "Electronic ID for public services — progressive rollout, strong authentication, and national standardization.",
+      },
+      {
+        t: "Conecte SUS",
+        d: "Centralizes citizen health data — fluid data integration and simplified onboarding.",
+      },
+      {
+        t: "Moovit",
+        d: "Urban mobility — interactive maps and in-app guides with a simplified experience.",
+      },
+      {
+        t: "Meu INSS",
+        d: "SSO + SMS login, automatic history linking, and an interactive guide to available services.",
+      },
+      {
+        t: "Caixa Tem",
+        d: "Banking inclusion — accessible interface for low digital familiarity and clear pending-status messaging.",
+      },
+      {
+        t: "Voice assistants",
+        d: "Google Assistant / Siri — voice queries that open access for people with visual impairments.",
+      },
+      {
+        t: "Nubank",
+        d: "Guided, didactic onboarding with real-time data review to prevent rejection errors.",
+      },
+      {
+        t: "DNE",
+        d: "Digital student ID — flexible access, passwordless options, facial validation, and continuous sessions.",
+      },
+    ],
   },
 };
 
@@ -2183,6 +2363,19 @@ export type EtituloPageContent = {
       emotionLane: string;
       verbatimsTitle: string;
       verbatimsSourceLabel: string;
+      lensesTitle: string;
+      lensesBody: string;
+      heuristicLabel: string;
+      heuristicTitle: string;
+      heuristicBody: string;
+      communicationLabel: string;
+      communicationTitle: string;
+      communicationBody: string;
+      communicationRef: string;
+      marketLabel: string;
+      marketTitle: string;
+      marketBody: string;
+      lensesClose: string;
     };
     s03: {
       label: string;
@@ -2299,6 +2492,25 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
         emotionLane: "Emoções",
         verbatimsTitle: "O que os eleitores falam sobre o app atual",
         verbatimsSourceLabel: "Fonte",
+        lensesTitle: "Três lentes sobre a experiência",
+        lensesBody:
+          "Além da jornada e dos verbatims, triangulamos a leitura do e-Título sob três perspectivas: análise heurística da interface, revisão de comunicação e benchmarking de boas práticas de mercado — para entender onde o serviço falhava e o que o mercado já resolvia melhor.",
+        heuristicLabel: "Usabilidade",
+        heuristicTitle: "Análise heurística",
+        heuristicBody:
+          "Usamos as 10 heurísticas de Nielsen como técnica de avaliação de usabilidade para detectar barreiras na experiência. Na aplicação atual, identificamos problemas em 8 das 10 heurísticas analisadas:",
+        communicationLabel: "Comunicação",
+        communicationTitle: "Comunicação",
+        communicationBody:
+          "Ao longo da imersão, buscamos melhorias para os textos — tornando a linguagem mais inclusiva e os termos mais claros para qualquer eleitor.",
+        communicationRef:
+          "Referência: Guia de linguagem inclusiva do TSE (tse.jus.br).",
+        marketLabel: "Mercado",
+        marketTitle: "Como agregar valor ao e-Título?",
+        marketBody:
+          "No benchmarking de negócios, olhamos referências nacionais e internacionais de identidade digital, serviços públicos e apps de inclusão — buscando padrões que pudessem elevar autenticação, onboarding, acessibilidade e confiança no e-Título.",
+        lensesClose:
+          "Juntas, essas lentes confirmaram o diagnóstico da jornada As-Is: o eleitor carregava a complexidade do serviço — na memória, na recuperação de erros e na linguagem — enquanto o mercado já apontava caminhos mais guiados, seguros e inclusivos.",
       },
       s03: {
         label: "Metodologia",
@@ -2436,6 +2648,25 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
         emotionLane: "Emotions",
         verbatimsTitle: "What voters say about the current app",
         verbatimsSourceLabel: "Source",
+        lensesTitle: "Three lenses on the experience",
+        lensesBody:
+          "Beyond the journey and verbatims, we triangulated the e-Título reading through three perspectives: heuristic analysis of the interface, a communication review, and market best-practice benchmarking — to see where the service failed and what the market already solved better.",
+        heuristicLabel: "Usability",
+        heuristicTitle: "Heuristic analysis",
+        heuristicBody:
+          "We used Nielsen’s 10 heuristics as a usability evaluation technique to detect barriers in the experience. In the current app, we found issues in 8 of the 10 heuristics analyzed:",
+        communicationLabel: "Communication",
+        communicationTitle: "Communication",
+        communicationBody:
+          "Throughout immersion, we looked for text improvements — making language more inclusive and terms clearer for every voter.",
+        communicationRef:
+          "Reference: TSE inclusive-language guide (tse.jus.br).",
+        marketLabel: "Market",
+        marketTitle: "How to add value to e-Título?",
+        marketBody:
+          "In business benchmarking, we studied national and international references in digital identity, public services, and inclusion apps — looking for patterns that could raise authentication, onboarding, accessibility, and trust in e-Título.",
+        lensesClose:
+          "Together, these lenses confirmed the As-Is diagnosis: voters were carrying the service’s complexity — in memory, error recovery, and language — while the market already pointed to more guided, secure, and inclusive paths.",
       },
       s03: {
         label: "Methodology",
