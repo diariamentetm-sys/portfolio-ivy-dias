@@ -18,6 +18,8 @@ export type Persona = {
   tags: string[];
   mot: string;
   obj: string;
+  /** Deck verbatim — when set, Definition cards lead with the quote. */
+  quote?: string;
   img?: string;
   imgAlt?: string;
 };

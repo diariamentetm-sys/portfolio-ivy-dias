@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import { useCaseChromeMode } from "../layout/CaseChromeContext";
 
 type CaseSectionProps = {
-  number: string;
+  /** Optional section index — when omitted, eyebrow shows only `kicker`. */
+  number?: string;
   kicker: string;
   title: string;
   children: ReactNode;
@@ -24,6 +25,9 @@ export function CaseSection({
   toolLabel = "Ferramenta",
 }: CaseSectionProps) {
   const chromeMode = useCaseChromeMode();
+  const eyebrow = number
+    ? `${number}${kicker ? ` · ${kicker}` : ""}`
+    : kicker;
 
   if (chromeMode === "v2") {
     const sectionClass = [
@@ -38,8 +42,7 @@ export function CaseSection({
       <section className={sectionClass}>
         <header className="v2-case-section__head">
           <p className="eyebrow" style={{ margin: "0 0 8px" }}>
-            {number}
-            {kicker ? ` · ${kicker}` : ""}
+            {eyebrow}
           </p>
           <h2 className="text-section-title" style={{ margin: 0 }}>
             {title}
@@ -142,11 +145,6 @@ export function CaseBlockSection({
 }: CaseBlockSectionProps) {
   const parsed = splitCaseLabel(label);
   const resolvedNumber = number ?? parsed.number;
-  if (!resolvedNumber) {
-    throw new Error(
-      `CaseBlockSection "${label}" needs a number prop (e.g. number="01").`,
-    );
-  }
 
   return (
     <CaseSection

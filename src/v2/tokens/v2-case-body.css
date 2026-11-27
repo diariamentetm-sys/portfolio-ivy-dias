@@ -328,6 +328,41 @@
   text-align: center;
 }
 
+/* e-Título Definition personas — circular photo + verbatim */
+.v2-legacy-case-body .etitulo-persona {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.v2-legacy-case-body .etitulo-persona__photo {
+  display: block;
+  width: clamp(88px, 18vw, 112px);
+  height: clamp(88px, 18vw, 112px);
+  border-radius: 50%;
+  object-fit: cover;
+  background: color-mix(in srgb, var(--v2-case-stage, #ff58a4) 18%, #ffffff);
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.05),
+    0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.v2-legacy-case-body .etitulo-persona__body {
+  min-width: 0;
+  width: 100%;
+}
+
+.v2-legacy-case-body .etitulo-persona__quote {
+  margin: 0.85rem 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  font-style: italic;
+  color: color-mix(in srgb, var(--v2-ink) 82%, transparent);
+  text-wrap: pretty;
+}
+
 /* Full-bleed inverted bands (quotes) */
 .v2-legacy-case-body .section-inverted,
 .v2-legacy-case-body .v2-editorial--inverted,

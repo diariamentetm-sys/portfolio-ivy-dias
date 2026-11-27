@@ -1092,31 +1092,71 @@ export const etituloCaseDataContent: Record<Locale, EtituloCaseDataContent> = {
     ],
     personas: [
       {
-        nome: "Antonio Fagundes",
-        meta: "75 anos · Aposentado",
-        tags: ["Baixa afinidade digital", "Autonomia"],
-        mot: "Busca praticidade para resolver pendências eleitorais sem se deslocar até um cartório ou zona eleitoral.",
-        obj: "Garantir que consiga realizar tarefas eleitorais sem depender de outras pessoas.",
-        imgAlt:
-          "Persona Antonio Fagundes — eleitor idoso com baixa afinidade digital",
+        nome: "Eleitor Jovem (Digitalmente Conectado)",
+        meta: "Nativo digital · busca objetividade",
+        tags: ["Mobile-first", "Eficiência"],
+        quote:
+          "Acho que tem muita informação nesse app, podia ser mais direto.",
+        mot: "Quer resolver rápido, sem ruído de interface.",
+        obj: "Cumprir tarefas eleitorais com o mínimo de fricção.",
+        img: "/images/v2/etitulo/personas/jovem.png",
+        imgAlt: "Persona Eleitor Jovem — digitalmente conectado",
       },
       {
-        nome: "Augusto dos Anjos",
-        meta: "58 anos · Deficiência visual",
-        tags: ["Mangá", "Artes plásticas", "Leitor de tela"],
-        mot: "A ideia de ter um título digital facilita a vida, principalmente quando não quer carregar o título físico.",
-        obj: "Usar o e-Título como alternativa acessível ao processo presencial, com funcionalidades adaptadas.",
-        imgAlt:
-          "Persona Augusto dos Anjos — eleitor com deficiência visual e leitor de tela",
+        nome: "Eleitor Eventual (ou Obrigatório)",
+        meta: "Uso pontual · justificativa",
+        tags: ["Justificativa", "Urgência"],
+        quote:
+          "Esqueci completamente da eleição, agora preciso justificar.",
+        mot: "Precisa regularizar a situação eleitoral sob pressão de prazo.",
+        obj: "Justificar ausência sem atrito ou recomeço de fluxo.",
+        img: "/images/v2/etitulo/personas/eventual.png",
+        imgAlt: "Persona Eleitor Eventual — uso obrigatório pontual",
       },
       {
-        nome: "Clara Nunes",
-        meta: "27 anos · Nativa digital",
-        tags: ["Eficiência", "Mobile-first"],
-        mot: "Gosta de soluções digitais e eficientes que se integrem bem ao seu cotidiano.",
-        obj: "Resolver questões eleitorais digitalmente, sem sair de casa ou enfrentar filas.",
+        nome: "Eleitor Idoso (ou com Baixa Familiaridade Digital)",
+        meta: "Baixa afinidade digital · autonomia",
+        tags: ["Simplicidade", "Autonomia"],
+        quote:
+          "Esse aplicativo tem que ser simples, porque não entendo de tecnologia.",
+        mot: "Busca praticidade sem depender de outras pessoas.",
+        obj: "Concluir tarefas eleitorais com orientação clara e previsível.",
+        img: "/images/v2/etitulo/personas/idoso.png",
         imgAlt:
-          "Persona Clara Nunes — eleitora nativa digital e mobile-first",
+          "Persona Eleitor Idoso — baixa familiaridade digital",
+      },
+      {
+        nome: "Eleitor PcD (Pessoa com Deficiência)",
+        meta: "Acessibilidade · navegação assistida",
+        tags: ["A11y", "Voz", "Leitor de tela"],
+        quote:
+          "Preciso de uma opção de voz para me ajudar a navegar no app",
+        mot: "Precisa de canais e modos de interação acessíveis por padrão.",
+        obj: "Navegar e concluir tarefas com autonomia assistida.",
+        img: "/images/v2/etitulo/personas/pcd.png",
+        imgAlt: "Persona Eleitor PcD — pessoa com deficiência",
+      },
+      {
+        nome: "Eleitor Desinformado",
+        meta: "Primeiro contato · precisa de ajuda",
+        tags: ["Onboarding", "Educação"],
+        quote:
+          "Não entendi o que é esse e-Título, preciso de ajuda.",
+        mot: "Não conhece o serviço e precisa de contexto imediato.",
+        obj: "Entender o valor do app e o próximo passo sem sair da jornada.",
+        img: "/images/v2/etitulo/personas/desinformado.png",
+        imgAlt: "Persona Eleitor Desinformado",
+      },
+      {
+        nome: "Eleitor sem tempo",
+        meta: "Agenda cheia · zero paciência para atrito",
+        tags: ["Velocidade", "Objetividade"],
+        quote:
+          "Já tenho tantas coisas para fazer, não posso perder tempo com isso.",
+        mot: "Precisa de caminhos curtos e feedback imediato.",
+        obj: "Resolver o essencial em poucos toques, sem reinícios.",
+        img: "/images/v2/etitulo/personas/sem-tempo.png",
+        imgAlt: "Persona Eleitor sem tempo",
       },
     ],
     pains: [
@@ -1566,30 +1606,68 @@ export const etituloCaseDataContent: Record<Locale, EtituloCaseDataContent> = {
     ],
     personas: [
       {
-        nome: "Antonio Fagundes",
-        meta: "75 years old · Retired",
-        tags: ["Low digital affinity", "Autonomy"],
-        mot: "Seeks convenience to resolve electoral tasks without traveling to a registry office or polling station.",
-        obj: "Ensure he can complete electoral tasks without relying on others.",
-        imgAlt:
-          "Persona Antonio Fagundes — older voter with low digital affinity",
+        nome: "Young voter (digitally connected)",
+        meta: "Digital native · wants clarity",
+        tags: ["Mobile-first", "Efficiency"],
+        quote:
+          "I think there's too much information in this app — it could be more direct.",
+        mot: "Wants to finish fast, without interface noise.",
+        obj: "Complete electoral tasks with minimal friction.",
+        img: "/images/v2/etitulo/personas/jovem.png",
+        imgAlt: "Persona — digitally connected young voter",
       },
       {
-        nome: "Augusto dos Anjos",
-        meta: "58 years old · Visual impairment",
-        tags: ["Manga", "Fine arts", "Screen reader"],
-        mot: "Having a digital voter ID makes life easier, especially when he prefers not to carry the physical card.",
-        obj: "Use e-Título as an accessible alternative to the in-person process, with adapted features.",
-        imgAlt:
-          "Persona Augusto dos Anjos — voter with visual impairment using a screen reader",
+        nome: "Occasional (or mandatory) voter",
+        meta: "Sporadic use · absence justification",
+        tags: ["Justification", "Urgency"],
+        quote:
+          "I completely forgot about the election — now I need to justify my absence.",
+        mot: "Needs to regularize their electoral status under deadline pressure.",
+        obj: "Justify absence without friction or restarting the flow.",
+        img: "/images/v2/etitulo/personas/eventual.png",
+        imgAlt: "Persona — occasional / mandatory voter",
       },
       {
-        nome: "Clara Nunes",
-        meta: "27 years old · Digital native",
-        tags: ["Efficiency", "Mobile-first"],
-        mot: "Prefers digital, efficient solutions that fit seamlessly into daily life.",
-        obj: "Resolve electoral matters digitally, without leaving home or waiting in line.",
-        imgAlt: "Persona Clara Nunes — digital-native, mobile-first voter",
+        nome: "Older voter (or low digital familiarity)",
+        meta: "Low digital affinity · autonomy",
+        tags: ["Simplicity", "Autonomy"],
+        quote:
+          "This app has to be simple, because I don't understand technology.",
+        mot: "Wants convenience without depending on other people.",
+        obj: "Complete electoral tasks with clear, predictable guidance.",
+        img: "/images/v2/etitulo/personas/idoso.png",
+        imgAlt: "Persona — older voter with low digital familiarity",
+      },
+      {
+        nome: "Voter with disability (PcD)",
+        meta: "Accessibility · assisted navigation",
+        tags: ["A11y", "Voice", "Screen reader"],
+        quote: "I need a voice option to help me navigate the app",
+        mot: "Needs accessible interaction modes by default.",
+        obj: "Browse and complete tasks with assisted autonomy.",
+        img: "/images/v2/etitulo/personas/pcd.png",
+        imgAlt: "Persona — voter with disability",
+      },
+      {
+        nome: "Uninformed voter",
+        meta: "First contact · needs help",
+        tags: ["Onboarding", "Education"],
+        quote: "I didn't understand what this e-Título is — I need help.",
+        mot: "Doesn't know the service and needs immediate context.",
+        obj: "Understand the app's value and next step without leaving the journey.",
+        img: "/images/v2/etitulo/personas/desinformado.png",
+        imgAlt: "Persona — uninformed voter",
+      },
+      {
+        nome: "Busy voter",
+        meta: "Full calendar · zero patience for friction",
+        tags: ["Speed", "Clarity"],
+        quote:
+          "I already have so many things to do — I can't waste time on this.",
+        mot: "Needs short paths and immediate feedback.",
+        obj: "Resolve the essentials in a few taps, without restarts.",
+        img: "/images/v2/etitulo/personas/sem-tempo.png",
+        imgAlt: "Persona — busy voter",
       },
     ],
     pains: [
@@ -2403,6 +2481,9 @@ export type EtituloPageContent = {
       label: string;
       title: string;
       intro: string;
+      insightsLabel: string;
+      insights: Array<{ value: string; label: string }>;
+      quoteLabel: string;
       motivationLabel: string;
       objectiveLabel: string;
     };
@@ -2555,22 +2636,29 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
         ] as const,
       },
       s04: {
-        label: "04 / 08 · Personas",
-        title: "Para quem estamos projetando",
+        label: "Definição",
+        title: "Personas",
         intro:
-          "Três perfis que sintetizam motivações, contextos e barreiras distintas diante da Justiça Eleitoral digital.",
+          "Na Definição, sintetizamos a imersão em personas e oportunidades de produto — perfis que carregam as dores, motivações e barreiras da Justiça Eleitoral digital.",
+        insightsLabel: "Insights",
+        insights: [
+          { value: "7", label: "personas" },
+          { value: "70", label: "ideias de funcionalidades" },
+          { value: "2", label: "visões de Jornadas to be" },
+        ],
+        quoteLabel: "Verbatim",
         motivationLabel: "Motivação",
         objectiveLabel: "Objetivo",
       },
       s05: {
-        label: "05 / 08 · Insight-chave",
+        label: "Insight-chave",
         quote: "O serviço exigia que o eleitor fosse ",
         quoteAccent: "resiliente",
         quoteEnd: ", quando deveria protegê-lo.",
         body: "A síntese da jornada revelou que os problemas não estavam em uma funcionalidade isolada, mas distribuídos por todo o ecossistema do serviço — do onboarding ao uso recorrente, dos players concorrentes ao suporte e aos processos internos de governança.",
       },
       s06: {
-        label: "06 / 08 · Principais dores identificadas",
+        label: "Principais dores identificadas",
         title: "Onde a jornada As-Is quebrava",
       },
       s07: {
@@ -2711,22 +2799,29 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
         ] as const,
       },
       s04: {
-        label: "04 / 08 · Personas",
-        title: "Who we're designing for",
+        label: "Definition",
+        title: "Personas",
         intro:
-          "Three profiles that synthesize distinct motivations, contexts, and barriers when facing digital Electoral Justice.",
+          "In Definition, we synthesized immersion into personas and product opportunities — profiles that carry the pains, motivations, and barriers of digital Electoral Justice.",
+        insightsLabel: "Insights",
+        insights: [
+          { value: "7", label: "personas" },
+          { value: "70", label: "feature ideas" },
+          { value: "2", label: "To-Be journey visions" },
+        ],
+        quoteLabel: "Verbatim",
         motivationLabel: "Motivation",
         objectiveLabel: "Objective",
       },
       s05: {
-        label: "05 / 08 · Key insight",
+        label: "Key insight",
         quote: "The service required voters to be ",
         quoteAccent: "resilient",
         quoteEnd: ", when it should have protected them.",
         body: "Journey synthesis revealed that problems weren't in an isolated feature, but distributed across the entire service ecosystem — from onboarding to recurring use, from competing players to support and internal governance processes.",
       },
       s06: {
-        label: "06 / 08 · Key pain points identified",
+        label: "Key pain points identified",
         title: "Where the As-Is journey broke",
       },
       s07: {

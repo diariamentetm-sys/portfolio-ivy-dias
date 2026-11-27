@@ -278,7 +278,12 @@ function buildEtituloLocale(locale: Locale): ProjectLocaleContent {
         number: "04",
         kicker: page.s04.label,
         title: page.s04.title,
-        body: page.s04.intro,
+        body: joinParagraphs([
+          page.s04.intro,
+          page.s04.insights
+            .map((stat) => `${stat.value} ${stat.label}`)
+            .join(" · "),
+        ]),
         images: etituloData.personas.map(({ img, imgAlt }) => ({
           src: img,
           alt: imgAlt,

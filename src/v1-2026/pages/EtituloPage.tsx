@@ -4,14 +4,12 @@ import {
 } from "../../components/cases/AsIsJourneyMap";
 import {
   CaseBlockSection,
-  CaseImage,
   CaseQuote,
 } from "../../components/cases/CaseBlocks";
 import { TripleDiamond } from "../../components/cases/TripleDiamond";
 import {
   HandwritingTitle,
   ScratchColumns,
-  ScratchDivider,
 } from "../../components/cases/WorkshopCraft";
 import { CaseStudyLayout } from "../../components/layout/CaseStudyLayout";
 import { useContent } from "../../content/ContentContext";
@@ -26,7 +24,6 @@ import { useLocale } from "../../i18n/LocaleContext";
 import {
   getManagedProject,
   getSectionImages,
-  mapManagedOrFallback,
 } from "../../utils/projectMedia";
 
 /** Petrobras PersonaScratchGrid voice — verbatims with source + emotion chip. */
@@ -91,24 +88,21 @@ export function EtituloPage() {
   const page = etituloPageContent[locale];
   const caseData = etituloCaseDataContent[locale];
   const project = getManagedProject(content.projects, "etitulo");
-  const personaImages = getSectionImages(project, locale, 3);
+  const personaImages = getSectionImages(project, locale, 6);
 
-  const personas = mapManagedOrFallback(
-    personaImages,
-    etituloData.personas.map((persona, index) => ({
-      src: persona.img,
-      alt: caseData.personas[index]?.imgAlt ?? persona.imgAlt,
-    })),
-  ).map((image, index) => {
-    const base = caseData.personas[index];
+  const personas = caseData.personas.map((persona, index) => {
+    const managed = personaImages[index];
+    const fallback = etituloData.personas[index];
     return {
-      nome: base?.nome ?? image.alt ?? `Persona ${index + 1}`,
-      meta: base?.meta ?? "",
-      tags: base?.tags ?? [],
-      mot: base?.mot ?? "",
-      obj: base?.obj ?? "",
-      img: image.src,
-      imgAlt: image.alt || base?.imgAlt || "",
+      nome: persona.nome,
+      meta: persona.meta,
+      tags: persona.tags,
+      quote: persona.quote,
+      mot: persona.mot,
+      obj: persona.obj,
+      img: persona.img || managed?.src || fallback?.img || "",
+      imgAlt:
+        persona.imgAlt || managed?.alt || fallback?.imgAlt || persona.nome,
     };
   });
 
@@ -181,132 +175,13 @@ export function EtituloPage() {
             />
           </div>
         </div>
-
-        <ScratchDivider />
-
-        <div className="mt-2">
-          <HandwritingTitle>{page.sections.s02.lensesTitle}</HandwritingTitle>
-          <p className="mt-4 max-w-3xl body-md">{page.sections.s02.lensesBody}</p>
-
-          <p className="eyebrow mt-10">{page.sections.s02.heuristicLabel}</p>
-          <HandwritingTitle>{page.sections.s02.heuristicTitle}</HandwritingTitle>
-          <p className="mt-3 max-w-3xl body-md">
-            {page.sections.s02.heuristicBody}
-          </p>
-          <div className="mt-6">
-            <ScratchColumns
-              columns={2}
-              sticky
-              stickyColors={ASIS_STICKY_PINKS}
-              items={caseData.heuristicIssues}
-            />
-          </div>
-
-          <p className="eyebrow mt-12">
-            {page.sections.s02.communicationLabel}
-          </p>
-          <HandwritingTitle>
-            {page.sections.s02.communicationTitle}
-          </HandwritingTitle>
-          <p className="mt-3 max-w-3xl body-md">
-            {page.sections.s02.communicationBody}
-          </p>
-          <div className="mt-6 grid gap-8 md:grid-cols-2 md:gap-10">
-            {caseData.communicationLenses.map((item) => (
-              <div key={item.t}>
-                <HandwritingTitle>{item.t}</HandwritingTitle>
-                <p className="body-md" style={{ margin: "0.75rem 0 0" }}>
-                  {item.d}
-                </p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-4 text-sm leading-relaxed text-neutral-600">
-            {page.sections.s02.communicationRef}
-          </p>
-
-          <p className="eyebrow mt-12">{page.sections.s02.marketLabel}</p>
-          <HandwritingTitle>{page.sections.s02.marketTitle}</HandwritingTitle>
-          <p className="mt-3 max-w-3xl body-md">
-            {page.sections.s02.marketBody}
-          </p>
-          <div className="mt-6">
-            <ScratchColumns
-              columns={2}
-              sticky
-              stickyColors={ASIS_STICKY_PINKS}
-              items={caseData.marketPractices}
-            />
-          </div>
-
-          <p className="mt-10 max-w-3xl body-md font-medium text-neutral-950">
-            {page.sections.s02.lensesClose}
-          </p>
-        </div>
-      </CaseBlockSection>
-
-      <CaseBlockSection
-        label={page.sections.s04.label}
-        title={page.sections.s04.title}
-      >
-        <p className="max-w-2xl body-md mb-8">{page.sections.s04.intro}</p>
-        <div className="grid md:grid-cols-3 gap-8 md:gap-6">
-          {personas.map((persona) => (
-            <div key={persona.nome} className="overflow-hidden">
-              {persona.img ? (
-                <CaseImage
-                  src={persona.img}
-                  alt={persona.imgAlt ?? persona.nome}
-                  className="!rounded-none shadow-none border-b border-neutral-200"
-                />
-              ) : null}
-              <div className="pt-5">
-                <HandwritingTitle>{persona.nome}</HandwritingTitle>
-                <p className="mt-1 text-sm text-neutral-500">{persona.meta}</p>
-                {persona.tags.length > 0 ? (
-                  <div
-                    className="v2-case-about__tags"
-                    style={{ marginTop: "0.85rem" }}
-                  >
-                    {persona.tags.map((tag) => (
-                      <span key={tag} className="v2-case-about__tag">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                ) : null}
-                <div
-                  className="mt-4 pt-4"
-                  style={{
-                    borderTop:
-                      "1px solid color-mix(in srgb, var(--v2-ink) 14%, transparent)",
-                  }}
-                >
-                  <p className="eyebrow mb-1.5">
-                    {page.sections.s04.motivationLabel}
-                  </p>
-                  <p className="text-sm leading-relaxed text-neutral-700">
-                    {persona.mot}
-                  </p>
-                </div>
-                <div className="mt-3.5">
-                  <p className="eyebrow mb-1.5">
-                    {page.sections.s04.objectiveLabel}
-                  </p>
-                  <p className="text-sm leading-relaxed text-neutral-700">
-                    {persona.obj}
-                  </p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
       </CaseBlockSection>
 
       <CaseQuote
         label={page.sections.s05.label}
         quote={closingQuote}
         maxWidth="max-w-3xl"
+        showSticker={false}
       >
         <p>{page.sections.s05.body}</p>
       </CaseQuote>
@@ -322,6 +197,140 @@ export function EtituloPage() {
             d: pain.d,
           }))}
         />
+      </CaseBlockSection>
+
+      <CaseBlockSection
+        label={page.sections.s02.label}
+        title={page.sections.s02.lensesTitle}
+      >
+        <p className="max-w-3xl body-md">{page.sections.s02.lensesBody}</p>
+
+        <p className="eyebrow mt-10">{page.sections.s02.heuristicLabel}</p>
+        <HandwritingTitle>{page.sections.s02.heuristicTitle}</HandwritingTitle>
+        <p className="mt-3 max-w-3xl body-md">
+          {page.sections.s02.heuristicBody}
+        </p>
+        <div className="mt-6">
+          <ScratchColumns
+            columns={2}
+            sticky
+            stickyColors={ASIS_STICKY_PINKS}
+            items={caseData.heuristicIssues}
+          />
+        </div>
+
+        <p className="eyebrow mt-12">{page.sections.s02.communicationLabel}</p>
+        <HandwritingTitle>
+          {page.sections.s02.communicationTitle}
+        </HandwritingTitle>
+        <p className="mt-3 max-w-3xl body-md">
+          {page.sections.s02.communicationBody}
+        </p>
+        <div className="mt-6 grid gap-8 md:grid-cols-2 md:gap-10">
+          {caseData.communicationLenses.map((item) => (
+            <div key={item.t}>
+              <HandwritingTitle>{item.t}</HandwritingTitle>
+              <p className="body-md" style={{ margin: "0.75rem 0 0" }}>
+                {item.d}
+              </p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 text-sm leading-relaxed text-neutral-600">
+          {page.sections.s02.communicationRef}
+        </p>
+
+        <p className="eyebrow mt-12">{page.sections.s02.marketLabel}</p>
+        <HandwritingTitle>{page.sections.s02.marketTitle}</HandwritingTitle>
+        <p className="mt-3 max-w-3xl body-md">
+          {page.sections.s02.marketBody}
+        </p>
+        <div className="mt-6">
+          <ScratchColumns
+            columns={2}
+            sticky
+            stickyColors={ASIS_STICKY_PINKS}
+            items={caseData.marketPractices}
+          />
+        </div>
+
+        <p className="mt-10 max-w-3xl body-md font-medium text-neutral-950">
+          {page.sections.s02.lensesClose}
+        </p>
+      </CaseBlockSection>
+
+      <CaseBlockSection
+        number="04"
+        label={page.sections.s04.label}
+        title={page.sections.s04.title}
+      >
+        <p className="max-w-3xl body-md">{page.sections.s04.intro}</p>
+
+        <p className="eyebrow mt-10">{page.sections.s04.insightsLabel}</p>
+        <div
+          className="mt-4 flex flex-wrap gap-8 md:gap-12"
+          style={{
+            paddingTop: "1rem",
+            borderTop:
+              "1px solid color-mix(in srgb, var(--v2-ink) 14%, transparent)",
+          }}
+        >
+          {page.sections.s04.insights.map((stat) => (
+            <div key={stat.label} style={{ minWidth: "8rem" }}>
+              <p className="v2-case-hand-title" style={{ margin: 0 }}>
+                {stat.value}
+              </p>
+              <p
+                className="mt-1 text-sm leading-snug"
+                style={{
+                  letterSpacing: "0.04em",
+                  textTransform: "uppercase",
+                  opacity: 0.55,
+                }}
+              >
+                {stat.label}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 md:gap-8">
+          {personas.map((persona) => (
+            <article key={persona.nome} className="etitulo-persona">
+              {persona.img ? (
+                <img
+                  className="etitulo-persona__photo"
+                  src={persona.img}
+                  alt={persona.imgAlt || persona.nome}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : null}
+              <div className="etitulo-persona__body">
+                <HandwritingTitle>{persona.nome}</HandwritingTitle>
+                <p className="mt-1 text-sm text-neutral-500">{persona.meta}</p>
+                {persona.quote ? (
+                  <p className="etitulo-persona__quote">“{persona.quote}”</p>
+                ) : (
+                  <>
+                    <p className="eyebrow mt-4 mb-1.5">
+                      {page.sections.s04.motivationLabel}
+                    </p>
+                    <p className="text-sm leading-relaxed text-neutral-700">
+                      {persona.mot}
+                    </p>
+                    <p className="eyebrow mt-3.5 mb-1.5">
+                      {page.sections.s04.objectiveLabel}
+                    </p>
+                    <p className="text-sm leading-relaxed text-neutral-700">
+                      {persona.obj}
+                    </p>
+                  </>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
       </CaseBlockSection>
 
       <CaseBlockSection
