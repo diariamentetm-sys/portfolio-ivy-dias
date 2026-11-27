@@ -1,108 +1,373 @@
-import { Link } from "react-router-dom";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useState,
+  type CSSProperties,
+  type MouseEvent,
+} from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useLocale } from "../../i18n/LocaleContext";
+import {
+  getLocaleFromPathname,
+  localizePath,
+  swapLocaleInPath,
+} from "../../i18n/localeRouting";
+import type { Locale } from "../../i18n/types";
 import { useLocalizedPath } from "../../i18n/useLocalizedPath";
+import { NAV_POSTIT_COLOR, type NavZoomKey } from "../motion/navPostitZoom";
+import { openTestimonials } from "../motion/openTestimonials";
+import { queueHomeCollapse } from "../motion/homeCollapse";
+import { samePath } from "../motion/samePath";
 import { v2Theme } from "../tokens/theme";
+import { CircleReveal } from "./CircleReveal";
 
-const navItems = [
-  { key: "about" as const, href: "/v2/about", accent: v2Theme.nav.about },
-  { key: "work" as const, href: "/v2#work", accent: v2Theme.nav.work },
-  {
-    key: "journal" as const,
-    href: "/entre-jornadas",
-    accent: v2Theme.nav.journal,
-  },
-  { key: "contact" as const, href: "/v2/contact", accent: v2Theme.nav.contact },
-] as const;
+function isOfficialHomePath(pathname: string): boolean {
+  return /^\/(pt|en)\/?$/.test(pathname);
+}
+
+/** Stage color of the current internal page — used to collapse back to the hero. */
+function stageColorFromPath(pathname: string): string | null {
+  if (/\/about\/?$/.test(pathname)) return NAV_POSTIT_COLOR.about;
+  if (/\/testimonials\/?$/.test(pathname)) return NAV_POSTIT_COLOR.testimonials;
+  if (/\/contact\/?$/.test(pathname)) return NAV_POSTIT_COLOR.contact;
+  if (pathname.includes("/cases/")) return null;
+  return null;
+}
 
 type SiteHeaderProps = {
   brandHref?: string;
 };
 
-/**
- * @description Compact v2 header: brand + About / Work / Journal / Contact.
- */
-export function SiteHeader({ brandHref = "/v2" }: SiteHeaderProps) {
-  const { locale, t } = useLocale();
-  const lp = useLocalizedPath();
+const linkStyle: CSSProperties = {
+  display: "inline-flex",
+  alignItems: "center",
+  fontSize: "clamp(12px, 2.4vw, 14px)",
+  fontWeight: 500,
+  minHeight: 44,
+  whiteSpace: "nowrap",
+};
 
-  const labels = {
-    about: t.nav.about,
-    work: t.nav.work,
-    journal: t.nav.blog,
-    contact: t.nav.contact,
+type ZoomState = {
+  color: string;
+  to: string;
+  origin: { x: number; y: number };
+};
+
+type NavItem = {
+  key: NavZoomKey;
+  href: string;
+  label: string;
+};
+
+/**
+ * @description Header: hamburger drawer + centered logo + lang switch (all breakpoints).
+ * Most nav items use a circle wipe; Depoimentos opens Post-it Focus on the hero.
+ */
+export function SiteHeader({ brandHref = "/" }: SiteHeaderProps) {
+  const { locale, setLocale, t } = useLocale();
+  const lp = useLocalizedPath();
+  const { pathname, search } = useLocation();
+  const navigate = useNavigate();
+  const localeInPath = getLocaleFromPathname(pathname);
+  const [zoom, setZoom] = useState<ZoomState | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuId = useId();
+
+  const switchLocale = (next: Locale) => {
+    setLocale(next);
+    const basePath = localeInPath
+      ? swapLocaleInPath(pathname, next)
+      : localizePath(next, pathname);
+    /* Drop hash (#work etc.) — keeping it remounts into the work stage. */
+    const scrollY = typeof window !== "undefined" ? window.scrollY : 0;
+    navigate(`${basePath}${search}`, { replace: true });
+    window.requestAnimationFrame(() => {
+      window.scrollTo(0, scrollY);
+    });
   };
 
-  return (
-    <header
-      style={{
-        position: "sticky",
-        top: 0,
-        zIndex: 40,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        gap: "var(--v2-space-3)",
-        padding: "var(--v2-space-3) var(--v2-gutter)",
-        background: "color-mix(in srgb, var(--v2-canvas) 92%, transparent)",
-        backdropFilter: "blur(8px)",
-        borderBottom: "1px solid color-mix(in srgb, var(--v2-ink) 8%, transparent)",
-      }}
+  const leftItems: NavItem[] = [
+    { key: "about", href: "/about", label: t.nav.about },
+    {
+      key: "testimonials",
+      href: "/testimonials",
+      label: t.nav.testimonials,
+    },
+  ];
+
+  const rightItems: NavItem[] = [
+    { key: "journal", href: "/entre-jornadas", label: t.nav.blog },
+    { key: "contact", href: "/contact", label: t.nav.contact },
+  ];
+
+  const allItems = [...leftItems, ...rightItems];
+
+  const clearZoom = useCallback(() => setZoom(null), []);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
+
+  useEffect(() => {
+    closeMenu();
+  }, [pathname, closeMenu]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeMenu();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen, closeMenu]);
+
+  const onBrandClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    closeMenu();
+    if (zoom) {
+      event.preventDefault();
+      return;
+    }
+
+    const to = lp(brandHref);
+    if (samePath(pathname, to)) {
+      event.preventDefault();
+      return;
+    }
+
+    event.preventDefault();
+    const origin = { x: event.clientX, y: event.clientY };
+    const stageColor =
+      stageColorFromPath(pathname) ?? v2Theme.colors.yellow;
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduced) {
+      navigate(to);
+      return;
+    }
+
+    /* Recolhe a cor da página atual no logo (inverso do open). */
+    queueHomeCollapse(stageColor, origin);
+    navigate(to);
+  };
+
+  const onNavClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    key: NavZoomKey,
+    href: string,
+  ) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    closeMenu();
+    if (zoom) {
+      event.preventDefault();
+      return;
+    }
+
+    /* Depoimentos: same Post-it Focus as the hero mural — never a separate page. */
+    if (key === "testimonials") {
+      event.preventDefault();
+      openTestimonials(0, {
+        isHome: isOfficialHomePath(pathname),
+        navigateHome: () => navigate(lp("/")),
+      });
+      return;
+    }
+
+    const to = lp(href);
+    /* Same page: skip wipe — replaying leaves the handoff veil stuck with no remount. */
+    if (samePath(pathname, to)) {
+      event.preventDefault();
+      return;
+    }
+
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+
+    event.preventDefault();
+
+    const color = NAV_POSTIT_COLOR[key];
+    setZoom({
+      color,
+      to,
+      origin: { x: event.clientX, y: event.clientY },
+    });
+  };
+
+  const langSwitch = (
+    <div
+      role="group"
+      aria-label={locale === "en" ? "Language" : "Idioma"}
+      className="v2-site-header__lang"
     >
-      <Link
-        to={lp(brandHref)}
+      <button
+        type="button"
+        onClick={() => switchLocale("pt")}
+        aria-pressed={locale === "pt"}
+        className="v2-site-header__lang-btn"
         style={{
-          fontFamily: "var(--v2-font-body)",
-          fontWeight: 600,
-          fontSize: "14px",
-          letterSpacing: "0.02em",
+          opacity: locale === "pt" ? 1 : 0.45,
+          fontWeight: locale === "pt" ? 600 : 500,
         }}
       >
-        ivy.dc
-      </Link>
+        pt
+      </button>
+      <span aria-hidden="true" className="v2-site-header__lang-sep">
+        |
+      </span>
+      <button
+        type="button"
+        onClick={() => switchLocale("en")}
+        aria-pressed={locale === "en"}
+        className="v2-site-header__lang-btn"
+        style={{
+          opacity: locale === "en" ? 1 : 0.45,
+          fontWeight: locale === "en" ? 600 : 500,
+        }}
+      >
+        en
+      </button>
+    </div>
+  );
 
-      <nav aria-label={locale === "en" ? "Primary" : "Principal"}>
-        <ul
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            justifyContent: "flex-end",
-            gap: "clamp(12px, 2vw, 28px)",
-            listStyle: "none",
-            margin: 0,
-            padding: 0,
-          }}
+  return (
+    <>
+      <header
+        className={`v2-site-header${menuOpen ? " v2-site-header--menu-open" : ""}`}
+      >
+        <div className="v2-site-header__inner">
+          <button
+            type="button"
+            className="v2-site-header__menu-btn"
+            aria-expanded={menuOpen}
+            aria-controls={menuId}
+            aria-label={
+              menuOpen
+                ? locale === "en"
+                  ? "Close menu"
+                  : "Fechar menu"
+                : locale === "en"
+                  ? "Open menu"
+                  : "Abrir menu"
+            }
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span className="v2-site-header__menu-icon" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+          </button>
+
+          <Link
+            to={lp(brandHref)}
+            aria-label="ivy.DC"
+            className="v2-site-header__brand"
+            onClick={onBrandClick}
+          >
+            <img
+              src="/images/ivy-dc-cx-logo.png"
+              alt="ivy.DC"
+              width={120}
+              height={36}
+              decoding="async"
+              className="v2-site-header__logo"
+            />
+          </Link>
+
+          <div className="v2-site-header__links">
+            <nav
+              className="v2-site-header__nav v2-site-header__nav--left"
+              aria-label={
+                locale === "en" ? "Primary left" : "Principal esquerda"
+              }
+            >
+              <ul className="v2-site-header__list">
+                {leftItems.map((item) => (
+                  <li key={item.key}>
+                    <Link
+                      to={lp(item.href)}
+                      className="v2-site-header__link"
+                      style={linkStyle}
+                      onClick={(event) =>
+                        onNavClick(event, item.key, item.href)
+                      }
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <nav
+              className="v2-site-header__nav v2-site-header__nav--right"
+              aria-label={
+                locale === "en" ? "Primary right" : "Principal direita"
+              }
+            >
+              <ul className="v2-site-header__list v2-site-header__list--end">
+                {rightItems.map((item) => (
+                  <li key={item.key}>
+                    <Link
+                      to={lp(item.href)}
+                      className="v2-site-header__link"
+                      style={linkStyle}
+                      onClick={(event) =>
+                        onNavClick(event, item.key, item.href)
+                      }
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+                <li>{langSwitch}</li>
+              </ul>
+            </nav>
+          </div>
+
+          <div className="v2-site-header__lang-bar">{langSwitch}</div>
+        </div>
+
+        <div
+          className="v2-site-header__backdrop"
+          hidden={!menuOpen}
+          onClick={closeMenu}
+          aria-hidden="true"
+        />
+
+        <nav
+          id={menuId}
+          className="v2-site-header__drawer"
+          aria-label={locale === "en" ? "Primary" : "Principal"}
+          hidden={!menuOpen}
         >
-          {navItems.map((item) => {
-            const label = labels[item.key];
-            return (
+          <ul className="v2-site-header__drawer-list">
+            {allItems.map((item) => (
               <li key={item.key}>
                 <Link
                   to={lp(item.href)}
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 8,
-                    fontSize: 14,
-                    fontWeight: 500,
-                    minHeight: 44,
-                  }}
+                  className="v2-site-header__drawer-link"
+                  onClick={(event) => onNavClick(event, item.key, item.href)}
                 >
-                  <span
-                    aria-hidden="true"
-                    style={{
-                      width: 8,
-                      height: 8,
-                      background: item.accent,
-                      flexShrink: 0,
-                    }}
-                  />
-                  {label}
+                  {item.label}
                 </Link>
               </li>
-            );
-          })}
-        </ul>
-      </nav>
-    </header>
+            ))}
+          </ul>
+        </nav>
+      </header>
+
+      {zoom ? (
+        <CircleReveal
+          color={zoom.color}
+          to={zoom.to}
+          origin={zoom.origin}
+          mode="expand"
+          onDone={clearZoom}
+        />
+      ) : null}
+    </>
   );
 }

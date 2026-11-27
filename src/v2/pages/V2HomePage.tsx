@@ -1,26 +1,37 @@
-import { useEffect, useMemo } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useMemo, useRef } from "react";
 import { SeoHead } from "../../components/seo/SeoHead";
+import {
+  caseStudyConfigs,
+  type CaseStudyId,
+} from "../../data/casePagesContent";
 import { useLocale } from "../../i18n/LocaleContext";
-import { useLocalizedPath } from "../../i18n/useLocalizedPath";
+import { HeroDesignPlane } from "../components/hero-playground/HeroDesignPlane";
+import {
+  BOARD_RAIL_SLOT_ID,
+  HeroPlayground,
+} from "../components/hero-playground/HeroPlayground";
 import { ProjectStage, type StageItem } from "../components/ProjectStage";
 import { ScrollIndicator } from "../components/ScrollIndicator";
 import { SiteHeader } from "../components/SiteHeader";
+import { layoutBoxStyle } from "../data/heroLayout";
+import { getResponsiveHeroElement } from "../data/heroResponsiveLayout";
+import { useHeroBreakpoint } from "../hooks/useHeroBreakpoint";
 import { projectVisuals } from "../data/projectVisuals";
-import { saveStageSession } from "../motion/stageSession";
-import { v2Theme } from "../tokens/theme";
+import { playQueuedCaseReturn } from "../motion/caseReturn";
+import { playQueuedHomeCollapse } from "../motion/homeCollapse";
+import { releaseNavVeil } from "../motion/navVeil";
+import { consumeCameFromZoom } from "../motion/timings";
 import "../tokens/tokens.css";
 
 const V2_FONTS_ID = "v2-fonts";
 const V2_FONTS_HREF =
-  "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Space+Grotesk:wght@400;500;600&display=swap";
+  "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Caveat:wght@500;600&family=Space+Grotesk:wght@400;500;600&display=swap";
 
 /**
- * @description v2 home — Fase C: full published gallery on the morph stage.
+ * @description v2 home — one continuous board (hero → work) with a sticky tool rail.
  */
 export function V2HomePage() {
   const { locale } = useLocale();
-  const lp = useLocalizedPath();
 
   useEffect(() => {
     if (document.getElementById(V2_FONTS_ID)) return;
@@ -31,199 +42,168 @@ export function V2HomePage() {
     document.head.appendChild(link);
   }, []);
 
+  /** Clear leftover camera zoom styles (HMR / aborted nav) so work titles stay upright. */
+  useEffect(() => {
+    const board = document.querySelector<HTMLElement>(".v2-workspace");
+    if (!board) return;
+    board.style.transform = "";
+    board.style.transformOrigin = "";
+    board.style.filter = "";
+    board.style.willChange = "";
+    board.style.transition = "";
+    document.documentElement.style.overflow = "";
+    document.body.style.overflow = "";
+  }, []);
+
+  /**
+   * Enter expand → drop handoff veil.
+   * Case exit → zoom out into that project's stage title.
+   * Other exits → generic circle collapse.
+   */
+  useEffect(() => {
+    const caseReturn = playQueuedCaseReturn();
+    if (caseReturn) return;
+
+    const collapse = playQueuedHomeCollapse();
+    if (collapse) return;
+
+    const fromZoom = consumeCameFromZoom();
+    if (!fromZoom) return;
+    const frame = window.requestAnimationFrame(() => {
+      releaseNavVeil(0);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
   const copy =
     locale === "en"
       ? {
-          title: "Ivy DC v2 | Project stage (preview)",
+          title: "Ivy DC | Customer Experience Specialist | UX & Service Design",
           description:
-            "Isolated redesign preview: scroll morph across published cases. Not indexed.",
+            "Portfolio of Ivy Dias de Campos: 20+ years in CX, Service Design and User Research. Real cases with TSE, Claro, Federal Police, TrustHub and B2B fintechs.",
           roles: "Service Designer · Product Discovery · CX Designer",
-          scroll: "Scroll",
-          explore: "Explore case",
-          back: "Back to live site",
-          h1: "Ivy DC",
-          brandSummary: "From Post-it to Pixel",
+          scroll: "Scroll to see\nselected work",
+          explore: "Explore case ↗",
+          h1: "ivy.DC",
           reducedMotion: "Reduced motion: static stages (morph disabled)",
-          allProjects: "All published cases",
         }
       : {
-          title: "Ivy DC v2 | Palco de projetos (preview)",
+          title: "Ivy DC | Customer Experience Specialist | UX & Service Design",
           description:
-            "Preview isolado: morph no scroll por todos os cases publicados. Sem indexação.",
+            "Portfólio de Ivy Dias de Campos: 20+ anos em CX, Service Design e User Research. Cases reais com TSE, Claro, Polícia Federal, TrustHub e fintechs B2B.",
           roles: "Service Designer · Product Discovery · CX Designer",
-          scroll: "Scroll",
-          explore: "Explorar case",
-          back: "Voltar ao site atual",
-          h1: "Ivy DC",
-          brandSummary: "From Post-it to Pixel",
+          scroll: "Scroll para ver\ntrabalhos selecionados",
+          explore: "Explorar case ↗",
+          h1: "ivy.DC",
           reducedMotion: "Movimento reduzido: stages estáticos (morph desligado)",
-          allProjects: "Todos os cases publicados",
         };
 
-  const stages: StageItem[] = useMemo(() => {
-    const projects = [...projectVisuals]
-      .sort((a, b) => a.order - b.order)
-      .map(
-        (project) =>
-          ({
+  const stages: StageItem[] = useMemo(
+    () =>
+      [...projectVisuals]
+        .sort((a, b) => a.order - b.order)
+        .map((project) => {
+          const caseId = project.slug as CaseStudyId;
+          const caseSubtitle = caseStudyConfigs[locale]?.[caseId]?.subtitle;
+          return {
             id: project.slug,
             text: project.displayName,
-            ink: v2Theme.colors.ink,
+            label: project.heroName ?? project.displayName,
+            ink: project.postitColor,
             stageColor: project.themeColor,
-            summary: project.summary,
+            summary: caseSubtitle ?? project.summary,
             slug: project.slug,
-            v2Path: `/v2/cases/${project.slug}`,
-          }) satisfies StageItem,
-      );
+            v2Path: `/cases/${project.slug}`,
+          } satisfies StageItem;
+        }),
+    [locale],
+  );
 
-    return [
-      {
-        id: "brand",
-        text: "ivy dc",
-        ink: v2Theme.colors.ink,
-        stageColor: v2Theme.colors.canvas,
-        summary: copy.brandSummary,
-      },
-      ...projects,
-    ];
-  }, [copy.brandSummary]);
+  const planeRef = useRef<HTMLDivElement>(null);
+  const breakpoint = useHeroBreakpoint(planeRef);
+  const titleEl = getResponsiveHeroElement("hero-title", breakpoint);
+  const rolesEl = getResponsiveHeroElement("hero-roles", breakpoint);
+  const scrollEl = getResponsiveHeroElement("scroll-hint", breakpoint);
 
   return (
     <div className="v2-root">
       <SeoHead
         title={copy.title}
         description={copy.description}
-        path="/v2"
+        path="/"
         locale={locale}
-        robots="noindex, nofollow"
       />
       <SiteHeader />
 
       <main>
-        <section
-          aria-label={copy.h1}
-          style={{
-            minHeight: "calc(100svh - 64px)",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "var(--v2-space-5) var(--v2-gutter) var(--v2-space-4)",
-            gap: "var(--v2-space-4)",
-            textAlign: "center",
-            background: v2Theme.colors.canvas,
-          }}
-        >
-          <h1
-            style={{
-              position: "absolute",
-              width: 1,
-              height: 1,
-              padding: 0,
-              margin: -1,
-              overflow: "hidden",
-              clip: "rect(0,0,0,0)",
-              whiteSpace: "nowrap",
-              border: 0,
-            }}
-          >
-            {copy.h1}
-          </h1>
+        <div className="v2-workspace v2-board-surface">
+          <div className="v2-board-rail-sticky" aria-hidden={false}>
+            <div id={BOARD_RAIL_SLOT_ID} className="v2-board-rail-slot" />
+          </div>
 
-          <p
-            style={{
-              margin: 0,
-              fontSize: "clamp(14px, 2.2vw, 18px)",
-              fontWeight: 500,
-              letterSpacing: "0.01em",
-              maxWidth: "36rem",
-            }}
-          >
-            {copy.roles}
-          </p>
+          <div className="v2-workspace-content">
+            <section aria-label={copy.h1} className="v2-frame v2-frame--hero">
+              <HeroDesignPlane planeRef={planeRef}>
+                <HeroPlayground locale={locale} />
 
-          <ScrollIndicator label={copy.scroll} targetId="work" />
-        </section>
+                <h1 className="sr-only">{copy.h1}</h1>
 
-        <ProjectStage
-          stages={stages}
-          exploreLabel={copy.explore}
-          reducedMotionLabel={copy.reducedMotion}
-        />
-
-        <section
-          style={{
-            padding: "var(--v2-space-5) var(--v2-gutter) var(--v2-space-6)",
-            background: v2Theme.colors.canvas,
-            borderTop: "1px solid color-mix(in srgb, var(--v2-ink) 10%, transparent)",
-          }}
-        >
-          <h2
-            style={{
-              margin: "0 0 var(--v2-space-3)",
-              fontSize: 13,
-              letterSpacing: "0.06em",
-              textTransform: "uppercase",
-              fontWeight: 600,
-            }}
-          >
-            {copy.allProjects}
-          </h2>
-          <ul
-            style={{
-              margin: 0,
-              padding: 0,
-              listStyle: "none",
-              display: "grid",
-              gap: 8,
-            }}
-          >
-            {projectVisuals.map((project, index) => (
-              <li key={project.slug}>
-                <Link
-                  to={lp(`/v2/cases/${project.slug}`)}
-                  onClick={() =>
-                    saveStageSession({
-                      scrollY: window.scrollY,
-                      activeIndex: index + 1,
-                    })
-                  }
-                  style={{
-                    display: "inline-flex",
-                    minHeight: 44,
-                    alignItems: "center",
-                    fontSize: 14,
-                  }}
-                >
-                  <span
-                    aria-hidden="true"
-                    style={{
-                      width: 10,
-                      height: 10,
-                      marginRight: 10,
-                      background: project.themeColor,
-                    }}
+                {titleEl ? (
+                  <div
+                    aria-hidden
+                    className="v2-hero-name-slot"
+                    style={layoutBoxStyle(titleEl.box, titleEl.layer, {
+                      pointerEvents: "none",
+                    })}
                   />
-                  {project.displayName}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </main>
+                ) : null}
 
-      <footer
-        style={{
-          padding: "var(--v2-space-4) var(--v2-gutter)",
-          borderTop: "1px solid color-mix(in srgb, var(--v2-ink) 10%, transparent)",
-          fontSize: 14,
-          background: v2Theme.colors.canvas,
-        }}
-      >
-        <Link to={lp("/")} style={{ fontWeight: 500 }}>
-          ← {copy.back}
-        </Link>
-      </footer>
+                {rolesEl ? (
+                  <p
+                    className="v2-hero-roles"
+                    style={layoutBoxStyle(rolesEl.box, rolesEl.layer, {
+                      margin: 0,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      fontSize: 16,
+                      fontWeight: 500,
+                      letterSpacing: "0.01em",
+                      textAlign: "center",
+                      pointerEvents: "none",
+                    })}
+                  >
+                    {copy.roles}
+                  </p>
+                ) : null}
+
+                {scrollEl ? (
+                  <div
+                    className="v2-hero-scroll-slot"
+                    style={layoutBoxStyle(scrollEl.box, scrollEl.layer, {
+                      left: "50%",
+                      width: "min(90%, 28rem)",
+                      transform: "translateX(-50%)",
+                      display: "flex",
+                      alignItems: "flex-start",
+                      justifyContent: "center",
+                      pointerEvents: "auto",
+                    })}
+                  >
+                    <ScrollIndicator label={copy.scroll} targetId="work" />
+                  </div>
+                ) : null}
+              </HeroDesignPlane>
+            </section>
+
+            <ProjectStage
+              stages={stages}
+              exploreLabel={copy.explore}
+              reducedMotionLabel={copy.reducedMotion}
+            />
+          </div>
+        </div>
+      </main>
     </div>
   );
 }

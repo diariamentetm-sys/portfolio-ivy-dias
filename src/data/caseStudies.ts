@@ -183,9 +183,7 @@ export const claroData = {
   ],
   metricas: ["CSAT", "CES", "TNPS", "Taxa de conversão", "Taxa de abandono", "Produtividade das equipes"],
   reqImg: claroAsset("Requisitos por ordem de disposição.png"),
-  overviewImg: claroAsset(
-    "cards-de-vendas-ecommerce-AMX-Claro-Ivy-Dias-de-Campos.png",
-  ),
+  overviewImg: "/images/v2/claro-hero.jpg",
   cards: [
     {
       src: claroAsset("Cards - Combo PF-1.png"),
@@ -259,11 +257,14 @@ export const abtestData = {
 };
 
 export const etituloData = {
-  overviewImg: tseAsset("capa-tse-ivy-dias-de-campos.png"),
+  overviewImg: "/images/v2/tse-hero.jpg",
   headerStats: [
-    { value: "12", label: "etapas no novo onboarding" },
-    { value: "3", label: "personas guiando a experiência" },
-    { value: "4", label: "fases de Service Design" },
+    { value: "11", label: "Problemas heurísticos" },
+    { value: "12", label: "Benchmarkings" },
+    { value: "8", label: "Jornadas as is analisadas" },
+    { value: "37", label: "Questões de comunicação" },
+    { value: "11", label: "Fricções na jornada de onboarding" },
+    { value: "+57", label: "Oportunidades iniciais em todas jornadas" },
   ],
   impacto: [
     { n: "01", t: "Decisões de roadmap mais orientadas à experiência do cidadão" },

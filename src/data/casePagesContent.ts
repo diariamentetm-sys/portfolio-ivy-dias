@@ -18,6 +18,7 @@ export type CaseStudyId =
   | "abtest"
   | "etitulo"
   | "bbnk"
+  | "gopan"
   | "trusthub"
   | "policia-federal"
   | "gerenciador-de-riscos-com-ai";
@@ -40,7 +41,7 @@ export const caseStudyConfigs: Record<
       title: "Cashlog",
       titleAccent: " — Raízen",
       subtitle:
-        "Plataforma de gestão de demandas de investimento com machine learning para Varejo, Aviação, LD&T e B2B.",
+        "UX/UI na Raízen: plataforma Cashlog com machine learning para aprovar demandas de investimento em Varejo, Aviação, LD&T e B2B.",
       tags: ["UX Research", "UI Design", "Machine Learning", "MJV"],
       meta: [
         { k: "Papel", v: "UX / UI Designer" },
@@ -65,8 +66,8 @@ export const caseStudyConfigs: Record<
       title: "Cards ",
       titleAccent: "Claro AMX",
       subtitle:
-        "Discovery de regras de negócio e arquitetura de informação para o componente Card de vendas no portal Claro.com.br.",
-      tags: ["Service Design", "DesignOps", "Claro", "AMX"],
+        "Service Design nos cards de vendas Claro AMX: discovery de regras de negócio, arquitetura de informação e hierarquia visual no e-commerce.",
+      tags: [],
       meta: [
         { k: "Papel", v: "Service Designer" },
         { k: "Time", v: "DesignOps · Claro" },
@@ -90,7 +91,7 @@ export const caseStudyConfigs: Record<
       title: "Testes A/B ",
       titleAccent: "orientados a dados",
       subtitle:
-        "Prova de raciocínio orientado a dados e resultado de negócio mensurável — não só entrega visual, mas hipótese validada em produção, no e-commerce da Claro.",
+        "CRO e testes A/B no e-commerce Claro: hipóteses validadas em produção com métricas de negócio mensuráveis.",
       tags: ["Testes A/B", "CRO", "Métricas de negócio"],
       meta: [
         { k: "Papel", v: "CX / Experimentação" },
@@ -109,10 +110,10 @@ export const caseStudyConfigs: Record<
       accent: "#EC2A86",
       breadcrumb: "Tribunal Superior Eleitoral · 2026",
       kicker: "Estudo de caso · Service Design",
-      title: "Onboarding do ",
-      titleAccent: "e-Título",
+      title: "e-Título",
+      titleAccent: "",
       subtitle:
-        "Service Design aplicado ao aplicativo e-Título do TSE, repensando o acesso à cidadania digital com acessibilidade no centro da experiência.",
+        "Service Design no onboarding do e-Título (TSE): cidadania digital com acessibilidade e jornada As-Is / To-Be.",
       tags: [
         "Service Design",
         "Discovery",
@@ -122,19 +123,27 @@ export const caseStudyConfigs: Record<
       ],
       meta: [
         { k: "Papel", v: "Lead Service Designer" },
+        { k: "Empresa", v: "Hitss / Claro Brasil" },
         { k: "Cliente", v: "Tribunal Superior Eleitoral" },
-        { k: "Contexto", v: "Hitss / Claro Brasil" },
         { k: "Período", v: "2026" },
+        {
+          k: "Entregáveis",
+          v: "Onboarding To-Be · personas · oportunidades",
+        },
       ],
       about: [
         "Service Design aplicado ao aplicativo e-Título do TSE, repensando o acesso à cidadania digital com acessibilidade no centro da experiência.",
+        "Atuei como Service Designer responsável pela condução estratégica do projeto, liderando a frente de experiência e articulando um time multidisciplinar, com apoio das disciplinas de UX, Consumer Insights e Comunicação para garantir uma leitura sistêmica da jornada.",
       ],
       headerStats: [
-        { value: "12", label: "etapas no novo onboarding" },
-        { value: "3", label: "personas guiando a experiência" },
-        { value: "4", label: "fases de Service Design" },
+        { value: "11", label: "Problemas heurísticos" },
+        { value: "12", label: "Benchmarkings" },
+        { value: "8", label: "Jornadas as is analisadas" },
+        { value: "37", label: "Questões de comunicação" },
+        { value: "11", label: "Fricções na jornada de onboarding" },
+        { value: "+57", label: "Oportunidades iniciais em todas jornadas" },
       ],
-      next: { label: "Próximo: BBNK →", path: "/cases/bbnk" },
+      next: { label: "Ver: Cashlog (Raízen) →", path: "/cases/cashlog" },
     },
     bbnk: {
       id: "bbnk",
@@ -145,7 +154,7 @@ export const caseStudyConfigs: Record<
       title: "Banco ",
       titleAccent: "BBNK",
       subtitle:
-        "Plataforma digital integrada de banking as a service e white label, com entregas rápidas de produtos bancários.",
+        "UX/UI para banking as a service: plataforma white label BBNK com experiência bancária digital ágil e segura.",
       tags: ["UX", "UI", "Inovação", "Fintech", "BaaS"],
       meta: [
         { k: "Papel", v: "Consultora de inovação, UX, UI" },
@@ -156,6 +165,35 @@ export const caseStudyConfigs: Record<
       about: [
         "BBNK — O BANK, plataforma digital integrada de banking as a service e white label com entregas rápidas de produtos bancários.",
         "Atuei como consultora de inovação, UX e UI no desenho de uma experiência bancária minimalista, com navegação dinâmica e foco em operações rápidas e seguras.",
+      ],
+      next: { label: "Próximo: go!PAN →", path: "/cases/gopan" },
+    },
+    gopan: {
+      id: "gopan",
+      path: "/cases/gopan",
+      accent: "#00AEEF",
+      breadcrumb: "go!PAN · Banco Pan · Veículos",
+      kicker: "Estudo de caso · Product Design",
+      title: "go!",
+      titleAccent: "PAN",
+      subtitle:
+        "Product Design no Banco Pan: plataforma go!PAN Veículos para crédito B2B e B2B2C.",
+      tags: [
+        "Product Design",
+        "UX/UI",
+        "Service Design",
+        "Fintech",
+        "Banco Pan",
+      ],
+      meta: [
+        { k: "Papel", v: "Product Designer" },
+        { k: "Cliente", v: "Banco Pan" },
+        { k: "Produto", v: "go!PAN Veículos" },
+        { k: "Contexto", v: "Tribo de Veículos · Parceiros e cliente final" },
+      ],
+      about: [
+        "Product designer responsável por definições estratégicas de design, UX e UI para a stream de parceiros e cliente final, dentro da tribo de veículos do Banco Pan.",
+        "No go!PAN Veículos, orquestrei processos de crédito veicular em contexto B2B e B2B2C — do discovery (cotas, simulação, biometria) à entrega (app, formalização e assinatura digital).",
       ],
       next: { label: "Próximo: TrustHub →", path: "/cases/trusthub" },
     },
@@ -168,7 +206,7 @@ export const caseStudyConfigs: Record<
       title: "Trust",
       titleAccent: "Hub",
       subtitle:
-        "Conta 100% digital para simplificar a gestão financeira de pequenas e médias empresas.",
+        "UX/UI para PME: conta digital TrustHub com arquitetura de informação e fluxos de gestão financeira.",
       tags: ["UX", "UI", "Fintech", "Arquitetura da Informação", "Tritone"],
       meta: [
         { k: "Papel", v: "UX/UI Designer" },
@@ -198,7 +236,7 @@ export const caseStudyConfigs: Record<
       title: "Polícia ",
       titleAccent: "Federal",
       subtitle:
-        "Workshop de padronização nacional de computadores — do AS IS ao TO BE com representantes de diversas regiões do Brasil.",
+        "Design de serviço na Polícia Federal: workshop nacional de padronização de computadores (AS IS → TO BE).",
       tags: [
         "Design de Serviço",
         "Facilitação",
@@ -233,7 +271,7 @@ export const caseStudyConfigs: Record<
       title: "RiskAI",
       titleAccent: " — Petrobras",
       subtitle:
-        "Um assistente inteligente para transformar a gestão de riscos em uma experiência ágil, integrada e humana — cinco torres, um discovery estruturado.",
+        "Service Design e IA generativa na Petrobras: RiskAI para gestão de riscos com discovery em cinco torres.",
       tags: [
         "Service Design",
         "Lean Inception",
@@ -244,12 +282,9 @@ export const caseStudyConfigs: Record<
       ],
       meta: [
         { k: "Papel", v: "CX Lead · Service Design" },
-        { k: "Squad", v: "Centro de Competência CX · HITSS / Claro Empresas" },
+        { k: "Empresa", v: "Claro Empresas" },
         { k: "Cliente", v: "Petrobras" },
-        { k: "Contexto", v: "HITSS / Claro Empresas" },
         { k: "Período", v: "2025" },
-        { k: "Torres", v: "GIR · Projetos · Estocásticos · Operacional · Crédito" },
-        { k: "Validação", v: "CES 6,2 / 7" },
       ],
       headerStats: [
         { value: "5", label: "Torres de risco" },
@@ -257,7 +292,6 @@ export const caseStudyConfigs: Record<
         { value: "6,2", label: "CES médio" },
       ],
       about: [
-        "Liderei a squad como CX Lead do RiskAI, no Centro de Competência CX e na Gerência de Data Analytics & IA da HITSS / Claro Empresas. O time reuniu CX, Agile Master, UX, Consumer Insights e Ciência de Dados — e engajou cerca de 20 participantes da Petrobras entre personas, sponsors, PMs, tech leads e stakeholders em geral — para transformar a gestão de riscos da companhia.",
         "O RiskAI nasceu para unificar a gestão de riscos da Petrobras: discovery com as cinco torres, Product Canvas, blueprint TO-BE conversacional e validação com CES 6,2 — seguido de um roadmap evolutivo de 60+ épicos.",
       ],
       next: { label: "Ver: Cashlog (Raízen) →", path: "/cases/cashlog" },
@@ -273,7 +307,7 @@ export const caseStudyConfigs: Record<
       title: "Cashlog",
       titleAccent: " — Raízen",
       subtitle:
-        "Investment demand management platform with machine learning for Retail, Aviation, LD&T, and B2B.",
+        "UX/UI at Raízen: Cashlog platform with machine learning to approve investment demands across Retail, Aviation, LD&T, and B2B.",
       tags: ["UX Research", "UI Design", "Machine Learning", "MJV"],
       meta: [
         { k: "Role", v: "UX / UI Designer" },
@@ -298,8 +332,8 @@ export const caseStudyConfigs: Record<
       title: "Claro AMX ",
       titleAccent: "Cards",
       subtitle:
-        "Business rules discovery and information architecture for the sales Card component on the Claro.com.br portal.",
-      tags: ["Service Design", "DesignOps", "Claro", "AMX"],
+        "Service Design for Claro AMX sales cards: business-rules discovery, information architecture, and visual hierarchy in e-commerce.",
+      tags: [],
       meta: [
         { k: "Role", v: "Service Designer" },
         { k: "Team", v: "DesignOps · Claro" },
@@ -323,7 +357,7 @@ export const caseStudyConfigs: Record<
       title: "Data-driven ",
       titleAccent: "A/B tests",
       subtitle:
-        "Evidence of data-driven thinking and measurable business outcomes — not just visual delivery, but hypotheses validated in production on Claro's e-commerce.",
+        "CRO and A/B testing on Claro e-commerce: hypotheses validated in production with measurable business metrics.",
       tags: ["A/B Testing", "CRO", "Business metrics"],
       meta: [
         { k: "Role", v: "CX / Experimentation" },
@@ -342,10 +376,10 @@ export const caseStudyConfigs: Record<
       accent: "#EC2A86",
       breadcrumb: "Superior Electoral Court · 2026",
       kicker: "Case study · Service Design",
-      title: "e-Título ",
-      titleAccent: "onboarding",
+      title: "e-Título",
+      titleAccent: "",
       subtitle:
-        "Service Design applied to the TSE e-Título app, rethinking access to digital citizenship with accessibility at the center of the experience.",
+        "Service Design for e-Título (TSE) onboarding: digital citizenship with accessibility and As-Is / To-Be journeys.",
       tags: [
         "Service Design",
         "Discovery",
@@ -355,19 +389,27 @@ export const caseStudyConfigs: Record<
       ],
       meta: [
         { k: "Role", v: "Lead Service Designer" },
+        { k: "Company", v: "Hitss / Claro Brasil" },
         { k: "Client", v: "Superior Electoral Court (TSE)" },
-        { k: "Context", v: "Hitss / Claro Brasil" },
         { k: "Period", v: "2026" },
+        {
+          k: "Deliverables",
+          v: "To-Be onboarding · personas · opportunities",
+        },
       ],
       about: [
         "Service Design applied to the TSE e-Título app, rethinking access to digital citizenship with accessibility at the center of the experience.",
+        "I served as Lead Service Designer, steering the project's strategic direction, leading the experience workstream, and coordinating a multidisciplinary team — with support from UX, Consumer Insights, and Communications to ensure a systemic reading of the journey.",
       ],
       headerStats: [
-        { value: "12", label: "steps in the new onboarding" },
-        { value: "3", label: "personas guiding the experience" },
-        { value: "4", label: "Service Design phases" },
+        { value: "11", label: "Heuristic problems" },
+        { value: "12", label: "Benchmarks" },
+        { value: "8", label: "As-is journeys analyzed" },
+        { value: "37", label: "Communication issues" },
+        { value: "11", label: "Onboarding journey frictions" },
+        { value: "+57", label: "Initial opportunities across all journeys" },
       ],
-      next: { label: "Next: BBNK →", path: "/cases/bbnk" },
+      next: { label: "View: Cashlog (Raízen) →", path: "/cases/cashlog" },
     },
     bbnk: {
       id: "bbnk",
@@ -378,7 +420,7 @@ export const caseStudyConfigs: Record<
       title: "BBNK ",
       titleAccent: "Bank",
       subtitle:
-        "Integrated digital banking-as-a-service and white-label platform built for rapid delivery of banking products.",
+        "UX/UI for banking as a service: white-label BBNK platform with a fast, secure digital banking experience.",
       tags: ["UX", "UI", "Innovation", "Fintech", "BaaS"],
       meta: [
         { k: "Role", v: "Innovation, UX & UI consultant" },
@@ -389,6 +431,35 @@ export const caseStudyConfigs: Record<
       about: [
         "BBNK — THE BANK, an integrated digital banking-as-a-service and white-label platform with fast delivery of banking products.",
         "I worked as an innovation, UX, and UI consultant designing a minimal banking experience with dynamic navigation and a focus on fast, secure operations.",
+      ],
+      next: { label: "Next: go!PAN →", path: "/cases/gopan" },
+    },
+    gopan: {
+      id: "gopan",
+      path: "/cases/gopan",
+      accent: "#00AEEF",
+      breadcrumb: "go!PAN · Banco Pan · Vehicles",
+      kicker: "Case study · Product Design",
+      title: "go!",
+      titleAccent: "PAN",
+      subtitle:
+        "Product Design at Banco Pan: go!PAN Veículos for B2B and B2B2C credit.",
+      tags: [
+        "Product Design",
+        "UX/UI",
+        "Service Design",
+        "Fintech",
+        "Banco Pan",
+      ],
+      meta: [
+        { k: "Role", v: "Product Designer" },
+        { k: "Client", v: "Banco Pan" },
+        { k: "Product", v: "go!PAN Veículos" },
+        { k: "Context", v: "Vehicles tribe · Partners and end customers" },
+      ],
+      about: [
+        "Product designer responsible for strategic design, UX and UI decisions for the partner and end-customer stream within Banco Pan's vehicles tribe.",
+        "On go!PAN Veículos, I orchestrated vehicle-credit processes in B2B and B2B2C contexts — from discovery (quotas, simulation, biometrics) to delivery (app, formalization and digital signature).",
       ],
       next: { label: "Next: TrustHub →", path: "/cases/trusthub" },
     },
@@ -401,7 +472,7 @@ export const caseStudyConfigs: Record<
       title: "Trust",
       titleAccent: "Hub",
       subtitle:
-        "A fully digital account built to simplify financial management for small and mid-sized businesses.",
+        "UX/UI for SMBs: TrustHub digital account with information architecture and financial-management flows.",
       tags: ["UX", "UI", "Fintech", "Information Architecture", "Tritone"],
       meta: [
         { k: "Role", v: "UX/UI Designer" },
@@ -431,7 +502,7 @@ export const caseStudyConfigs: Record<
       title: "Federal ",
       titleAccent: "Police",
       subtitle:
-        "National computer standardization workshop — from AS-IS to TO-BE with representatives from regions across Brazil.",
+        "Service Design at Brazil's Federal Police: national computer standardization workshop (AS-IS → TO-BE).",
       tags: [
         "Service Design",
         "Facilitation",
@@ -466,7 +537,7 @@ export const caseStudyConfigs: Record<
       title: "RiskAI",
       titleAccent: " — Petrobras",
       subtitle:
-        "An intelligent assistant to turn risk management into an agile, integrated and human experience — five towers, one structured discovery.",
+        "Service Design and generative AI at Petrobras: RiskAI for risk management with discovery across five towers.",
       tags: [
         "Service Design",
         "Lean Inception",
@@ -477,15 +548,9 @@ export const caseStudyConfigs: Record<
       ],
       meta: [
         { k: "Role", v: "CX Lead · Service Design" },
-        { k: "Squad", v: "CX Competence Center · HITSS / Claro Empresas" },
+        { k: "Company", v: "Claro Empresas" },
         { k: "Client", v: "Petrobras" },
-        { k: "Context", v: "HITSS / Claro Empresas" },
         { k: "Period", v: "2025" },
-        {
-          k: "Towers",
-          v: "GIR · Projects · Stochastic · Operational · Credit",
-        },
-        { k: "Validation", v: "CES 6.2 / 7" },
       ],
       headerStats: [
         { value: "5", label: "Risk towers" },
@@ -493,7 +558,6 @@ export const caseStudyConfigs: Record<
         { value: "6.2", label: "Avg. CES" },
       ],
       about: [
-        "I led the squad as CX Lead on RiskAI, at the CX Competence Center and Data Analytics & AI Management of HITSS / Claro Empresas. The team brought together CX, Agile Master, UX, Consumer Insights and Data Science — and engaged about 20 Petrobras participants across personas, sponsors, PMs, tech leads and stakeholders — to transform the company’s risk management.",
         "RiskAI was built to unify Petrobras risk management: discovery across five towers, Product Canvas, conversational TO-BE blueprint and CES 6.2 validation — followed by an evolutionary roadmap of 60+ epics.",
       ],
       next: { label: "View: Cashlog (Raízen) →", path: "/cases/cashlog" },
@@ -935,6 +999,24 @@ export const abtestCaseDataContent: Record<Locale, AbtestCaseDataContent> = {
 // caseStudies.ts display strings — e-Título
 // ---------------------------------------------------------------------------
 
+export type EtituloAsIsStage = {
+  title: string;
+  action: string;
+  pain: string | null;
+  emotion: string;
+};
+
+export type EtituloAsIsPhase = {
+  label: string;
+  stages: EtituloAsIsStage[];
+};
+
+export type EtituloVerbatim = {
+  quote: string;
+  source: string;
+  emotion: string;
+};
+
 export type EtituloCaseDataContent = {
   overviewImgAlt: string;
   impacto: Impacto[];
@@ -943,6 +1025,8 @@ export type EtituloCaseDataContent = {
   pains: Pain[];
   steps: StepItem[];
   oportunidades: Oportunidade[];
+  asIsJourney: EtituloAsIsPhase[];
+  verbatims: EtituloVerbatim[];
 };
 
 export const etituloCaseDataContent: Record<Locale, EtituloCaseDataContent> = {
@@ -1147,6 +1231,192 @@ export const etituloCaseDataContent: Record<Locale, EtituloCaseDataContent> = {
         d: "Estruturar uma prática de melhoria contínua, conectando dores mapeadas a oportunidades priorizadas.",
       },
     ],
+    asIsJourney: [
+      {
+        label: "Descoberta app",
+        stages: [
+          {
+            title: "Busca e download",
+            action:
+              "Busca e download nas lojas de aplicativos (Google Play / App Store), avaliando comentários e avaliações antes de instalar.",
+            pain: "Dúvidas sobre segurança, confiabilidade e facilidade de uso.",
+            emotion: "🤔",
+          },
+        ],
+      },
+      {
+        label: "Cadastro e validação (onboarding)",
+        stages: [
+          {
+            title: "01 · Home splash",
+            action:
+              "Abre o app pela primeira vez e tem a opção de clicar no CTA “Começar no E-título”.",
+            pain: null,
+            emotion: "🤩",
+          },
+          {
+            title: "02 · Aceite de termos",
+            action: "Aceita os termos de uso e a política de privacidade.",
+            pain: "Falta de explicação sobre a necessidade do aceite dos termos.",
+            emotion: "🤔",
+          },
+          {
+            title: "03 · Permissão de notificações",
+            action: "Concede permissão para habilitar as notificações do app.",
+            pain: "Pedidos de permissão sem contexto de uso podem gerar desconfiança.",
+            emotion: "🤔",
+          },
+          {
+            title: "04 · Cadastro de dados pessoais",
+            action:
+              "Insere dados pessoais como CPF/Título, Nome, Data de nascimento, Nome da mãe e Nome do pai.",
+            pain: "Erro / atrito ao digitar os dados (falta de clareza sobre campos obrigatórios no formulário).",
+            emotion: "😰",
+          },
+          {
+            title: "05 · Validação do dispositivo",
+            action: "Aguarda a validação do dispositivo.",
+            pain: "Falta de explicação sobre o próximo passo, que segue via questionário. O aviso de “validação do dispositivo” em vez de “validação dos dados” pode confundir o eleitor.",
+            emotion: "🤔",
+          },
+          {
+            title: "06 · Questionário",
+            action:
+              "Passa por primeira validação ao responder questionário que busca confirmar informações pessoais.",
+            pain: "Aplicar desafios de perguntas no cadastro pode ser efetivo para segurança, mas se não for bem implementado, pode se tornar um ponto de frustração para o usuário.",
+            emotion: "😰",
+          },
+          {
+            title: "07 · Cadastro da senha",
+            action:
+              "Cadastra senha seguindo parâmetros estipulados e repete preenchimento.",
+            pain: null,
+            emotion: "🤩",
+          },
+          {
+            title: "08 · Termo de ciência",
+            action:
+              "Visualiza tela com termos de ciência para prosseguir no onboarding.",
+            pain: "Mais um novo aceite é apresentado na jornada após o usuário passar pela ação de aceite aos termos.",
+            emotion: "😟",
+          },
+          {
+            title: "09 · Aviso identificação biométrica",
+            action: "É informado sobre validação via biometria facial.",
+            pain: "Falta de explicação sobre a necessidade dessas validações.",
+            emotion: "🤔",
+          },
+          {
+            title: "10 · Dicas para video selfie",
+            action:
+              "É informado sobre como deve realizar o vídeo selfie e pode optar entre fazer esse processo ou não.",
+            pain: "Dificuldade na validação facial (especialmente para idosos ou pessoas com dificuldades tecnológicas).",
+            emotion: "😟",
+          },
+          {
+            title: "11 · Vídeo selfie",
+            action: "Realiza vídeo selfie.",
+            pain: "Se o device não estiver habilitado para câmera e o usuário precisar minimizar a tela para a ação, o onboarding é reiniciado.",
+            emotion: "😢",
+          },
+          {
+            title: "12 · Ativação biométrica",
+            action:
+              "Pode habilitar ou não novos acessos com biometria do device.",
+            pain: "A mensageria sobre não ter a biometria coletada via TSE é mostrada como feedback na devolutiva da biometria para facilitar o acesso ao app.",
+            emotion: "🤔",
+          },
+        ],
+      },
+      {
+        label: "Uso principal",
+        stages: [
+          {
+            title: "Home logada",
+            action:
+              "O eleitor acessa seu título digital e outras funções.",
+            pain: "Como a home não oferece uma prévia sobre as funções do app, usuário pode enfrentar dificuldade de encontrar funções específicas, como justificativa de ausência.",
+            emotion: "😓",
+          },
+          {
+            title: "Menu",
+            action:
+              "Visualiza todas as funcionalidades disponíveis no app conforme biometria coletada.",
+            pain: "Eleitor não tem ciência de quais acessos ficam indisponíveis se sua biometria não foi coletada via TSE. Falta de hierarquia impacta na encontrabilidade das informações mais importantes.",
+            emotion: "😨",
+          },
+        ],
+      },
+      {
+        label: "Suporte",
+        stages: [
+          {
+            title: "Identificação do problema e busca por solução",
+            action:
+              "O eleitor percebe que algo não está funcionando no app e tenta resolver o problema sozinho dentro do aplicativo.",
+            pain: "Possíveis problemas como tentativas repetidas de login ou envio de justificativa.",
+            emotion: "😓",
+          },
+          {
+            title: "Tentativa de contato com o suporte",
+            action:
+              "Se não consegue resolver sozinho, o eleitor busca atendimento oficial.",
+            pain: "Após não encontrar tratativa dentro da FAQ ou local com tutoriais explicativos, eleitor busca atendimento telefônico nos TREs.",
+            emotion: "😨",
+          },
+        ],
+      },
+      {
+        label: "Advocacia",
+        stages: [
+          {
+            title: "Feedback e melhoria contínua",
+            action:
+              "Avaliação do app nas lojas (Google Play e App Store).",
+            pain: "Usuários relatam erros no preenchimento de dados, falhas na validação de documentos e impossibilidade de finalizar o cadastro, tornando o app inacessível.",
+            emotion: "😓",
+          },
+        ],
+      },
+    ],
+    verbatims: [
+      {
+        quote:
+          "Como as informações que constam na base do sistema são muito antigas, poderia ter no app um lugar pra editar isso.",
+        source: "Pesquisa de campo",
+        emotion: "😓",
+      },
+      {
+        quote:
+          "Digitei meus dados mil vezes e não consigo passar dessas perguntas",
+        source: "Pesquisa de campo",
+        emotion: "😓",
+      },
+      {
+        quote:
+          "Fui apenas uma vez no cartório eleitoral, ainda nova, como vou lembrar dos dados?",
+        source: "Pesquisa de campo",
+        emotion: "😓",
+      },
+      {
+        quote:
+          "O questionário precisa atualizar para dados mais coerentes, novos, porque ele me pergunta, por exemplo, sobre dados de CNPJ de empresas que eu nem me lembro mais, do começo da minha carreira.",
+        source: "Pesquisa de campo",
+        emotion: "😓",
+      },
+      {
+        quote:
+          "Quero pagar meu débito eleitoral mas o site do TSE e o e-título só dá erro",
+        source: "App Store",
+        emotion: "😓",
+      },
+      {
+        quote:
+          "Alteração de nome e gênero e o meu título de eleitor não mudou o nome e gênero e continuo com o nome/gênero antigo",
+        source: "Play Store",
+        emotion: "😓",
+      },
+    ],
   },
   en: {
     overviewImgAlt:
@@ -1348,6 +1618,190 @@ export const etituloCaseDataContent: Record<Locale, EtituloCaseDataContent> = {
         d: "Establish a continuous improvement practice, connecting mapped pain points to prioritized opportunities.",
       },
     ],
+    asIsJourney: [
+      {
+        label: "App discovery",
+        stages: [
+          {
+            title: "Search and download",
+            action:
+              "Searches and downloads from the app stores (Google Play / App Store), reviewing comments and ratings before installing.",
+            pain: "Doubts about security, reliability, and ease of use.",
+            emotion: "🤔",
+          },
+        ],
+      },
+      {
+        label: "Registration and validation (onboarding)",
+        stages: [
+          {
+            title: "01 · Home splash",
+            action:
+              "Opens the app for the first time and can tap the CTA “Start in E-título”.",
+            pain: null,
+            emotion: "🤩",
+          },
+          {
+            title: "02 · Accept terms",
+            action: "Accepts the terms of use and privacy policy.",
+            pain: "Lack of explanation about why accepting the terms is required.",
+            emotion: "🤔",
+          },
+          {
+            title: "03 · Notification permission",
+            action: "Grants permission to enable app notifications.",
+            pain: "Permission requests without usage context can create distrust.",
+            emotion: "🤔",
+          },
+          {
+            title: "04 · Personal data registration",
+            action:
+              "Enters personal data such as CPF/Voter ID, Name, Date of birth, Mother’s name, and Father’s name.",
+            pain: "Friction / errors when typing data (unclear which form fields are required).",
+            emotion: "😰",
+          },
+          {
+            title: "05 · Device validation",
+            action: "Waits for device validation.",
+            pain: "Lack of explanation about the next step, which continues via questionnaire. A “device validation” warning instead of “data validation” can confuse the voter.",
+            emotion: "🤔",
+          },
+          {
+            title: "06 · Questionnaire",
+            action:
+              "Goes through a first validation by answering a questionnaire that confirms personal information.",
+            pain: "Security question challenges can work, but if poorly implemented they become a frustration point for the user.",
+            emotion: "😰",
+          },
+          {
+            title: "07 · Password setup",
+            action:
+              "Creates a password following the required parameters and repeats the entry.",
+            pain: null,
+            emotion: "🤩",
+          },
+          {
+            title: "08 · Acknowledgement terms",
+            action:
+              "Views a screen with acknowledgement terms to continue onboarding.",
+            pain: "Yet another acceptance step appears after the user already accepted the terms.",
+            emotion: "😟",
+          },
+          {
+            title: "09 · Biometric ID notice",
+            action: "Is informed about facial biometric validation.",
+            pain: "Lack of explanation about why these validations are needed.",
+            emotion: "🤔",
+          },
+          {
+            title: "10 · Video selfie tips",
+            action:
+              "Is informed how to record the video selfie and can choose whether to do it or not.",
+            pain: "Difficulty with facial validation — especially for older adults or people less familiar with technology.",
+            emotion: "😟",
+          },
+          {
+            title: "11 · Video selfie",
+            action: "Records the video selfie.",
+            pain: "If the device camera is not enabled and the user minimizes the screen to fix it, onboarding restarts.",
+            emotion: "😢",
+          },
+          {
+            title: "12 · Biometric activation",
+            action:
+              "Can enable or decline new access with the device biometrics.",
+            pain: "Messaging about not having biometrics collected via TSE is shown as feedback in the biometric return to ease app access.",
+            emotion: "🤔",
+          },
+        ],
+      },
+      {
+        label: "Primary use",
+        stages: [
+          {
+            title: "Logged-in home",
+            action: "The voter accesses their digital voter ID and other features.",
+            pain: "Because home offers no preview of app features, users may struggle to find specific functions such as absence justification.",
+            emotion: "😓",
+          },
+          {
+            title: "Menu",
+            action:
+              "Views all available app features according to collected biometrics.",
+            pain: "Voters do not know which access paths become unavailable if biometrics were not collected via TSE. Weak hierarchy hurts findability of the most important information.",
+            emotion: "😨",
+          },
+        ],
+      },
+      {
+        label: "Support",
+        stages: [
+          {
+            title: "Problem identification and self-help",
+            action:
+              "The voter notices something is broken in the app and tries to solve it alone inside the product.",
+            pain: "Possible issues such as repeated login attempts or failed absence justification submissions.",
+            emotion: "😓",
+          },
+          {
+            title: "Attempt to contact support",
+            action:
+              "If self-help fails, the voter seeks official assistance.",
+            pain: "After finding no resolution in FAQ or tutorial spaces, the voter turns to phone support at the TREs.",
+            emotion: "😨",
+          },
+        ],
+      },
+      {
+        label: "Advocacy",
+        stages: [
+          {
+            title: "Feedback and continuous improvement",
+            action: "App reviews in the stores (Google Play and App Store).",
+            pain: "Users report data-entry errors, document validation failures, and inability to finish registration — making the app inaccessible.",
+            emotion: "😓",
+          },
+        ],
+      },
+    ],
+    verbatims: [
+      {
+        quote:
+          "Since the information in the system base is so outdated, the app could have a place to edit it.",
+        source: "Field research",
+        emotion: "😓",
+      },
+      {
+        quote:
+          "I typed my data a thousand times and I still can’t get past these questions",
+        source: "Field research",
+        emotion: "😓",
+      },
+      {
+        quote:
+          "I only went to the electoral office once, when I was young — how am I supposed to remember the data?",
+        source: "Field research",
+        emotion: "😓",
+      },
+      {
+        quote:
+          "The questionnaire needs updating with more coherent, newer data — for example, it asks about CNPJ details from companies I barely remember from early in my career.",
+        source: "Field research",
+        emotion: "😓",
+      },
+      {
+        quote:
+          "I want to pay my electoral debt but the TSE website and e-Título just throw errors",
+        source: "App Store",
+        emotion: "😓",
+      },
+      {
+        quote:
+          "I changed my name and gender and my voter ID didn’t update — I’m still stuck with the old name/gender",
+        source: "Play Store",
+        emotion: "😓",
+      },
+    ],
   },
 };
 
@@ -1489,7 +1943,7 @@ export type ClaroPageContent = {
     s01: {
       kicker: string;
       title: string;
-      body: string;
+      body: string[];
       funilLabel: string;
     };
     s02: {
@@ -1508,6 +1962,9 @@ export type ClaroPageContent = {
       kicker: string;
       title: string;
       body: string;
+      voteLegend: string;
+      voteUnit: string;
+      ringLabels: { primary: string; secondary: string; tertiary: string };
       regrasLabels: { primary: string; secondary: string; tertiary: string };
     };
     s05: {
@@ -1537,7 +1994,10 @@ export const claroPageContent: Record<Locale, ClaroPageContent> = {
       s01: {
         kicker: "Kick Off · 42 pessoas",
         title: "Contexto e alinhamento inicial",
-        body: "As pautas foram realizadas com gerentes de produto, leads de squad, product managers, product owners, tech leads e designers de interface. Eles trouxeram o contexto e o histórico da iniciativa — resultados de testes, validações de POC e hipóteses de uso já levantadas — para que todos chegassem às sessões seguintes com o mesmo nível de entendimento.",
+        body: [
+          "Os cards de vendas do e-commerce da Claro concentravam uma grande quantidade de informações comerciais, como franquias de internet, bônus, benefícios, preços promocionais e condições de contratação. A complexidade desses atributos levantava a hipótese de sobrecarga cognitiva, especialmente durante a comparação entre os pacotes disponíveis. Somada à necessidade de adequação da identidade visual às diretrizes da marca AMX (América Móvil), essa demanda representou uma oportunidade de repensar a arquitetura da informação e a hierarquia visual dos componentes, favorecendo a escaneabilidade das ofertas, a consistência visual da marca e a autonomia do consumidor na tomada de decisão de compra.",
+          "A partir desse contexto, iniciamos um processo de discovery para a reformulação dos cards de vendas, envolvendo profissionais de toda a esteira do e-commerce. Por meio da facilitação de dinâmicas colaborativas com gerentes de produto, leads de squads, product managers, product owners, tech leads e designers de interface, resgatamos o histórico da iniciativa, os resultados de testes, as validações de POCs e as hipóteses de uso anteriormente levantadas. O objetivo era construir um entendimento compartilhado dos desafios e cocriar uma nova estrutura de cards que conciliasse as necessidades dos consumidores, os objetivos comerciais, as particularidades técnicas e as diretrizes da marca AMX.",
+        ],
         funilLabel: "Funil de participação",
       },
       s02: {
@@ -1560,6 +2020,14 @@ export const claroPageContent: Record<Locale, ClaroPageContent> = {
         kicker: "Sessão 2 · Zen Voting",
         title: "Diagrama de Alvo",
         body: "O time escreveu em post-its as regras de negócio que deveriam compor os novos cards e as posicionou no diagrama, categorizando-as como prioritárias, secundárias ou terciárias. A votação gerou uma hierarquia clara de regras de negócio.",
+        voteLegend:
+          "No Diagrama de Alvo, as regras de negócio ficam em post-its nas faixas primária, secundária e terciária. O número em cada post-it é o resultado do Zen Voting — quantos participantes votaram naquela regra.",
+        voteUnit: "votos",
+        ringLabels: {
+          primary: "Primeiro",
+          secondary: "Segundo",
+          tertiary: "Terceiro",
+        },
         regrasLabels: {
           primary: "Regras primárias",
           secondary: "Regras secundárias",
@@ -1596,7 +2064,10 @@ export const claroPageContent: Record<Locale, ClaroPageContent> = {
       s01: {
         kicker: "Kick Off · 42 people",
         title: "Context and initial alignment",
-        body: "The kickoff agendas brought together product managers, squad leads, product owners, tech leads, and interface designers. They shared the initiative's context and history — test results, POC validations, and usage hypotheses already mapped — so everyone entered the following sessions with the same level of understanding.",
+        body: [
+          "Claro’s e-commerce sales cards concentrated a large volume of commercial information — data allowances, bonuses, benefits, promotional pricing, and contract terms. That complexity raised the hypothesis of cognitive overload, especially when comparing packages. Combined with the need to align the visual identity to AMX (América Móvil) brand guidelines, this demand became an opportunity to rethink information architecture and visual hierarchy — improving offer scannability, brand visual consistency, and customer autonomy in purchase decisions.",
+          "From that context, we started a discovery process to redesign the sales cards, involving professionals across the e-commerce pipeline. Through collaborative workshops with product managers, squad leads, product owners, tech leads, and interface designers, we recovered the initiative’s history — test results, POC validations, and previously mapped usage hypotheses. The goal was to build a shared understanding of the challenges and co-create a new card structure that balanced customer needs, commercial goals, technical constraints, and AMX brand guidelines.",
+        ],
         funilLabel: "Participation funnel",
       },
       s02: {
@@ -1619,6 +2090,14 @@ export const claroPageContent: Record<Locale, ClaroPageContent> = {
         kicker: "Session 2 · Zen Voting",
         title: "Target Diagram",
         body: "The team wrote business rules for the new cards on post-its and placed them on the diagram, categorizing them as primary, secondary, or tertiary. Voting produced a clear hierarchy of business rules.",
+        voteLegend:
+          "In the Target Diagram, business rules sit on post-its across the primary, secondary, and tertiary rings. The number on each post-it is the Zen Voting result — how many participants voted for that rule.",
+        voteUnit: "votes",
+        ringLabels: {
+          primary: "First",
+          secondary: "Second",
+          tertiary: "Third",
+        },
         regrasLabels: {
           primary: "Primary rules",
           secondary: "Secondary rules",
@@ -1673,6 +2152,18 @@ export const abtestPageContent: Record<Locale, AbtestPageContent> = {
 
 export type EtituloPageContent = {
   sections: {
+    challenge: {
+      label: string;
+      title: string;
+      tool: string;
+      toolLabel: string;
+      body: string;
+      invite: string;
+    };
+    motivators: {
+      label: string;
+      items: Array<{ t: string; d: string }>;
+    };
     s01: {
       label: string;
       title: string;
@@ -1683,18 +2174,37 @@ export type EtituloPageContent = {
     s02: {
       label: string;
       title: string;
-      problemLabel: string;
-      problemText: string;
-      objectiveLabel: string;
-      objectiveText: string;
-      proposalLabel: string;
-      proposalText: string;
-      whoFeelsLabel: string;
-      whoFeelsQuote: string;
+      tool: string;
+      toolLabel: string;
+      body: string;
+      mapTitle: string;
+      momentLane: string;
+      painLane: string;
+      emotionLane: string;
+      verbatimsTitle: string;
+      verbatimsSourceLabel: string;
     };
     s03: {
       label: string;
       title: string;
+      body?: string;
+      phases: readonly [
+        {
+          title?: string;
+          left: { label: string; detail: string };
+          right: { label: string; detail: string };
+        },
+        {
+          title?: string;
+          left: { label: string; detail: string };
+          right: { label: string; detail: string };
+        },
+        {
+          title?: string;
+          left: { label: string; detail: string };
+          right: { label: string; detail: string };
+        },
+      ];
     };
     s04: {
       label: string;
@@ -1735,37 +2245,102 @@ export type EtituloPageContent = {
 export const etituloPageContent: Record<Locale, EtituloPageContent> = {
   pt: {
     sections: {
+      challenge: {
+        label: "O desafio",
+        title: "Onboarding inclusivo desde o primeiro toque",
+        tool: "Kick off + alinhamento de motivadores do negócio",
+        toolLabel: "Ferramenta",
+        body: "A entrega de uma nova jornada de onboarding, home e menu para o e-Título com acessibilidade como foco central. Mais do que adaptar um fluxo existente, buscamos repensar a forma como os eleitores acessam o app, garantindo uma experiência fluida e inclusiva desde o primeiro toque na tela.",
+        invite:
+          "O convite: transformar o acesso ao e-Título em uma jornada mais ágil, inclusiva e estratégica — com acessibilidade como padrão, não como ajuste posterior.",
+      },
+      motivators: {
+        label: "Motivadores",
+        items: [
+          {
+            t: "Acessibilidade limitada",
+            d: "Falta de ajustes automáticos para suporte a diferentes necessidades de usuários PCDs.",
+          },
+          {
+            t: "Falta de identidade visual",
+            d: "A falta de uma identidade visual compromete a experiência e percepção do usuário. Sem cores, tipografia e elementos gráficos alinhados o app pode parecer desorganizado, confuso e pouco profissional.",
+          },
+          {
+            t: "Necessidade de ter uma solução com olhar estratégico de mercado",
+            d: "Ter uma proposta consultiva focada nas necessidades reais do eleitor, com base na metodologia Design Thinking.",
+          },
+        ],
+      },
       s01: {
         label: "01 / 08 · Visão geral",
         title: "Um serviço tratado como ecossistema, não apenas como interface",
         body: "Atuei como Service Designer responsável pela condução estratégica do projeto, liderando a frente de experiência e articulando um time multidisciplinar, com apoio das disciplinas de UX, Consumer Insights e Comunicação para garantir uma leitura sistêmica da jornada.",
         metaLabels: [
           { k: "Papel", v: "Lead Service Designer" },
-          { k: "Contexto", v: "Hitss / Claro Brasil" },
+          { k: "Empresa", v: "Hitss / Claro Brasil" },
           { k: "Cliente", v: "Tribunal Superior Eleitoral" },
           { k: "Período", v: "2026" },
+          {
+            k: "Entregáveis",
+            v: "Onboarding To-Be · personas · oportunidades",
+          },
         ],
         impactLabel: "Impacto estratégico",
       },
       s02: {
-        label: "02 / 08 · Entendendo o problema",
-        title: "Definição do desafio",
-        problemLabel: "Problema",
-        problemText:
-          "Os problemas não estavam em uma funcionalidade isolada, mas na transição entre etapas, na falta de previsibilidade, na ausência de feedback claro e na dependência excessiva da memória e da compreensão do usuário.",
-        objectiveLabel: "Objetivo",
-        objectiveText:
-          "Redesenhar uma nova jornada de onboarding para o e-Título com acessibilidade como foco central. Mais do que adaptar um fluxo existente, repensar a forma como os eleitores acessam o app, com experiência fluida e inclusiva desde o primeiro toque na tela.",
-        proposalLabel: "Proposta",
-        proposalText:
-          "Criar uma nova jornada de onboarding (To Be) baseada em pesquisa, benchmarking e testes com usuários, incorporando configurações de acessibilidade desde o início, múltiplos métodos de validação de identidade, feedbacks mais claros e uma estrutura de melhoria contínua por meio de Árvores de Oportunidades.",
-        whoFeelsLabel: "Quem mais sente",
-        whoFeelsQuote:
-          "Essas dores afetam de forma mais intensa idosos, pessoas com necessidades especiais e eleitores em situação de urgência nos dias de eleição.",
+        label: "Imersão",
+        title: "Imersão",
+        tool: "Investigações contextuais · protocolo Think aloud",
+        toolLabel: "Ferramenta",
+        body: "Mapeamos o As-Is da jornada integral do eleitor — do cadastro e validação ao uso, suporte e advocacia — a partir de investigações contextuais com usuários realizando o processo de onboarding, aliadas ao protocolo Think aloud. A leitura cruzou momentos, ações, dores e emoções para revelar onde o serviço exigia resiliência do cidadão.",
+        mapTitle: "Mapeamento da jornada As-Is",
+        momentLane: "Momento e ações",
+        painLane: "Dores",
+        emotionLane: "Emoções",
+        verbatimsTitle: "O que os eleitores falam sobre o app atual",
+        verbatimsSourceLabel: "Fonte",
       },
       s03: {
-        label: "03 / 08 · Abordagem do Service Design",
-        title: "Quatro fases, uma leitura de ponta a ponta",
+        label: "Metodologia",
+        title: "Como conduzimos o Discovery",
+        phases: [
+          {
+            left: {
+              label: "Imersão",
+              detail:
+                "Análise da jornada as is, avaliação heurística, análise de avaliações nas apps stores, análise de dores e necessidades, benchmarks de mercado e levantamento de requisitos técnicos.",
+            },
+            right: {
+              label: "Definição",
+              detail:
+                "Definição de personas, estruturação de jornada to be com participação de especialistas em UX, acessibilidade, service design e tecnologia.",
+            },
+          },
+          {
+            left: {
+              label: "Ideação",
+              detail:
+                "Sessões de cocriação com o time para desenvolver soluções que atendam às necessidades mapeadas.",
+            },
+            right: {
+              label: "Prototipação",
+              detail:
+                "Construção de style guide, reformulação de textos, mensagerias e criação de protótipos interativos para testes iniciais.",
+            },
+          },
+          {
+            left: {
+              label: "Validação",
+              detail:
+                "Testes de usabilidade com usuários reais, garantindo que as soluções propostas sejam eficazes.",
+            },
+            right: {
+              label: "Melhoria Contínua",
+              detail:
+                "Uso da metodologia de Árvore de Oportunidades para mapear evoluções futuras do app.",
+            },
+          },
+        ] as const,
       },
       s04: {
         label: "04 / 08 · Personas",
@@ -1807,37 +2382,102 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
   },
   en: {
     sections: {
+      challenge: {
+        label: "The challenge",
+        title: "Inclusive onboarding from the first tap",
+        tool: "Kickoff + business-driver alignment",
+        toolLabel: "Tool",
+        body: "Delivering a new onboarding journey, home, and menu for e-Título with accessibility as the central focus. More than adapting an existing flow, we sought to rethink how voters access the app, ensuring a fluid and inclusive experience from the first touch on the screen.",
+        invite:
+          "The brief: turn access to e-Título into a more agile, inclusive and strategic journey — with accessibility as the default, not a later retrofit.",
+      },
+      motivators: {
+        label: "Drivers",
+        items: [
+          {
+            t: "Limited accessibility",
+            d: "Lack of automatic adjustments to support different needs of users with disabilities.",
+          },
+          {
+            t: "Missing visual identity",
+            d: "Without a visual identity, the experience and user perception suffer. Without aligned colors, typography, and graphic elements, the app can feel disorganized, confusing, and unprofessional.",
+          },
+          {
+            t: "Need for a market-strategic solution",
+            d: "A consultative proposal focused on real voter needs, grounded in Design Thinking methodology.",
+          },
+        ],
+      },
       s01: {
         label: "01 / 08 · Overview",
         title: "A service treated as an ecosystem, not just an interface",
         body: "I served as Lead Service Designer, steering the project's strategic direction, leading the experience workstream, and coordinating a multidisciplinary team — with support from UX, Consumer Insights, and Communications to ensure a systemic reading of the journey.",
         metaLabels: [
           { k: "Role", v: "Lead Service Designer" },
-          { k: "Context", v: "Hitss / Claro Brasil" },
+          { k: "Company", v: "Hitss / Claro Brasil" },
           { k: "Client", v: "Superior Electoral Court (TSE)" },
           { k: "Period", v: "2026" },
+          {
+            k: "Deliverables",
+            v: "To-Be onboarding · personas · opportunities",
+          },
         ],
         impactLabel: "Strategic impact",
       },
       s02: {
-        label: "02 / 08 · Understanding the problem",
-        title: "Challenge definition",
-        problemLabel: "Problem",
-        problemText:
-          "The problems weren't in an isolated feature, but in transitions between steps, lack of predictability, absence of clear feedback, and excessive reliance on the user's memory and understanding.",
-        objectiveLabel: "Objective",
-        objectiveText:
-          "Redesign a new onboarding journey for e-Título with accessibility as the central focus. More than adapting an existing flow, rethink how voters access the app — with a fluid, inclusive experience from the very first touch.",
-        proposalLabel: "Proposal",
-        proposalText:
-          "Create a new onboarding journey (To Be) based on research, benchmarking, and user testing — incorporating accessibility settings from the start, multiple identity validation methods, clearer feedback, and a continuous improvement structure through Opportunity Trees.",
-        whoFeelsLabel: "Who feels it most",
-        whoFeelsQuote:
-          "These pain points affect older adults, people with special needs, and voters in urgent situations on election days most intensely.",
+        label: "Immersion",
+        title: "Immersion",
+        tool: "Contextual inquiry · Think-aloud protocol",
+        toolLabel: "Tool",
+        body: "We mapped the full As-Is voter journey — from registration and validation through use, support, and advocacy — through contextual investigations with users completing onboarding, paired with a Think-aloud protocol. The reading crossed moments, actions, pains, and emotions to show where the service demanded resilience from citizens.",
+        mapTitle: "As-Is journey mapping",
+        momentLane: "Moment and actions",
+        painLane: "Pains",
+        emotionLane: "Emotions",
+        verbatimsTitle: "What voters say about the current app",
+        verbatimsSourceLabel: "Source",
       },
       s03: {
-        label: "03 / 08 · Service Design approach",
-        title: "Four phases, one end-to-end view",
+        label: "Methodology",
+        title: "How we ran Discovery",
+        phases: [
+          {
+            left: {
+              label: "Immersion",
+              detail:
+                "As-is journey analysis, heuristic evaluation, app-store review analysis, pain and needs analysis, market benchmarks, and technical requirements gathering.",
+            },
+            right: {
+              label: "Definition",
+              detail:
+                "Persona definition, to-be journey structuring with participation from specialists in UX, accessibility, service design, and technology.",
+            },
+          },
+          {
+            left: {
+              label: "Ideation",
+              detail:
+                "Co-creation sessions with the team to develop solutions that meet the mapped needs.",
+            },
+            right: {
+              label: "Prototyping",
+              detail:
+                "Style-guide construction, copy redesign, messaging, and interactive prototypes for early testing.",
+            },
+          },
+          {
+            left: {
+              label: "Validation",
+              detail:
+                "Usability tests with real users, ensuring the proposed solutions are effective.",
+            },
+            right: {
+              label: "Continuous Improvement",
+              detail:
+                "Opportunity Solution Tree methodology to map future evolutions of the app.",
+            },
+          },
+        ] as const,
       },
       s04: {
         label: "04 / 08 · Personas",

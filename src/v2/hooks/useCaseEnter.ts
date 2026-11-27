@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
+import { releaseNavVeil } from "../motion/navVeil";
 import { consumeCameFromZoom, v2Motion } from "../motion/timings";
 
 /**
- * Case content enter: delayed fade when arriving via pixel zoom.
+ * Case content enter: drop the circle-wipe handoff veil, then fade content in.
  */
 export function useCaseEnter() {
   const [visible, setVisible] = useState(false);
@@ -13,16 +14,24 @@ export function useCaseEnter() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setFromZoom(Boolean(color));
 
+    /* Page already paints stageColor — unveil immediately so content isn't blank. */
+    const unveil = window.requestAnimationFrame(() => {
+      releaseNavVeil(0);
+    });
+
     if (!color || reduced) {
       setVisible(true);
-      return;
+      return () => window.cancelAnimationFrame(unveil);
     }
 
     const show = window.setTimeout(
       () => setVisible(true),
       v2Motion.contentEnterDelayMs,
     );
-    return () => window.clearTimeout(show);
+    return () => {
+      window.cancelAnimationFrame(unveil);
+      window.clearTimeout(show);
+    };
   }, []);
 
   return {

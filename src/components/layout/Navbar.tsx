@@ -9,13 +9,15 @@ import {
 import { useLocalizedPath } from "../../i18n/useLocalizedPath";
 import type { Locale } from "../../i18n/types";
 
+const V1_HOME = "/v1-2026";
+
 const navItems = [
-  { href: "/#sobre", key: "about" as const },
-  { href: "/#especialidades", key: "specialties" as const },
-  { href: "/#trabalhos", key: "work" as const },
+  { hash: "#sobre", key: "about" as const },
+  { hash: "#especialidades", key: "specialties" as const },
+  { hash: "#trabalhos", key: "work" as const },
   { href: "/entre-jornadas", key: "blog" as const, route: true },
-  { href: "/#trajetoria", key: "timeline" as const },
-  { href: "/#contato", key: "contact" as const },
+  { hash: "#trajetoria", key: "timeline" as const },
+  { hash: "#contato", key: "contact" as const },
 ] as const;
 
 function MenuIcon({ open }: { open: boolean }) {
@@ -67,20 +69,17 @@ export function Navbar() {
   const navigate = useNavigate();
   const lp = useLocalizedPath();
   const localeInPath = getLocaleFromPathname(pathname);
-  const isHome =
-    pathname === `/${locale}` ||
-    pathname === `/${locale}/` ||
-    pathname === "/pt" ||
-    pathname === "/en";
+  const isV1Home = /^\/(pt|en)\/v1-2026\/?$/.test(pathname);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuId = useId();
 
-  const resolveHref = (href: string) => {
-    const localized = lp(href);
-    if (isHome && href.startsWith("/#")) {
-      return href.slice(1); // "#sobre" on the localized home
+  const resolveHref = (item: (typeof navItems)[number]) => {
+    if ("route" in item && item.route) {
+      return lp(item.href);
     }
-    return localized;
+    const hash = "hash" in item ? item.hash : "";
+    if (isV1Home) return hash;
+    return lp(`${V1_HOME}${hash}`);
   };
 
   const switchLocale = (next: Locale) => {
@@ -122,7 +121,7 @@ export function Navbar() {
     >
       <div className="flex items-center justify-between px-5 md:px-16 py-5">
         <Link
-          to={lp("/")}
+          to={lp(V1_HOME)}
           className="inline-flex items-center shrink-0"
           aria-label="Ivy DC - CX — Home"
           onClick={() => setMenuOpen(false)}
@@ -144,7 +143,7 @@ export function Navbar() {
               .map((link) =>
                 "route" in link && link.route ? (
                   <Link
-                    key={link.href}
+                    key={link.key}
                     to={lp(link.href)}
                     className={linkClass}
                   >
@@ -152,8 +151,8 @@ export function Navbar() {
                   </Link>
                 ) : (
                   <a
-                    key={link.href}
-                    href={resolveHref(link.href)}
+                    key={link.key}
+                    href={resolveHref(link)}
                     className={linkClass}
                   >
                     {t.nav[link.key]}
@@ -196,7 +195,7 @@ export function Navbar() {
           </div>
 
           <a
-            href={isHome ? "#contato" : lp("/#contato")}
+            href={isV1Home ? "#contato" : lp(`${V1_HOME}#contato`)}
             className="hidden sm:inline-flex btn-primary px-4 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             onClick={() => setMenuOpen(false)}
           >
@@ -235,7 +234,7 @@ export function Navbar() {
       >
         <ul className="flex flex-col px-5 md:px-16 py-4 gap-1">
           {navItems.map((link) => (
-            <li key={link.href}>
+            <li key={link.key}>
               {"route" in link && link.route ? (
                 <Link
                   to={lp(link.href)}
@@ -247,7 +246,7 @@ export function Navbar() {
                 </Link>
               ) : (
                 <a
-                  href={resolveHref(link.href)}
+                  href={resolveHref(link)}
                   tabIndex={menuOpen ? 0 : -1}
                   className="block rounded-xl px-3 py-3 text-base font-semibold text-neutral-950 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   onClick={() => setMenuOpen(false)}

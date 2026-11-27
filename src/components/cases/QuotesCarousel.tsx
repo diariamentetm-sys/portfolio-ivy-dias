@@ -12,6 +12,8 @@ type QuotesCarouselProps = {
   prevLabel: string;
   nextLabel: string;
   className?: string;
+  /** `panel` = gray band (Home). `editorial` = handwriting on case stage. */
+  variant?: "panel" | "editorial";
 };
 
 function initialsFromName(name: string) {
@@ -29,6 +31,7 @@ export function QuotesCarousel({
   prevLabel,
   nextLabel,
   className = "",
+  variant = "panel",
 }: QuotesCarouselProps) {
   const [index, setIndex] = useState(0);
   const total = quotes.length;
@@ -47,26 +50,19 @@ export function QuotesCarousel({
     setIndex((value) => Math.min(total - 1, value + 1));
   }
 
-  const navBtnBase =
-    "inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-  const navBtnActive =
-    "bg-accent text-white hover:bg-neutral-950 cursor-pointer";
-  const navBtnDisabled =
-    "bg-neutral-200 text-neutral-400 cursor-not-allowed";
-
   return (
     <div
-      className={`bg-[#f2f2f2] px-5 py-12 md:px-10 md:py-16 lg:py-20 ${className}`.trim()}
+      className={`quotes-carousel quotes-carousel--${variant} ${className}`.trim()}
     >
-      <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-[auto_minmax(0,1fr)] md:gap-14 lg:gap-20 items-start">
-        <div className="flex gap-2.5 md:pt-1">
+      <div className="quotes-carousel__layout">
+        <div className="quotes-carousel__nav">
           <button
             type="button"
             onClick={goPrev}
             disabled={atStart}
             aria-label={prevLabel}
             aria-disabled={atStart}
-            className={`${navBtnBase} ${atStart ? navBtnDisabled : navBtnActive}`}
+            className="quotes-carousel__btn"
           >
             <span aria-hidden className="text-lg leading-none">
               ←
@@ -78,7 +74,7 @@ export function QuotesCarousel({
             disabled={atEnd}
             aria-label={nextLabel}
             aria-disabled={atEnd}
-            className={`${navBtnBase} ${atEnd ? navBtnDisabled : navBtnActive}`}
+            className="quotes-carousel__btn"
           >
             <span aria-hidden className="text-lg leading-none">
               →
@@ -86,33 +82,24 @@ export function QuotesCarousel({
           </button>
         </div>
 
-        <div className="min-w-0 md:max-w-3xl lg:max-w-4xl md:justify-self-end">
-          <p className="font-mono text-[16px] tracking-[0.08em] text-accent">
+        <div className="quotes-carousel__content">
+          <p className="quotes-carousel__meta">
             <span className="tabular-nums">{counter}</span>
-            <span className="mx-2">·</span>
+            <span className="quotes-carousel__meta-sep">·</span>
             <span>{label}</span>
           </p>
 
-          <blockquote key={current.text} className="mt-6 md:mt-8">
-            <p className="text-[1.65rem] sm:text-3xl md:text-4xl lg:text-[2.65rem] font-bold leading-[1.15] tracking-tight text-neutral-950 text-pretty">
-              “{current.text}”
-            </p>
+          <blockquote key={current.text} className="quotes-carousel__quote">
+            <p>“{current.text}”</p>
           </blockquote>
 
-          <div className="mt-8 flex items-center gap-3">
-            <div
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-neutral-950 text-sm font-semibold text-white"
-              aria-hidden
-            >
+          <div className="quotes-carousel__author">
+            <div className="quotes-carousel__avatar" aria-hidden>
               {initialsFromName(current.name)}
             </div>
-            <div className="min-w-0">
-              <p className="text-base font-medium text-neutral-950">
-                {current.name}
-              </p>
-              <p className="text-sm text-neutral-500 text-pretty">
-                {current.role}
-              </p>
+            <div className="quotes-carousel__byline">
+              <p className="quotes-carousel__name">{current.name}</p>
+              <p className="quotes-carousel__role">{current.role}</p>
             </div>
           </div>
         </div>

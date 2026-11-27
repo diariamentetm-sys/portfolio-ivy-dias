@@ -24,7 +24,8 @@ export function EditorialSection({
               fontSize: 12,
               letterSpacing: "0.08em",
               textTransform: "uppercase",
-              opacity: 0.6,
+              fontWeight: 600,
+              color: "var(--v2-ink)",
             }}
           >
             {number}
@@ -33,11 +34,10 @@ export function EditorialSection({
         <h2
           style={{
             margin: 0,
-            fontFamily: "var(--v2-font-display)",
-            fontWeight: 800,
+            fontFamily: "var(--v2-font-hand)",
+            fontWeight: 600,
             fontSize: "clamp(1.75rem, 4vw, 2.75rem)",
             lineHeight: 1.1,
-            letterSpacing: "-0.02em",
           }}
         >
           {title}

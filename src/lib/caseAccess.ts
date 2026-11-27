@@ -1,11 +1,7 @@
 const STORAGE_PREFIX = "ivy-case-access:";
 
-export function getCasePasswordEnv(caseId: string): string {
-  if (caseId === "gerenciador-de-riscos-com-ai") {
-    return (
-      import.meta.env.VITE_GERENCIADOR_RISCOS_PASSWORD?.toString() || "p3tr0"
-    );
-  }
+export function getCasePasswordEnv(_caseId: string): string {
+  /* RiskAI and other cases are public — no password gate. */
   return "";
 }
 

@@ -21,6 +21,9 @@ import { useLocale } from "../i18n/LocaleContext";
 import { localizePath } from "../i18n/localeRouting";
 import { useLocalizedPath } from "../i18n/useLocalizedPath";
 import { absoluteUrl, SITE_NAME } from "../seo/siteConfig";
+import { useNavStageColor } from "../v2/hooks/useNavStageColor";
+
+const JOURNAL_FALLBACK_BG = "#FAFAFA";
 
 export function EntreJornadasPage() {
   const { locale, t } = useLocale();
@@ -29,6 +32,8 @@ export function EntreJornadasPage() {
   const copy = t.blog;
   const [searchParams] = useSearchParams();
   const [likedIds, setLikedIds] = useState(() => readLikedPostIds());
+  /** Pink Post-it stage when arriving from v2 nav zoom; neutral otherwise. */
+  const stageColor = useNavStageColor(JOURNAL_FALLBACK_BG);
 
   const activeTagSlug = slugifyBlogTag(searchParams.get("tag") ?? "");
 
@@ -78,7 +83,7 @@ export function EntreJornadasPage() {
   };
 
   return (
-    <div className="min-h-screen bg-neutral-50 text-neutral-950">
+    <div className="min-h-screen text-neutral-950" style={{ background: stageColor }}>
       <SeoHead
         title={copy.seoTitle}
         description={copy.seoDescription}

@@ -87,8 +87,18 @@ export const casePageSeo: Record<
         "Estudo de caso BBNK: plataforma white-label de banking as a service com UX/UI minimalista, protótipo navegável e entrega ágil de produtos bancários digitais.",
       ogImage: "/uploads/bbnk/bbnk-intro.png",
       related: [
+        { label: "go!PAN — crédito veicular", path: "/cases/gopan" },
         { label: "TrustHub — fintech PME", path: "/cases/trusthub" },
-        { label: "Cashlog Raízen", path: "/cases/cashlog" },
+      ],
+    },
+    gopan: {
+      title: "go!PAN | Banco Pan | Product Design | Ivy DC",
+      description:
+        "Case go!PAN Veículos (Banco Pan): product design para crédito B2B e B2B2C — login, gestão de propostas e simulação de financiamento.",
+      ogImage: "/images/v2/gopan-hero.jpg",
+      related: [
+        { label: "BBNK — banking as a service", path: "/cases/bbnk" },
+        { label: "TrustHub — fintech PME", path: "/cases/trusthub" },
       ],
     },
     trusthub: {
@@ -97,11 +107,8 @@ export const casePageSeo: Record<
         "TrustHub Conta Pag Digital: arquitetura da informação e interface web para PME — landing, transferências, favorecidos e navegação clara e consistente.",
       ogImage: "/images/trusthub-overview.jpg",
       related: [
+        { label: "go!PAN — crédito veicular", path: "/cases/gopan" },
         { label: "BBNK — banking as a service", path: "/cases/bbnk" },
-        {
-          label: "Polícia Federal — Design de Serviço",
-          path: "/cases/policia-federal",
-        },
       ],
     },
     "policia-federal": {
@@ -178,8 +185,18 @@ export const casePageSeo: Record<
         "BBNK UX case study: white-label banking-as-a-service platform with minimalist UX/UI, a navigable prototype and fast delivery of digital banking products.",
       ogImage: "/uploads/bbnk/bbnk-intro.png",
       related: [
+        { label: "go!PAN — vehicle credit", path: "/cases/gopan" },
         { label: "TrustHub — SME fintech", path: "/cases/trusthub" },
-        { label: "Cashlog Raízen", path: "/cases/cashlog" },
+      ],
+    },
+    gopan: {
+      title: "go!PAN | Banco Pan | Product Design | Ivy DC",
+      description:
+        "go!PAN Veículos (Banco Pan) case: product design for B2B and B2B2C credit — login, proposal management and financing simulation.",
+      ogImage: "/images/v2/gopan-hero.jpg",
+      related: [
+        { label: "BBNK — banking as a service", path: "/cases/bbnk" },
+        { label: "TrustHub — SME fintech", path: "/cases/trusthub" },
       ],
     },
     trusthub: {
@@ -188,11 +205,8 @@ export const casePageSeo: Record<
         "TrustHub Conta Pag Digital: information architecture and web UI for SMEs — landing, transfers, recipients and clear, consistent product navigation.",
       ogImage: "/images/trusthub-overview.jpg",
       related: [
+        { label: "go!PAN — vehicle credit", path: "/cases/gopan" },
         { label: "BBNK — banking as a service", path: "/cases/bbnk" },
-        {
-          label: "Federal Police — Service Design",
-          path: "/cases/policia-federal",
-        },
       ],
     },
     "policia-federal": {

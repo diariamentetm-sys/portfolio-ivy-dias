@@ -7,32 +7,48 @@ import {
 } from "react";
 import { Link } from "react-router-dom";
 import { useLocalizedPath } from "../../i18n/useLocalizedPath";
-import { centerLayout, layoutWord, type LayoutCell } from "../glyphs/wordLayout";
+import {
+  layoutPostItText,
+  POSTIT_TYPO,
+} from "../data/postitGlyphs";
+import { centerLayout, type LayoutCell, type WordLayout } from "../glyphs/wordLayout";
 import {
   lerp,
   lerpColor,
   matchPixels,
-  smoothstep,
   type MatchedPixel,
 } from "../motion/pixelMatch";
+import {
+  getProjectState,
+  morphHold,
+} from "../motion/morphTimeline";
+import { peekCaseReturn } from "../motion/caseReturn";
 import {
   clearStageSession,
   readStageSession,
   saveStageSession,
 } from "../motion/stageSession";
-import { consumeExitZoom, v2Motion } from "../motion/timings";
-import { v2Theme } from "../tokens/theme";
-import { PixelZoom } from "./PixelZoom";
+import { v2Motion } from "../motion/timings";
+import {
+  paperLook,
+  POSTIT_PINK,
+  POSTIT_YELLOW,
+  PostItTypography,
+} from "./PostItTypography";
+import { CircleReveal } from "./CircleReveal";
 
 export type StageItem = {
   id: string;
+  /** Morph wordmark source (normalized to lowercase glyphs). */
   text: string;
+  /** Accessible / list label — may keep brand casing (e.g. go!PAN). */
+  label?: string;
   ink: string;
   stageColor: string;
   summary: string;
   /** When set, wordmark is a real case link. */
   slug?: string;
-  /** Optional isolated v2 case path (e.g. /v2/cases/claro). */
+  /** Optional isolated v2 case path (e.g. /cases/claro). */
   v2Path?: string;
 };
 
@@ -42,9 +58,15 @@ type ProjectStageProps = {
   reducedMotionLabel: string;
 };
 
-const UNIT = 10;
-const GAP = v2Theme.pixelGap;
-const MORPH_RATIO = 0.6;
+/**
+ * One scroll segment per project title:
+ * MORPH_IN → HOLD (exact final matrix) → MORPH_OUT.
+ * Linear track — last title ends the sequence; scroll up to go back (and to hero).
+ */
+/** Viewport-heights of scroll budget per project title segment. */
+const SEGMENT_SVH = 1.55;
+/** Extra dwell at the end so the last title rests fully. */
+const FINAL_REST_SVH = 0.9;
 
 type SegmentPlan = {
   pairs: MatchedPixel[];
@@ -58,35 +80,139 @@ function clamp01(value: number) {
   return Math.min(Math.max(value, 0), 1);
 }
 
+/** Same glyph atlas as ivy.dc — fill comes from each stage's Post-it ink. */
+function postitWordLayout(text: string, ink: string): WordLayout {
+  const word = layoutPostItText(text);
+  return {
+    cells: word.tiles.map((tile) => ({
+      x: tile.col,
+      y: tile.row,
+      fill: tile.letter === "." ? POSTIT_PINK : ink,
+    })),
+    width: word.gridWidth,
+    height: word.gridHeight,
+  };
+}
+
 function buildPlans(stages: StageItem[]): {
   plans: SegmentPlan[];
   boxW: number;
   boxH: number;
   poolSize: number;
   centered: LayoutCell[][];
+  canvasW: number;
+  canvasH: number;
+  tileSize: number;
+  /** Grid size per stage — frame each title to fill the stage slot. */
+  wordWidths: number[];
+  wordHeights: number[];
 } {
-  const layouts = stages.map((stage) => layoutWord(stage.text, stage.ink));
-  const boxW = Math.max(...layouts.map((l) => l.width));
-  const boxH = Math.max(...layouts.map((l) => l.height));
+  const layouts = stages.map((stage) =>
+    postitWordLayout(stage.text, stage.ink),
+  );
+  const wordWidths = layouts.map((layout) => layout.width);
+  const wordHeights = layouts.map((layout) => layout.height);
+  const boxW = Math.max(...wordWidths, 1);
+  const boxH = Math.max(...wordHeights, 1);
   const centered = layouts.map((layout) => centerLayout(layout, boxW, boxH));
   const poolSize = Math.max(...centered.map((cells) => cells.length), 1);
+  const tileSize = POSTIT_TYPO.tileSize;
+  const canvasW = boxW * tileSize + POSTIT_TYPO.padX * 2;
+  const canvasH = boxH * tileSize + POSTIT_TYPO.padY * 2;
 
+  /** Linear: title[i] → title[i+1]. No wrap — user scrolls up to return. */
   const plans: SegmentPlan[] = [];
   for (let i = 0; i < stages.length - 1; i++) {
     plans.push({
       pairs: matchPixels(centered[i], centered[i + 1]),
-      fromColor: stages[i].stageColor,
-      toColor: stages[i + 1].stageColor,
+      fromColor: stages[i].ink,
+      toColor: stages[i + 1].ink,
       fromStage: stages[i],
       toStage: stages[i + 1],
     });
   }
 
-  return { plans, boxW, boxH, poolSize, centered };
+  return {
+    plans,
+    boxW,
+    boxH,
+    poolSize,
+    centered,
+    canvasW,
+    canvasH,
+    tileSize,
+    wordWidths,
+    wordHeights,
+  };
 }
 
 /**
- * @description Sticky scroll stage: persistent pixels morph between names.
+ * Soft assemble for the first work title (petrobras): tiles start slightly
+ * scattered from the final matrix and settle during MORPH_IN of segment 0.
+ */
+function buildEntrancePairs(cells: LayoutCell[]): MatchedPixel[] {
+  if (cells.length === 0) return [];
+
+  let sumX = 0;
+  let sumY = 0;
+  for (const cell of cells) {
+    sumX += cell.x;
+    sumY += cell.y;
+  }
+  const cx = sumX / cells.length;
+  const cy = sumY / cells.length;
+
+  return cells.map((cell) => {
+    const dx = cell.x - cx;
+    const dy = cell.y - cy;
+    return {
+      from: {
+        x: cell.x + dx * 0.5,
+        y: cell.y + dy * 0.5 + 1.1,
+        fill: cell.fill,
+      },
+      to: cell,
+    };
+  });
+}
+
+function applyPaperStyle(
+  el: HTMLDivElement,
+  gridX: number,
+  gridY: number,
+  fill: string,
+  index: number,
+  opacity: number,
+  canvasW: number,
+  canvasH: number,
+  tileSize: number,
+  dampenJitter: boolean,
+) {
+  const look = paperLook(index);
+  const originX = POSTIT_TYPO.padX;
+  const originY = POSTIT_TYPO.padY;
+  const leftPct = ((originX + gridX * tileSize) / canvasW) * 100;
+  const topPct = ((originY + gridY * tileSize) / canvasH) * 100;
+  const sizePct = (tileSize / canvasW) * 100;
+  /* Rest must stay readable — full paperLook twist makes titles ilegíveis. */
+  const rotate = dampenJitter ? look.rotate * 0.25 : look.rotate * 0.15;
+  const scale = dampenJitter
+    ? 1 + (look.scale - 1) * 0.25
+    : 1 + (look.scale - 1) * 0.15;
+
+  el.style.left = `${leftPct}%`;
+  el.style.top = `${topPct}%`;
+  el.style.width = `${sizePct}%`;
+  el.style.opacity = String(opacity);
+  el.style.background = fill;
+  el.style.boxShadow = `${look.shadowX}px ${look.shadowY}px ${look.shadowBlur}px rgba(0,0,0,${look.shadowAlpha})`;
+  el.style.transform = `rotate(${rotate}deg) scale(${scale})`;
+  el.style.filter = `brightness(${look.shade})`;
+  el.style.visibility = opacity <= 0.01 ? "hidden" : "visible";
+}
+
+/**
+ * @description Sticky scroll stage: ivy.dc post-it tiles morph between names.
  */
 export function ProjectStage({
   stages,
@@ -95,7 +221,8 @@ export function ProjectStage({
 }: ProjectStageProps) {
   const lp = useLocalizedPath();
   const trackRef = useRef<HTMLDivElement>(null);
-  const rectRefs = useRef<(SVGRectElement | null)[]>([]);
+  const stickyRef = useRef<HTMLDivElement>(null);
+  const tileRefs = useRef<(HTMLDivElement | null)[]>([]);
   const activeIndexRef = useRef(0);
   const restoredSessionRef = useRef(false);
   const hoverLiftRef = useRef(0);
@@ -109,18 +236,27 @@ export function ProjectStage({
     color: string;
     to?: string;
     origin: { x: number; y: number };
-    mode: "expand" | "collapse";
   } | null>(null);
   const [exploreHover, setExploreHover] = useState(false);
 
-  const { plans, boxW, boxH, poolSize, centered } = useMemo(
-    () => buildPlans(stages),
-    [stages],
+  const {
+    plans,
+    poolSize,
+    centered,
+    canvasW,
+    canvasH,
+    tileSize,
+    boxW,
+    wordWidths,
+  } = useMemo(() => buildPlans(stages), [stages]);
+
+  const entrancePairs = useMemo(
+    () => buildEntrancePairs(centered[0] ?? []),
+    [centered],
   );
 
-  const svgW = boxW * UNIT + Math.max(boxW - 1, 0) * GAP;
-  const svgH = boxH * UNIT + Math.max(boxH - 1, 0) * GAP;
-  const segmentCount = Math.max(stages.length - 1, 1);
+  /** One segment per title so each project owns its HOLD window. */
+  const segmentCount = Math.max(stages.length, 1);
 
   const setActiveSafe = (index: number) => {
     if (activeIndexRef.current === index) return;
@@ -137,27 +273,27 @@ export function ProjectStage({
   }, []);
 
   useEffect(() => {
-    const exitColor = consumeExitZoom();
-    if (!exitColor || reducedMotion) return;
-    setZoom({
-      color: exitColor,
-      mode: "collapse",
-      origin: {
-        x: window.innerWidth / 2,
-        y: window.innerHeight * 0.42,
-      },
-    });
-  }, [reducedMotion]);
-
-  useEffect(() => {
     const saved = readStageSession();
     if (!saved) return;
     restoredSessionRef.current = true;
+    const index = Math.min(Math.max(saved.activeIndex, 0), stages.length - 1);
+
+    /* Case-return animation owns scroll — only seed active index. */
+    const caseReturnOwnsScroll = peekCaseReturn();
+
     const id = window.requestAnimationFrame(() => {
-      window.scrollTo({ top: saved.scrollY, behavior: "auto" });
-      setActiveSafe(
-        Math.min(Math.max(saved.activeIndex, 0), stages.length - 1),
-      );
+      if (!caseReturnOwnsScroll) {
+        let top = saved.scrollY;
+        if (top < 0) {
+          const work = document.getElementById("work");
+          const workTop = work
+            ? work.getBoundingClientRect().top + window.scrollY
+            : window.scrollY;
+          top = workTop + (index + 0.5) * SEGMENT_SVH * window.innerHeight;
+        }
+        window.scrollTo({ top, behavior: "auto" });
+      }
+      setActiveSafe(index);
       clearStageSession();
     });
     return () => window.cancelAnimationFrame(id);
@@ -182,7 +318,7 @@ export function ProjectStage({
   };
 
   const resolveCaseHref = (stage: StageItem) =>
-    stage.v2Path ?? (stage.slug ? `/cases/${stage.slug}` : "/v2");
+    stage.v2Path ?? (stage.slug ? `/cases/${stage.slug}` : "/");
 
   const tickHover = () => {
     hoverFrameRef.current = 0;
@@ -211,7 +347,6 @@ export function ProjectStage({
       color: stage.stageColor,
       to: lp(resolveCaseHref(stage)),
       origin: { x: event.clientX, y: event.clientY },
-      mode: "expand",
     });
   };
 
@@ -219,24 +354,31 @@ export function ProjectStage({
     if (reducedMotion) return;
 
     const track = trackRef.current;
-    if (!track) return;
+    const sticky = stickyRef.current;
+    if (!track || !sticky) return;
 
     let frame = 0;
-    let introProgress = 0;
-    let introDone = false;
     let visible = true;
-    const introStart = performance.now();
-    const skipIntro = restoredSessionRef.current;
 
-    const paint = (pairs: MatchedPixel[], t: number) => {
-      const midLift = Math.sin(Math.PI * t) * 0.35;
-      const hover = hoverLiftRef.current;
+    /**
+     * Interpolate a shared title→title transition.
+     * t=0 → from layout, t=1 → to layout (exact targets, no residual lift at ends).
+     */
+    const paintTransition = (pairs: MatchedPixel[], tRaw: number) => {
+      const t = clamp01(tRaw);
+      const atStart = t <= 0.001;
+      const atEnd = t >= 0.999;
+      const midLift =
+        atStart || atEnd ? 0 : Math.sin(Math.PI * t) * 0.08;
+      let unsettled = 0;
+
       for (let i = 0; i < poolSize; i++) {
-        const el = rectRefs.current[i];
+        const el = tileRefs.current[i];
         if (!el) continue;
         const pair = pairs[i];
         if (!pair) {
-          el.setAttribute("opacity", "0");
+          el.style.opacity = "0";
+          el.style.visibility = "hidden";
           continue;
         }
 
@@ -248,104 +390,184 @@ export function ProjectStage({
         let opacity = 1;
 
         if (from && to) {
-          x = lerp(from.x, to.x, t);
-          y = lerp(from.y, to.y, t) - midLift;
-          fill = lerpColor(from.fill, to.fill, t);
+          if (atEnd) {
+            x = to.x;
+            y = to.y;
+            fill = to.fill;
+          } else if (atStart) {
+            x = from.x;
+            y = from.y;
+            fill = from.fill;
+          } else {
+            x = lerp(from.x, to.x, t);
+            y = lerp(from.y, to.y, t) - midLift;
+            fill = lerpColor(from.fill, to.fill, t);
+            if (
+              Math.abs(x - to.x) > 0.02 ||
+              Math.abs(y - to.y) > 0.02
+            ) {
+              unsettled += 1;
+            }
+          }
         } else if (from && !to) {
-          x = from.x;
-          y = from.y + t * 1.2;
-          fill = from.fill;
-          opacity = 1 - t;
+          if (atEnd) {
+            opacity = 0;
+            x = from.x;
+            y = from.y;
+            fill = from.fill;
+          } else {
+            x = from.x;
+            y = from.y + t * 0.55;
+            fill = from.fill;
+            opacity = 1 - t;
+            if (opacity > 0.02) unsettled += 1;
+          }
         } else if (!from && to) {
-          x = to.x;
-          y = to.y - (1 - t) * 1.2;
-          fill = to.fill;
-          opacity = t;
+          if (atEnd) {
+            x = to.x;
+            y = to.y;
+            fill = to.fill;
+            opacity = 1;
+          } else if (atStart) {
+            opacity = 0;
+            x = to.x;
+            y = to.y;
+            fill = to.fill;
+          } else {
+            x = to.x;
+            y = to.y - (1 - t) * 0.55;
+            fill = to.fill;
+            opacity = t;
+            if (Math.abs(y - to.y) > 0.02 || opacity < 0.98) unsettled += 1;
+          }
         } else {
           opacity = 0;
           x = 0;
           y = 0;
-          fill = v2Theme.colors.ink;
+          fill = POSTIT_YELLOW;
         }
 
-        if (hover > 0 && i % 3 === 0) {
-          y -= hover * 0.45;
-        }
-
-        el.setAttribute("x", String(x * (UNIT + GAP)));
-        el.setAttribute("y", String(y * (UNIT + GAP)));
-        el.setAttribute("fill", fill);
-        el.setAttribute("opacity", String(opacity));
+        applyPaperStyle(
+          el,
+          x,
+          y,
+          fill,
+          i,
+          opacity,
+          canvasW,
+          canvasH,
+          tileSize,
+          true,
+        );
       }
+
+      return unsettled;
     };
 
-    const paintRest = (cells: LayoutCell[], introT = 1) => {
-      const hover = hoverLiftRef.current;
+    /** Exact final matrix — no lerp, no stagger, no per-tile hover nudge. */
+    const paintHold = (cells: LayoutCell[]) => {
       for (let i = 0; i < poolSize; i++) {
-        const el = rectRefs.current[i];
+        const el = tileRefs.current[i];
         if (!el) continue;
         const cell = cells[i];
         if (!cell) {
-          el.setAttribute("opacity", "0");
+          el.style.opacity = "0";
+          el.style.visibility = "hidden";
           continue;
         }
-        const appear = smoothstep(clamp01((introT - i / poolSize * 0.35) / 0.65));
-        let y = cell.y + (1 - appear) * 1.4;
-        if (hover > 0 && i % 3 === 0) {
-          y -= hover * 0.45;
-        }
-        el.setAttribute("x", String(cell.x * (UNIT + GAP)));
-        el.setAttribute("y", String(y * (UNIT + GAP)));
-        el.setAttribute("fill", cell.fill);
-        el.setAttribute("opacity", String(appear));
+        applyPaperStyle(
+          el,
+          cell.x,
+          cell.y,
+          cell.fill,
+          i,
+          1,
+          canvasW,
+          canvasH,
+          tileSize,
+          true,
+        );
       }
+      return 0;
     };
 
-    const update = (now = performance.now()) => {
+    const update = () => {
       frame = 0;
       if (!visible) return;
-
-      if (!introDone && !skipIntro) {
-        introProgress = clamp01((now - introStart) / v2Motion.introMs);
-        paintRest(centered[0], introProgress);
-        track.style.background = stages[0].stageColor;
-        setActiveSafe(0);
-        if (introProgress < 1) {
-          frame = window.requestAnimationFrame(update);
-          return;
-        }
-        introDone = true;
-      }
 
       const rect = track.getBoundingClientRect();
       const viewH = window.innerHeight || 1;
       const total = Math.max(track.offsetHeight - viewH, 1);
-      const scrolled = clamp01(-rect.top / total);
-      const rawSegment = scrolled * segmentCount;
-      const segmentIndex = Math.min(Math.floor(rawSegment), segmentCount - 1);
-      const local = rawSegment - segmentIndex;
+      const scrolledPx = Math.max(-rect.top, 0);
+      const pinned = rect.top <= 1;
 
-      const plan = plans[segmentIndex];
-      if (!plan) {
-        paintRest(centered[stages.length - 1]);
-        setActiveSafe(stages.length - 1);
-        track.style.background = stages[stages.length - 1].stageColor;
+      sticky.style.opacity = "1";
+      sticky.style.pointerEvents = pinned ? "auto" : "none";
+
+      if (!pinned || scrolledPx <= 0) {
+        /* Seed state — first title waits to assemble on MORPH_IN. */
+        paintTransition(entrancePairs, 0);
+        setActiveSafe(0);
         return;
       }
 
-      if (local < MORPH_RATIO) {
-        const t = smoothstep(local / MORPH_RATIO);
-        paint(plan.pairs, t);
-        const stageIdx = t < 0.5 ? segmentIndex : segmentIndex + 1;
-        setActiveSafe(stageIdx);
-        track.style.background = lerpColor(plan.fromColor, plan.toColor, t);
+      const scrollProgress = clamp01(scrolledPx / total);
+      const rawSegment = scrollProgress * segmentCount;
+      const segmentIndex = Math.min(
+        Math.floor(rawSegment),
+        segmentCount - 1,
+      );
+      const local = Math.min(Math.max(rawSegment - segmentIndex, 0), 1);
+      const state = getProjectState(local, {
+        holdStart: morphHold.start,
+        holdEnd: morphHold.end,
+      });
+
+      let phase = state.phase;
+
+      if (phase === "HOLD") {
+        paintHold(centered[segmentIndex]);
+        setActiveSafe(segmentIndex);
+      } else if (phase === "MORPH_IN") {
+        if (segmentIndex === 0) {
+          /* First work title (petrobras): small assemble morph into the HOLD matrix. */
+          const t = state.morphProgress;
+          paintTransition(entrancePairs, t);
+          setActiveSafe(0);
+          if (t >= 0.999) {
+            paintHold(centered[0]);
+          }
+        } else {
+          const plan = plans[segmentIndex - 1];
+          const t = state.transitionT ?? 1;
+          if (!plan || t >= 0.999) {
+            paintHold(centered[segmentIndex]);
+          } else {
+            paintTransition(plan.pairs, t);
+          }
+          setActiveSafe(t < 0.5 ? segmentIndex - 1 : segmentIndex);
+        }
       } else {
-        paintRest(centered[segmentIndex + 1]);
-        setActiveSafe(segmentIndex + 1);
-        track.style.background = plan.toColor;
+        /* MORPH_OUT */
+        if (segmentIndex >= stages.length - 1) {
+          paintHold(centered[segmentIndex]);
+          setActiveSafe(segmentIndex);
+        } else {
+          const plan = plans[segmentIndex];
+          const t = state.transitionT ?? 0;
+          if (!plan || t <= 0.001) {
+            paintHold(centered[segmentIndex]);
+          } else {
+            paintTransition(plan.pairs, t);
+          }
+          setActiveSafe(t < 0.5 ? segmentIndex : segmentIndex + 1);
+        }
       }
 
-      if (hoverLiftRef.current !== hoverTargetRef.current && !hoverFrameRef.current) {
+      if (
+        hoverLiftRef.current !== hoverTargetRef.current &&
+        !hoverFrameRef.current
+      ) {
         hoverFrameRef.current = window.requestAnimationFrame(tickHover);
       }
     };
@@ -374,10 +596,23 @@ export function ProjectStage({
       window.removeEventListener("resize", onScroll);
       io.disconnect();
     };
-  }, [centered, plans, poolSize, reducedMotion, segmentCount, stages]);
+  }, [
+    canvasH,
+    canvasW,
+    centered,
+    plans,
+    poolSize,
+    reducedMotion,
+    segmentCount,
+    stages,
+    tileSize,
+    entrancePairs,
+  ]);
 
   const active = stages[activeIndex] ?? stages[0];
   const shown = caption ?? active;
+  const workStages = stages.filter((stage) => Boolean(stage.slug));
+  const workOrdinal = workStages.findIndex((stage) => stage.id === active.id);
 
   if (reducedMotion) {
     return (
@@ -385,6 +620,8 @@ export function ProjectStage({
         id="work"
         style={{
           padding: "var(--v2-space-5) var(--v2-gutter) var(--v2-space-6)",
+          scrollMarginTop: 72,
+          background: "transparent",
         }}
       >
         <p style={{ marginBottom: "var(--v2-space-4)", fontSize: 13, opacity: 0.7 }}>
@@ -393,34 +630,45 @@ export function ProjectStage({
         <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 32 }}>
           {stages.map((stage) => (
             <li key={stage.id}>
-              <p
-                style={{
-                  margin: "0 0 8px",
-                  fontFamily: "var(--v2-font-display)",
-                  fontSize: "clamp(2rem, 8vw, 4rem)",
-                  fontWeight: 800,
-                  letterSpacing: "-0.02em",
-                  color: stage.ink === v2Theme.colors.ink ? v2Theme.colors.ink : stage.ink,
-                }}
-              >
-                {stage.text}
-              </p>
-              <p style={{ margin: "0 0 12px", maxWidth: "42ch" }}>{stage.summary}</p>
               {stage.slug ? (
                 <Link
                   to={lp(resolveCaseHref(stage))}
+                  data-case-stage-title={stage.slug}
                   onClick={(event) => openCase(stage, event)}
+                  aria-label={`${exploreLabel.replace(/\s*↗\s*$/, "")}: ${stage.label ?? stage.text}`}
                   style={{
-                    fontWeight: 600,
-                    borderBottom: "2px solid currentColor",
+                    display: "block",
+                    margin: "0 0 8px",
                     minHeight: 44,
-                    display: "inline-flex",
-                    alignItems: "center",
                   }}
                 >
-                  {exploreLabel} →
+                  <PostItTypography
+                    text={stage.text}
+                    color={stage.ink}
+                    aria-label={stage.label ?? stage.text}
+                    style={{ width: "100%", maxWidth: "100%" }}
+                  />
                 </Link>
-              ) : null}
+              ) : (
+                <div style={{ margin: "0 0 8px" }}>
+                  <PostItTypography
+                    text={stage.text}
+                    color={stage.ink}
+                    aria-label={stage.label ?? stage.text}
+                    style={{ width: "100%", maxWidth: "100%" }}
+                  />
+                </div>
+              )}
+              <p
+                style={{
+                  margin: "0 0 12px",
+                  maxWidth: "42ch",
+                  paddingInline: 50,
+                  boxSizing: "border-box",
+                }}
+              >
+                {stage.summary}
+              </p>
             </li>
           ))}
         </ul>
@@ -428,181 +676,237 @@ export function ProjectStage({
     );
   }
 
+  /**
+   * Shared morph canvas is sized to the longest name. Short titles only occupy a
+   * fraction of that canvas — zoom so that fraction fills the stage slot.
+   */
+  const fillScale =
+    boxW / Math.max(wordWidths[activeIndex] ?? boxW, 1);
+
+  const titleBoard = (
+    <div
+      style={{
+        width: "100%",
+        maxWidth: 1400,
+        height: "min(46svh, 420px)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        overflow: "hidden",
+      }}
+    >
+      <div
+        role="img"
+        aria-hidden={active.slug ? true : undefined}
+        aria-label={active.slug ? undefined : (active.label ?? active.text)}
+        style={{
+          position: "relative",
+          width: "100%",
+          maxHeight: "100%",
+          aspectRatio: `${canvasW} / ${canvasH}`,
+          marginInline: "auto",
+          pointerEvents: "none",
+          transform: `scale(${fillScale})`,
+          transformOrigin: "center center",
+          transition: `transform 280ms ${v2Motion.easeSoft}`,
+        }}
+      >
+        {Array.from({ length: poolSize }, (_, index) => (
+          <div
+            key={index}
+            ref={(el) => {
+              tileRefs.current[index] = el;
+            }}
+            className="v2-postit"
+            aria-hidden
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 0,
+              width: `${(tileSize / canvasW) * 100}%`,
+              aspectRatio: "1",
+              background: POSTIT_YELLOW,
+              borderRadius: 0,
+              opacity: 0,
+              visibility: "hidden",
+              zIndex: 1 + (index % 3),
+              willChange: "transform, left, top, opacity",
+            }}
+          />
+        ))}
+      </div>
+    </div>
+  );
+
+  const shellStyle = {
+    width: "100%" as const,
+    maxWidth: 1400,
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    minHeight: 0,
+    lineHeight: 0,
+    transition: `transform ${v2Motion.hoverMs}ms ${v2Motion.easeSoft}`,
+    transform: exploreHover ? "translateY(-2px)" : "none",
+  };
+
   return (
     <section
       id="work"
       ref={trackRef}
       style={{
-        height: `${stages.length * 100}svh`,
+        height: `${(segmentCount * SEGMENT_SVH + FINAL_REST_SVH + 1) * 100}svh`,
         position: "relative",
-        background: stages[0]?.stageColor ?? v2Theme.colors.canvas,
+        background: "transparent",
         transition: "none",
+        scrollMarginTop: 72,
       }}
     >
       <div
+        ref={stickyRef}
+        className="v2-frame v2-frame--work"
         style={{
           position: "sticky",
           top: 0,
-          height: "100svh",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          padding: "var(--v2-space-5) var(--v2-gutter)",
-          gap: "var(--v2-space-4)",
+          zIndex: 10,
+          display: "grid",
+          gridTemplateRows: "minmax(0, 1fr) auto",
+          padding:
+            "clamp(72px, 12vh, 96px) var(--v2-gutter) var(--v2-space-4)",
+          background: "transparent",
+          overflow: "visible",
         }}
       >
         <div
           style={{
-            width: "min(90vw, 1100px)",
-            transition: `transform ${v2Motion.hoverMs}ms ${v2Motion.easeSoft}`,
-            transform: exploreHover ? "translateY(-2px)" : "none",
-          }}
-          onMouseEnter={() => active.slug && setHoverTarget(1)}
-          onMouseLeave={() => setHoverTarget(0)}
-        >
-          <svg
-            viewBox={`0 0 ${svgW} ${svgH}`}
-            width="100%"
-            height="auto"
-            role="img"
-            aria-label={active.text}
-          >
-            <title>{active.text}</title>
-            {Array.from({ length: poolSize }, (_, index) => (
-              <rect
-                key={index}
-                ref={(el) => {
-                  rectRefs.current[index] = el;
-                }}
-                x={0}
-                y={0}
-                width={UNIT}
-                height={UNIT}
-                fill={v2Theme.colors.ink}
-                opacity={0}
-              />
-            ))}
-          </svg>
-        </div>
-
-        <div
-          style={{
-            textAlign: "center",
-            maxWidth: "36rem",
-            minHeight: 88,
-            opacity: captionOpacity,
-            transition: `opacity ${v2Motion.legendFadeMs}ms ${v2Motion.easeSoft}`,
+            position: "relative",
+            zIndex: 2,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: "clamp(12px, 2.5vh, 28px)",
+            minHeight: 0,
+            minWidth: 0,
+            width: "100%",
+            maxWidth: "100%",
+            overflow: "hidden",
           }}
         >
-          <p style={{ margin: "0 0 12px", fontSize: 16 }}>{shown.summary}</p>
-          {shown.slug ? (
+          {!active.slug ? (
+            <div style={shellStyle}>{titleBoard}</div>
+          ) : (
             <Link
-              to={lp(resolveCaseHref(shown))}
-              onClick={(event) => openCase(shown, event)}
+              to={lp(resolveCaseHref(active))}
+              data-case-stage-title={active.slug}
+              onClick={(event) => openCase(active, event)}
               onMouseEnter={() => setHoverTarget(1)}
               onMouseLeave={() => setHoverTarget(0)}
               onFocus={() => setHoverTarget(1)}
               onBlur={() => setHoverTarget(0)}
+              aria-label={`${exploreLabel.replace(/\s*↗\s*$/, "")}: ${active.label ?? active.text}`}
               style={{
-                display: "inline-flex",
-                alignItems: "center",
+                ...shellStyle,
                 minHeight: 44,
-                fontWeight: 600,
-                fontSize: 15,
-                borderBottom: "2px solid currentColor",
-                transition: `letter-spacing ${v2Motion.hoverMs}ms ${v2Motion.easeSoft}`,
-                letterSpacing: exploreHover ? "0.02em" : "0",
               }}
             >
-              {exploreLabel} →
+              {titleBoard}
             </Link>
-          ) : null}
+          )}
+
+          <p
+            style={{
+              margin: 0,
+              maxWidth: "36rem",
+              width: "100%",
+              paddingInline: 50,
+              boxSizing: "border-box",
+              textAlign: "center",
+              fontSize: "clamp(14px, 1.8vw, 18px)",
+              fontWeight: 400,
+              lineHeight: 1.45,
+              letterSpacing: "0.01em",
+              opacity: captionOpacity,
+              transition: `opacity ${v2Motion.legendFadeMs}ms ${v2Motion.easeSoft}`,
+            }}
+          >
+            {shown.summary}
+          </p>
         </div>
 
         <div
           style={{
+            position: "relative",
+            zIndex: 2,
             display: "flex",
-            flexDirection: "column",
             alignItems: "center",
-            gap: 10,
+            justifyContent: "space-between",
+            gap: 16,
+            width: "100%",
+            paddingTop: "var(--v2-space-3)",
           }}
         >
           <p
             aria-live="polite"
             style={{
               margin: 0,
-              fontSize: 12,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              opacity: 0.7,
+              fontSize: 14,
+              fontWeight: 500,
+              letterSpacing: "0.04em",
+              fontVariantNumeric: "tabular-nums",
             }}
           >
-            {activeIndex + 1} / {stages.length}
+            {`${String(Math.max(workOrdinal, 0) + 1).padStart(2, "0")} / ${String(workStages.length).padStart(2, "0")}`}
           </p>
+
+          {/* Color dots — one Post-it swatch per title in the morph sequence */}
           <ol
-            aria-label="Stages"
+            aria-label="Projetos"
             style={{
-              display: "flex",
-              flexWrap: "wrap",
-              justifyContent: "center",
-              gap: 4,
               listStyle: "none",
               margin: 0,
               padding: 0,
-              maxWidth: "90vw",
+              display: "flex",
+              alignItems: "center",
+              gap: 8,
             }}
           >
-            {stages.map((stage, index) => (
-              <li key={stage.id}>
-                <button
-                  type="button"
-                  aria-label={stage.text}
-                  aria-current={index === activeIndex ? "true" : undefined}
-                  onClick={() => {
-                    const track = trackRef.current;
-                    if (!track) return;
-                    const viewH = window.innerHeight || 1;
-                    const total = Math.max(track.offsetHeight - viewH, 1);
-                    const target =
-                      track.offsetTop +
-                      (index / Math.max(stages.length - 1, 1)) * total;
-                    window.scrollTo({ top: target, behavior: "smooth" });
-                  }}
-                  style={{
-                    padding: 0,
-                    border: "none",
-                    background: "transparent",
-                    cursor: "pointer",
-                    minWidth: 36,
-                    minHeight: 36,
-                    display: "grid",
-                    placeItems: "center",
-                  }}
-                >
+            {workStages.map((stage, index) => {
+              const isActive = stage.id === active.id;
+              return (
+                <li key={stage.id}>
                   <span
-                    aria-hidden="true"
+                    className="v2-postit"
+                    title={stage.label ?? stage.text}
+                    aria-current={isActive ? "true" : undefined}
                     style={{
-                      width: 8,
-                      height: 8,
-                      background:
-                        index === activeIndex ? v2Theme.colors.ink : "transparent",
-                      border: `1px solid ${v2Theme.colors.ink}`,
-                      transition: `background ${v2Motion.hoverMs}ms ${v2Motion.easeSoft}`,
+                      display: "block",
+                      width: isActive ? 12 : 8,
+                      height: isActive ? 12 : 8,
+                      background: stage.ink,
+                      opacity: isActive ? 1 : 0.45,
+                      boxShadow: isActive
+                        ? "1px 1px 3px rgba(34,34,34,0.18)"
+                        : "none",
+                      transition: `width ${v2Motion.hoverMs}ms ${v2Motion.easeSoft}, height ${v2Motion.hoverMs}ms ${v2Motion.easeSoft}, opacity ${v2Motion.hoverMs}ms ${v2Motion.easeSoft}`,
                     }}
-                  />
-                </button>
-              </li>
-            ))}
+                  >
+                    <span className="sr-only">
+                      {`${index + 1}. ${stage.label ?? stage.text}`}
+                    </span>
+                  </span>
+                </li>
+              );
+            })}
           </ol>
         </div>
       </div>
       {zoom ? (
-        <PixelZoom
+        <CircleReveal
           color={zoom.color}
           to={zoom.to}
           origin={zoom.origin}
-          mode={zoom.mode}
+          mode="expand"
           onDone={() => setZoom(null)}
         />
       ) : null}

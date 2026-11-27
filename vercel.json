@@ -27,6 +27,26 @@
       "permanent": true
     },
     {
+      "source": "/v2",
+      "destination": "/pt",
+      "permanent": true
+    },
+    {
+      "source": "/v2/:path*",
+      "destination": "/pt/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:locale/v2",
+      "destination": "/:locale",
+      "permanent": true
+    },
+    {
+      "source": "/:locale/v2/:path*",
+      "destination": "/:locale/:path*",
+      "permanent": true
+    },
+    {
       "source": "/sitemap.xls",
       "destination": "/sitemap.xml",
       "permanent": true

@@ -121,7 +121,8 @@ export function EvidenceGrid({ items, label }: EvidenceGridProps) {
               <img
                 src={item.src}
                 alt={item.alt}
-                loading="lazy"
+                loading="eager"
+                decoding="async"
                 style={{
                   display: "block",
                   width: "100%",

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useCaseChromeMode } from "../layout/CaseChromeContext";
 
 type CaseSectionProps = {
   number: string;
@@ -6,6 +7,8 @@ type CaseSectionProps = {
   title: string;
   children: ReactNode;
   inverted?: boolean;
+  /** Transparent section with hairline top/bottom rules instead of fill. */
+  divided?: boolean;
   tool?: string;
   toolLabel?: string;
 };
@@ -16,9 +19,51 @@ export function CaseSection({
   title,
   children,
   inverted = false,
+  divided = false,
   tool,
   toolLabel = "Ferramenta",
 }: CaseSectionProps) {
+  const chromeMode = useCaseChromeMode();
+
+  if (chromeMode === "v2") {
+    const sectionClass = [
+      "v2-case-section",
+      inverted ? "v2-case-section--inverted section-inverted" : "",
+      divided ? "v2-case-section--divided" : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
+
+    return (
+      <section className={sectionClass}>
+        <header className="v2-case-section__head">
+          <p className="eyebrow" style={{ margin: "0 0 8px" }}>
+            {number}
+            {kicker ? ` · ${kicker}` : ""}
+          </p>
+          <h2 className="text-section-title" style={{ margin: 0 }}>
+            {title}
+          </h2>
+          {tool ? (
+            <p
+              style={{
+                marginTop: 12,
+                fontSize: 14,
+                opacity: inverted ? 0.75 : 0.65,
+              }}
+            >
+              <span className="eyebrow" style={{ marginRight: 8 }}>
+                {toolLabel}
+              </span>
+              <span>{tool}</span>
+            </p>
+          ) : null}
+        </header>
+        <div className="v2-case-section__body">{children}</div>
+      </section>
+    );
+  }
+
   return (
     <section
       className={`section-narrative ${inverted ? "section-inverted border-neutral-800" : ""}`}
@@ -124,6 +169,7 @@ export function CaseQuote({
   children,
   tool,
   toolLabel = "Ferramenta",
+  showSticker = true,
 }: {
   label?: string;
   quote: string;
@@ -131,7 +177,65 @@ export function CaseQuote({
   children?: ReactNode;
   tool?: string;
   toolLabel?: string;
+  showSticker?: boolean;
 }) {
+  const chromeMode = useCaseChromeMode();
+
+  if (chromeMode === "v2") {
+    return (
+      <section className="v2-case-section v2-case-section--divided">
+        <div className="v2-case-section__body">
+          <div className="v2-case-quote__label" style={{ marginBottom: 24 }}>
+            <p className="eyebrow" style={{ margin: 0 }}>
+              {label}
+            </p>
+            {showSticker ? (
+              <img
+                className="v2-case-quote__sticker"
+                src="/images/v2/stickers/aprendizado-dog.png"
+                alt=""
+                width={96}
+                height={96}
+                decoding="async"
+                aria-hidden
+              />
+            ) : null}
+          </div>
+          {tool ? (
+            <p style={{ marginBottom: 24, fontSize: 14, opacity: 0.72 }}>
+              <span className="eyebrow" style={{ marginRight: 8 }}>
+                {toolLabel}
+              </span>
+              <span>{tool}</span>
+            </p>
+          ) : null}
+          <blockquote
+            className="v2-case-quote__text"
+            style={{
+              margin: 0,
+              maxWidth: "40rem",
+              paddingLeft: 20,
+              borderLeft:
+                "2px solid color-mix(in srgb, var(--v2-ink) 28%, transparent)",
+              fontFamily: "var(--v2-font-hand)",
+              fontWeight: 600,
+              fontSize: "clamp(1.5rem, 5vw, 2.75rem)",
+              lineHeight: 1.2,
+              color: "var(--v2-ink)",
+            }}
+          >
+            “{quote}”
+          </blockquote>
+          {children ? (
+            <div style={{ marginTop: 24, fontSize: 17, lineHeight: 1.65, opacity: 0.85, maxWidth: "40rem" }}>
+              {children}
+            </div>
+          ) : null}
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="section-inverted py-16 md:py-28">
       <div className="max-w-5xl mx-auto">
@@ -181,8 +285,8 @@ export function CaseImage({
   if (fill) {
     return (
       <div
-        className={`relative w-full overflow-hidden rounded-2xl shadow-card ${aspect} ${className}`}
-      >
+        className={`relative w-full overflow-hidden rounded-[20px] shadow-card ${aspect} ${className}`}
+        >
         <img
           src={src}
           alt={alt}
@@ -200,7 +304,7 @@ export function CaseImage({
     <img
       src={src}
       alt={alt}
-      className={`block h-auto w-full rounded-2xl shadow-card bg-white ${className}`}
+      className={`block h-auto w-full rounded-[20px] shadow-card bg-white ${className}`}
       loading={priority ? "eager" : "lazy"}
       decoding="async"
       width={width ?? 1600}
@@ -230,34 +334,72 @@ export function BulletList({ items }: { items: string[] }) {
   );
 }
 
+/** Soft squircle palette — reference tile grid. */
+const RULE_TILE_COLORS = [
+  "#F4A27F",
+  "#C9C6E8",
+  "#F3C1C6",
+  "#F5D76E",
+  "#9EC9E8",
+  "#D4A07A",
+  "#B7CFA3",
+  "#E8A090",
+] as const;
+
+/** More votes → larger bento footprint. */
+function bentoSpan(votes: number, maxVotes: number): {
+  colSpan: number;
+  rowSpan: number;
+} {
+  if (maxVotes <= 0) return { colSpan: 1, rowSpan: 1 };
+  const ratio = votes / maxVotes;
+  if (ratio >= 0.9) return { colSpan: 2, rowSpan: 2 };
+  if (ratio >= 0.65) return { colSpan: 2, rowSpan: 1 };
+  if (ratio >= 0.4) return { colSpan: 1, rowSpan: 2 };
+  return { colSpan: 1, rowSpan: 1 };
+}
+
 export function RuleBarChart({
   title,
   items,
+  voteUnit = "votos",
 }: {
   title: string;
   items: { t: string; v: number; pct: string }[];
+  /** Unit for a11y, e.g. "votos" / "votes". */
+  voteUnit?: string;
 }) {
+  const maxVotes = Math.max(...items.map((item) => item.v), 1);
+
   return (
-    <div>
+    <div className="rule-vote-chart">
       <p className="eyebrow mb-3.5">{title}</p>
-      <div className="flex flex-col gap-3">
-        {items.map((item) => (
-          <div
-            key={item.t}
-            className="grid grid-cols-[1fr_120px_auto] gap-3 items-center"
-          >
-            <div className="text-sm text-neutral-950">{item.t}</div>
-            <div className="h-1.5 rounded-full bg-neutral-200">
-              <div
-                className="h-1.5 rounded-full bg-accent"
-                style={{ width: item.pct }}
-              />
-            </div>
-            <div className="text-sm font-bold text-neutral-950 text-right">
-              {item.v}
-            </div>
-          </div>
-        ))}
+      <div className="rule-vote-chart__grid">
+        {items.map((item, index) => {
+          const { colSpan, rowSpan } = bentoSpan(item.v, maxVotes);
+
+          return (
+            <article
+              key={item.t}
+              className="rule-vote-chart__tile"
+              style={{
+                backgroundColor:
+                  RULE_TILE_COLORS[index % RULE_TILE_COLORS.length],
+                gridColumn: `span ${colSpan}`,
+                gridRow: `span ${rowSpan}`,
+                border: "none",
+                boxShadow: "none",
+              }}
+              aria-label={`${item.t}: ${item.v} ${voteUnit}`}
+            >
+              <p className="rule-vote-chart__rule">{item.t}</p>
+              <p className="rule-vote-chart__votes">
+                <span>{item.v}</span>
+                <span className="rule-vote-chart__unit">{voteUnit}</span>
+              </p>
+            </article>
+          );
+        })}
       </div>
     </div>
   );

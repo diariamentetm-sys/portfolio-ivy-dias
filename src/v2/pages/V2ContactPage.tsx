@@ -1,168 +1,119 @@
-import { FormEvent, useState } from "react";
-import { Link } from "react-router-dom";
 import { SeoHead } from "../../components/seo/SeoHead";
 import { useLocale } from "../../i18n/LocaleContext";
-import { useLocalizedPath } from "../../i18n/useLocalizedPath";
-import { sendContactMessage } from "../../lib/sendContact";
 import { SiteHeader } from "../components/SiteHeader";
-import { v2Theme } from "../tokens/theme";
+import { useCircleExit } from "../hooks/useCircleExit";
+import { useNavStageColor } from "../hooks/useNavStageColor";
+import { NAV_POSTIT_COLOR } from "../motion/navPostitZoom";
 import "../tokens/tokens.css";
 
+const CONTACT_EMAIL = "ivy.dias.de.campos@gmail.com";
+
+type ContactChannel = {
+  href: string;
+  label: string;
+  badge?: string;
+  external?: boolean;
+};
+
 /**
- * @description v2 Contact — same send path as live site, v2 chrome only.
+ * @description v2 Contact — channels only (no form), lime post-it stage.
  */
 export function V2ContactPage() {
   const { locale, t } = useLocale();
-  const lp = useLocalizedPath();
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">(
-    "idle",
-  );
-  const [formError, setFormError] = useState("");
+  const stageColor = useNavStageColor(NAV_POSTIT_COLOR.contact);
+  const { exitToHome, busy } = useCircleExit(stageColor);
 
-  const onSubmit = async (event: FormEvent) => {
-    event.preventDefault();
-    setStatus("loading");
-    setFormError("");
-    const result = await sendContactMessage({ name, email, message, locale });
-    if (result.ok) {
-      setStatus("success");
-      setName("");
-      setEmail("");
-      setMessage("");
-      return;
-    }
-    setStatus("error");
-    setFormError(t.contact.formError);
-  };
+  const channels: ContactChannel[] = [
+    {
+      href: `mailto:${CONTACT_EMAIL}`,
+      label: CONTACT_EMAIL,
+      external: false,
+    },
+    {
+      href: "https://adplist.org/mentors/ivy-dc",
+      label: locale === "en" ? "ADPList / mentorship" : "ADPList / mentoria",
+      badge: "free",
+      external: true,
+    },
+    {
+      href: "https://wa.me/351961954617",
+      label: "WhatsApp / +351 961 954 617",
+      external: true,
+    },
+    {
+      href: "https://www.linkedin.com/in/ivydiasdecampos",
+      label: "LinkedIn / in/ivydiasdecampos",
+      external: true,
+    },
+    {
+      href: "https://www.behance.com/ivydc",
+      label: "Behance / ivydc",
+      external: true,
+    },
+  ];
 
   return (
-    <div className="v2-root">
+    <div
+      className="v2-root"
+      style={{ background: stageColor, minHeight: "100svh" }}
+    >
       <SeoHead
-        title={
-          locale === "en"
-            ? "Contact | Ivy DC v2 (preview)"
-            : "Contato | Ivy DC v2 (preview)"
-        }
+        title={locale === "en" ? "Contact | Ivy DC" : "Contato | Ivy DC"}
         description={t.contact.subtitle}
-        path="/v2/contact"
+        path="/contact"
         locale={locale}
-        robots="noindex, nofollow"
       />
       <SiteHeader />
-      <main style={{ padding: "var(--v2-space-6) var(--v2-gutter)", maxWidth: 560 }}>
-        <p
-          style={{
-            margin: "0 0 var(--v2-space-3)",
-            fontSize: 13,
-            letterSpacing: "0.08em",
-            textTransform: "uppercase",
-            opacity: 0.65,
-          }}
-        >
-          {t.nav.contact}
-        </p>
-        <h1
-          style={{
-            margin: "0 0 var(--v2-space-3)",
-            fontFamily: "var(--v2-font-display)",
-            fontWeight: 800,
-            fontSize: "clamp(2rem, 6vw, 3.25rem)",
-            lineHeight: 1.05,
-            letterSpacing: "-0.02em",
-          }}
-        >
-          {t.contact.title}
-        </h1>
-        <p style={{ margin: "0 0 var(--v2-space-4)", fontSize: 17, lineHeight: 1.55 }}>
-          {t.contact.subtitle}
-        </p>
+      <img
+        className="v2-contact__sticker"
+        src="/images/v2/stickers/boa-noiti-contact.png"
+        alt=""
+        aria-hidden
+        width={242}
+        height={242}
+        decoding="async"
+      />
+      <main className="v2-contact">
+        <p className="v2-contact__eyebrow">{t.nav.contact}</p>
+        <h1 className="v2-contact__title">{t.contact.title}</h1>
 
-        <form onSubmit={onSubmit} style={{ display: "grid", gap: 16 }}>
-          <label style={{ display: "grid", gap: 6, fontSize: 14 }}>
-            {t.contact.formName}
-            <input
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder={t.contact.namePlaceholder}
-              required
-              style={{
-                minHeight: 44,
-                padding: "10px 12px",
-                border: `1px solid ${v2Theme.colors.ink}`,
-                background: "transparent",
-                font: "inherit",
-              }}
-            />
-          </label>
-          <label style={{ display: "grid", gap: 6, fontSize: 14 }}>
-            {t.contact.formEmail}
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder={t.contact.emailPlaceholder}
-              required
-              style={{
-                minHeight: 44,
-                padding: "10px 12px",
-                border: `1px solid ${v2Theme.colors.ink}`,
-                background: "transparent",
-                font: "inherit",
-              }}
-            />
-          </label>
-          <label style={{ display: "grid", gap: 6, fontSize: 14 }}>
-            {t.contact.formMessage}
-            <textarea
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              placeholder={t.contact.messagePlaceholder}
-              required
-              rows={5}
-              style={{
-                padding: "10px 12px",
-                border: `1px solid ${v2Theme.colors.ink}`,
-                background: "transparent",
-                font: "inherit",
-                resize: "vertical",
-              }}
-            />
-          </label>
+        <div className="v2-contact__grid">
+          <p className="v2-contact__lede">{t.contact.subtitle}</p>
+
+          <ul className="v2-contact__channels">
+            {channels.map((channel) => (
+              <li key={channel.href}>
+                <a
+                  className="v2-contact__channel"
+                  href={channel.href}
+                  {...(channel.external
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                >
+                  <span className="v2-contact__arrow" aria-hidden>
+                    →
+                  </span>
+                  <span className="v2-contact__channel-label">
+                    {channel.label}
+                    {channel.badge ? (
+                      <span className="v2-contact__badge">{channel.badge}</span>
+                    ) : null}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <p className="v2-contact__back">
           <button
-            type="submit"
-            disabled={status === "loading"}
-            style={{
-              minHeight: 44,
-              border: "none",
-              background: v2Theme.colors.ink,
-              color: v2Theme.colors.canvas,
-              fontWeight: 600,
-              cursor: status === "loading" ? "wait" : "pointer",
-            }}
+            type="button"
+            onClick={() => void exitToHome()}
+            disabled={busy}
+            className="v2-contact__back-btn"
           >
-            {status === "loading" ? t.contact.submitting : t.contact.submit}
+            ← {locale === "en" ? "Back to home" : "Voltar à home"}
           </button>
-          {status === "success" ? (
-            <div style={{ fontSize: 14 }}>
-              <p style={{ margin: "0 0 4px", fontWeight: 600 }}>
-                {t.contact.successTitle}
-              </p>
-              <p style={{ margin: 0 }}>{t.contact.successBody}</p>
-            </div>
-          ) : null}
-          {status === "error" ? (
-            <p style={{ margin: 0, fontSize: 14 }}>{formError}</p>
-          ) : null}
-          <p style={{ margin: 0, fontSize: 13, opacity: 0.7 }}>{t.contact.formHint}</p>
-        </form>
-
-        <p style={{ marginTop: "var(--v2-space-5)" }}>
-          <Link to={lp("/v2")} style={{ fontWeight: 600 }}>
-            ← {locale === "en" ? "Back to v2 home" : "Voltar à home v2"}
-          </Link>
         </p>
       </main>
     </div>

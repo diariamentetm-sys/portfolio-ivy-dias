@@ -102,6 +102,63 @@
     font-family: var(--font-hand) !important;
   }
 
+  /* Quotes carousel — panel variant (Home / legacy gray band) */
+  .quotes-carousel--panel {
+    @apply bg-[#f2f2f2] px-5 py-12 md:px-10 md:py-16 lg:py-20;
+  }
+
+  .quotes-carousel--panel .quotes-carousel__layout {
+    @apply mx-auto grid max-w-7xl gap-10 md:grid-cols-[auto_minmax(0,1fr)] md:gap-14 lg:gap-20 items-start;
+  }
+
+  .quotes-carousel--panel .quotes-carousel__nav {
+    @apply flex gap-2.5 md:pt-1;
+  }
+
+  .quotes-carousel--panel .quotes-carousel__btn {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent bg-accent text-white hover:bg-neutral-950 cursor-pointer;
+  }
+
+  .quotes-carousel--panel .quotes-carousel__btn:disabled {
+    @apply bg-neutral-200 text-neutral-400 cursor-not-allowed hover:bg-neutral-200;
+  }
+
+  .quotes-carousel--panel .quotes-carousel__content {
+    @apply min-w-0 md:max-w-3xl lg:max-w-4xl md:justify-self-end;
+  }
+
+  .quotes-carousel--panel .quotes-carousel__meta {
+    @apply font-mono text-[16px] tracking-[0.08em] text-accent;
+  }
+
+  .quotes-carousel--panel .quotes-carousel__meta-sep {
+    @apply mx-2;
+  }
+
+  .quotes-carousel--panel .quotes-carousel__quote {
+    @apply mt-6 md:mt-8;
+  }
+
+  .quotes-carousel--panel .quotes-carousel__quote p {
+    @apply text-[1.65rem] sm:text-3xl md:text-4xl lg:text-[2.65rem] font-bold leading-[1.15] tracking-tight text-neutral-950 text-pretty;
+  }
+
+  .quotes-carousel--panel .quotes-carousel__author {
+    @apply mt-8 flex items-center gap-3;
+  }
+
+  .quotes-carousel--panel .quotes-carousel__avatar {
+    @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-neutral-950 text-sm font-semibold text-white;
+  }
+
+  .quotes-carousel--panel .quotes-carousel__name {
+    @apply text-base font-medium text-neutral-950;
+  }
+
+  .quotes-carousel--panel .quotes-carousel__role {
+    @apply text-sm text-neutral-500 text-pretty;
+  }
+
   .eyebrow {
     @apply text-[17px] tracking-[0.01em] font-medium text-neutral-500 normal-case;
     font-family: var(--font-hand);

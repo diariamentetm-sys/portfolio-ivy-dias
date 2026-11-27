@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "reference": {"image": "guia-hero.png", "width": 1366, "height": 641, "coordinateSystem": "top-left", "units": "px", "measurement": "visual estimates from screenshot; refine against image"},
+  "layout": {"desktop": {"minWidth": 1100, "referenceWidth": 1366, "referenceHeight": 641, "fit": "contain-coordinate-space", "positioning": "absolute inside hero design plane", "transformOrigin": "top left"}},
+  "elements": [
+    {"id":"brand", "type":"logo", "box":{"x":647,"y":19,"w":73,"h":32},"layer":30},
+    {"id":"nav-left", "type":"navigation", "box":{"x":9,"y":14,"w":222,"h":34},"layer":30},
+    {"id":"nav-right", "type":"navigation", "box":{"x":1038,"y":15,"w":262,"h":36},"layer":30},
+    {"id":"hero-title", "type":"postit-lettering", "box":{"x":220,"y":140,"w":926,"h":240},"layer":10},
+    {"id":"hero-roles", "type":"text", "box":{"x":459,"y":410,"w":450,"h":25},"layer":15},
+    {"id":"scroll-hint", "type":"scroll-indicator", "box":{"x":656,"y":502,"w":58,"h":88},"layer":15},
+    {"id":"about-hamster", "type":"sticker", "box":{"x":127,"y":78,"w":86,"h":86},"layer":20,"rotationDeg":0},
+    {"id":"about-label", "type":"handwritten-label", "box":{"x":144,"y":155,"w":75,"h":37},"layer":20},
+    {"id":"testimonials-lips", "type":"sticker", "box":{"x":196,"y":294,"w":59,"h":55},"layer":20},
+    {"id":"testimonials-stars", "type":"sticker", "box":{"x":251,"y":298,"w":60,"h":65},"layer":20},
+    {"id":"testimonials-arrow-circle", "type":"annotation", "box":{"x":79,"y":328,"w":251,"h":213},"layer":5},
+    {"id":"testimonials-label", "type":"handwritten-label", "box":{"x":108,"y":356,"w":171,"h":41},"layer":15},
+    {"id":"testimonials-mini-notes", "type":"note-cluster", "box":{"x":150,"y":404,"w":119,"h":94},"layer":15},
+    {"id":"contact-label", "type":"handwritten-label", "box":{"x":1176,"y":85,"w":95,"h":34},"layer":20},
+    {"id":"contact-person", "type":"sticker", "box":{"x":1172,"y":116,"w":105,"h":105},"layer":20},
+    {"id":"journeys-sticker", "type":"sticker", "box":{"x":1221,"y":509,"w":107,"h":96},"layer":20},
+    {"id":"journeys-label", "type":"handwritten-label", "box":{"x":1060,"y":525,"w":180,"h":80},"layer":20},
+    {"id":"left-toolbar", "type":"editor-ui", "box":{"x":29,"y":121,"w":49,"h":302},"layer":25},
+    {"id":"left-undo", "type":"editor-ui", "box":{"x":29,"y":432,"w":49,"h":90},"layer":25}
+  ],
+  "rules": {"animation": "transforms only; layout boxes remain invariant", "assetSizing": "object-fit:contain; no arbitrary enlargement", "desktopOverflow": "hidden", "responsive": "separate tablet/mobile compositions, not uniform shrink of desktop", "zIndex": "use layer property", "imageAssets": "use existing assets; do not redraw or replace"}
+}

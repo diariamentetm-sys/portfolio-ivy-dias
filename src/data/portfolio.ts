@@ -281,8 +281,8 @@ export const caseStudies: Record<string, CaseStudyConfig> = {
     accent: "#EC2A86",
     breadcrumb: "Tribunal Superior Eleitoral · 2026",
     kicker: "Estudo de caso · Service Design",
-    title: "Onboarding do ",
-    titleAccent: "e-Título",
+    title: "e-Título",
+    titleAccent: "",
     subtitle:
       "Service Design aplicado ao aplicativo e-Título do TSE, repensando o acesso à cidadania digital com acessibilidade no centro da experiência.",
     tags: [
@@ -294,12 +294,17 @@ export const caseStudies: Record<string, CaseStudyConfig> = {
     ],
     meta: [
       { k: "Papel", v: "Lead Service Designer" },
+      { k: "Empresa", v: "Hitss / Claro Brasil" },
       { k: "Cliente", v: "Tribunal Superior Eleitoral" },
-      { k: "Contexto", v: "Hitss / Claro Brasil" },
       { k: "Período", v: "2026" },
+      {
+        k: "Entregáveis",
+        v: "Onboarding To-Be · personas · oportunidades",
+      },
     ],
     about: [
       "Service Design aplicado ao aplicativo e-Título do TSE, repensando o acesso à cidadania digital com acessibilidade no centro da experiência.",
+      "Atuei como Service Designer responsável pela condução estratégica do projeto, liderando a frente de experiência e articulando um time multidisciplinar, com apoio das disciplinas de UX, Consumer Insights e Comunicação para garantir uma leitura sistêmica da jornada.",
     ],
     headerStats: etituloData.headerStats,
     next: { label: "Ver: Cashlog (Raízen) →", path: "/cases/cashlog" },

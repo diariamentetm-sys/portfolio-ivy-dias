@@ -1,0 +1,371 @@
+{
+  "text": "ivy.dc",
+  "tileSize": 38,
+  "gridGap": 0,
+  "origin": {
+    "x": 70,
+    "y": 92
+  },
+  "canvas": {
+    "width": 1204,
+    "height": 450
+  },
+  "glyphs": {
+    "i": [
+      "111",
+      "010",
+      "010",
+      "010",
+      "010",
+      "010",
+      "111"
+    ],
+    "v": [
+      "00000",
+      "00000",
+      "10001",
+      "10001",
+      "10001",
+      "01010",
+      "00100"
+    ],
+    "y": [
+      "00000",
+      "00000",
+      "10001",
+      "10001",
+      "01111",
+      "00001",
+      "11110"
+    ],
+    ".": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1"
+    ],
+    "d": [
+      "00001",
+      "00001",
+      "01101",
+      "10011",
+      "10001",
+      "10011",
+      "01101"
+    ],
+    "c": [
+      "0000",
+      "0000",
+      "0111",
+      "1000",
+      "1000",
+      "1000",
+      "0111"
+    ]
+  },
+  "activeTiles": [
+    {
+      "letter": "i",
+      "col": 0,
+      "row": 0
+    },
+    {
+      "letter": "i",
+      "col": 1,
+      "row": 0
+    },
+    {
+      "letter": "i",
+      "col": 2,
+      "row": 0
+    },
+    {
+      "letter": "i",
+      "col": 1,
+      "row": 1
+    },
+    {
+      "letter": "i",
+      "col": 1,
+      "row": 2
+    },
+    {
+      "letter": "i",
+      "col": 1,
+      "row": 3
+    },
+    {
+      "letter": "i",
+      "col": 1,
+      "row": 4
+    },
+    {
+      "letter": "i",
+      "col": 1,
+      "row": 5
+    },
+    {
+      "letter": "i",
+      "col": 0,
+      "row": 6
+    },
+    {
+      "letter": "i",
+      "col": 1,
+      "row": 6
+    },
+    {
+      "letter": "i",
+      "col": 2,
+      "row": 6
+    },
+    {
+      "letter": "v",
+      "col": 4,
+      "row": 2
+    },
+    {
+      "letter": "v",
+      "col": 8,
+      "row": 2
+    },
+    {
+      "letter": "v",
+      "col": 4,
+      "row": 3
+    },
+    {
+      "letter": "v",
+      "col": 8,
+      "row": 3
+    },
+    {
+      "letter": "v",
+      "col": 4,
+      "row": 4
+    },
+    {
+      "letter": "v",
+      "col": 8,
+      "row": 4
+    },
+    {
+      "letter": "v",
+      "col": 5,
+      "row": 5
+    },
+    {
+      "letter": "v",
+      "col": 7,
+      "row": 5
+    },
+    {
+      "letter": "v",
+      "col": 6,
+      "row": 6
+    },
+    {
+      "letter": "y",
+      "col": 10,
+      "row": 2
+    },
+    {
+      "letter": "y",
+      "col": 14,
+      "row": 2
+    },
+    {
+      "letter": "y",
+      "col": 10,
+      "row": 3
+    },
+    {
+      "letter": "y",
+      "col": 14,
+      "row": 3
+    },
+    {
+      "letter": "y",
+      "col": 11,
+      "row": 4
+    },
+    {
+      "letter": "y",
+      "col": 12,
+      "row": 4
+    },
+    {
+      "letter": "y",
+      "col": 13,
+      "row": 4
+    },
+    {
+      "letter": "y",
+      "col": 14,
+      "row": 4
+    },
+    {
+      "letter": "y",
+      "col": 14,
+      "row": 5
+    },
+    {
+      "letter": "y",
+      "col": 10,
+      "row": 6
+    },
+    {
+      "letter": "y",
+      "col": 11,
+      "row": 6
+    },
+    {
+      "letter": "y",
+      "col": 12,
+      "row": 6
+    },
+    {
+      "letter": "y",
+      "col": 13,
+      "row": 6
+    },
+    {
+      "letter": ".",
+      "col": 16,
+      "row": 5
+    },
+    {
+      "letter": ".",
+      "col": 16,
+      "row": 6
+    },
+    {
+      "letter": "d",
+      "col": 22,
+      "row": 0
+    },
+    {
+      "letter": "d",
+      "col": 22,
+      "row": 1
+    },
+    {
+      "letter": "d",
+      "col": 19,
+      "row": 2
+    },
+    {
+      "letter": "d",
+      "col": 20,
+      "row": 2
+    },
+    {
+      "letter": "d",
+      "col": 22,
+      "row": 2
+    },
+    {
+      "letter": "d",
+      "col": 18,
+      "row": 3
+    },
+    {
+      "letter": "d",
+      "col": 21,
+      "row": 3
+    },
+    {
+      "letter": "d",
+      "col": 22,
+      "row": 3
+    },
+    {
+      "letter": "d",
+      "col": 18,
+      "row": 4
+    },
+    {
+      "letter": "d",
+      "col": 22,
+      "row": 4
+    },
+    {
+      "letter": "d",
+      "col": 18,
+      "row": 5
+    },
+    {
+      "letter": "d",
+      "col": 21,
+      "row": 5
+    },
+    {
+      "letter": "d",
+      "col": 22,
+      "row": 5
+    },
+    {
+      "letter": "d",
+      "col": 19,
+      "row": 6
+    },
+    {
+      "letter": "d",
+      "col": 20,
+      "row": 6
+    },
+    {
+      "letter": "d",
+      "col": 22,
+      "row": 6
+    },
+    {
+      "letter": "c",
+      "col": 25,
+      "row": 2
+    },
+    {
+      "letter": "c",
+      "col": 26,
+      "row": 2
+    },
+    {
+      "letter": "c",
+      "col": 27,
+      "row": 2
+    },
+    {
+      "letter": "c",
+      "col": 24,
+      "row": 3
+    },
+    {
+      "letter": "c",
+      "col": 24,
+      "row": 4
+    },
+    {
+      "letter": "c",
+      "col": 24,
+      "row": 5
+    },
+    {
+      "letter": "c",
+      "col": 25,
+      "row": 6
+    },
+    {
+      "letter": "c",
+      "col": 26,
+      "row": 6
+    },
+    {
+      "letter": "c",
+      "col": 27,
+      "row": 6
+    }
+  ]
+}

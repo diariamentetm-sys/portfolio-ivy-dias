@@ -9,6 +9,7 @@ import type { CaseStudyConfig } from "../../types/portfolio";
 import { getManagedProject } from "../../utils/projectMedia";
 import { SeoHead } from "../seo/SeoHead";
 import { PostItTag } from "../ui/PostItTag";
+import { useCaseChromeMode } from "./CaseChromeContext";
 import { Footer } from "./Footer";
 
 type CaseStudyLayoutProps = {
@@ -23,6 +24,7 @@ export function CaseStudyLayout({
   children,
   ogImage,
 }: CaseStudyLayoutProps) {
+  const chromeMode = useCaseChromeMode();
   const { locale, t } = useLocale();
   const lp = useLocalizedPath();
   const { content } = useContent();
@@ -38,6 +40,47 @@ export function CaseStudyLayout({
     pageSeo?.description ??
     config.about.find((paragraph) => paragraph.trim().length > 40)?.trim() ??
     config.subtitle;
+
+  /* V2 host owns chrome + hero — V1 content, V2 editorial skin. */
+  if (chromeMode === "v2") {
+    return (
+      <div className="v2-legacy-case-body">
+        <section className="v2-case-section" aria-label={t.caseChrome.aboutProject}>
+          <header className="v2-case-section__head">
+            <p className="eyebrow">00</p>
+            <h2 className="v2-case-about__title">{t.caseChrome.aboutProject}</h2>
+          </header>
+          <div className="v2-case-section__body">
+            {config.about.map((paragraph) => (
+              <p key={paragraph.slice(0, 24)} style={{ margin: "0 0 1rem" }}>
+                {paragraph}
+              </p>
+            ))}
+            {config.headerStats ? (
+              <div className="v2-case-about__stats">
+                {config.headerStats.map((stat) => (
+                  <div key={stat.label} className="v2-case-about__stat">
+                    <div className="v2-case-about__stat-value">{stat.value}</div>
+                    <div className="v2-case-about__stat-label">{stat.label}</div>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+            {config.tags.length ? (
+              <div className="v2-case-about__tags" style={{ marginTop: "1.25rem" }}>
+                {config.tags.map((tag) => (
+                  <span key={tag} className="v2-case-about__tag">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        </section>
+        {children}
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-neutral-50 text-neutral-950">

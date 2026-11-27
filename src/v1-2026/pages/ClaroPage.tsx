@@ -1,0 +1,242 @@
+import {
+  BulletList,
+  CaseImage,
+  CaseQuote,
+  CaseSection,
+} from "../../components/cases/CaseBlocks";
+import { TargetVoteDiagram } from "../../components/cases/TargetVoteDiagram";
+import {
+  HandwritingTitle,
+  ScratchColumns,
+  ScratchDivider,
+} from "../../components/cases/WorkshopCraft";
+import { CaseStudyLayout } from "../../components/layout/CaseStudyLayout";
+import { MiroUserChip } from "../../components/ui/MiroUserChip";
+import { useContent } from "../../content/ContentContext";
+import {
+  claroCaseDataContent,
+  claroPageContent,
+} from "../../data/casePagesContent";
+import { claroData } from "../../data/caseStudies";
+import { resolveCaseStudyConfig } from "../../data/seedProjects";
+import { useLocale } from "../../i18n/LocaleContext";
+import {
+  getManagedProject,
+  getSectionImages,
+  mapManagedOrFallback,
+} from "../../utils/projectMedia";
+
+export function ClaroPage() {
+  const { locale } = useLocale();
+  const { content } = useContent();
+  const config = resolveCaseStudyConfig("claro", locale, content.projects);
+  const page = claroPageContent[locale];
+  const caseData = claroCaseDataContent[locale];
+  const project = getManagedProject(content.projects, "claro");
+  const cardImages = getSectionImages(project, locale, 5);
+
+  const cards = mapManagedOrFallback(
+    cardImages,
+    claroData.cards.map((card, index) => ({
+      src: card.src,
+      alt: caseData.cardAlts[index],
+    })),
+  );
+
+  const ruleGroups = [
+    {
+      title: page.sections.s03.groupTitles.premissas,
+      items: caseData.premissas,
+    },
+    {
+      title: page.sections.s03.groupTitles.restricoes,
+      items: caseData.restricoes,
+    },
+    {
+      title: page.sections.s03.groupTitles.riscos,
+      items: caseData.riscos,
+    },
+  ];
+
+  return (
+    <CaseStudyLayout config={config}>
+      <CaseSection
+        number="01"
+        kicker={page.sections.s01.kicker}
+        title={page.sections.s01.title}
+      >
+        <div className="max-w-3xl flex flex-col gap-4">
+          {page.sections.s01.body.map((paragraph) => (
+            <p key={paragraph.slice(0, 48)} className="body-md m-0">
+              {paragraph}
+            </p>
+          ))}
+        </div>
+        <div
+          className="mt-6 claro-funil-board"
+          aria-label={page.sections.s01.funilLabel}
+        >
+          <p className="eyebrow mb-4">{page.sections.s01.funilLabel}</p>
+          <div className="claro-funil-board__rows flex flex-col gap-4">
+            {caseData.funil.map((item) => (
+              <div
+                key={item.s}
+                className="grid grid-cols-[120px_1fr_auto] gap-4 items-center"
+              >
+                <div className="text-sm font-medium text-neutral-950">
+                  {item.s}
+                </div>
+                <div className="h-2 rounded-full bg-neutral-200">
+                  <div
+                    className="h-2 rounded-full"
+                    style={{ width: item.w, backgroundColor: "#DC2626" }}
+                  />
+                </div>
+                <div className="claro-funil-board__metric text-sm text-neutral-500">
+                  <strong className="text-neutral-950 text-base">{item.n}</strong>{" "}
+                  · {item.d}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="claro-funil-board__presence" aria-hidden="true">
+            {caseData.perfis.map((perfil, index) => (
+              <MiroUserChip key={perfil} name={perfil} index={index} />
+            ))}
+          </div>
+        </div>
+      </CaseSection>
+
+      <CaseSection
+        number="02"
+        kicker={page.sections.s02.kicker}
+        title={page.sections.s02.title}
+      >
+        <p className="max-w-3xl body-md">{page.sections.s02.body}</p>
+        <p className="mt-6 eyebrow mb-3">{page.sections.s02.macroLabel}</p>
+        <div className="v2-case-about__tags">
+          {caseData.macro.map((item) => (
+            <span key={item} className="v2-case-about__tag">
+              {item}
+            </span>
+          ))}
+        </div>
+        <p className="mt-5 eyebrow mb-3">{page.sections.s02.compLabel}</p>
+        <div className="v2-case-about__tags">
+          {caseData.comp.map((item) => (
+            <span key={item} className="v2-case-about__tag">
+              {item}
+            </span>
+          ))}
+        </div>
+      </CaseSection>
+
+      <CaseSection
+        number="03"
+        kicker={page.sections.s03.kicker}
+        title={page.sections.s03.title}
+      >
+        <div className="claro-rules-columns">
+          {ruleGroups.map((group) => (
+            <div key={group.title} className="claro-rules-columns__col">
+              <HandwritingTitle>{group.title}</HandwritingTitle>
+              <ScratchColumns items={group.items} columns={1} sticky />
+            </div>
+          ))}
+        </div>
+      </CaseSection>
+
+      <CaseSection
+        number="04"
+        kicker={page.sections.s04.kicker}
+        title={page.sections.s04.title}
+      >
+        <p className="max-w-3xl body-md">{page.sections.s04.body}</p>
+        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-neutral-700">
+          {page.sections.s04.voteLegend}
+        </p>
+        <div className="mt-6">
+          <TargetVoteDiagram
+            primary={caseData.regrasP}
+            secondary={caseData.regrasS}
+            tertiary={caseData.regrasT}
+            ringLabels={page.sections.s04.ringLabels}
+            voteUnit={page.sections.s04.voteUnit}
+            participants={caseData.perfis}
+            locale={locale}
+          />
+        </div>
+      </CaseSection>
+
+      <CaseSection
+        number="05"
+        kicker={page.sections.s05.kicker}
+        title={page.sections.s05.title}
+        divided
+      >
+        <HandwritingTitle>{page.sections.s05.productGoalLabel}</HandwritingTitle>
+        <p className="mt-3 max-w-3xl text-lg leading-relaxed text-neutral-950 text-pretty">
+          {page.sections.s05.productGoal}
+        </p>
+        <ScratchDivider />
+        <div className="mt-2 grid md:grid-cols-2 gap-8">
+          <div>
+            <HandwritingTitle>
+              {page.sections.s05.expectedResultsLabel}
+            </HandwritingTitle>
+            <div className="mt-3">
+              <BulletList items={caseData.resultados} />
+            </div>
+          </div>
+          <div>
+            <HandwritingTitle>
+              {page.sections.s05.validationMetricsLabel}
+            </HandwritingTitle>
+            <div className="mt-3 v2-case-about__tags">
+              {caseData.metricas.map((metrica) => (
+                <span key={metrica} className="v2-case-about__tag">
+                  {metrica}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </CaseSection>
+
+      <CaseSection
+        number="06"
+        kicker={page.sections.s06.kicker}
+        title={page.sections.s06.title}
+      >
+        <p className="max-w-3xl body-md">{page.sections.s06.body}</p>
+        <ScratchColumns
+          columns={2}
+          items={[
+            {
+              t: page.sections.s06.jointWorkTitle,
+              d: page.sections.s06.jointWorkBody,
+            },
+            {
+              t: "8",
+              d: page.sections.s06.cardsReadyBody,
+            },
+          ]}
+        />
+        <div className="mt-8">
+          <p className="eyebrow mb-3.5">{page.sections.s06.cardArchLabel}</p>
+          <CaseImage src={claroData.reqImg} alt={caseData.reqImgAlt} />
+        </div>
+        <div className="mt-8">
+          <p className="eyebrow mb-3.5">{page.sections.s06.finalSetLabel}</p>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+            {cards.map((card) => (
+              <CaseImage key={card.src} src={card.src} alt={card.alt} />
+            ))}
+          </div>
+        </div>
+      </CaseSection>
+
+      <CaseQuote quote={caseData.quote} maxWidth="max-w-2xl" showSticker />
+    </CaseStudyLayout>
+  );
+}

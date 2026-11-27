@@ -6,41 +6,57 @@ export type MatchedPixel = {
 };
 
 /**
- * Greedy nearest-neighbor matching between two layouts.
- * Deterministic; runs off the animation frame path.
+ * Stable spatial pairing for word morphs.
+ * Sort both layouts, then nearest-neighbor with a short-range preference
+ * so paths don’t cross and scramble the letterforms.
  */
 export function matchPixels(
   fromCells: LayoutCell[],
   toCells: LayoutCell[],
 ): MatchedPixel[] {
-  const remaining = toCells.map((cell, index) => ({ cell, index }));
+  const sortedFrom = [...fromCells].sort((a, b) => a.y - b.y || a.x - b.x);
+  const sortedTo = [...toCells].sort((a, b) => a.y - b.y || a.x - b.x);
   const usedTo = new Set<number>();
   const pairs: MatchedPixel[] = [];
 
-  const sortedFrom = [...fromCells].sort((a, b) => a.y - b.y || a.x - b.x);
-
-  for (const from of sortedFrom) {
+  for (let i = 0; i < sortedFrom.length; i++) {
+    const from = sortedFrom[i];
+    // Prefer a nearby unused target around the same rank (keeps strokes coherent).
+    const windowStart = Math.max(0, i - 8);
+    const windowEnd = Math.min(sortedTo.length, i + 9);
     let best: { index: number; dist: number } | null = null;
-    for (const candidate of remaining) {
-      if (usedTo.has(candidate.index)) continue;
-      const dx = candidate.cell.x - from.x;
-      const dy = candidate.cell.y - from.y;
+
+    for (let j = windowStart; j < windowEnd; j++) {
+      if (usedTo.has(j)) continue;
+      const to = sortedTo[j];
+      const dx = to.x - from.x;
+      const dy = to.y - from.y;
       const dist = dx * dx + dy * dy;
-      if (!best || dist < best.dist) {
-        best = { index: candidate.index, dist };
+      if (!best || dist < best.dist) best = { index: j, dist };
+    }
+
+    if (!best) {
+      for (let j = 0; j < sortedTo.length; j++) {
+        if (usedTo.has(j)) continue;
+        const to = sortedTo[j];
+        const dx = to.x - from.x;
+        const dy = to.y - from.y;
+        const dist = dx * dx + dy * dy;
+        if (!best || dist < best.dist) best = { index: j, dist };
       }
     }
+
     if (best) {
       usedTo.add(best.index);
-      pairs.push({ from, to: toCells[best.index] });
+      pairs.push({ from, to: sortedTo[best.index] });
     } else {
       pairs.push({ from, to: null });
     }
   }
 
-  for (const candidate of remaining) {
-    if (usedTo.has(candidate.index)) continue;
-    pairs.push({ from: null, to: candidate.cell });
+  for (let j = 0; j < sortedTo.length; j++) {
+    if (usedTo.has(j)) continue;
+    pairs.push({ from: null, to: sortedTo[j] });
   }
 
   return pairs;
@@ -78,4 +94,10 @@ function toHex(n: number) {
 export function smoothstep(t: number) {
   const x = Math.min(Math.max(t, 0), 1);
   return x * x * (3 - 2 * x);
+}
+
+/** Smootherstep — softer acceleration for title morphs. */
+export function smootherstep(t: number) {
+  const x = Math.min(Math.max(t, 0), 1);
+  return x * x * x * (x * (x * 6 - 15) + 10);
 }

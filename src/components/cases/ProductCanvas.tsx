@@ -1,3 +1,5 @@
+import { MiroUserChip, MIRO_CANVAS_SLOTS } from "../ui/MiroUserChip";
+
 type CanvasBlock = {
   label: string;
   body: string;
@@ -6,55 +8,81 @@ type CanvasBlock = {
 type ProductCanvasProps = {
   title?: string;
   blocks: readonly CanvasBlock[];
+  /** Collaborators “navigating” the board — Miro-style cursors. */
+  navigators?: readonly string[];
 };
 
-export function ProductCanvas({ title, blocks }: ProductCanvasProps) {
+/** Sticky fills — analogous greens around RiskAI lime (#C8E66B). */
+const STICKY_GREENS = [
+  "#E8F5A0",
+  "#D4ED6E",
+  "#C8E66B",
+  "#B5DB55",
+  "#A3CF45",
+  "#C5E1A5",
+  "#DCE775",
+  "#CDDC39",
+  "#AED581",
+  "#9CCC65",
+  "#8BC34A",
+  "#7CB342",
+] as const;
+
+/**
+ * @description Product Canvas board — Miro-like quadrants + optional floating navigators.
+ */
+export function ProductCanvas({
+  title,
+  blocks,
+  navigators = [],
+}: ProductCanvasProps) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-card">
+    <div className="product-canvas">
       {title ? (
-        <div className="border-b border-neutral-200 bg-neutral-50 px-5 py-4 md:px-6">
-          <p className="eyebrow text-accent">{title}</p>
+        <div className="product-canvas__title">
+          <p className="eyebrow">{title}</p>
         </div>
       ) : null}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-        {blocks.map((block, index) => (
-          <div
-            key={block.label}
-            className={[
-              "flex flex-col gap-2 p-5 md:p-6",
-              index % 2 === 0 ? "bg-white" : "bg-neutral-50/70",
-              "border-b border-neutral-200 sm:border-r",
-              "sm:[&:nth-child(2n)]:border-r-0 lg:[&:nth-child(2n)]:border-r lg:[&:nth-child(3n)]:border-r-0",
-              "last:border-b-0",
-            ].join(" ")}
-          >
-            <div className="flex items-start gap-2">
-              <span
-                className={[
-                  "mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-sm text-[10px] font-bold text-neutral-900",
-                  index % 6 === 0
-                    ? "bg-[#fef08a]"
-                    : index % 6 === 1
-                      ? "bg-[#bae6fd]"
-                      : index % 6 === 2
-                        ? "bg-[#fecaca]"
-                        : index % 6 === 3
-                          ? "bg-[#bbf7d0]"
-                          : index % 6 === 4
-                            ? "bg-[#ddd6fe]"
-                            : "bg-[#fed7aa]",
-                ].join(" ")}
-                aria-hidden
-              >
-                {index + 1}
-              </span>
-              <p className="eyebrow text-neutral-700">{block.label}</p>
-            </div>
-            <p className="text-sm leading-relaxed text-neutral-800 text-pretty">
-              {block.body}
-            </p>
+
+      <div className="product-canvas__board">
+        <div className="product-canvas__grid">
+          {blocks.map((block, index) => {
+            const sticky = STICKY_GREENS[index % STICKY_GREENS.length];
+
+            return (
+              <article key={block.label} className="product-canvas__cell">
+                <header className="product-canvas__cell-head">
+                  <span className="product-canvas__index" aria-hidden>
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="product-canvas__label">{block.label}</h3>
+                </header>
+                <div
+                  className="product-canvas__sticky"
+                  style={{
+                    backgroundColor: sticky,
+                    ["--sticky-rotate" as string]: `${(index % 2 === 0 ? -1.4 : 1.6) + (index % 3) * 0.35}deg`,
+                  }}
+                >
+                  <p>{block.body}</p>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        {navigators.length > 0 ? (
+          <div className="product-canvas__presence" aria-hidden="true">
+            {navigators.map((name, index) => (
+              <MiroUserChip
+                key={name}
+                name={name}
+                index={index}
+                slots={MIRO_CANVAS_SLOTS}
+              />
+            ))}
           </div>
-        ))}
+        ) : null}
       </div>
     </div>
   );

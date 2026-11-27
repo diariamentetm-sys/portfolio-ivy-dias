@@ -1,4 +1,21 @@
-import { PostItNote } from "../ui/PostItTag";
+import type { ReactNode } from "react";
+import { MiroUserChip, MIRO_BLUEPRINT_SLOTS } from "../ui/MiroUserChip";
+
+/** Sticky fills — same analogous greens as Product Canvas. */
+const STICKY_GREENS = [
+  "#E8F5A0",
+  "#D4ED6E",
+  "#C8E66B",
+  "#B5DB55",
+  "#A3CF45",
+  "#C5E1A5",
+  "#DCE775",
+  "#CDDC39",
+  "#AED581",
+  "#9CCC65",
+  "#8BC34A",
+  "#7CB342",
+] as const;
 
 export const BLUEPRINT_STAGE_TONES = {
   blue: "post-it-blue",
@@ -11,6 +28,7 @@ export type BlueprintStageTone = keyof typeof BLUEPRINT_STAGE_TONES;
 export type BlueprintStage = {
   journey: string;
   frontstage: string | null;
+  /** Kept for data compatibility — visual uses Product Canvas greens. */
   tone: BlueprintStageTone;
   userAction?: string;
   backstage?: string;
@@ -26,14 +44,42 @@ type ServiceBlueprintProps = {
   toneOffset?: number;
   userActionLane?: string;
   backstageLane?: string;
+  /** Collaborators “filling” the board — Miro-style cursors. */
+  navigators?: readonly string[];
 };
+
+function stickyStyle(index: number) {
+  const color = STICKY_GREENS[index % STICKY_GREENS.length];
+  const rotate = (index % 2 === 0 ? -1.2 : 1.4) + (index % 3) * 0.3;
+  return {
+    backgroundColor: color,
+    ["--sticky-rotate" as string]: `${rotate}deg`,
+  };
+}
+
+function StickyNote({
+  index,
+  text,
+  className = "",
+}: {
+  index: number;
+  text: string;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`service-blueprint__sticky ${className}`.trim()}
+      style={stickyStyle(index)}
+    >
+      <p>{text}</p>
+    </div>
+  );
+}
 
 function LaneLabel({ label }: { label: string }) {
   return (
-    <div className="flex items-center justify-center self-stretch rounded-lg bg-neutral-100/80 px-1">
-      <span className="max-w-[4.2rem] text-center text-[10px] font-semibold uppercase leading-tight tracking-[0.12em] text-neutral-500 [writing-mode:vertical-rl] rotate-180">
-        {label}
-      </span>
+    <div className="service-blueprint__lane">
+      <span className="service-blueprint__lane-text">{label}</span>
     </div>
   );
 }
@@ -42,14 +88,17 @@ function EmptyFrontstage({ index }: { index: number }) {
   return (
     <div
       key={`front-empty-${index}`}
-      className="min-h-[5.75rem] flex items-center px-1"
+      className="service-blueprint__empty"
       aria-hidden
     >
-      <div className="w-full border-t-2 border-neutral-900" />
+      <div className="service-blueprint__empty-rule" />
     </div>
   );
 }
 
+/**
+ * @description Service Blueprint board — Product Canvas voice (green stickies + outline frame).
+ */
 export function ServiceBlueprint({
   title,
   journeyLane,
@@ -58,13 +107,13 @@ export function ServiceBlueprint({
   toneOffset = 0,
   userActionLane,
   backstageLane,
+  navigators = [],
 }: ServiceBlueprintProps) {
   const hasExtendedLanes = stages.some(
     (stage) => stage.userAction != null || stage.backstage != null,
   );
-  const columns = `4.75rem repeat(${stages.length}, minmax(${hasExtendedLanes ? "9.5rem" : "8.5rem"}, 1fr))`;
-  const noteMinH = hasExtendedLanes ? "min-h-[7.5rem]" : "min-h-[8rem]";
-  const frontMinH = hasExtendedLanes ? "min-h-[7.5rem]" : "min-h-[5.75rem]";
+  const noteCol = hasExtendedLanes ? "11rem" : "9.5rem";
+  const noteColumns = `repeat(${stages.length}, ${noteCol})`;
 
   const frontstageCells: Array<{
     stage: BlueprintStage;
@@ -79,116 +128,121 @@ export function ServiceBlueprint({
     index += span;
   }
 
-  return (
-    <div>
-      <h3 className="text-lg md:text-xl font-bold uppercase tracking-wide text-neutral-950">
-        {title}
-      </h3>
+  let stickyCursor = toneOffset;
 
-      <div className="mt-5 -mx-5 md:mx-0 overflow-x-auto pb-2">
+  const nextSticky = () => {
+    const index = stickyCursor;
+    stickyCursor += 1;
+    return index;
+  };
+
+  const rows: Array<{ key: string; label: string; node: ReactNode }> = [
+    {
+      key: "journey",
+      label: journeyLane,
+      node: stages.map((stage, index) => (
+        <StickyNote
+          key={`journey-${stage.journey}-${index}`}
+          index={nextSticky()}
+          text={stage.journey}
+        />
+      )),
+    },
+  ];
+
+  if (hasExtendedLanes && userActionLane) {
+    rows.push({
+      key: "actions",
+      label: userActionLane,
+      node: stages.map((stage, index) =>
+        stage.userAction ? (
+          <StickyNote
+            key={`action-${index}`}
+            index={nextSticky()}
+            text={stage.userAction}
+          />
+        ) : (
+          <EmptyFrontstage key={`action-empty-${index}`} index={index} />
+        ),
+      ),
+    });
+  }
+
+  rows.push({
+    key: "frontstage",
+    label: frontstageLane,
+    node: frontstageCells.map(({ stage, index, span }) =>
+      stage.frontstage ? (
         <div
-          className={`px-5 md:px-0 ${hasExtendedLanes ? "min-w-[1100px]" : "min-w-[820px] md:min-w-0"}`}
+          key={`front-${index}`}
+          style={span > 1 ? { gridColumn: `span ${span}` } : undefined}
         >
-          <div
-            className="grid items-stretch gap-x-3"
-            style={{ gridTemplateColumns: columns }}
-          >
-            <LaneLabel label={journeyLane} />
-            {stages.map((stage, index) => (
-              <PostItNote
-                key={`journey-${stage.journey}-${index}`}
-                index={index + toneOffset}
-                tone={BLUEPRINT_STAGE_TONES[stage.tone]}
-                compact
-                className={`${noteMinH} flex items-center !rotate-0`}
+          <StickyNote index={nextSticky()} text={stage.frontstage} />
+        </div>
+      ) : (
+        <EmptyFrontstage key={`front-empty-${index}`} index={index} />
+      ),
+    ),
+  });
+
+  if (hasExtendedLanes && backstageLane) {
+    rows.push({
+      key: "backstage",
+      label: backstageLane,
+      node: stages.map((stage, index) =>
+        stage.backstage ? (
+          <StickyNote
+            key={`back-${index}`}
+            index={nextSticky()}
+            text={stage.backstage}
+          />
+        ) : (
+          <EmptyFrontstage key={`back-empty-${index}`} index={index} />
+        ),
+      ),
+    });
+  }
+
+  return (
+    <div className="service-blueprint">
+      <h3 className="service-blueprint__title">{title}</h3>
+
+      <div
+        className="service-blueprint__board"
+        style={{ ["--blueprint-rows" as string]: String(rows.length) }}
+      >
+        <div className="service-blueprint__lanes">
+          {rows.map((row) => (
+            <LaneLabel key={`lane-${row.key}`} label={row.label} />
+          ))}
+        </div>
+
+        <div className="service-blueprint__scroll">
+          <div className="service-blueprint__track">
+            {rows.map((row, rowIndex) => (
+              <div
+                key={`notes-${row.key}`}
+                className={`service-blueprint__notes-row${rowIndex > 0 ? " service-blueprint__notes-row--ruled" : ""}`}
+                style={{ gridTemplateColumns: noteColumns }}
               >
-                <p className="text-sm leading-snug text-neutral-950 text-pretty">
-                  {stage.journey}
-                </p>
-              </PostItNote>
+                {row.node}
+              </div>
             ))}
           </div>
-
-          {hasExtendedLanes && userActionLane ? (
-            <div
-              className="mt-3 grid items-stretch gap-x-3 border-t border-dashed border-neutral-300 pt-3"
-              style={{ gridTemplateColumns: columns }}
-            >
-              <LaneLabel label={userActionLane} />
-              {stages.map((stage, index) =>
-                stage.userAction ? (
-                  <PostItNote
-                    key={`action-${index}`}
-                    index={index + toneOffset + 2}
-                    tone="post-it-peach"
-                    compact
-                    className={`${frontMinH} flex items-center !rotate-0 opacity-95`}
-                  >
-                    <p className="text-sm leading-snug text-neutral-950 text-pretty">
-                      {stage.userAction}
-                    </p>
-                  </PostItNote>
-                ) : (
-                  <EmptyFrontstage key={`action-empty-${index}`} index={index} />
-                ),
-              )}
-            </div>
-          ) : null}
-
-          <div
-            className="mt-3 grid items-stretch gap-x-3 border-t border-dashed border-neutral-300 pt-3"
-            style={{ gridTemplateColumns: columns }}
-          >
-            <LaneLabel label={frontstageLane} />
-            {frontstageCells.map(({ stage, index, span }) =>
-              stage.frontstage ? (
-                <div
-                  key={`front-${index}`}
-                  style={span > 1 ? { gridColumn: `span ${span}` } : undefined}
-                >
-                  <PostItNote
-                    index={index + toneOffset + 3}
-                    tone="post-it-peach"
-                    compact
-                    className={`${frontMinH} flex h-full items-center !rotate-0 opacity-95`}
-                  >
-                    <p className="text-sm leading-snug text-neutral-950 text-pretty">
-                      {stage.frontstage}
-                    </p>
-                  </PostItNote>
-                </div>
-              ) : (
-                <EmptyFrontstage index={index} />
-              ),
-            )}
-          </div>
-
-          {hasExtendedLanes && backstageLane ? (
-            <div
-              className="mt-3 grid items-stretch gap-x-3 border-t border-dashed border-neutral-300 pt-3"
-              style={{ gridTemplateColumns: columns }}
-            >
-              <LaneLabel label={backstageLane} />
-              {stages.map((stage, index) =>
-                stage.backstage ? (
-                  <PostItNote
-                    key={`back-${index}`}
-                    index={index + toneOffset + 5}
-                    tone="post-it-mint"
-                    compact
-                    className={`${frontMinH} flex items-center !rotate-0 opacity-95`}
-                  >
-                    <p className="text-sm leading-snug text-neutral-950 text-pretty">
-                      {stage.backstage}
-                    </p>
-                  </PostItNote>
-                ) : (
-                  <EmptyFrontstage key={`back-empty-${index}`} index={index} />
-                ),
-              )}
-            </div>
-          ) : null}
         </div>
+
+        {navigators.length > 0 ? (
+          <div className="service-blueprint__presence" aria-hidden="true">
+            {navigators.map((name, index) => (
+              <MiroUserChip
+                key={name}
+                name={name}
+                index={index}
+                slots={MIRO_BLUEPRINT_SLOTS}
+              />
+            ))}
+          </div>
+        ) : null}
       </div>
     </div>
   );

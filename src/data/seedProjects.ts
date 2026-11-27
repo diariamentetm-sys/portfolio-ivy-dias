@@ -27,6 +27,7 @@ export const SEED_PROJECT_IDS: Record<CaseStudyId, string> = {
   abtest: "11111111-1111-4111-8111-111111111103",
   etitulo: "11111111-1111-4111-8111-111111111104",
   bbnk: "11111111-1111-4111-8111-111111111105",
+  gopan: "11111111-1111-4111-8111-111111111109",
   trusthub: "11111111-1111-4111-8111-111111111106",
   "policia-federal": "11111111-1111-4111-8111-111111111107",
   "gerenciador-de-riscos-com-ai": "11111111-1111-4111-8111-111111111108",
@@ -123,7 +124,7 @@ function buildClaroLocale(locale: Locale): ProjectLocaleContent {
         number: "01",
         kicker: page.s01.kicker,
         title: page.s01.title,
-        body: joinParagraphs([page.s01.body, page.s01.funilLabel]),
+        body: joinParagraphs([...page.s01.body, page.s01.funilLabel]),
         images: [{ src: claroData.overviewImg }],
       },
       {
@@ -242,27 +243,33 @@ function buildEtituloLocale(locale: Locale): ProjectLocaleContent {
     sections: [
       {
         number: "01",
-        kicker: page.s01.label,
-        title: page.s01.title,
-        body: page.s01.body,
+        kicker: page.challenge.label,
+        title: page.challenge.title,
+        body: joinParagraphs([
+          page.challenge.body,
+          page.challenge.invite,
+          `${page.motivators.label}: ${page.motivators.items
+            .map((item) => item.t)
+            .join(" · ")}`,
+        ]),
         images: [{ src: etituloData.overviewImg }],
       },
       {
         number: "02",
-        kicker: page.s02.label,
-        title: page.s02.title,
-        body: joinParagraphs([
-          `${page.s02.problemLabel}: ${page.s02.problemText}`,
-          `${page.s02.objectiveLabel}: ${page.s02.objectiveText}`,
-          `${page.s02.proposalLabel}: ${page.s02.proposalText}`,
-          `${page.s02.whoFeelsLabel}: ${page.s02.whoFeelsQuote}`,
-        ]),
-      },
-      {
-        number: "03",
         kicker: page.s03.label,
         title: page.s03.title,
         body: "",
+      },
+      {
+        number: "03",
+        kicker: page.s02.label,
+        title: page.s02.title,
+        body: joinParagraphs([
+          page.s02.body,
+          page.s02.mapTitle,
+          `${page.s02.momentLane} · ${page.s02.painLane} · ${page.s02.emotionLane}`,
+          page.s02.verbatimsTitle,
+        ]),
       },
       {
         number: "04",
@@ -348,6 +355,74 @@ function buildBbnkLocale(locale: Locale): ProjectLocaleContent {
             kicker: "03 / 03 · Navigable prototype",
             title: "Explore the BBNK experience",
             body: "Interact with the prototype — account flows and desktop UI.",
+          },
+        ];
+
+  return {
+    kicker: preview.kicker,
+    subtitle: preview.subtitle,
+    title: config.title,
+    titleAccent: config.titleAccent,
+    description: preview.description,
+    breadcrumb: config.breadcrumb,
+    caseKicker: config.kicker,
+    tags: config.tags,
+    meta: config.meta,
+    about: config.about,
+    sections,
+  };
+}
+
+function buildGopanLocale(locale: Locale): ProjectLocaleContent {
+  const config = caseStudyConfigs[locale].gopan;
+  const preview = workPreviewByLocale[locale].find((item) => item.id === "gopan")!;
+
+  const sections =
+    locale === "pt"
+      ? [
+          {
+            number: "01",
+            kicker: "01 · Login",
+            title: "Acesso go!PAN Veículos",
+            body: "Tela de entrada da plataforma com identidade go!PAN e Banco Pan.",
+            images: [{ src: "/images/v2/gopan/login.png" }],
+          },
+          {
+            number: "02",
+            kicker: "02 · Propostas",
+            title: "Gestão de propostas em escala",
+            body: "Lista de propostas com origem, status e ações do parceiro.",
+            images: [{ src: "/images/v2/gopan/propostas.png" }],
+          },
+          {
+            number: "03",
+            kicker: "03 · Simulação",
+            title: "Resultado da simulação",
+            body: "Prazos, parcelas e continuidade da proposta aprovada.",
+            images: [{ src: "/images/v2/gopan/simulacao.png" }],
+          },
+        ]
+      : [
+          {
+            number: "01",
+            kicker: "01 · Login",
+            title: "go!PAN Veículos access",
+            body: "Platform entry screen with go!PAN and Banco Pan identity.",
+            images: [{ src: "/images/v2/gopan/login.png" }],
+          },
+          {
+            number: "02",
+            kicker: "02 · Proposals",
+            title: "Proposal management at scale",
+            body: "Proposal list with origin, status and partner actions.",
+            images: [{ src: "/images/v2/gopan/propostas.png" }],
+          },
+          {
+            number: "03",
+            kicker: "03 · Simulation",
+            title: "Simulation result",
+            body: "Terms, installments and next step for an approved proposal.",
+            images: [{ src: "/images/v2/gopan/simulacao.png" }],
           },
         ];
 
@@ -685,15 +760,16 @@ export const seedProjects: ManagedProject[] = [
   buildSeedProject("abtest", "04", abtestData.tests[0].image, buildAbtestLocale),
   buildSeedProject("etitulo", "05", etituloData.overviewImg, buildEtituloLocale),
   buildSeedProject("bbnk", "06", "/uploads/bbnk/bbnk-intro.png", buildBbnkLocale),
+  buildSeedProject("gopan", "07", "/images/v2/gopan-hero.jpg", buildGopanLocale),
   buildSeedProject(
     "trusthub",
-    "07",
+    "08",
     "/images/trusthub-overview.jpg",
     buildTrusthubLocale,
   ),
   buildSeedProject(
     "policia-federal",
-    "08",
+    "09",
     "/images/policia-federal-overview.png",
     buildPoliciaFederalLocale,
   ),
@@ -759,7 +835,77 @@ function enrichProjectFromSeed(
       continue;
     }
 
+    const hasLegacyRiskaiCopy =
+      updated.slug === "gerenciador-de-riscos-com-ai" &&
+      (copy.meta.some(
+        (item) =>
+          /^(Torres|Towers|Validação|Validation|Squad|Contexto|Context)$/i.test(
+            item.k,
+          ) ||
+          /Centro de Competência CX|CX Competence Center|HITSS \/ Claro Empresas/i.test(
+            item.v,
+          ),
+      ) ||
+        copy.about.some(
+          (paragraph) =>
+            /Liderei a squad como CX Lead/i.test(paragraph) ||
+            /I led the squad as CX Lead on RiskAI/i.test(paragraph),
+        ));
+
+    if (hasLegacyRiskaiCopy) {
+      enriched = true;
+      updated = {
+        ...updated,
+        [locale]: {
+          ...copy,
+          description: seedCopy.description,
+          meta: seedCopy.meta,
+          about: seedCopy.about,
+          sections,
+        },
+      };
+      continue;
+    }
+
     updated = { ...updated, [locale]: { ...copy, sections } };
+
+    let localeCopy = updated[locale];
+
+    /* e-Título: drop legacy “Onboarding do …” naming. */
+    if (
+      updated.slug === "etitulo" &&
+      (localeCopy.title !== seedCopy.title ||
+        localeCopy.titleAccent !== seedCopy.titleAccent)
+    ) {
+      enriched = true;
+      updated = {
+        ...updated,
+        [locale]: {
+          ...localeCopy,
+          title: seedCopy.title,
+          titleAccent: seedCopy.titleAccent,
+        },
+      };
+      localeCopy = updated[locale];
+    }
+
+    /* e-Título: keep About in sync with seed (intro + role paragraphs). */
+    if (
+      updated.slug === "etitulo" &&
+      (localeCopy.about.length !== seedCopy.about.length ||
+        localeCopy.about.some(
+          (paragraph, index) => paragraph !== seedCopy.about[index],
+        ))
+    ) {
+      enriched = true;
+      updated = {
+        ...updated,
+        [locale]: {
+          ...localeCopy,
+          about: seedCopy.about,
+        },
+      };
+    }
   }
 
   return { project: updated, enriched };

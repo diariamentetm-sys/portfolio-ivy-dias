@@ -1,127 +1,125 @@
+import type { ComponentType } from "react";
 import { Navigate, useParams } from "react-router-dom";
+import { CaseChromeProvider } from "../../components/layout/CaseChromeContext";
 import { SeoHead } from "../../components/seo/SeoHead";
 import { useContent } from "../../content/ContentContext";
+import type { CaseStudyId } from "../../data/casePagesContent";
+import { cashlogData } from "../../data/caseStudies";
+import { resolveCaseStudyConfig } from "../../data/seedProjects";
 import { useLocale } from "../../i18n/LocaleContext";
 import { useLocalizedPath } from "../../i18n/useLocalizedPath";
+import {
+  AbtestPage,
+  BbnkPage,
+  CashlogPage,
+  ClaroPage,
+  EtituloPage,
+  GopanPage,
+  PoliciaFederalPage,
+  RiskaiPage,
+  TrusthubPage,
+} from "../../v1-2026";
 import { getCasePageSeo } from "../../seo/pageMeta";
+import {
+  getManagedProject,
+  resolveOverviewSrc,
+} from "../../utils/projectMedia";
 import { CaseHero } from "../components/CaseHero";
-import { EditorialSection } from "../components/EditorialSection";
-import { EvidenceGrid } from "../components/EvidenceGrid";
 import { V2CaseChrome } from "../components/V2CaseChrome";
 import { projectVisuals } from "../data/projectVisuals";
-import { V2ClaroPage } from "./V2ClaroPage";
 import "../tokens/tokens.css";
+import "../tokens/v2-case-body.css";
+
+const V1_CASE_PAGES: Record<string, ComponentType> = {
+  cashlog: CashlogPage,
+  claro: ClaroPage,
+  abtest: AbtestPage,
+  etitulo: EtituloPage,
+  bbnk: BbnkPage,
+  gopan: GopanPage,
+  trusthub: TrusthubPage,
+  "policia-federal": PoliciaFederalPage,
+  "gerenciador-de-riscos-com-ai": RiskaiPage,
+};
 
 /**
- * @description Generic v2 editorial case — reuses published project content.
+ * @description V2 case host — V2 chrome/hero + full V1 consolidated case body
+ * (embeds, canvases, blueprints, quotes, galleries).
  */
 export function V2CasePage() {
   const { slug } = useParams();
-  const { locale, t } = useLocale();
+  const { locale } = useLocale();
   const lp = useLocalizedPath();
   const { content } = useContent();
 
-  if (slug === "claro") {
-    return <V2ClaroPage />;
-  }
-
-  const project = content.projects.find(
-    (item) => item.slug === slug && item.published,
-  );
   const visual = projectVisuals.find((item) => item.slug === slug);
+  const LegacyBody = slug ? V1_CASE_PAGES[slug] : undefined;
+  const project = getManagedProject(content.projects, slug ?? "");
 
-  if (!project || !visual) {
-    return <Navigate to={lp("/v2")} replace />;
+  if (!slug || !visual || !LegacyBody) {
+    return <Navigate to={lp("/")} replace />;
   }
 
-  const copy = project[locale];
-  const pageSeo = getCasePageSeo(project.slug, locale);
+  if (project && !project.published) {
+    return <Navigate to={lp("/")} replace />;
+  }
+
+  const caseId = slug as CaseStudyId;
+  const config = resolveCaseStudyConfig(caseId, locale, content.projects);
+  const pageSeo = getCasePageSeo(caseId, locale);
   const fullTitle =
-    pageSeo?.title ?? `${copy.title}${copy.titleAccent ?? ""}`.trim();
+    pageSeo?.title ?? `${config.title}${config.titleAccent ?? ""}`.trim();
   const description =
     pageSeo?.description ??
-    copy.about.find((paragraph) => paragraph.trim().length > 40)?.trim() ??
-    copy.description;
+    config.about.find((paragraph) => paragraph.trim().length > 40)?.trim() ??
+    config.subtitle;
 
-  const evidence = [
-    ...(project.overviewImage
-      ? [
-          {
-            src: project.overviewImage,
-            alt:
-              locale === "en"
-                ? `${visual.displayName} overview`
-                : `Visão geral — ${visual.displayName}`,
-            span: "2x1" as const,
-          },
-        ]
-      : []),
-    ...copy.sections.flatMap((section) =>
-      (section.images ?? []).map((image) => ({
-        src: image.src,
-        alt: image.alt || section.title,
-      })),
-    ),
-  ].slice(0, 6);
+  const heroOverrides: Record<string, string> = {
+    claro: "/images/v2/claro-hero.jpg",
+    etitulo: "/images/v2/tse-hero.jpg",
+    "gerenciador-de-riscos-com-ai": "/images/v2/petrobras-hero.png",
+    cashlog: "/images/v2/raizen-hero.png",
+    gopan: "/images/v2/gopan-hero.jpg",
+    trusthub: "/images/v2/trusthub-hero.jpg",
+  };
+
+  const backgroundImage =
+    heroOverrides[slug] ||
+    resolveOverviewSrc(project) ||
+    (slug === "cashlog"
+      ? cashlogData.contextImg || cashlogData.researchImg
+      : undefined) ||
+    undefined;
 
   return (
     <V2CaseChrome
-      slug={project.slug}
-      breadcrumb={copy.breadcrumb}
+      slug={slug}
+      breadcrumb={config.breadcrumb}
       stageColor={visual.themeColor}
     >
       <SeoHead
-        title={`${fullTitle} | v2 preview | Ivy DC`}
+        title={fullTitle}
         description={description}
-        path={`/v2/cases/${project.slug}`}
+        path={`/cases/${slug}`}
         locale={locale}
-        robots="noindex, nofollow"
-        image={project.overviewImage || undefined}
+        image={backgroundImage}
       />
 
       <main>
         <CaseHero
-          name={visual.displayName}
-          kicker={copy.caseKicker}
-          subtitle={copy.description}
-          meta={copy.meta}
+          name={visual.heroName ?? visual.displayName}
+          kicker={config.kicker}
+          subtitle={config.subtitle}
+          meta={config.meta}
+          color={visual.themeColor}
+          backgroundImage={backgroundImage}
         />
 
-        <EditorialSection number="00" title={t.caseChrome.aboutProject}>
-          {copy.about.map((paragraph) => (
-            <p key={paragraph.slice(0, 32)} style={{ margin: "0 0 1rem" }}>
-              {paragraph}
-            </p>
-          ))}
-          <p style={{ fontSize: 14, opacity: 0.8 }}>{copy.tags.join(" · ")}</p>
-        </EditorialSection>
-
-        {copy.sections.map((section) => (
-          <EditorialSection
-            key={`${section.number}-${section.title}`}
-            number={section.number}
-            title={section.title}
-          >
-            <p style={{ marginTop: 0, whiteSpace: "pre-line" }}>{section.body}</p>
-            {section.images?.length ? (
-              <EvidenceGrid
-                items={section.images.map((image) => ({
-                  src: image.src,
-                  alt: image.alt || section.title,
-                }))}
-              />
-            ) : null}
-          </EditorialSection>
-        ))}
-
-        {evidence.length > 0 && copy.sections.every((s) => !s.images?.length) ? (
-          <EditorialSection
-            number="—"
-            title={locale === "en" ? "Evidence" : "Evidências"}
-          >
-            <EvidenceGrid items={evidence} />
-          </EditorialSection>
-        ) : null}
+        <div id="case-content" style={{ width: "100%", maxWidth: "100%", minWidth: 0, overflowX: "clip" }}>
+          <CaseChromeProvider mode="v2">
+            <LegacyBody />
+          </CaseChromeProvider>
+        </div>
       </main>
     </V2CaseChrome>
   );

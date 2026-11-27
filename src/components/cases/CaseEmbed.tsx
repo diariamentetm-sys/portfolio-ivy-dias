@@ -85,7 +85,7 @@ export function CaseEmbed({
       <div
         ref={containerRef}
         className="relative w-full overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-card"
-        style={{ height: layout.frameHeight }}
+        style={{ height: layout.frameHeight, maxWidth: "100%", minWidth: 0 }}
       >
         <iframe
           key={`${src}-fluid`}
@@ -104,13 +104,20 @@ export function CaseEmbed({
   const scaledWidth = designWidth * scale;
 
   return (
-    <div className="w-full">
+    <div className="w-full" style={{ maxWidth: "100%", minWidth: 0 }}>
       <div
         ref={containerRef}
         className="relative w-full overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-100 shadow-card"
-        style={{ height: frameHeight }}
+        style={{ height: frameHeight, maxWidth: "100%", minWidth: 0 }}
       >
-        <div style={{ width: scaledWidth, height: frameHeight }}>
+        <div
+          style={{
+            width: scaledWidth,
+            maxWidth: "100%",
+            height: frameHeight,
+            overflow: "hidden",
+          }}
+        >
           <div
             className="origin-top-left bg-white"
             style={

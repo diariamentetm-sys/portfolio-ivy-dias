@@ -34,11 +34,33 @@ export type Dictionary = {
   about: {
     eyebrow: string;
     title: string;
+    /** Editorial intro — text before the inline sticker. */
+    introBefore: string;
+    /** Editorial intro — text right after the sticker. */
+    introAfter: string;
+    /** Editorial intro — lower-contrast supporting line. */
+    introMuted: string;
+    /** Editorial intro — closing punch in full contrast. */
+    introClose: string;
     p1: string;
     p2: string;
     brandsLabel: string;
     brands: string;
-    languages: string[];
+    educationLabel: string;
+    education: {
+      school: string;
+      degree: string;
+      period: string;
+    }[];
+    languagesLabel: string;
+    languages: {
+      id: "pt" | "en" | "it";
+      name: string;
+      level: string;
+      body: string;
+    }[];
+    /** V2 About — specialties grid headline. */
+    frontsTitle: string;
   };
   specialties: {
     eyebrow: string;

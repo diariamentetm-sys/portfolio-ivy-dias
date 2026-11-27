@@ -63,8 +63,11 @@ export function V2ClaroPage() {
           kicker={config.kicker}
           subtitle={config.subtitle}
           meta={config.meta}
+          color={stageColor}
+          backgroundImage="/images/v2/claro-hero.jpg"
         />
 
+        <div id="case-content">
         <EditorialSection
           number="00"
           title={locale === "en" ? "About the project" : "Sobre o projeto"}
@@ -196,6 +199,7 @@ export function V2ClaroPage() {
         >
           {caseData.quote}
         </blockquote>
+        </div>
       </main>
     </V2CaseChrome>
   );

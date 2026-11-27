@@ -40,17 +40,59 @@ export const en: Dictionary = {
   },
   about: {
     eyebrow: "(01) About",
-    title: "I really love solving problems!",
-    p1: "I'm a Customer Experience strategist and designer with more than two decades dedicated to products, services and digital brands.",
-    p2: "I act as technical lead on strategic projects, combining systems thinking, design depth and the ability to work with stakeholders of very different profiles.",
+    title: "Customer Experience strategist",
+    introBefore: "Well...",
+    introAfter:
+      "I'm Ivy DC and I've done a lot in advertising, design and product. Today I work in Service Design, Product Discovery and Customer Experience.",
+    introMuted:
+      "I have more than two decades in products, services and digital brands — technical leadership, endless agendas and stakeholders of every kind.",
+    introClose:
+      "What I care about is systems thinking, design depth and making the experience work end to end.",
+    p1: "I'm Ivy DC and I've done a lot in advertising, design and product. Today I work in Service Design, Product Discovery and Customer Experience.",
+    p2: "I have more than two decades in products, services and digital brands — technical leadership, endless agendas and stakeholders of every kind. What I care about is systems thinking, design depth and making the experience work end to end.",
     brandsLabel: "Brands I've collaborated with",
     brands:
       "Petrobras · TSE · Claro · Stix · Banco Pan · Genial Investimentos · BV · Santander · Bradesco · Itaú · SulAmérica · Unilever · Ale Combustíveis · Raízen · Ultracargo · Pernod Ricard · Sebrae · Polícia Federal",
-    languages: [
-      "Portuguese — native",
-      "English — B1",
-      "Italian — A2",
+    educationLabel: "Education",
+    education: [
+      {
+        school: "MBA USP/Esalq",
+        degree: "MBA in Marketing Management",
+        period: "Jan 2020 – Aug 2022",
+      },
+      {
+        school: "Centro Universitário FMU | FIAM-FAAM",
+        degree: "Postgraduate studies, Visual Arts with emphasis in Education",
+        period: "2014 – 2015",
+      },
+      {
+        school: "Universidade Católica de Santos",
+        degree: "Bachelor's, Social Communication — Advertising and Propaganda",
+        period: "2001 – 2004",
+      },
     ],
+    languagesLabel: "Languages I speak",
+    languages: [
+      {
+        id: "pt",
+        name: "Portuguese",
+        level: "Native",
+        body: "I was born in Brazil — Portuguese is my mother tongue and the foundation of everything I write, facilitate and design.",
+      },
+      {
+        id: "en",
+        name: "English",
+        level: "A2 → B1",
+        body: "My learning sits between A2 and B1: I can communicate day to day and keep leveling up toward more fluent work conversations.",
+      },
+      {
+        id: "it",
+        name: "Italian",
+        level: "toward B1",
+        body: "I'm studying Italian to secure Italian citizenship soon — and progressing toward B1.",
+      },
+    ],
+    frontsTitle: "Bottom line: I can be really good on these fronts",
   },
   specialties: {
     eyebrow: "(02) How I work",
@@ -131,7 +173,7 @@ export const en: Dictionary = {
         subtitle: "CX Lead · Service Design · HITSS / Claro Empresas · 2025",
         title: "RiskAI",
         description:
-          "An intelligent assistant to unify risk management across five towers — discovery, Product Canvas, conversational TO-BE blueprint and CES 6.2 validation.",
+          "An intelligent assistant to unify risk management across five towers.",
         path: "/cases/gerenciador-de-riscos-com-ai",
       },
       {
@@ -185,8 +227,18 @@ export const en: Dictionary = {
         path: "/cases/bbnk",
       },
       {
-        id: "trusthub",
+        id: "gopan",
         n: "07",
+        kicker: "Banco Pan · go!PAN Veículos",
+        subtitle: "Product Designer · Vehicles tribe",
+        title: "go!PAN",
+        description:
+          "B2B and B2B2C vehicle-credit platform — login, proposal management and financing simulation for partners and end customers.",
+        path: "/cases/gopan",
+      },
+      {
+        id: "trusthub",
+        n: "08",
         kicker: "TrustHub · SME digital account",
         subtitle: "UX/UI Designer · Tritone · 2017 — 2018",
         title: "TrustHub",
@@ -196,7 +248,7 @@ export const en: Dictionary = {
       },
       {
         id: "policia-federal",
-        n: "08",
+        n: "09",
         kicker: "Federal Police · Service Design",
         subtitle: "Scripting · Facilitation · Service Design · 2019",
         title: "Computer Standardization",
@@ -251,47 +303,49 @@ export const en: Dictionary = {
         company: "Vaibes",
         role: "Owner & Head of CX",
         scope:
-          "Founding and leading the agency: Customer Experience strategy, CX/UX governance, and building digital products and services.",
+          "Now living in Portugal while I wait for my residence title from AIMA (I already had the interview — it should be arriving soon), I founded Vaibes to keep my mind busy and put my repertoire to the test. Here I build products, assets and all kinds of digital experiences with an AI-first approach. In seven months I've already collected a brood of nine projects — plus a lineup of digital assets sold on marketplaces.",
       },
       {
         period: "2022–2026",
         company: "Claro Brasil",
         role: "Pillar Lead → CX CoE Specialist",
         scope:
-          "Journey and service leadership plus work in the CX Center of Excellence for Portal Claro.com.br.",
+          "Three strong years as a CX specialist on Portal Claro and in the Digital CoE. I then moved to Hitss CX as a Service Design and Product Discovery Consultant on large projects for TSE, Petrobras and Brasil Center.",
       },
       {
         period: "2022",
         company: "Stix",
         role: "CX / UX Coordinator",
         scope:
-          "Experience and design coordination in the loyalty and coalition program.",
+          "My first formal coordination role on the books. I owned Customer Experience and UX initiatives for the evolution of the Stix platform, leading Product Discovery, journey optimization and strategies guided by NPS and user research.",
       },
       {
         period: "2021",
-        company: "Banco Pan & Genial",
+        company: "Genial & Banco Pan",
         role: "Senior Product Designer",
         scope:
-          "Product design for financial services and investment platforms.",
+          "I didn't enjoy my time at Genial — it was brief, under the infamous Cascágil model. Still, in that short stretch I had my first contact with Customer Experience. That same year I was approached on LinkedIn for a Senior Product Designer role at Banco Pan, on the vehicles pillar, owning B2B and B2C products, with a focus on go!PAN — largely because I had already worked at Banco BV and understood the specific business rules of vehicle financing.",
       },
       {
         period: "2019–2021",
         company: "Banco BV",
         role: "UX/UI Consultant",
-        scope: "Research, journeys and interface for the bank's digital products.",
+        scope:
+          "I worked as a UX/UI Consultant at Banco BV through BRQ. I owned the service track for the Vehicle Relationship Manager persona, driving UX evolution across three digital products (Sou BV, ACom and Novo Sou BV). I leveled up a lot in facilitation, user research and journey mapping — and it was here that I started falling in love with Service Design.",
       },
       {
         period: "2018–2019",
         company: "MJV Technology & Innovation",
         role: "Innovation Consultant",
-        scope: "Innovation and UX consulting — including the Cashlog case (Raízen).",
+        scope:
+          "Working at MJV was a major milestone in my career: there I learned the essentials of Design Thinking and worked across three projects of different complexity and subject matter. From that chapter, the Cashlog case (Raízen) remains one of my favorites.",
       },
       {
         period: "2007–2019",
         company: "DC Creative",
         role: "CX / UX Specialist",
         scope:
-          "12 years leading CX, branding and art direction projects across multiple industries.",
+          "From the first agency jobs to work at large companies: I was a copywriter, web designer, online art director and creative director. I wrote, designed, dabbled in Flash, HTML and CSS — and even built forms in PHP.",
       },
     ],
   },

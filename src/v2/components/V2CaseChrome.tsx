@@ -4,9 +4,11 @@ import { useLocale } from "../../i18n/LocaleContext";
 import { useLocalizedPath } from "../../i18n/useLocalizedPath";
 import { projectVisuals } from "../data/projectVisuals";
 import { useCaseEnter } from "../hooks/useCaseEnter";
-import { markExitZoom, v2Motion } from "../motion/timings";
+import { queueCaseReturn, rememberCaseStage } from "../motion/caseReturn";
+import { v2Motion } from "../motion/timings";
 import { v2Theme } from "../tokens/theme";
-import { PixelZoom } from "./PixelZoom";
+import { readableOn } from "../utils/contrast";
+import { CircleReveal } from "./CircleReveal";
 
 type V2CaseChromeProps = {
   slug: string;
@@ -31,6 +33,7 @@ export function V2CaseChrome({
   const [crossfade, setCrossfade] = useState<{
     color: string;
     to: string;
+    origin?: { x: number; y: number };
   } | null>(null);
 
   const ordered = [...projectVisuals].sort((a, b) => a.order - b.order);
@@ -38,14 +41,30 @@ export function V2CaseChrome({
   const prev = index > 0 ? ordered[index - 1] : null;
   const next = index >= 0 && index < ordered.length - 1 ? ordered[index + 1] : null;
 
-  const goHome = () => {
-    markExitZoom(stageColor);
-    navigate(lp("/v2#work"));
+  /**
+   * Leave case → zoom out into this project's title on the home stage.
+   * Navigate to /v2 without #work — the hash jumps to the first title and
+   * breaks restore (sticky morph only tags the active slug).
+   */
+  const returnToStageTitle = () => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const to = lp("/");
+    if (reduced) {
+      rememberCaseStage(slug);
+      navigate(to);
+      return;
+    }
+    queueCaseReturn({ slug, color: stageColor });
+    navigate(to);
   };
 
+  const goHome = () => returnToStageTitle();
+  const goBrandHome = () => returnToStageTitle();
+
   const goCase = (targetSlug: string, color: string) => {
+    rememberCaseStage(targetSlug);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const to = lp(`/v2/cases/${targetSlug}`);
+    const to = lp(`/cases/${targetSlug}`);
     if (reduced) {
       navigate(to);
       return;
@@ -53,41 +72,88 @@ export function V2CaseChrome({
     setCrossfade({ color, to });
   };
 
+  /* Same stage hue, light transparency; type picks white/ink for AA on stage. */
+  const chromeFg = readableOn(stageColor, v2Theme.colors.ink, "#ffffff");
+  const chromeOnLight = chromeFg === v2Theme.colors.ink;
+
   return (
-    <div className="v2-root" style={{ background: stageColor }}>
+    <div
+      className="v2-root"
+      style={{
+        background: stageColor,
+        ["--v2-case-stage" as string]: stageColor,
+      }}
+    >
       <div
+        className="v2-case-chrome__bar"
         style={{
           position: "sticky",
           top: 0,
           zIndex: 30,
-          display: "flex",
-          justifyContent: "space-between",
+          display: "grid",
+          gridTemplateColumns: "auto minmax(0, 1fr) auto",
           alignItems: "center",
-          gap: 12,
+          columnGap: 12,
           padding: "var(--v2-space-3) var(--v2-gutter)",
-          background: `color-mix(in srgb, ${stageColor} 88%, transparent)`,
-          backdropFilter: "blur(8px)",
+          background: `color-mix(in srgb, ${stageColor} 78%, transparent)`,
+          color: chromeFg,
+          backdropFilter: "blur(10px)",
+          WebkitBackdropFilter: "blur(10px)",
+          width: "100%",
+          maxWidth: "100%",
+          boxSizing: "border-box",
         }}
       >
         <Link
-          to={lp("/v2")}
+          to={lp("/")}
+          aria-label="ivy.DC"
           onClick={(event) => {
             event.preventDefault();
-            goHome();
+            goBrandHome();
           }}
           style={{
-            fontWeight: 600,
-            fontSize: 14,
             minHeight: 44,
             display: "inline-flex",
             alignItems: "center",
+            lineHeight: 0,
+            flexShrink: 0,
           }}
         >
-          ivy.dc
+          <img
+            src="/images/ivy-dc-cx-logo.png"
+            alt="ivy.DC"
+            width={120}
+            height={36}
+            decoding="async"
+            style={{
+              display: "block",
+              height: 28,
+              width: "auto",
+              maxWidth: 96,
+              filter: chromeOnLight
+                ? "brightness(0)"
+                : "brightness(0) invert(1)",
+            }}
+          />
         </Link>
-        <span style={{ fontSize: 13, opacity: 0.7 }}>{breadcrumb}</span>
+        <span
+          className="v2-case-chrome__crumb"
+          style={{
+            fontSize: 13,
+            color: chromeFg,
+            fontWeight: 500,
+            textAlign: "center",
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+            whiteSpace: "nowrap",
+            minWidth: 0,
+            paddingInline: 4,
+          }}
+        >
+          {breadcrumb}
+        </span>
         <Link
-          to={lp("/v2#work")}
+          to={lp("/#work")}
           onClick={(event) => {
             event.preventDefault();
             goHome();
@@ -98,6 +164,9 @@ export function V2CaseChrome({
             minHeight: 44,
             display: "inline-flex",
             alignItems: "center",
+            flexShrink: 0,
+            justifySelf: "end",
+            color: chromeFg,
           }}
         >
           {locale === "en" ? "Close" : "Fechar"}
@@ -121,7 +190,7 @@ export function V2CaseChrome({
         aria-label={locale === "en" ? "Case navigation" : "Navegação do case"}
       >
         <Link
-          to={prev ? lp(`/v2/cases/${prev.slug}`) : lp("/v2#work")}
+          to={prev ? lp(`/cases/${prev.slug}`) : lp("/#work")}
           onClick={(event) => {
             if (!prev) {
               event.preventDefault();
@@ -138,11 +207,16 @@ export function V2CaseChrome({
             alignItems: "center",
           }}
         >
-          ← {prev ? prev.displayName : locale === "en" ? "Gallery" : "Galeria"}
+          ←{" "}
+          {prev
+            ? (prev.heroName ?? prev.displayName)
+            : locale === "en"
+              ? "Gallery"
+              : "Galeria"}
         </Link>
         {next ? (
           <Link
-            to={lp(`/v2/cases/${next.slug}`)}
+            to={lp(`/cases/${next.slug}`)}
             onClick={(event) => {
               event.preventDefault();
               goCase(next.slug, next.themeColor);
@@ -154,11 +228,11 @@ export function V2CaseChrome({
               alignItems: "center",
             }}
           >
-            {next.displayName} →
+            {next.heroName ?? next.displayName} →
           </Link>
         ) : (
           <Link
-            to={lp("/v2#work")}
+            to={lp("/#work")}
             onClick={(event) => {
               event.preventDefault();
               goHome();
@@ -176,9 +250,15 @@ export function V2CaseChrome({
       </nav>
 
       {crossfade ? (
-        <PixelZoom
+        <CircleReveal
           color={crossfade.color}
           to={crossfade.to}
+          origin={
+            crossfade.origin ?? {
+              x: window.innerWidth / 2,
+              y: window.innerHeight / 2,
+            }
+          }
           mode="expand"
           onDone={() => setCrossfade(null)}
         />
