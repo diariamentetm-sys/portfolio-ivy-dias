@@ -37,12 +37,12 @@
       "permanent": true
     },
     {
-      "source": "/:locale/v2",
+      "source": "/:locale(pt|en)/v2",
       "destination": "/:locale",
       "permanent": true
     },
     {
-      "source": "/:locale/v2/:path*",
+      "source": "/:locale(pt|en)/v2/:path*",
       "destination": "/:locale/:path*",
       "permanent": true
     },

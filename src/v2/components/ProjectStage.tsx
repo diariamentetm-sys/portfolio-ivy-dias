@@ -680,8 +680,9 @@ export function ProjectStage({
    * Shared morph canvas is sized to the longest name. Short titles only occupy a
    * fraction of that canvas — zoom so that fraction fills the stage slot.
    */
+  /** Fit longest name to the stage slot, then shrink titles 15% for breathing room. */
   const fillScale =
-    boxW / Math.max(wordWidths[activeIndex] ?? boxW, 1);
+    (boxW / Math.max(wordWidths[activeIndex] ?? boxW, 1)) * 0.85;
 
   const titleBoard = (
     <div
