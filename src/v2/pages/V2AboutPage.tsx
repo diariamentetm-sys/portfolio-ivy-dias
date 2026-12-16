@@ -11,7 +11,6 @@ import { BrandMarquee } from "../components/BrandMarquee";
 import { SiteHeader } from "../components/SiteHeader";
 import { useCircleExit } from "../hooks/useCircleExit";
 import { useNavStageColor } from "../hooks/useNavStageColor";
-import { NAV_POSTIT_COLOR } from "../motion/navPostitZoom";
 import { v2Theme } from "../tokens/theme";
 import "../tokens/tokens.css";
 
@@ -93,7 +92,7 @@ function timelineItemKey(company: string, period: string) {
  */
 export function V2AboutPage() {
   const { locale, t } = useLocale();
-  const stageColor = useNavStageColor(NAV_POSTIT_COLOR.about);
+  const stageColor = useNavStageColor(v2Theme.colors.board);
   const { exitToHome, busy } = useCircleExit(stageColor);
   const ink = v2Theme.colors.ink;
 
@@ -172,7 +171,7 @@ export function V2AboutPage() {
   } as const;
 
   return (
-    <div className="v2-root" style={{ background: stageColor, minHeight: "100svh" }}>
+    <div className="v2-root v2-board-surface" style={{ minHeight: "100svh" }}>
       <SeoHead
         title={copy.title}
         description={copy.description}

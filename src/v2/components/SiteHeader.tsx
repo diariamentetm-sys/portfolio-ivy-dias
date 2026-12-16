@@ -15,7 +15,13 @@ import {
 } from "../../i18n/localeRouting";
 import type { Locale } from "../../i18n/types";
 import { useLocalizedPath } from "../../i18n/useLocalizedPath";
-import { NAV_POSTIT_COLOR, type NavZoomKey } from "../motion/navPostitZoom";
+import {
+  isBoardHandoffColor,
+  isBoardNavKey,
+  NAV_POSTIT_COLOR,
+  type NavZoomKey,
+} from "../motion/navPostitZoom";
+import { releaseNavVeil } from "../motion/navVeil";
 import { openTestimonials } from "../motion/openTestimonials";
 import { queueHomeCollapse } from "../motion/homeCollapse";
 import { samePath } from "../motion/samePath";
@@ -28,9 +34,11 @@ function isOfficialHomePath(pathname: string): boolean {
 
 /** Stage color of the current internal page — used to collapse back to the hero. */
 function stageColorFromPath(pathname: string): string | null {
-  if (/\/about\/?$/.test(pathname)) return NAV_POSTIT_COLOR.about;
+  /* About / contact / journal share the dotted board — collapse with board gray. */
+  if (/\/about\/?$/.test(pathname)) return v2Theme.colors.board;
   if (/\/testimonials\/?$/.test(pathname)) return NAV_POSTIT_COLOR.testimonials;
-  if (/\/contact\/?$/.test(pathname)) return NAV_POSTIT_COLOR.contact;
+  if (/\/contact\/?$/.test(pathname)) return v2Theme.colors.board;
+  if (/\/entre-jornadas(\/|$)/.test(pathname)) return v2Theme.colors.board;
   if (pathname.includes("/cases/")) return null;
   return null;
 }
@@ -141,7 +149,8 @@ export function SiteHeader({ brandHref = "/" }: SiteHeaderProps) {
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (reduced) {
+    if (reduced || isBoardHandoffColor(stageColor)) {
+      releaseNavVeil(0);
       navigate(to);
       return;
     }
@@ -186,6 +195,13 @@ export function SiteHeader({ brandHref = "/" }: SiteHeaderProps) {
     if (reduced) return;
 
     event.preventDefault();
+
+    /* Board pages: instant hop — gray circle wipe reads as a freeze. */
+    if (isBoardNavKey(key)) {
+      releaseNavVeil(0);
+      navigate(to);
+      return;
+    }
 
     const color = NAV_POSTIT_COLOR[key];
     setZoom({

@@ -3,7 +3,6 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { BlogBody } from "../components/blog/BlogBody";
 import { BlogEngagement } from "../components/blog/BlogEngagement";
 import { Footer } from "../components/layout/Footer";
-import { Navbar } from "../components/layout/Navbar";
 import { SeoHead } from "../components/seo/SeoHead";
 import { PostItTag } from "../components/ui/PostItTag";
 import { Reveal } from "../components/ui/Reveal";
@@ -21,6 +20,8 @@ import { useLocale } from "../i18n/LocaleContext";
 import { localizePath } from "../i18n/localeRouting";
 import { useLocalizedPath } from "../i18n/useLocalizedPath";
 import { absoluteUrl, SITE_NAME } from "../seo/siteConfig";
+import { SiteHeader } from "../v2/components/SiteHeader";
+import "../v2/tokens/tokens.css";
 
 export function BlogPostPage() {
   const { slug } = useParams();
@@ -92,7 +93,7 @@ export function BlogPostPage() {
   };
 
   return (
-    <div className="min-h-screen bg-neutral-50 text-neutral-950">
+    <div className="v2-root journal-page min-h-screen bg-neutral-50 text-neutral-950">
       <SeoHead
         title={`${postCopy.title} | ${copy.eyebrow}`}
         description={postCopy.excerpt || postCopy.title}
@@ -102,9 +103,9 @@ export function BlogPostPage() {
         locale={locale}
         jsonLd={jsonLd}
       />
-      <Navbar />
+      <SiteHeader />
 
-      <main className="pt-20 md:pt-24">
+      <main style={{ paddingTop: "calc(var(--v2-header-height) + 1.5rem)" }}>
         <article>
           <header className="section-narrative border-t-0 pb-10 md:pb-12 md:!pl-[200px]">
             <div className="max-w-3xl">

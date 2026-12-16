@@ -17,7 +17,7 @@ function isOfficialHandoffRoute(to: string): boolean {
   const path = to.split(/[?#]/)[0] ?? "";
   const bare = path.replace(/^\/(pt|en)(?=\/|$)/, "") || "/";
   if (bare === "/" || bare === "") return true;
-  return /^(about|contact|testimonials|cases|postit-)/.test(
+  return /^(about|contact|testimonials|entre-jornadas|cases|postit-)/.test(
     bare.replace(/^\//, ""),
   );
 }

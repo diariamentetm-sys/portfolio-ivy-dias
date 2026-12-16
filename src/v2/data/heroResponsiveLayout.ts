@@ -45,8 +45,8 @@ const OVERRIDES: Record<
     "about-label": { x: 165, y: 180, w: 110, h: 40 },
     "contact-person": { x: 1140, y: 80, w: 140, h: 140 },
     "contact-label": { x: 1130, y: 50, w: 140, h: 38 },
-    "journeys-sticker": { x: 1160, y: 480, w: 130, h: 120 },
-    "journeys-label": { x: 980, y: 510, w: 220, h: 80 },
+    "journeys-sticker": { x: 1160, y: 420, w: 130, h: 120 },
+    "journeys-label": { x: 980, y: 450, w: 220, h: 80 },
     /* Depoimentos +50px vs prior tablet composition */
     "testimonials-lips": { x: 200, y: 340, w: 70, h: 65 },
     "testimonials-stars": { x: 255, y: 345, w: 70, h: 75 },

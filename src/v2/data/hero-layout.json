@@ -18,8 +18,8 @@
     {"id":"testimonials-mini-notes", "type":"note-cluster", "box":{"x":150,"y":404,"w":119,"h":94},"layer":15},
     {"id":"contact-label", "type":"handwritten-label", "box":{"x":1176,"y":85,"w":95,"h":34},"layer":20},
     {"id":"contact-person", "type":"sticker", "box":{"x":1172,"y":116,"w":105,"h":105},"layer":20},
-    {"id":"journeys-sticker", "type":"sticker", "box":{"x":1221,"y":509,"w":107,"h":96},"layer":20},
-    {"id":"journeys-label", "type":"handwritten-label", "box":{"x":1060,"y":525,"w":180,"h":80},"layer":20},
+    {"id":"journeys-sticker", "type":"sticker", "box":{"x":1221,"y":490,"w":107,"h":96},"layer":20},
+    {"id":"journeys-label", "type":"handwritten-label", "box":{"x":1040,"y":500,"w":200,"h":100},"layer":20},
     {"id":"left-toolbar", "type":"editor-ui", "box":{"x":29,"y":121,"w":49,"h":302},"layer":25},
     {"id":"left-undo", "type":"editor-ui", "box":{"x":29,"y":432,"w":49,"h":90},"layer":25}
   ],

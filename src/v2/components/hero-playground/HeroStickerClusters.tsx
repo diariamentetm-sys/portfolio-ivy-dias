@@ -8,13 +8,19 @@ import {
 } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useLocalizedPath } from "../../../i18n/useLocalizedPath";
-import { HERO_REF_WIDTH, layoutBoxStyle } from "../../data/heroLayout";
+import {
+  HERO_REF_HEIGHT,
+  HERO_REF_WIDTH,
+  layoutBoxStyle,
+} from "../../data/heroLayout";
 import {
   getResponsiveHeroElement,
   PRESENCE_SLOTS,
 } from "../../data/heroResponsiveLayout";
 import { useHeroBreakpoint } from "../../hooks/useHeroBreakpoint";
 import { samePath } from "../../motion/samePath";
+import { isBoardHandoffColor } from "../../motion/navPostitZoom";
+import { releaseNavVeil } from "../../motion/navVeil";
 import { markCameFromZoom } from "../../motion/timings";
 import { CircleReveal } from "../CircleReveal";
 import { DepoimentosCluster } from "./DepoimentosCluster";
@@ -104,8 +110,9 @@ export function HeroStickerClusters({
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (reduced) {
-      markCameFromZoom(color);
+    /* Same board surface as home — circle wipe is invisible gray for ~1s. */
+    if (reduced || isBoardHandoffColor(color)) {
+      releaseNavVeil(0);
       navigate(to);
       return;
     }
@@ -151,37 +158,42 @@ export function HeroStickerClusters({
                 ? "BETWEEN\nJOURNEYS"
                 : "ENTRE\nJORNADAS"
               : label;
-          /* Mobile/tablet: pin titles under stickers. Journal grows left so
-             “ENTRE JORNADAS” isn’t clipped by the right edge of the plane. */
+          /* Mobile/tablet: pin titles under stickers. */
           const pinUnderSticker =
-            (cluster.id === "about" ||
-              cluster.id === "contact" ||
-              cluster.id === "journal") &&
+            (cluster.id === "about" || cluster.id === "contact") &&
             breakpoint !== "desktop";
           /* ~5 CSS px on a tall mobile plane ≈ 4 design units of 641. */
           const labelGapDesign = 4;
           const isJournal = cluster.id === "journal";
-          const labelStyle: CSSProperties = pinUnderSticker
-            ? isJournal
+          /* Journal is always two lines — pin left of sticker, bottom-aligned,
+             so Caveat never sits under the sticker against the plane clip. */
+          const journalLabelH = Math.max(labelEl.box.h, 88);
+          const journalLabelY = Math.min(
+            Math.max(8, sticker.box.y + sticker.box.h - journalLabelH),
+            HERO_REF_HEIGHT - journalLabelH - 12,
+          );
+          const labelStyle: CSSProperties = isJournal
+            ? {
+                ...layoutBoxStyle(
+                  {
+                    x: sticker.box.x,
+                    y: journalLabelY,
+                    w: Math.max(labelEl.box.w, sticker.box.w),
+                    h: journalLabelH,
+                  },
+                  labelEl.layer,
+                ),
+                left: `${((sticker.box.x - 6) / HERO_REF_WIDTH) * 100}%`,
+                width: "max-content",
+                maxWidth: "none",
+                height: "auto",
+                textAlign: "right",
+                transform: `translateX(-100%) rotate(${cluster.labelRotate}deg)`,
+                transformOrigin: "right bottom",
+                overflow: "visible",
+              }
+            : pinUnderSticker
               ? {
-                  ...layoutBoxStyle(
-                    {
-                      x: sticker.box.x,
-                      y: sticker.box.y + sticker.box.h + labelGapDesign,
-                      w: sticker.box.w,
-                      h: Math.max(labelEl.box.h, 70),
-                    },
-                    labelEl.layer,
-                  ),
-                  left: `${((sticker.box.x + sticker.box.w) / HERO_REF_WIDTH) * 100}%`,
-                  width: "max-content",
-                  maxWidth: "none",
-                  textAlign: "right",
-                  transform: `translateX(-100%) rotate(${cluster.labelRotate}deg)`,
-                  transformOrigin: "right top",
-                  overflow: "visible",
-                }
-              : {
                   ...layoutBoxStyle(
                     {
                       x: sticker.box.x + sticker.box.w / 2,
@@ -197,18 +209,11 @@ export function HeroStickerClusters({
                   transform: `translateX(-50%) rotate(${cluster.labelRotate}deg)`,
                   transformOrigin: "center top",
                 }
-            : {
-                ...layoutBoxStyle(labelEl.box, labelEl.layer),
-                ...(isJournal
-                  ? {
-                      width: "max-content",
-                      minWidth: `${(labelEl.box.w / HERO_REF_WIDTH) * 100}%`,
-                      overflow: "visible",
-                    }
-                  : null),
-                transform: `rotate(${cluster.labelRotate}deg)`,
-                transformOrigin: "center center",
-              };
+              : {
+                  ...layoutBoxStyle(labelEl.box, labelEl.layer),
+                  transform: `rotate(${cluster.labelRotate}deg)`,
+                  transformOrigin: "center center",
+                };
 
           return (
             <div key={cluster.id} className="v2-hero-sticker-nav">
@@ -234,7 +239,9 @@ export function HeroStickerClusters({
                 </button>
               </div>
               <span
-                className="v2-hero-sticker-label v2-hero-sticker-label--plane"
+                className={`v2-hero-sticker-label v2-hero-sticker-label--plane${
+                  isJournal ? " v2-hero-sticker-label--journal" : ""
+                }`}
                 aria-hidden
                 style={labelStyle}
               >

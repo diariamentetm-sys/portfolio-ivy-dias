@@ -2,10 +2,13 @@ import { useCallback, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useLocalizedPath } from "../../i18n/useLocalizedPath";
 import { queueHomeCollapse } from "../motion/homeCollapse";
+import { isBoardHandoffColor } from "../motion/navPostitZoom";
+import { releaseNavVeil } from "../motion/navVeil";
 import { consumeExitOrigin } from "../motion/timings";
 
 /**
  * Close an internal page: queue a circle collapse, navigate home, home plays it.
+ * Board-surface pages skip the wipe — same gray veil reads as a stuck blank.
  */
 export function useCircleExit(color: string, homePath = "/") {
   const navigate = useNavigate();
@@ -23,7 +26,8 @@ export function useCircleExit(color: string, homePath = "/") {
         };
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)")
         .matches;
-      if (reduced) {
+      if (reduced || isBoardHandoffColor(color)) {
+        releaseNavVeil(0);
         navigate(lp(homePath));
         return;
       }

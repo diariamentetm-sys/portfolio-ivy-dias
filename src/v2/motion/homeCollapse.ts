@@ -1,4 +1,5 @@
 import { collapseCircleReveal, type CircleOrigin } from "./circleReveal";
+import { isBoardHandoffColor } from "./navPostitZoom";
 import { ensureNavVeil } from "./navVeil";
 import { consumeExitZoom, markExitZoom } from "./timings";
 
@@ -7,11 +8,13 @@ let running: Promise<void> | null = null;
 /**
  * Hand off a full-bleed stage color, then navigate home. Home must call
  * `playQueuedHomeCollapse` so the circle shrinks over the board (open in reverse).
+ * Board-gray handoffs are a no-op — veil would blank the same surface for ~1s.
  */
 export function queueHomeCollapse(
   color: string,
   origin: CircleOrigin,
 ): void {
+  if (isBoardHandoffColor(color)) return;
   markExitZoom(color, origin);
   ensureNavVeil(color, "1");
 }

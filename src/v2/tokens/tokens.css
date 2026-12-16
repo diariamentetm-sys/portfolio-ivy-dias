@@ -114,7 +114,7 @@
   inset: 0;
   z-index: 20;
   pointer-events: none;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .v2-hero-sticker-nav {
@@ -452,6 +452,12 @@
     padding-inline: 2px;
   }
 
+  .v2-hero-sticker-label--journal {
+    max-width: none !important;
+    line-height: 1.22 !important;
+    padding-block: 0.15em;
+  }
+
   .v2-board-presence__label {
     font-size: 9px !important;
     padding: 1px 5px !important;
@@ -522,6 +528,10 @@
   .v2-hero-sticker-label--plane {
     overflow: visible !important;
     font-size: clamp(12px, 1.5cqw, 18px) !important;
+  }
+
+  .v2-hero-sticker-label--journal {
+    line-height: 1.22 !important;
   }
 
   .v2-hero-roles {
@@ -1167,6 +1177,14 @@ html.v2-presence-active * {
 .v2-hero-sticker-label--plane {
   white-space: pre-line;
   overflow: visible;
+}
+
+/* Two-line Caveat needs air — 1.05 eats descenders optically. */
+.v2-hero-sticker-label--journal {
+  line-height: 1.2;
+  padding-block: 0.12em;
+  align-items: flex-end;
+  justify-content: flex-end;
 }
 
 .v2-hero-roles {

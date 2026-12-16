@@ -3,7 +3,7 @@ import { useLocale } from "../../i18n/LocaleContext";
 import { SiteHeader } from "../components/SiteHeader";
 import { useCircleExit } from "../hooks/useCircleExit";
 import { useNavStageColor } from "../hooks/useNavStageColor";
-import { NAV_POSTIT_COLOR } from "../motion/navPostitZoom";
+import { v2Theme } from "../tokens/theme";
 import "../tokens/tokens.css";
 
 const CONTACT_EMAIL = "ivy.dias.de.campos@gmail.com";
@@ -20,7 +20,7 @@ type ContactChannel = {
  */
 export function V2ContactPage() {
   const { locale, t } = useLocale();
-  const stageColor = useNavStageColor(NAV_POSTIT_COLOR.contact);
+  const stageColor = useNavStageColor(v2Theme.colors.board);
   const { exitToHome, busy } = useCircleExit(stageColor);
 
   const channels: ContactChannel[] = [
@@ -53,10 +53,7 @@ export function V2ContactPage() {
   ];
 
   return (
-    <div
-      className="v2-root"
-      style={{ background: stageColor, minHeight: "100svh" }}
-    >
+    <div className="v2-root v2-board-surface" style={{ minHeight: "100svh" }}>
       <SeoHead
         title={locale === "en" ? "Contact | Ivy DC" : "Contato | Ivy DC"}
         description={t.contact.subtitle}

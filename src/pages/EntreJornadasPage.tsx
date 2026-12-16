@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { BlogEngagement } from "../components/blog/BlogEngagement";
 import { Footer } from "../components/layout/Footer";
-import { Navbar } from "../components/layout/Navbar";
 import { SeoHead } from "../components/seo/SeoHead";
 import { Reveal } from "../components/ui/Reveal";
 import { useContent } from "../content/ContentContext";
@@ -16,14 +15,18 @@ import {
   slugifyBlogTag,
   sortBlogPostsNewestFirst,
 } from "../content/blog";
-import { casePostItStyles } from "../data/portfolio";
 import { useLocale } from "../i18n/LocaleContext";
 import { localizePath } from "../i18n/localeRouting";
 import { useLocalizedPath } from "../i18n/useLocalizedPath";
 import { absoluteUrl, SITE_NAME } from "../seo/siteConfig";
+import { SiteHeader } from "../v2/components/SiteHeader";
 import { useNavStageColor } from "../v2/hooks/useNavStageColor";
+import "../v2/tokens/tokens.css";
 
-const JOURNAL_FALLBACK_BG = "#FAFAFA";
+/** Match home board (`--v2-board`) so zoom handoff lands on the same tone. */
+const JOURNAL_BOARD = "#e8e8e6";
+
+const POSTIT_ROTATES = ["-rotate-1", "rotate-1", "-rotate-1", "rotate-1"] as const;
 
 export function EntreJornadasPage() {
   const { locale, t } = useLocale();
@@ -32,8 +35,8 @@ export function EntreJornadasPage() {
   const copy = t.blog;
   const [searchParams] = useSearchParams();
   const [likedIds, setLikedIds] = useState(() => readLikedPostIds());
-  /** Pink Post-it stage when arriving from v2 nav zoom; neutral otherwise. */
-  const stageColor = useNavStageColor(JOURNAL_FALLBACK_BG);
+  /** Release nav veil; board stays dotted gray like the home. */
+  useNavStageColor(JOURNAL_BOARD);
 
   const activeTagSlug = slugifyBlogTag(searchParams.get("tag") ?? "");
 
@@ -83,7 +86,7 @@ export function EntreJornadasPage() {
   };
 
   return (
-    <div className="min-h-screen text-neutral-950" style={{ background: stageColor }}>
+    <div className="v2-root journal-page min-h-screen text-neutral-950 v2-board-surface">
       <SeoHead
         title={copy.seoTitle}
         description={copy.seoDescription}
@@ -93,10 +96,10 @@ export function EntreJornadasPage() {
         robots={activeTagSlug ? "noindex, follow" : "index, follow"}
         jsonLd={jsonLd}
       />
-      <Navbar />
+      <SiteHeader />
 
-      <main className="pt-20 md:pt-24">
-        <section className="section-narrative border-t-0">
+      <main style={{ paddingTop: "calc(var(--v2-header-height) + 1.5rem)" }}>
+        <section className="section-narrative border-t-0 border-transparent">
           <div className="max-w-7xl mx-auto">
             <Reveal className="flex flex-wrap gap-5 items-end justify-between">
               <div className="max-w-3xl">
@@ -137,11 +140,10 @@ export function EntreJornadasPage() {
                 {copy.emptyFiltered}
               </p>
             ) : (
-              <div className="mt-10 md:mt-12 grid sm:grid-cols-2 gap-5 md:gap-6">
+              <div className="mt-10 md:mt-12 grid sm:grid-cols-2 gap-5 md:gap-7">
                 {posts.map((post, index) => {
                   const postCopy = getBlogPostCopy(post, locale);
-                  const accent =
-                    casePostItStyles[index % casePostItStyles.length];
+                  const rotate = POSTIT_ROTATES[index % POSTIT_ROTATES.length];
                   const dateLabel = formatBlogDate(
                     post.publishedAt || post.createdAt,
                     locale,
@@ -154,18 +156,14 @@ export function EntreJornadasPage() {
                         to={lp(`/entre-jornadas/${post.slug}`)}
                         className="group block h-full"
                       >
-                        <article className="case-card flex h-full flex-col p-6 md:p-8 group-hover:-translate-y-1">
-                          <span
-                            aria-hidden
-                            className={`case-card-accent ${accent.tone}`}
-                          />
+                        <article
+                          className={`journal-postit group-hover:-translate-y-1 ${rotate}`}
+                        >
                           <div className="flex flex-wrap gap-3 items-center mb-4">
                             <span className="text-4xl md:text-5xl font-extrabold leading-none text-neutral-200">
                               {number}
                             </span>
-                            <span
-                              className={`post-it post-it-tag w-fit ${accent.tone} ${accent.tagRotate}`}
-                            >
+                            <span className="post-it post-it-tag post-it-white w-fit rotate-1">
                               {dateLabel || copy.undated}
                             </span>
                           </div>
@@ -198,7 +196,7 @@ export function EntreJornadasPage() {
                               likedLabel={copy.likedLabel}
                               compact
                             />
-                            <span className="inline-flex btn-primary text-sm px-5 py-2.5 w-fit">
+                            <span className="journal-postit__cta w-fit -rotate-1 group-hover:rotate-0 transition-transform">
                               {copy.readMore}
                             </span>
                           </div>

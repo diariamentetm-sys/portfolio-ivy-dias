@@ -2,13 +2,35 @@ import { v2Theme } from "../tokens/theme";
 
 export type NavZoomKey = "about" | "testimonials" | "journal" | "contact";
 
-/** Post-it ink that expands when leaving via each nav item. */
+/**
+ * Circle / veil handoff color for each nav destination.
+ * About, journal and contact share the dotted board — use board gray so the
+ * wipe matches the page (not the old yellow / pink / lime stage fills).
+ * Testimonials keeps its solid post-it stage.
+ */
 export const NAV_POSTIT_COLOR: Record<NavZoomKey, string> = {
-  about: v2Theme.nav.about,
+  about: v2Theme.colors.board,
   testimonials: v2Theme.nav.testimonials,
-  journal: v2Theme.nav.journal,
-  contact: v2Theme.nav.contact,
+  journal: v2Theme.colors.board,
+  contact: v2Theme.colors.board,
 };
+
+/** Destinations that sit on the dotted board (same surface as home). */
+export function isBoardHandoffColor(color: string): boolean {
+  const normalized = color.trim().toLowerCase().replace(/\s+/g, "");
+  const board = v2Theme.colors.board.toLowerCase();
+  return (
+    normalized === board ||
+    normalized === board.replace("#", "") ||
+    normalized === "rgb(232,232,230)" ||
+    normalized === "#e8e8e6"
+  );
+}
+
+/** Board handoffs skip the circle wipe — gray-on-gray feels like a stuck blank. */
+export function isBoardNavKey(key: NavZoomKey): boolean {
+  return isBoardHandoffColor(NAV_POSTIT_COLOR[key]);
+}
 
 export type PostitOrigin = {
   x: number;
