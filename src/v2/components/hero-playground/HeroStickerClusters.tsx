@@ -21,7 +21,6 @@ import { useHeroBreakpoint } from "../../hooks/useHeroBreakpoint";
 import { samePath } from "../../motion/samePath";
 import { isBoardHandoffColor } from "../../motion/navPostitZoom";
 import { releaseNavVeil } from "../../motion/navVeil";
-import { markCameFromZoom } from "../../motion/timings";
 import { CircleReveal } from "../CircleReveal";
 import { DepoimentosCluster } from "./DepoimentosCluster";
 import type { PendingTestimonial } from "./workshopCluster";
