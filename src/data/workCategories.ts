@@ -11,8 +11,9 @@ export type WorkCategoryFilter = "all" | WorkCategory;
 /** Default category by seeded slug — used when CMS has no category yet. */
 export const WORK_CATEGORY_BY_SLUG: Record<string, WorkCategory> = {
   claro: "service-design",
+  eskgo: "ux-ui",
   etitulo: "service-design",
-  abtest: "continuous-improvement",
+  unilever: "service-design",
   cashlog: "ux-ui",
   bbnk: "ux-ui",
   gopan: "ux-ui",

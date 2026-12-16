@@ -18,6 +18,7 @@ import { samePath } from "../../motion/samePath";
 import { markCameFromZoom } from "../../motion/timings";
 import { CircleReveal } from "../CircleReveal";
 import { DepoimentosCluster } from "./DepoimentosCluster";
+import type { PendingTestimonial } from "./workshopCluster";
 import {
   HERO_NAV_CLUSTERS,
   type HeroStickerClusterDef,
@@ -33,6 +34,8 @@ type ZoomState = {
 type HeroStickerClustersProps = {
   locale: "pt" | "en";
   boardRef: RefObject<HTMLElement | null>;
+  pendingTestimonials: readonly PendingTestimonial[];
+  showPendingTarget: boolean;
 };
 
 /** Map nav cluster → JSON element ids for sticker + handwritten label. */
@@ -68,6 +71,8 @@ function setPresenceSlots(
 export function HeroStickerClusters({
   locale,
   boardRef,
+  pendingTestimonials,
+  showPendingTarget,
 }: HeroStickerClustersProps) {
   const lp = useLocalizedPath();
   const navigate = useNavigate();
@@ -239,7 +244,12 @@ export function HeroStickerClusters({
           );
         })}
 
-        <DepoimentosCluster locale={locale} breakpoint={breakpoint} />
+        <DepoimentosCluster
+          locale={locale}
+          breakpoint={breakpoint}
+          pending={pendingTestimonials}
+          showPendingTarget={showPendingTarget}
+        />
       </div>
 
       {zoom ? (

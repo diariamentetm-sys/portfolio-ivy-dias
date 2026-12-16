@@ -15,18 +15,12 @@ import type { MetaItem, ProfileItem } from "../types/portfolio";
 
 const CLARO_UPLOADS = "/uploads/claro-exportados";
 const RAIZEN_UPLOADS = "/uploads/raizen-exportados";
-const TSE_UPLOADS = "/uploads/tse-exportados";
-
 function claroAsset(fileName: string) {
   return `${CLARO_UPLOADS}/${encodeURIComponent(fileName)}`;
 }
 
 function raizenAsset(fileName: string) {
   return `${RAIZEN_UPLOADS}/${encodeURIComponent(fileName)}`;
-}
-
-function tseAsset(fileName: string) {
-  return `${TSE_UPLOADS}/${encodeURIComponent(fileName)}`;
 }
 
 export const cashlogData = {
@@ -73,24 +67,20 @@ export const cashlogData = {
   ),
   wireframes: [
     {
-      src: raizenAsset("wire-criacao-de-demanda-cashlog.png"),
-      alt: "Wireframe — criação de demanda no Cashlog",
+      src: "/images/v2/cashlog/dashboard.jpg",
+      alt: "UI — dashboard de gestão financeira Cashlog",
     },
     {
-      src: raizenAsset("wire-confirmacao-da-demanda-cashlog.png"),
-      alt: "Wireframe — confirmação da demanda no Cashlog",
+      src: "/images/v2/cashlog/criacao-demanda.jpg",
+      alt: "UI — criação de demanda (tancagem) no Cashlog",
     },
     {
-      src: raizenAsset("wire-dashboard-cashlog.png"),
-      alt: "Wireframe — dashboard de gestão financeira",
+      src: "/images/v2/cashlog/confirmacao-demanda.jpg",
+      alt: "UI — acompanhamento da demanda enviada no Cashlog",
     },
     {
-      src: raizenAsset("wire-priorizador-cashlog.png"),
-      alt: "Wireframe — fila do priorizador de demandas",
-    },
-    {
-      src: raizenAsset("wire-resumo-da-demanda-cashlog.png"),
-      alt: "Wireframe — resumo da demanda de investimento",
+      src: "/images/v2/cashlog/priorizador.jpg",
+      alt: "UI — priorização de propostas no Cashlog",
     },
   ] satisfies CardImage[],
   uiScreens: [

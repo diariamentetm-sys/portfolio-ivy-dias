@@ -107,6 +107,26 @@ export type Dictionary = {
       quote: string;
       featured?: boolean;
     }[];
+    /** Visitor sticky → email approval flow on the hero board. */
+    noteSubmit: {
+      title: string;
+      close: string;
+      hint: string;
+      formName: string;
+      formEmail: string;
+      formRole: string;
+      formMessage: string;
+      namePlaceholder: string;
+      emailPlaceholder: string;
+      rolePlaceholder: string;
+      messagePlaceholder: string;
+      send: string;
+      sending: string;
+      successTitle: string;
+      successBody: string;
+      error: string;
+      pending: string;
+    };
   };
   timeline: {
     eyebrow: string;

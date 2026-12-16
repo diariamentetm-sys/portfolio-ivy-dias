@@ -10,6 +10,8 @@ type ProductCanvasProps = {
   blocks: readonly CanvasBlock[];
   /** Collaborators “navigating” the board — Miro-style cursors. */
   navigators?: readonly string[];
+  /** Analogous sticky palette around the case stage color. */
+  stickyColors?: readonly string[];
 };
 
 /** Sticky fills — analogous greens around RiskAI lime (#C8E66B). */
@@ -30,12 +32,16 @@ const STICKY_GREENS = [
 
 /**
  * @description Product Canvas board — Miro-like quadrants + optional floating navigators.
+ * @usedBy RiskaiPage | UnileverPage
  */
 export function ProductCanvas({
   title,
   blocks,
   navigators = [],
+  stickyColors = STICKY_GREENS,
 }: ProductCanvasProps) {
+  const palette = stickyColors.length > 0 ? stickyColors : STICKY_GREENS;
+
   return (
     <div className="product-canvas">
       {title ? (
@@ -47,7 +53,7 @@ export function ProductCanvas({
       <div className="product-canvas__board">
         <div className="product-canvas__grid">
           {blocks.map((block, index) => {
-            const sticky = STICKY_GREENS[index % STICKY_GREENS.length];
+            const sticky = palette[index % palette.length];
 
             return (
               <article key={block.label} className="product-canvas__cell">

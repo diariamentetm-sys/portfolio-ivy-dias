@@ -197,14 +197,24 @@ export const en: Dictionary = {
         path: "/cases/claro",
       },
       {
-        id: "abtest",
+        id: "eskgo",
         n: "04",
-        kicker: "Claro · CRO / Experimentation",
-        subtitle: "Data-driven reasoning and business outcomes",
-        title: "Data-oriented A/B tests",
+        kicker: "AI Creative Builders · Workshop",
+        subtitle: "From Design to Deploy · Lucas Marte · Nov 2026",
+        title: "eskgo.",
         description:
-          "Two experiments that prove the hypothesis with a business metric — not just a visual delivery, but a decision validated in production.",
-        path: "/cases/abtest",
+          "Personal finance assistant published in two days at the Black Builders Workshop — Figma, Cursor, Claude Code and Supabase, from zero to deploy.",
+        path: "/cases/eskgo",
+      },
+      {
+        id: "unilever",
+        n: "05",
+        kicker: "Unilever · Service Design",
+        subtitle: "Employee Experience · Payroll · 2018",
+        title: "Unilever",
+        description:
+          "HR in the palm of the hand for people on the factory floor — discovery with Design Sprint and Lean Inception for a self-service app.",
+        path: "/cases/unilever",
       },
       {
         id: "etitulo",
@@ -233,7 +243,7 @@ export const en: Dictionary = {
         subtitle: "Product Designer · Vehicles tribe",
         title: "go!PAN",
         description:
-          "B2B and B2B2C vehicle-credit platform — login, proposal management and financing simulation for partners and end customers.",
+          "Design in the vehicle-financing ecosystem: go!PAN, new products and journeys from Discovery to Delivery.",
         path: "/cases/gopan",
       },
       {
@@ -293,6 +303,26 @@ export const en: Dictionary = {
           "A sensational creative line: she understands client needs and turns them into art. From simple ideas she innovates and delivers high-level work, always on time. I highly recommend!",
       },
     ],
+    noteSubmit: {
+      title: "Write your note",
+      close: "Close note",
+      hint: "Your note goes to my inbox. If I approve it, it joins the Testimonials mural.",
+      formName: "Name",
+      formEmail: "Email",
+      formRole: "Role / context (optional)",
+      formMessage: "Note",
+      namePlaceholder: "What should I call you?",
+      emailPlaceholder: "you@email.com",
+      rolePlaceholder: "e.g. Product Designer, project collaborator…",
+      messagePlaceholder: "What would you like to share?",
+      send: "Send",
+      sending: "Sending…",
+      successTitle: "Wow, that note was amazing!",
+      successBody:
+        "Thank you! Only you can see it here while it awaits my approval.",
+      error: "Couldn't send your note. It's still here; please try again.",
+      pending: "Awaiting approval",
+    },
   },
   timeline: {
     eyebrow: "(05) Timeline",

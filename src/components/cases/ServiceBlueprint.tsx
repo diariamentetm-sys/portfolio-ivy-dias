@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { MiroUserChip, MIRO_BLUEPRINT_SLOTS } from "../ui/MiroUserChip";
+import { BlueprintCarouselScroll } from "./BlueprintCarouselScroll";
 
 /** Sticky fills — same analogous greens as Product Canvas. */
 const STICKY_GREENS = [
@@ -217,7 +218,7 @@ export function ServiceBlueprint({
           ))}
         </div>
 
-        <div className="service-blueprint__scroll">
+        <BlueprintCarouselScroll>
           <div className="service-blueprint__track">
             {rows.map((row, rowIndex) => (
               <div
@@ -229,7 +230,7 @@ export function ServiceBlueprint({
               </div>
             ))}
           </div>
-        </div>
+        </BlueprintCarouselScroll>
 
         {navigators.length > 0 ? (
           <div className="service-blueprint__presence" aria-hidden="true">

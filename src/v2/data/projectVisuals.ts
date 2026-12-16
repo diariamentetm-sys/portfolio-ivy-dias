@@ -41,6 +41,16 @@ export const projectVisuals: ProjectVisual[] = [
     order: 2,
   },
   {
+    slug: "eskgo",
+    displayName: "eskgo",
+    heroName: "eskgo.",
+    themeColor: v2Theme.colors.lime,
+    postitColor: v2Theme.colors.lime,
+    summary:
+      "Assistente financeiro criado no workshop Do Design ao Deploy (Black Builders): de zero ao publish em dois dias com IA.",
+    order: 3,
+  },
+  {
     slug: "etitulo",
     displayName: "e-Título",
     heroName: "e-Título",
@@ -48,7 +58,7 @@ export const projectVisuals: ProjectVisual[] = [
     postitColor: v2Theme.colors.pink,
     summary:
       "Service Design no onboarding do e-Título (TSE): cidadania digital com acessibilidade e jornada As-Is / To-Be.",
-    order: 3,
+    order: 4,
   },
   {
     slug: "cashlog",
@@ -57,7 +67,7 @@ export const projectVisuals: ProjectVisual[] = [
     postitColor: v2Theme.colors.yellow,
     summary:
       "UX/UI na Raízen: plataforma Cashlog com machine learning para aprovar demandas de investimento em Varejo, Aviação, LD&T e B2B.",
-    order: 4,
+    order: 5,
   },
   {
     slug: "bbnk",
@@ -66,7 +76,7 @@ export const projectVisuals: ProjectVisual[] = [
     postitColor: v2Theme.colors.pink,
     summary:
       "UX/UI para banking as a service: plataforma white label BBNK com experiência bancária digital ágil e segura.",
-    order: 5,
+    order: 6,
   },
   {
     slug: "gopan",
@@ -75,8 +85,8 @@ export const projectVisuals: ProjectVisual[] = [
     themeColor: v2Theme.colors.cyan,
     postitColor: v2Theme.colors.cyan,
     summary:
-      "Product Design no Banco Pan: plataforma go!PAN Veículos para crédito B2B e B2B2C.",
-    order: 6,
+      "Design no ecossistema de financiamento de veículos do Banco PAN: go!PAN, novos produtos e visão transversal do Discovery ao Delivery.",
+    order: 7,
   },
   {
     slug: "trusthub",
@@ -85,7 +95,7 @@ export const projectVisuals: ProjectVisual[] = [
     postitColor: v2Theme.colors.cyan,
     summary:
       "UX/UI para PME: conta digital TrustHub com arquitetura de informação e fluxos de gestão financeira.",
-    order: 7,
+    order: 8,
   },
   {
     slug: "policia-federal",
@@ -94,15 +104,16 @@ export const projectVisuals: ProjectVisual[] = [
     postitColor: v2Theme.colors.lime,
     summary:
       "Design de serviço na Polícia Federal: workshop nacional de padronização de computadores (AS IS → TO BE).",
-    order: 8,
+    order: 9,
   },
   {
-    slug: "abtest",
-    displayName: "abtest",
-    themeColor: v2Theme.colors.yellow,
-    postitColor: v2Theme.colors.yellow,
+    slug: "unilever",
+    displayName: "unilever",
+    heroName: "Unilever",
+    themeColor: v2Theme.colors.cyan,
+    postitColor: v2Theme.colors.cyan,
     summary:
-      "CRO e testes A/B no e-commerce Claro: hipóteses validadas em produção com métricas de negócio mensuráveis.",
-    order: 9,
+      "O RH na palma da mão de quem está no chão de fábrica — Service Design e Product Discovery para autosserviço de pagamento.",
+    order: 10,
   },
 ];

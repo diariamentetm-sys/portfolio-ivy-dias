@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { approvedTestimonials } from "../../data/approvedTestimonials";
 import { v2Theme } from "../../tokens/theme";
 
 type PresencePeer = {
@@ -40,6 +42,20 @@ const PEERS: PresencePeer[] = [
   },
 ];
 
+const BOARD_PEERS = [
+  ...PEERS.map((peer) => ({ ...peer, id: peer.orbit, offset: 0 })),
+  ...approvedTestimonials.map((item, index) => {
+    const orbit = PEERS[index % PEERS.length];
+    return {
+      ...orbit,
+      id: `testimonial:${item.id}`,
+      name: item.name,
+      offset: 36 + index * 18,
+      delaySec: orbit.delaySec - 1.5,
+    };
+  }),
+];
+
 function CursorPointer({ color }: { color: string }) {
   return (
     <svg
@@ -65,8 +81,27 @@ function CursorPointer({ color }: { color: string }) {
 
 /**
  * @description Hero-only peer presence (workshop roam). Local “euzinho” lives in V2PresenceCursor.
+ * @listens CustomEvent v2-board-nudge — short hop when toys land nearby
  */
 export function BoardPresence() {
+  useEffect(() => {
+    const onNudge = () => {
+      const root = document.querySelector(".v2-board-presence");
+      if (!root) return;
+      root.querySelectorAll<HTMLElement>(".v2-board-presence__cursor").forEach(
+        (cursor, index) => {
+          cursor.classList.remove("v2-board-presence__cursor--nudge");
+          // Retrigger CSS animation
+          void cursor.offsetWidth;
+          cursor.style.setProperty("--nudge-delay", `${index * 40}ms`);
+          cursor.classList.add("v2-board-presence__cursor--nudge");
+        },
+      );
+    };
+    window.addEventListener("v2-board-nudge", onNudge);
+    return () => window.removeEventListener("v2-board-nudge", onNudge);
+  }, []);
+
   return (
     <div
       className="v2-board-presence"
@@ -79,13 +114,14 @@ export function BoardPresence() {
         overflow: "hidden",
       }}
     >
-      {PEERS.map((peer) => (
+      {BOARD_PEERS.map((peer) => (
         <div
-          key={peer.name}
+          key={peer.id}
           className={`v2-board-presence__orbit v2-board-presence__orbit--${peer.orbit}`}
           style={{
             ["--presence-duration" as string]: `${peer.durationSec}s`,
             ["--presence-delay" as string]: `${peer.delaySec}s`,
+            translate: peer.offset ? `min(${peer.offset}px, 28cqw) 0` : undefined,
           }}
         >
           <div className="v2-board-presence__cursor">

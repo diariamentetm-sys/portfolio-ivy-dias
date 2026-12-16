@@ -1,4 +1,12 @@
-import type { ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import { createPortal } from "react-dom";
 import { useCaseChromeMode } from "../layout/CaseChromeContext";
 
 type CaseSectionProps = {
@@ -261,6 +269,174 @@ export function CaseQuote({
   );
 }
 
+const ZOOM_MIN = 1;
+const ZOOM_MAX = 4;
+const ZOOM_STEP = 0.25;
+
+function CaseImageLightbox({
+  src,
+  alt,
+  onClose,
+}: {
+  src: string;
+  alt: string;
+  onClose: () => void;
+}) {
+  const titleId = useId();
+  const closeRef = useRef<HTMLButtonElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const [scale, setScale] = useState(1);
+  const [fitWidth, setFitWidth] = useState(0);
+  const [ready, setReady] = useState(false);
+
+  const clampScale = useCallback(
+    (value: number) => Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, value)),
+    [],
+  );
+
+  const zoomBy = useCallback(
+    (delta: number) => {
+      setScale((current) => clampScale(Number((current + delta).toFixed(2))));
+    },
+    [clampScale],
+  );
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => setReady(true));
+    const focusTimer = window.setTimeout(() => closeRef.current?.focus(), 40);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+      if (event.key === "+" || event.key === "=") {
+        event.preventDefault();
+        zoomBy(ZOOM_STEP);
+      }
+      if (event.key === "-" || event.key === "_") {
+        event.preventDefault();
+        zoomBy(-ZOOM_STEP);
+      }
+      if (event.key === "0") {
+        event.preventDefault();
+        setScale(1);
+      }
+    };
+
+    window.addEventListener("keydown", onKey);
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(focusTimer);
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [onClose, zoomBy]);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+
+    const onWheel = (event: WheelEvent) => {
+      if (!(event.ctrlKey || event.metaKey)) return;
+      event.preventDefault();
+      zoomBy(event.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP);
+    };
+
+    stage.addEventListener("wheel", onWheel, { passive: false });
+    return () => stage.removeEventListener("wheel", onWheel);
+  }, [zoomBy]);
+
+  return createPortal(
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={titleId}
+      className="fixed inset-0 z-[90] flex flex-col bg-black/80"
+      style={{
+        opacity: ready ? 1 : 0,
+        transition: "opacity 180ms ease",
+      }}
+      onClick={onClose}
+    >
+      <div
+        className="flex shrink-0 items-center justify-between gap-3 px-4 py-3 text-white"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <p id={titleId} className="min-w-0 truncate text-sm text-white/80">
+          {alt}
+        </p>
+        <div className="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            className="min-h-11 min-w-11 rounded-full bg-white/15 text-lg font-semibold hover:bg-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            aria-label="Diminuir zoom"
+            onClick={() => zoomBy(-ZOOM_STEP)}
+          >
+            −
+          </button>
+          <button
+            type="button"
+            className="min-h-11 min-w-[4.5rem] rounded-full bg-white/15 px-3 text-sm font-semibold tabular-nums hover:bg-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            aria-label="Resetar zoom"
+            onClick={() => setScale(1)}
+          >
+            {Math.round(scale * 100)}%
+          </button>
+          <button
+            type="button"
+            className="min-h-11 min-w-11 rounded-full bg-white/15 text-lg font-semibold hover:bg-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            aria-label="Aumentar zoom"
+            onClick={() => zoomBy(ZOOM_STEP)}
+          >
+            +
+          </button>
+          <button
+            ref={closeRef}
+            type="button"
+            className="min-h-11 min-w-11 rounded-full bg-white text-sm font-semibold text-black hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            aria-label="Fechar"
+            onClick={onClose}
+          >
+            Esc
+          </button>
+        </div>
+      </div>
+
+      <div
+        ref={stageRef}
+        className="min-h-0 flex-1 overflow-auto overscroll-contain px-4 pb-4"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <div
+          className="mx-auto flex w-max min-w-full justify-center py-2"
+          style={{
+            opacity: ready ? 1 : 0,
+            transition: "opacity 180ms ease",
+          }}
+        >
+          <img
+            src={src}
+            alt=""
+            draggable={false}
+            className="block max-w-none select-none bg-[#111] shadow-2xl"
+            style={{
+              width: fitWidth ? `${Math.round(fitWidth * scale)}px` : "min(100vw - 2rem, 100%)",
+              height: "auto",
+            }}
+            onLoad={(event) => {
+              const natural = event.currentTarget.naturalWidth;
+              const available = Math.max(320, window.innerWidth - 32);
+              setFitWidth(Math.min(natural, available));
+            }}
+          />
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
 export function CaseImage({
   src,
   alt,
@@ -270,6 +446,7 @@ export function CaseImage({
   priority = false,
   width,
   height,
+  zoomable = false,
 }: {
   src: string;
   alt: string;
@@ -279,35 +456,105 @@ export function CaseImage({
   priority?: boolean;
   width?: number;
   height?: number;
+  /** Opens a lightbox with pan + zoom for inspecting dense diagrams. */
+  zoomable?: boolean;
 }) {
-  if (fill) {
-    return (
-      <div
-        className={`relative w-full overflow-hidden rounded-[20px] shadow-card ${aspect} ${className}`}
-        >
-        <img
-          src={src}
-          alt={alt}
-          className="absolute inset-0 block h-full w-full object-cover object-center"
-          loading={priority ? "eager" : "lazy"}
-          decoding="async"
-          width={width}
-          height={height}
-        />
-      </div>
-    );
-  }
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const openLightbox = useCallback(() => setLightboxOpen(true), []);
+  const closeLightbox = useCallback(() => setLightboxOpen(false), []);
 
-  return (
+  const imageAlt = zoomable ? "" : alt;
+
+  const image = fill ? (
+    <div
+      className={`relative w-full overflow-hidden rounded-[20px] shadow-card ${aspect} ${zoomable ? "" : className}`}
+    >
+      <img
+        src={src}
+        alt={imageAlt}
+        className="absolute inset-0 block h-full w-full object-cover object-center"
+        loading={priority ? "eager" : "lazy"}
+        decoding="async"
+        width={width}
+        height={height}
+      />
+    </div>
+  ) : (
     <img
       src={src}
-      alt={alt}
-      className={`block h-auto w-full rounded-[20px] shadow-card bg-white ${className}`}
+      alt={imageAlt}
+      className={`block h-auto w-full rounded-[20px] shadow-card bg-white ${zoomable ? "" : className}`}
       loading={priority ? "eager" : "lazy"}
       decoding="async"
       width={width ?? 1600}
       height={height ?? 900}
     />
+  );
+
+  if (!zoomable) return image;
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={openLightbox}
+        className={`group relative block h-full w-full cursor-zoom-in rounded-[20px] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current ${className}`}
+        aria-label={`${alt} — ampliar`}
+      >
+        {image}
+        <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-black/65 px-3 py-1.5 text-xs font-medium text-white opacity-90 transition-opacity group-hover:opacity-100">
+          Ampliar
+        </span>
+      </button>
+      {lightboxOpen ? (
+        <CaseImageLightbox src={src} alt={alt} onClose={closeLightbox} />
+      ) : null}
+    </>
+  );
+}
+
+export type CaseBentoImage = {
+  src: string;
+  alt: string;
+  /** Layout footprint inside the bento. */
+  span?: "hero" | "tall" | "wide" | "default";
+  priority?: boolean;
+};
+
+/**
+ * @description Zoomable image bento — groups case artifacts for scan + enlarge.
+ * @uses CaseImage
+ * @usedBy UnileverPage
+ */
+export function CaseBentoGallery({
+  label,
+  images,
+}: {
+  label?: string;
+  images: readonly CaseBentoImage[];
+}) {
+  return (
+    <div className="v2-case-bento">
+      {label ? <p className="eyebrow v2-case-bento__label">{label}</p> : null}
+      <div className="v2-case-bento__grid">
+        {images.map((image) => (
+          <div
+            key={image.src}
+            className={`v2-case-bento__cell v2-case-bento__cell--${image.span ?? "default"}`}
+          >
+            <CaseImage
+              src={image.src}
+              alt={image.alt}
+              fill
+              zoomable
+              priority={image.priority}
+              aspect="v2-case-bento__frame"
+              className="v2-case-bento__image"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 

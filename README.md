@@ -32,6 +32,10 @@ npm run dev
 - `npm run cashlog:dev` — design system Cashlog (isolado do CSS do portfólio)
 - `npm run cashlog:build` — gera o workshop em `public/embeds/cashlog/ds`
 
+## Depoimentos do mural
+
+Os recados chegam por e-mail via FormSubmit. O mini post-it pendente só aparece no quadro do visitante, até recarregar ou sair da página. Para aprovar, adicione `id`, `name` e `quote` (e `role`, se quiser) em `src/v2/data/approvedTestimonials.ts` e publique. O mural e o cursor com o nome são atualizados juntos nas duas versões do site. O e-mail do visitante não deve entrar nesse arquivo.
+
 ## Cashlog Raízen
 
 O protótipo navegável continua em `public/embeds/cashlog` (iframe do case).

@@ -6,6 +6,7 @@ import {
   CaseBlockSection,
   CaseQuote,
 } from "../../components/cases/CaseBlocks";
+import { ToBeJourneyMap } from "../../components/cases/ToBeJourneyMap";
 import { TripleDiamond } from "../../components/cases/TripleDiamond";
 import {
   HandwritingTitle,
@@ -338,12 +339,10 @@ export function EtituloPage() {
         title={page.sections.s07.title}
       >
         <p className="max-w-2xl body-md mb-8">{page.sections.s07.intro}</p>
-        <ScratchColumns
-          columns={4}
-          items={caseData.steps.map((step) => ({
-            t: `${step.n} · ${step.t}`,
-            d: step.d,
-          }))}
+        <ToBeJourneyMap
+          title={page.sections.s07.mapTitle}
+          steps={caseData.steps}
+          phases={page.sections.s07.phases}
         />
       </CaseBlockSection>
 

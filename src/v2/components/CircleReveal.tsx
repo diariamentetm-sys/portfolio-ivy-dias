@@ -68,7 +68,7 @@ export function CircleReveal({
         } else {
           markCameFromZoom(color);
           navigate(to);
-          if (!isV2HandoffRoute(to)) {
+          if (!isOfficialHandoffRoute(to)) {
             window.setTimeout(
               () => releaseNavVeil(v2Motion.contentEnterMs),
               60,

@@ -21,16 +21,17 @@ import { AdminPage } from "./pages/AdminPage";
 import { BlogPostPage } from "./pages/BlogPostPage";
 import { EntreJornadasPage } from "./pages/EntreJornadasPage";
 import {
-  AbtestPage,
   BbnkPage,
   CashlogPage,
   ClaroPage,
   DynamicCasePage,
+  EskgoPage,
   EtituloPage,
   GopanPage,
   PoliciaFederalPage,
   RiskaiPage,
   TrusthubPage,
+  UnileverPage,
   V1HomePage,
   V1_BASE_PATH,
 } from "./v1-2026";
@@ -46,6 +47,11 @@ import { V2TestimonialsPage } from "./v2/pages/V2TestimonialsPage";
 function RiskaiAliasRedirect() {
   const lp = useLocalizedPath();
   return <Navigate to={lp("/cases/gerenciador-de-riscos-com-ai")} replace />;
+}
+
+function AbtestAliasRedirect() {
+  const lp = useLocalizedPath();
+  return <Navigate to={lp("/cases/unilever")} replace />;
 }
 
 /** Legacy `/v2/*` → official root paths. */
@@ -84,6 +90,7 @@ function App() {
                 <Route path="about" element={<V2AboutPage />} />
                 <Route path="testimonials" element={<V2TestimonialsPage />} />
                 <Route path="contact" element={<V2ContactPage />} />
+                <Route path="cases/abtest" element={<AbtestAliasRedirect />} />
                 <Route path="cases/:slug" element={<V2CasePage />} />
                 <Route path="postit-poc" element={<V2PostitPocPage />} />
                 <Route path="postit-font" element={<V2PostitFontPage />} />
@@ -94,7 +101,9 @@ function App() {
                 <Route index element={<V1HomePage />} />
                 <Route path="cases/cashlog" element={<CashlogPage />} />
                 <Route path="cases/claro" element={<ClaroPage />} />
-                <Route path="cases/abtest" element={<AbtestPage />} />
+                <Route path="cases/eskgo" element={<EskgoPage />} />
+                <Route path="cases/unilever" element={<UnileverPage />} />
+                <Route path="cases/abtest" element={<AbtestAliasRedirect />} />
                 <Route path="cases/etitulo" element={<EtituloPage />} />
                 <Route path="cases/bbnk" element={<BbnkPage />} />
                 <Route path="cases/gopan" element={<GopanPage />} />

@@ -1,6 +1,8 @@
 export type DiamondPoint = {
   label: string;
   detail: string;
+  /** Shorter label for the diagram node; falls back to `label`. */
+  diagramLabel?: string;
 };
 
 export type DiamondPhase = {
@@ -11,9 +13,16 @@ export type DiamondPhase = {
 };
 
 type TripleDiamondProps = {
-  phases: readonly [DiamondPhase, DiamondPhase, DiamondPhase];
+  /** Two phases = Double Diamond; three = Triple Diamond. */
+  phases:
+    | readonly [DiamondPhase, DiamondPhase]
+    | readonly [DiamondPhase, DiamondPhase, DiamondPhase];
   /** Decision gates between diamonds. Omit when the source content has none. */
-  milestones?: readonly [DiamondPoint, DiamondPoint, DiamondPoint, DiamondPoint];
+  milestones?:
+    | readonly [DiamondPoint, DiamondPoint, DiamondPoint]
+    | readonly [DiamondPoint, DiamondPoint, DiamondPoint, DiamondPoint];
+  /** Accessible name for the diagram. */
+  ariaLabel?: string;
 };
 
 function CycleArrows() {
@@ -53,51 +62,65 @@ function CycleArrows() {
   );
 }
 
-/**
- * @description Triple-diamond process map — connected diverge/converge diamonds + optional milestone gates + detail columns.
- */
-export function TripleDiamond({ phases, milestones }: TripleDiamondProps) {
-  const hasMilestones = Boolean(milestones);
-  const hasTitles = phases.some((phase) => Boolean(phase.title));
+function buildColumns(
+  phases: TripleDiamondProps["phases"],
+  milestones: TripleDiamondProps["milestones"],
+) {
+  const halves = phases.flatMap((phase, index) => [
+    { key: `p${index}l`, point: phase.left, tone: "half" as const },
+    { key: `p${index}r`, point: phase.right, tone: "half" as const },
+  ]);
+
+  if (!milestones) return halves;
 
   const columns: Array<{
     key: string;
     point: DiamondPoint;
     tone: "gate" | "half";
-  }> = hasMilestones && milestones
-    ? [
-        { key: "m0", point: milestones[0], tone: "gate" },
-        { key: "p0l", point: phases[0].left, tone: "half" },
-        { key: "p0r", point: phases[0].right, tone: "half" },
-        { key: "m1", point: milestones[1], tone: "gate" },
-        { key: "p1l", point: phases[1].left, tone: "half" },
-        { key: "p1r", point: phases[1].right, tone: "half" },
-        { key: "m2", point: milestones[2], tone: "gate" },
-        { key: "p2l", point: phases[2].left, tone: "half" },
-        { key: "p2r", point: phases[2].right, tone: "half" },
-        { key: "m3", point: milestones[3], tone: "gate" },
-      ]
-    : [
-        { key: "p0l", point: phases[0].left, tone: "half" },
-        { key: "p0r", point: phases[0].right, tone: "half" },
-        { key: "p1l", point: phases[1].left, tone: "half" },
-        { key: "p1r", point: phases[1].right, tone: "half" },
-        { key: "p2l", point: phases[2].left, tone: "half" },
-        { key: "p2r", point: phases[2].right, tone: "half" },
-      ];
+  }> = [];
+
+  milestones.forEach((gate, index) => {
+    columns.push({ key: `m${index}`, point: gate, tone: "gate" });
+    const left = halves[index * 2];
+    const right = halves[index * 2 + 1];
+    if (left) columns.push(left);
+    if (right) columns.push(right);
+  });
+
+  return columns;
+}
+
+/**
+ * @description Double or triple diamond process map — diverge/converge diamonds + optional gates + detail columns.
+ * @variant double (2 phases) | triple (3 phases)
+ * @usedBy EtituloPage | RiskaiPage | UnileverPage
+ */
+export function TripleDiamond({
+  phases,
+  milestones,
+  ariaLabel,
+}: TripleDiamondProps) {
+  const isDouble = phases.length === 2;
+  const hasMilestones = Boolean(milestones);
+  const hasTitles = phases.some((phase) => Boolean(phase.title));
+  const columns = buildColumns(phases, milestones);
+
+  const rootClass = [
+    "triple-diamond",
+    isDouble ? "triple-diamond--double" : "",
+    hasMilestones ? "" : "triple-diamond--steps-only",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
-    <div
-      className={
-        hasMilestones
-          ? "triple-diamond"
-          : "triple-diamond triple-diamond--steps-only"
-      }
-    >
+    <div className={rootClass}>
       <div
         className="triple-diamond__diagram"
         role="img"
-        aria-label="Triplo diamante"
+        aria-label={
+          ariaLabel ?? (isDouble ? "Double Diamond" : "Triplo diamante")
+        }
       >
         {hasTitles ? (
           <div className="triple-diamond__phase-titles">
@@ -118,7 +141,7 @@ export function TripleDiamond({ phases, milestones }: TripleDiamondProps) {
         <div className="triple-diamond__stage">
           <svg
             className="triple-diamond__outlines"
-            viewBox="0 0 840 260"
+            viewBox={isDouble ? "0 0 600 260" : "0 0 840 260"}
             preserveAspectRatio="xMidYMid meet"
             aria-hidden
           >
@@ -128,9 +151,18 @@ export function TripleDiamond({ phases, milestones }: TripleDiamondProps) {
               strokeWidth="2.25"
               strokeLinejoin="round"
             >
-              <path d="M90 130 L210 28 L330 130 L210 232 Z" />
-              <path d="M330 130 L450 28 L570 130 L450 232 Z" />
-              <path d="M570 130 L690 28 L810 130 L690 232 Z" />
+              {isDouble ? (
+                <>
+                  <path d="M60 130 L180 28 L300 130 L180 232 Z" />
+                  <path d="M300 130 L420 28 L540 130 L420 232 Z" />
+                </>
+              ) : (
+                <>
+                  <path d="M90 130 L210 28 L330 130 L210 232 Z" />
+                  <path d="M330 130 L450 28 L570 130 L450 232 Z" />
+                  <path d="M570 130 L690 28 L810 130 L690 232 Z" />
+                </>
+              )}
             </g>
           </svg>
 
@@ -142,11 +174,11 @@ export function TripleDiamond({ phases, milestones }: TripleDiamondProps) {
                 style={{ ["--diamond-i" as string]: String(index) }}
               >
                 <span className="triple-diamond__in-label triple-diamond__in-label--left">
-                  {phase.left.label}
+                  {phase.left.diagramLabel ?? phase.left.label}
                 </span>
                 <CycleArrows />
                 <span className="triple-diamond__in-label triple-diamond__in-label--right">
-                  {phase.right.label}
+                  {phase.right.diagramLabel ?? phase.right.label}
                 </span>
               </div>
             ))}

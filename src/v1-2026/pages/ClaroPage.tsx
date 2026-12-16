@@ -4,6 +4,7 @@ import {
   CaseQuote,
   CaseSection,
 } from "../../components/cases/CaseBlocks";
+import { ClaroRequirementsBoard } from "../../components/cases/ClaroRequirementsBoard";
 import { TargetVoteDiagram } from "../../components/cases/TargetVoteDiagram";
 import {
   HandwritingTitle,
@@ -136,7 +137,8 @@ export function ClaroPage() {
         kicker={page.sections.s03.kicker}
         title={page.sections.s03.title}
       >
-        <div className="claro-rules-columns">
+        <p className="max-w-3xl body-md">{page.sections.s03.body}</p>
+        <div className="claro-rules-columns mt-8">
           {ruleGroups.map((group) => (
             <div key={group.title} className="claro-rules-columns__col">
               <HandwritingTitle>{group.title}</HandwritingTitle>
@@ -224,7 +226,7 @@ export function ClaroPage() {
         />
         <div className="mt-8">
           <p className="eyebrow mb-3.5">{page.sections.s06.cardArchLabel}</p>
-          <CaseImage src={claroData.reqImg} alt={caseData.reqImgAlt} />
+          <ClaroRequirementsBoard />
         </div>
         <div className="mt-8">
           <p className="eyebrow mb-3.5">{page.sections.s06.finalSetLabel}</p>

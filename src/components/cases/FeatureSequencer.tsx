@@ -24,13 +24,21 @@ export type SequencerWave = {
 type FeatureSequencerProps = {
   title?: string;
   waves: readonly SequencerWave[];
+  /** Optional sticky palette (defaults to Product Canvas greens). */
+  stickyColors?: readonly string[];
 };
 
 /**
- * @description Feature Sequencer board — numbered waves + green stickies (Product Canvas voice).
+ * @description Feature Sequencer board — numbered waves + stickies (Product Canvas voice).
  */
-export function FeatureSequencer({ title, waves }: FeatureSequencerProps) {
+export function FeatureSequencer({
+  title,
+  waves,
+  stickyColors = STICKY_GREENS,
+}: FeatureSequencerProps) {
   let stickyIndex = 0;
+  const palette =
+    stickyColors.length > 0 ? stickyColors : STICKY_GREENS;
 
   return (
     <div className="feature-sequencer">
@@ -41,7 +49,7 @@ export function FeatureSequencer({ title, waves }: FeatureSequencerProps) {
       <div className="feature-sequencer__board">
         {waves.map((wave, waveIndex) => {
           const items = wave.items.map((item) => {
-            const color = STICKY_GREENS[stickyIndex % STICKY_GREENS.length];
+            const color = palette[stickyIndex % palette.length];
             const rotate =
               (stickyIndex % 2 === 0 ? -1.2 : 1.4) + (stickyIndex % 3) * 0.3;
             stickyIndex += 1;

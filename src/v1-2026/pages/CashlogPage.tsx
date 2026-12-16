@@ -1,12 +1,15 @@
 import {
-  BulletList,
   CaseImage,
   CaseQuote,
   CaseSection,
 } from "../../components/cases/CaseBlocks";
 import { CaseEmbed } from "../../components/cases/CaseEmbed";
+import {
+  HandwritingTitle,
+  ScratchColumns,
+  SCRATCH_STICKY_YELLOWS,
+} from "../../components/cases/WorkshopCraft";
 import { CaseStudyLayout } from "../../components/layout/CaseStudyLayout";
-import { PostItNote } from "../../components/ui/PostItTag";
 import { useContent } from "../../content/ContentContext";
 import {
   cashlogCaseDataContent,
@@ -25,12 +28,6 @@ import {
 /** Bump whenever the Cashlog embed is rebuilt — forces a fresh iframe shell. */
 const EMBED_SRC = "/embeds/cashlog/index.html?v=20260731a";
 
-const statStyles = [
-  { tone: "post-it-mint" as const, rotate: "rotate-1" },
-  { tone: "post-it-lavender" as const, rotate: "-rotate-2" },
-  { tone: "post-it-peach" as const, rotate: "rotate-2" },
-];
-
 function ImageGrid({
   label,
   images,
@@ -39,11 +36,16 @@ function ImageGrid({
   images: { src: string; alt: string }[];
 }) {
   return (
-    <div className="mt-6">
-      <p className="eyebrow mb-3.5">{label}</p>
+    <div className="mt-10">
+      <p className="eyebrow mb-4">{label}</p>
       <div className="flex flex-col gap-5">
         {images.map((image) => (
-          <CaseImage key={image.src} src={image.src} alt={image.alt} />
+          <CaseImage
+            key={image.src}
+            src={image.src}
+            alt={image.alt}
+            priority
+          />
         ))}
       </div>
     </div>
@@ -59,19 +61,15 @@ export function CashlogPage() {
   const project = getManagedProject(content.projects, "cashlog");
   const overviewSrc = resolveOverviewSrc(project);
   const researchImages = getSectionImages(project, locale, 1);
-  const wireframeImages = getSectionImages(project, locale, 3);
   const uiScreenImages = getSectionImages(project, locale, 4);
 
   const researchSrc = researchImages[0]?.src?.trim() || cashlogData.researchImg;
   const showOverview = Boolean(overviewSrc && overviewSrc !== researchSrc);
 
-  const wireframes = mapManagedOrFallback(
-    wireframeImages,
-    cashlogData.wireframes.map((image, index) => ({
-      src: image.src,
-      alt: caseData.wireframeAlts[index],
-    })),
-  );
+  const wireframes = cashlogData.wireframes.map((image, index) => ({
+    src: image.src,
+    alt: caseData.wireframeAlts[index] || image.alt,
+  }));
 
   const uiScreens = mapManagedOrFallback(
     uiScreenImages,
@@ -84,14 +82,20 @@ export function CashlogPage() {
   return (
     <CaseStudyLayout config={config}>
       {showOverview ? (
-        <section className="max-w-5xl mx-auto px-5 md:px-16 pb-4">
+        <CaseSection
+          number="00"
+          kicker={locale === "pt" ? "Visão geral" : "Overview"}
+          title={
+            locale === "pt" ? "Cashlog na Raízen" : "Cashlog at Raízen"
+          }
+        >
           <CaseImage
             src={overviewSrc}
             alt={`${config.title}${config.titleAccent ?? ""}`}
             fill
             priority
           />
-        </section>
+        </CaseSection>
       ) : null}
 
       <CaseSection
@@ -100,18 +104,30 @@ export function CashlogPage() {
         title={page.sections.s01.title}
       >
         <p className="max-w-3xl body-md">{page.sections.s01.body}</p>
-        <div className="mt-7 flex flex-wrap gap-4 md:gap-6 items-stretch pt-5 border-t border-neutral-200">
-          {page.sections.s01.stats.map((stat, index) => (
-            <PostItNote
-              key={stat.label}
-              index={index}
-              stat
-              tone={statStyles[index]?.tone}
-              className={statStyles[index]?.rotate}
-            >
-              <div className="text-[15px] font-semibold text-neutral-950">{stat.value}</div>
-              <div className="text-xs text-neutral-700 mt-1.5">{stat.label}</div>
-            </PostItNote>
+        <div
+          className="mt-10 flex flex-wrap gap-8 md:gap-12"
+          style={{
+            paddingTop: "1rem",
+            borderTop:
+              "1px solid color-mix(in srgb, var(--v2-ink) 14%, transparent)",
+          }}
+        >
+          {page.sections.s01.stats.map((stat) => (
+            <div key={stat.label} style={{ minWidth: "8rem", maxWidth: "16rem" }}>
+              <p className="v2-case-hand-title" style={{ margin: 0 }}>
+                {stat.value}
+              </p>
+              <p
+                className="mt-1 text-sm leading-snug"
+                style={{
+                  letterSpacing: "0.04em",
+                  textTransform: "uppercase",
+                  opacity: 0.55,
+                }}
+              >
+                {stat.label}
+              </p>
+            </div>
           ))}
         </div>
       </CaseSection>
@@ -122,16 +138,17 @@ export function CashlogPage() {
         title={page.sections.s02.title}
       >
         <p className="max-w-3xl body-md">{page.sections.s02.body}</p>
-        <p className="mt-7 eyebrow mb-4">{page.sections.s02.profilesLabel}</p>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-          {caseData.perfis.map((perfil, index) => (
-            <PostItNote key={perfil.t} index={index} compact>
-              <div className="text-base font-semibold text-neutral-950">{perfil.t}</div>
-              <div className="mt-1 text-sm text-neutral-700">{perfil.d}</div>
-            </PostItNote>
-          ))}
-        </div>
-        <div className="mt-6">
+        <p className="eyebrow mt-10 mb-4">{page.sections.s02.profilesLabel}</p>
+        <ScratchColumns
+          columns={4}
+          sticky
+          stickyColors={SCRATCH_STICKY_YELLOWS}
+          items={caseData.perfis.map((perfil) => ({
+            t: perfil.t,
+            d: perfil.d,
+          }))}
+        />
+        <div className="mt-10">
           <CaseImage src={researchSrc} alt={caseData.researchImgAlt} />
         </div>
       </CaseSection>
@@ -142,12 +159,13 @@ export function CashlogPage() {
         title={page.sections.s03.title}
       >
         <p className="max-w-3xl body-md">{page.sections.s03.body}</p>
-        <div className="mt-6 card-ui p-7">
-          <p className="eyebrow mb-4 text-accent">
-            {page.sections.s03.discoveriesLabel}
-          </p>
-          <BulletList items={caseData.descobertas} />
-        </div>
+        <p className="eyebrow mt-10 mb-4">{page.sections.s03.discoveriesLabel}</p>
+        <ScratchColumns
+          columns={2}
+          sticky
+          stickyColors={SCRATCH_STICKY_YELLOWS}
+          items={caseData.descobertas}
+        />
       </CaseSection>
 
       <CaseSection
@@ -156,17 +174,14 @@ export function CashlogPage() {
         title={page.sections.s04.title}
       >
         <p className="max-w-3xl body-md">{page.sections.s04.body}</p>
-        <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {caseData.diretrizes.map((item, index) => (
-            <PostItNote key={item.n} index={index} compact>
-              <div className="text-3xl font-extrabold leading-none text-neutral-950">
-                {item.n}
-              </div>
-              <p className="mt-3 text-[15px] leading-snug font-medium text-neutral-800">
-                {item.d}
-              </p>
-            </PostItNote>
-          ))}
+        <div className="mt-10">
+          <ScratchColumns
+            columns={3}
+            items={caseData.diretrizes.map((item) => ({
+              t: item.n,
+              d: item.d,
+            }))}
+          />
         </div>
         <ImageGrid
           label={page.sections.s04.wireframesLabel}
@@ -180,25 +195,53 @@ export function CashlogPage() {
         title={page.sections.s05.title}
       >
         <p className="max-w-3xl body-md">{page.sections.s05.body}</p>
-        <p className="mt-6 eyebrow mb-3.5">{page.sections.s05.paletteLabel}</p>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+
+        <p className="eyebrow mt-10 mb-3">{page.sections.s05.paletteLabel}</p>
+        <HandwritingTitle>
+          {locale === "pt" ? "Cores do produto" : "Product colors"}
+        </HandwritingTitle>
+        <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
           {cashlogData.palette.map((color) => (
-            <div key={color.hex}>
+            <div key={color.hex} className="min-w-0">
               <div
-                className="h-24 rounded-ui border border-neutral-200"
-                style={{ backgroundColor: color.hex }}
+                className="h-24 w-full"
+                style={{
+                  backgroundColor: color.hex,
+                  borderRadius: 3,
+                  border:
+                    "1px solid color-mix(in srgb, var(--v2-ink) 14%, transparent)",
+                }}
               />
-              <p className="mt-2.5 font-mono text-xs text-neutral-950">{color.hex}</p>
-              <p className="text-xs text-neutral-500">{color.name}</p>
+              <p
+                className="mt-2.5 font-mono text-xs"
+                style={{ color: "var(--v2-ink)", margin: "0.65rem 0 0" }}
+              >
+                {color.hex}
+              </p>
+              <p
+                className="text-xs"
+                style={{
+                  margin: "0.2rem 0 0",
+                  opacity: 0.55,
+                  color: "var(--v2-ink)",
+                }}
+              >
+                {color.name}
+              </p>
             </div>
           ))}
         </div>
+
         <ImageGrid
           label={page.sections.s05.uiScreensLabel}
           images={uiScreens}
         />
-        <p className="mt-10 eyebrow mb-3.5">{page.sections.s05.protoLabel}</p>
-        <p className="max-w-3xl body-md mb-6">{page.sections.s05.protoBody}</p>
+
+        <p className="eyebrow mt-12 mb-3">{page.sections.s05.protoLabel}</p>
+        <HandwritingTitle>
+          {locale === "pt" ? "Explore o Cashlog" : "Explore Cashlog"}
+        </HandwritingTitle>
+        <p className="max-w-3xl body-md mt-3 mb-8">{page.sections.s05.protoBody}</p>
         <CaseEmbed
           src={EMBED_SRC}
           title={
@@ -212,7 +255,7 @@ export function CashlogPage() {
         />
       </CaseSection>
 
-      <CaseQuote quote={caseData.quote} />
+      <CaseQuote quote={caseData.quote} maxWidth="max-w-3xl" showSticker />
     </CaseStudyLayout>
   );
 }

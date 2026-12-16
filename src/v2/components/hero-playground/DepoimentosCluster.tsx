@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { useLocale } from "../../../i18n/LocaleContext";
+import { approvedTestimonials } from "../../data/approvedTestimonials";
 import {
   layoutBoxStyle,
   type HeroBox,
@@ -14,11 +15,17 @@ import {
   registerTestimonialsHost,
 } from "../../motion/openTestimonials";
 import { PostitFocusExperience } from "./PostitFocusExperience";
-import { workshopNotes, type WorkshopNote } from "./workshopCluster";
+import {
+  workshopNotes,
+  type PendingTestimonial,
+  type WorkshopNote,
+} from "./workshopCluster";
 
 type DepoimentosClusterProps = {
   locale: "pt" | "en";
   breakpoint?: SceneBreakpoint;
+  pending: readonly PendingTestimonial[];
+  showPendingTarget: boolean;
 };
 
 type FocusSession = {
@@ -62,6 +69,8 @@ function seedFromElement(
 export function DepoimentosCluster({
   locale,
   breakpoint = "desktop",
+  pending,
+  showPendingTarget,
 }: DepoimentosClusterProps) {
   const { t } = useLocale();
   const [focus, setFocus] = useState<FocusSession | null>(null);
@@ -71,7 +80,7 @@ export function DepoimentosCluster({
 
   const workshop = workshopNotes(locale);
   const items = t.testimonials.items;
-  const notes: WorkshopNote[] = workshop.map((note, index) => {
+  const originalNotes = workshop.map((note, index) => {
     const item = items[index];
     if (!item) return note;
     return {
@@ -81,6 +90,15 @@ export function DepoimentosCluster({
       quote: item.quote,
     };
   });
+  const extraNotes: WorkshopNote[] = approvedTestimonials.map((item, index) => ({
+    ...workshop[index % workshop.length],
+    peer: item.name,
+    role: item.role ?? "",
+    quote: item.quote,
+    preview: item.quote,
+    rotate: 0,
+  }));
+  const notes = [...originalNotes, ...extraNotes];
   const notesRef = useRef(notes);
   notesRef.current = notes;
   focusRef.current = focus;
@@ -160,6 +178,36 @@ export function DepoimentosCluster({
     { left: "66%", top: "72%", rotate: -2 },
   ];
 
+  const renderNote = (note: WorkshopNote, index: number) => {
+    const slot = noteSlots[index];
+    return (
+      <button
+        key={`${index}:${note.peer}`}
+        ref={(node) => { noteRefs.current[index] = node; }}
+        type="button"
+        className={`v2-depo-plane__note v2-postit${slot ? "" : " v2-depo-plane__extra-note"}`}
+        data-depo-note-index={index}
+        aria-label={`${note.peer}: ${note.preview}`}
+        onPointerDown={(event) => event.stopPropagation()}
+        onClick={(event: MouseEvent<HTMLButtonElement>) => {
+          event.stopPropagation();
+          openFocus(index, event.currentTarget);
+        }}
+        style={slot ? {
+          left: slot.left,
+          top: slot.top,
+          ["--workshop-rotate" as string]: `${slot.rotate}deg`,
+          transform: `translate(-50%, -50%) rotate(${slot.rotate}deg)`,
+          background: note.color,
+        } : { background: note.color }}
+      >
+        <span className="v2-depo-plane__note-text" title={note.preview}>
+          {note.preview}
+        </span>
+      </button>
+    );
+  };
+
   return (
     <>
       <div className="v2-depo-plane" aria-label={heading}>
@@ -188,38 +236,32 @@ export function DepoimentosCluster({
             cursor: "zoom-in",
           })}
         >
-          {notes.map((note, index) => {
-            const slot = noteSlots[index] ?? noteSlots[0];
-            return (
-              <button
-                key={note.peer}
-                ref={(node) => {
-                  noteRefs.current[index] = node;
-                }}
-                type="button"
-                className="v2-depo-plane__note v2-postit"
-                data-depo-note-index={index}
-                aria-label={`${note.peer}: ${note.preview}`}
-                onPointerDown={(event) => event.stopPropagation()}
-                onClick={(event: MouseEvent<HTMLButtonElement>) => {
-                  event.preventDefault();
-                  event.stopPropagation();
-                  openFocus(index, event.currentTarget);
-                }}
-                style={{
-                  left: slot.left,
-                  top: slot.top,
-                  ["--workshop-rotate" as string]: `${slot.rotate}deg`,
-                  transform: `translate(-50%, -50%) rotate(${slot.rotate}deg)`,
-                  background: note.color,
-                }}
-              >
-                <span className="v2-depo-plane__note-text" title={note.preview}>
-                  {note.preview}
-                </span>
-              </button>
-            );
-          })}
+          {originalNotes.map(renderNote)}
+          {(showPendingTarget || pending.length > 0 || extraNotes.length > 0) && (
+            <div className="v2-depo-plane__extra-notes">
+              {showPendingTarget && (
+                <span
+                  className="v2-depo-plane__extra-note v2-depo-plane__pending-target"
+                  data-pending-testimonial-target=""
+                  aria-hidden="true"
+                />
+              )}
+              {pending.map((note) => (
+                <div
+                  key={note.id}
+                  className="v2-depo-plane__note v2-postit v2-depo-plane__extra-note v2-depo-plane__pending-note"
+                  style={{ background: note.color }}
+                  title={`${note.name} · ${t.testimonials.noteSubmit.pending}: ${note.message}`}
+                >
+                  <span className="v2-depo-plane__note-text">
+                    {note.message}
+                  </span>
+                  <span className="sr-only">{t.testimonials.noteSubmit.pending}</span>
+                </div>
+              ))}
+              {extraNotes.map((note, index) => renderNote(note, originalNotes.length + index))}
+            </div>
+          )}
         </div>
 
         <div

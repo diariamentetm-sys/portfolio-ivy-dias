@@ -15,7 +15,8 @@ import type { CaseStudyConfig, MetaItem, ProfileItem, Step } from "../types/port
 export type CaseStudyId =
   | "cashlog"
   | "claro"
-  | "abtest"
+  | "eskgo"
+  | "unilever"
   | "etitulo"
   | "bbnk"
   | "gopan"
@@ -80,27 +81,71 @@ export const caseStudyConfigs: Record<
         "Atuei como service designer no time de DesignOps da Claro na condução do discovery do componente Card de vendas para o portal Claro.com.br.",
         "O objetivo era consolidar as regras de negócio e a arquitetura de informação que dariam base aos novos modelos de card — um primeiro caminho a ser priorizado dentro de um momento de definição do processo de design.",
       ],
-      next: { label: "Próximo: Testes A/B →", path: "/cases/abtest" },
+      next: { label: "Próximo: eskgo. →", path: "/cases/eskgo" },
     },
-    abtest: {
-      id: "abtest",
-      path: "/cases/abtest",
+    eskgo: {
+      id: "eskgo",
+      path: "/cases/eskgo",
       accent: "#EC2A86",
-      breadcrumb: "Claro · CRO / Experimentação",
-      kicker: "Estudo de caso · CRO / Experimentação",
-      title: "Testes A/B ",
-      titleAccent: "orientados a dados",
+      breadcrumb: "eskgo. · AI Creative Builders · 2026",
+      kicker: "Estudo de caso · Product / AI Build",
+      title: "eskgo.",
+      titleAccent: "",
       subtitle:
-        "CRO e testes A/B no e-commerce Claro: hipóteses validadas em produção com métricas de negócio mensuráveis.",
-      tags: ["Testes A/B", "CRO", "Métricas de negócio"],
+        "Assistente financeiro criado no workshop Do Design ao Deploy (Black Builders), de zero ao publish em dois dias.",
+      tags: ["Product Design", "AI", "Cursor", "Supabase", "Deploy"],
       meta: [
-        { k: "Papel", v: "CX / Experimentação" },
-        { k: "Cliente", v: "Claro Brasil" },
-        { k: "Contexto", v: "E-commerce · Portal Claro.com.br" },
-        { k: "Abordagem", v: "Hipótese + métrica + duração" },
+        { k: "Papel", v: "Product Designer / Builder" },
+        { k: "Workshop", v: "Do Design ao Deploy · Lucas Marte" },
+        { k: "Escola", v: "AI Creative Builders" },
+        { k: "Período", v: "Novembro 2026" },
+        { k: "Duração", v: "2 dias · zero → deploy" },
+        {
+          k: "Stack",
+          v: "Figma · Cursor · Claude Code · Supabase",
+        },
       ],
       about: [
-        "Dois experimentos conduzidos com hipóteses claras, duração definida e métricas de negócio — validando decisões em produção, não apenas entregas visuais.",
+        "Participei do workshop prático Do Design ao Deploy (Black Builders Workshop), ministrado por Lucas Marte na AI Creative Builders, e publiquei o eskgo. — um assistente financeiro pessoal.",
+        "Em dois dias, saí do zero até um produto navegável, combinando design de interface e IA generativa sem depender de um background prévio de programação.",
+      ],
+      next: { label: "Próximo: e-Título (TSE) →", path: "/cases/etitulo" },
+    },
+    unilever: {
+      id: "unilever",
+      path: "/cases/unilever",
+      accent: "#EC2A86",
+      breadcrumb: "Unilever · Folha de pagamento · 2018",
+      kicker: "Estudo de caso · Service Design",
+      title: "Unilever",
+      titleAccent: "",
+      subtitle:
+        "O RH na palma da mão de quem está no chão de fábrica",
+      tags: [
+        "Service Design",
+        "Product Discovery",
+        "Design Sprint",
+        "Lean Inception",
+        "Employee Experience",
+      ],
+      meta: [
+        { k: "Papel", v: "Service Designer · Facilitação" },
+        { k: "Empresa", v: "Stefanini" },
+        { k: "Cliente", v: "Unilever" },
+        { k: "Período", v: "2018" },
+        {
+          k: "Entregáveis",
+          v: "Design Sprint · Jornada TO-BE · Relatório do projeto",
+        },
+      ],
+      headerStats: [
+        { value: "14", label: "Dinâmicas metodológicas" },
+        { value: "4", label: "Etapas de discovery" },
+        { value: "9", label: "Participantes nos testes" },
+      ],
+      about: [
+        "A concepção de uma plataforma digital de autosserviço voltada à autonomia dos funcionários operacionais da Unilever na consulta às suas informações de pagamento.",
+        "Durante minha atuação no Studio Digital da Stefanini, fui responsável por estruturar e facilitar um processo de discovery que permitisse investigar essas necessidades, alinhar expectativas das áreas de negócio e validar hipóteses para a construção da plataforma.",
       ],
       next: { label: "Próximo: e-Título (TSE) →", path: "/cases/etitulo" },
     },
@@ -177,7 +222,7 @@ export const caseStudyConfigs: Record<
       title: "go!",
       titleAccent: "PAN",
       subtitle:
-        "Product Design no Banco Pan: plataforma go!PAN Veículos para crédito B2B e B2B2C.",
+        "Design no ecossistema de financiamento de veículos do Banco PAN — go!PAN, novos produtos e visão transversal do Discovery ao Delivery.",
       tags: [
         "Product Design",
         "UX/UI",
@@ -192,8 +237,8 @@ export const caseStudyConfigs: Record<
         { k: "Contexto", v: "Tribo de Veículos · Parceiros e cliente final" },
       ],
       about: [
-        "Product designer responsável por definições estratégicas de design, UX e UI para a stream de parceiros e cliente final, dentro da tribo de veículos do Banco Pan.",
-        "No go!PAN Veículos, orquestrei processos de crédito veicular em contexto B2B e B2B2C — do discovery (cotas, simulação, biometria) à entrega (app, formalização e assinatura digital).",
+        "Fui Product Designer no pilar de veículos do Banco PAN, responsável pelas definições de design da stream de parceiros e clientes finais — transitando entre estratégia de produto, design de serviços e interfaces digitais.",
+        "Principalmente no go!PAN, atuei em uma squad ágil com entregas priorizadas por sprint, alinhadas a Product Owners e ao GPM da tribo — do Discovery ao Delivery, com visão transversal das jornadas e interdependências do financiamento de veículos.",
       ],
       next: { label: "Próximo: TrustHub →", path: "/cases/trusthub" },
     },
@@ -346,27 +391,70 @@ export const caseStudyConfigs: Record<
         "I worked as a service designer on Claro's DesignOps team, leading discovery for the sales Card component on the Claro.com.br portal.",
         "The goal was to consolidate the business rules and information architecture that would underpin the new card models — a first path to prioritize during a pivotal moment in defining the design process.",
       ],
-      next: { label: "Next: A/B Tests →", path: "/cases/abtest" },
+      next: { label: "Next: eskgo. →", path: "/cases/eskgo" },
     },
-    abtest: {
-      id: "abtest",
-      path: "/cases/abtest",
+    eskgo: {
+      id: "eskgo",
+      path: "/cases/eskgo",
       accent: "#EC2A86",
-      breadcrumb: "Claro · CRO / Experimentation",
-      kicker: "Case study · CRO / Experimentation",
-      title: "Data-driven ",
-      titleAccent: "A/B tests",
+      breadcrumb: "eskgo. · AI Creative Builders · 2026",
+      kicker: "Case study · Product / AI Build",
+      title: "eskgo.",
+      titleAccent: "",
       subtitle:
-        "CRO and A/B testing on Claro e-commerce: hypotheses validated in production with measurable business metrics.",
-      tags: ["A/B Testing", "CRO", "Business metrics"],
+        "Financial assistant built in the From Design to Deploy (Black Builders) workshop — zero to publish in two days.",
+      tags: ["Product Design", "AI", "Cursor", "Supabase", "Deploy"],
       meta: [
-        { k: "Role", v: "CX / Experimentation" },
-        { k: "Client", v: "Claro Brasil" },
-        { k: "Context", v: "E-commerce · Claro.com.br portal" },
-        { k: "Approach", v: "Hypothesis + metric + duration" },
+        { k: "Role", v: "Product Designer / Builder" },
+        { k: "Workshop", v: "From Design to Deploy · Lucas Marte" },
+        { k: "School", v: "AI Creative Builders" },
+        { k: "Period", v: "November 2026" },
+        { k: "Duration", v: "2 days · zero → deploy" },
+        {
+          k: "Stack",
+          v: "Figma · Cursor · Claude Code · Supabase",
+        },
       ],
       about: [
-        "Two experiments run with clear hypotheses, defined duration, and business metrics — validating decisions in production, not just visual deliverables.",
+        "I joined the hands-on From Design to Deploy workshop (Black Builders Workshop), taught by Lucas Marte at AI Creative Builders, and published eskgo. — a personal finance assistant.",
+        "In two days I went from zero to a navigable product, combining interface design and generative AI without relying on a prior coding background.",
+      ],
+      next: { label: "Next: e-Título (TSE) →", path: "/cases/etitulo" },
+    },
+    unilever: {
+      id: "unilever",
+      path: "/cases/unilever",
+      accent: "#EC2A86",
+      breadcrumb: "Unilever · Payroll · 2018",
+      kicker: "Case study · Service Design",
+      title: "Unilever",
+      titleAccent: "",
+      subtitle: "HR in the palm of the hand for people on the factory floor",
+      tags: [
+        "Service Design",
+        "Product Discovery",
+        "Design Sprint",
+        "Lean Inception",
+        "Employee Experience",
+      ],
+      meta: [
+        { k: "Role", v: "Service Designer · Facilitation" },
+        { k: "Company", v: "Stefanini" },
+        { k: "Client", v: "Unilever" },
+        { k: "Period", v: "2018" },
+        {
+          k: "Deliverables",
+          v: "Design Sprint · TO-BE journey · Project report",
+        },
+      ],
+      headerStats: [
+        { value: "14", label: "Methodological dynamics" },
+        { value: "4", label: "Discovery stages" },
+        { value: "9", label: "Usability participants" },
+      ],
+      about: [
+        "The conception of a digital self-service platform aimed at giving Unilever factory workers autonomy when checking their payment information.",
+        "During my time at Stefanini’s Digital Studio, I structured and facilitated a discovery process to investigate those needs, align business expectations and validate hypotheses for building the platform.",
       ],
       next: { label: "Next: e-Título (TSE) →", path: "/cases/etitulo" },
     },
@@ -443,7 +531,7 @@ export const caseStudyConfigs: Record<
       title: "go!",
       titleAccent: "PAN",
       subtitle:
-        "Product Design at Banco Pan: go!PAN Veículos for B2B and B2B2C credit.",
+        "Design in Banco PAN’s vehicle-financing ecosystem — go!PAN, new products and a transversal view from Discovery to Delivery.",
       tags: [
         "Product Design",
         "UX/UI",
@@ -458,8 +546,8 @@ export const caseStudyConfigs: Record<
         { k: "Context", v: "Vehicles tribe · Partners and end customers" },
       ],
       about: [
-        "Product designer responsible for strategic design, UX and UI decisions for the partner and end-customer stream within Banco Pan's vehicles tribe.",
-        "On go!PAN Veículos, I orchestrated vehicle-credit processes in B2B and B2B2C contexts — from discovery (quotas, simulation, biometrics) to delivery (app, formalization and digital signature).",
+        "I was Product Designer on Banco PAN’s vehicles pillar, owning design decisions for the partner and end-customer stream — moving between product strategy, service design and digital interfaces.",
+        "Primarily on go!PAN, I worked in an agile squad with sprint-prioritized deliveries, aligned with Product Owners and the tribe’s GPM — from Discovery to Delivery, with a transversal view of journeys and interdependencies in vehicle financing.",
       ],
       next: { label: "Next: TrustHub →", path: "/cases/trusthub" },
     },
@@ -656,11 +744,10 @@ export const cashlogCaseDataContent: Record<Locale, CashlogCaseDataContent> = {
     researchImgAlt:
       "Imersão com stakeholders Raízen durante o discovery do Cashlog",
     wireframeAlts: [
-      "Wireframe — criação de demanda no Cashlog",
-      "Wireframe — confirmação da demanda no Cashlog",
-      "Wireframe — dashboard de gestão financeira",
-      "Wireframe — fila do priorizador de demandas",
-      "Wireframe — resumo da demanda de investimento",
+      "UI — dashboard de gestão financeira Cashlog",
+      "UI — criação de demanda (tancagem) no Cashlog",
+      "UI — acompanhamento da demanda enviada no Cashlog",
+      "UI — priorização de propostas no Cashlog",
     ],
     uiScreenAlts: [
       "UI em alta fidelidade — dashboard de gestão financeira Cashlog",
@@ -704,11 +791,10 @@ export const cashlogCaseDataContent: Record<Locale, CashlogCaseDataContent> = {
     researchImgAlt:
       "Immersion with Raízen stakeholders during Cashlog discovery",
     wireframeAlts: [
-      "Wireframe — demand creation in Cashlog",
-      "Wireframe — demand confirmation in Cashlog",
-      "Wireframe — financial management dashboard",
-      "Wireframe — demand prioritizer queue",
-      "Wireframe — investment demand summary",
+      "UI — Cashlog financial management dashboard",
+      "UI — demand creation (tankage) in Cashlog",
+      "UI — demand tracking confirmation in Cashlog",
+      "UI — proposal prioritization in Cashlog",
     ],
     uiScreenAlts: [
       "High-fidelity UI — Cashlog financial management dashboard",
@@ -2134,7 +2220,7 @@ export const cashlogPageContent: Record<Locale, CashlogPageContent> = {
         kicker: "Delivery · Ideação",
         title: "Ideação e Co-criação",
         body: "Sessões de brainstorming, design sprint e co-criação com a equipe técnica e de produto da Raízen resultaram em três diretrizes centrais de design, além de um userflow completo — do login à aprovação de demanda (PEP).",
-        wireframesLabel: "Wireframes do fluxo",
+        wireframesLabel: "Wireframes",
       },
       s05: {
         kicker: "Delivery · Prototipação",
@@ -2176,7 +2262,7 @@ export const cashlogPageContent: Record<Locale, CashlogPageContent> = {
         kicker: "Delivery · Ideation",
         title: "Ideation and Co-creation",
         body: "Brainstorming sessions, design sprints, and co-creation with Raízen's technical and product teams resulted in three core design principles, plus a complete user flow — from login to demand approval (PEP).",
-        wireframesLabel: "Flow wireframes",
+        wireframesLabel: "Wireframes",
       },
       s05: {
         kicker: "Delivery · Prototyping",
@@ -2214,6 +2300,7 @@ export type ClaroPageContent = {
     s03: {
       kicker: string;
       title: string;
+      body: string;
       groupTitles: { premissas: string; restricoes: string; riscos: string };
     };
     s04: {
@@ -2268,6 +2355,8 @@ export const claroPageContent: Record<Locale, ClaroPageContent> = {
       s03: {
         kicker: "Sessão 2 · 29 participantes",
         title: "Premissas, restrições e riscos",
+        body:
+          "Nesse momento da reunião, os participantes definiram juntos as premissas adequadas ao projeto, as restrições — o que não pode ocorrer no output de entrega e nos resultados — e quais riscos podem surgir após a entrega.",
         groupTitles: {
           premissas: "Premissas",
           restricoes: "Restrições",
@@ -2275,8 +2364,8 @@ export const claroPageContent: Record<Locale, ClaroPageContent> = {
         },
       },
       s04: {
-        kicker: "Sessão 2 · Zen Voting",
-        title: "Diagrama de Alvo",
+        kicker: "Sessão 2",
+        title: "Diagrama de Alvo · Zen Voting",
         body: "O time escreveu em post-its as regras de negócio que deveriam compor os novos cards e as posicionou no diagrama, categorizando-as como prioritárias, secundárias ou terciárias. A votação gerou uma hierarquia clara de regras de negócio.",
         voteLegend:
           "No Diagrama de Alvo, as regras de negócio ficam em post-its nas faixas primária, secundária e terciária. O número em cada post-it é o resultado do Zen Voting — quantos participantes votaram naquela regra.",
@@ -2338,6 +2427,8 @@ export const claroPageContent: Record<Locale, ClaroPageContent> = {
       s03: {
         kicker: "Session 2 · 29 participants",
         title: "Assumptions, constraints, and risks",
+        body:
+          "In this part of the session, participants jointly defined the assumptions suited to the project, the constraints — what must not happen in the delivery output and results — and which risks may arise after delivery.",
         groupTitles: {
           premissas: "Assumptions",
           restricoes: "Constraints",
@@ -2345,8 +2436,8 @@ export const claroPageContent: Record<Locale, ClaroPageContent> = {
         },
       },
       s04: {
-        kicker: "Session 2 · Zen Voting",
-        title: "Target Diagram",
+        kicker: "Session 2",
+        title: "Target Diagram · Zen Voting",
         body: "The team wrote business rules for the new cards on post-its and placed them on the diagram, categorizing them as primary, secondary, or tertiary. Voting produced a clear hierarchy of business rules.",
         voteLegend:
           "In the Target Diagram, business rules sit on post-its across the primary, secondary, and tertiary rings. The number on each post-it is the Zen Voting result — how many participants voted for that rule.",
@@ -2502,6 +2593,8 @@ export type EtituloPageContent = {
       label: string;
       title: string;
       intro: string;
+      mapTitle: string;
+      phases: Array<{ label: string; count: number }>;
     };
     s08: {
       label: string;
@@ -2666,6 +2759,12 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
         title: "Um novo onboarding, acessível por padrão",
         intro:
           "Nova jornada de onboarding projetada para acessibilidade, segurança e inclusão digital na Justiça Eleitoral — em 12 etapas.",
+        mapTitle: "Jornada To-Be · Onboarding",
+        phases: [
+          { label: "Entrada", count: 3 },
+          { label: "Identidade", count: 5 },
+          { label: "Ativação", count: 4 },
+        ],
       },
       s08: {
         label: "08 / 08 · Melhoria contínua",
@@ -2675,8 +2774,9 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
       },
       closing: {
         kicker: "Novo onboarding e-Título · TSE",
-        titleBefore: "Uma jornada projetada para simplificar a ",
-        titleAccent: "cidadania digital.",
+        titleBefore:
+          "Este trabalho é um bom exemplo de como atuar em contextos institucionais complexos, assimilar rápido um novo ecossistema e conduzir Discovery sob prazo desafiador — transformando o que aprendi em insumos estratégicos para a experiência digital do ",
+        titleAccent: "cidadão.",
       },
     },
   },
@@ -2829,6 +2929,12 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
         title: "A new onboarding, accessible by default",
         intro:
           "New onboarding journey designed for accessibility, security, and digital inclusion in Electoral Justice — in 12 steps.",
+        mapTitle: "To-Be journey · Onboarding",
+        phases: [
+          { label: "Entry", count: 3 },
+          { label: "Identity", count: 5 },
+          { label: "Activation", count: 4 },
+        ],
       },
       s08: {
         label: "08 / 08 · Continuous improvement",
@@ -2838,8 +2944,9 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
       },
       closing: {
         kicker: "New e-Título onboarding · TSE",
-        titleBefore: "A journey designed to simplify ",
-        titleAccent: "digital citizenship.",
+        titleBefore:
+          "This work is a good example of operating in complex institutional contexts, quickly assimilating a new business ecosystem, and leading Discovery under a challenging deadline — turning what I learned into strategic inputs for the citizen’s digital ",
+        titleAccent: "experience.",
       },
     },
   },

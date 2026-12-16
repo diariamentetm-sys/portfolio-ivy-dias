@@ -27,10 +27,10 @@ const pagesByLocale = {
       type: "article",
     },
     {
-      barePath: "/cases/abtest",
-      title: "Claro A/B Tests | CRO & Experimentação | Ivy DC",
+      barePath: "/cases/unilever",
+      title: "Unilever | Service Design e Product Discovery | ivy.dc",
       description:
-        "Case de CRO na Claro: testes A/B data-driven para elevar conversão, validar hipóteses de produto e evoluir a experiência digital com experimentação contínua.",
+        "Case de Service Design e Product Discovery para a Unilever, com foco em arquitetura metodológica, facilitação de Design Sprint, Employee Experience e validação de uma plataforma digital de autosserviço.",
       type: "article",
     },
     {
@@ -140,10 +140,10 @@ const pagesByLocale = {
       type: "article",
     },
     {
-      barePath: "/cases/abtest",
-      title: "Claro A/B Tests | CRO & Experimentation | Ivy DC",
+      barePath: "/cases/unilever",
+      title: "Unilever | Service Design & Product Discovery | ivy.dc",
       description:
-        "CRO case at Claro: data-driven A/B tests to lift conversion, validate product hypotheses and evolve the digital experience.",
+        "Service Design and Product Discovery case for Unilever, focused on methodological architecture, Design Sprint facilitation, Employee Experience and validation of a digital self-service platform.",
       type: "article",
     },
     {

@@ -5,7 +5,8 @@
 export { HomePage as V1HomePage } from "./pages/HomePage";
 export { CashlogPage } from "./pages/CashlogPage";
 export { ClaroPage } from "./pages/ClaroPage";
-export { AbtestPage } from "./pages/AbtestPage";
+export { EskgoPage } from "./pages/EskgoPage";
+export { UnileverPage } from "./pages/UnileverPage";
 export { EtituloPage } from "./pages/EtituloPage";
 export { BbnkPage } from "./pages/BbnkPage";
 export { GopanPage } from "./pages/GopanPage";

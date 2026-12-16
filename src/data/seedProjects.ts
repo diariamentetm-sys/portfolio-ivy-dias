@@ -7,15 +7,13 @@ import type {
 } from "../content/siteContent";
 import type { CaseStudyConfig } from "../types/portfolio";
 import {
-  abtestCaseDataContent,
-  abtestPageContent,
   caseStudyConfigs,
   cashlogPageContent,
   claroPageContent,
   etituloPageContent,
   type CaseStudyId,
 } from "./casePagesContent";
-import { abtestData, cashlogData, claroData, etituloData } from "./caseStudies";
+import { cashlogData, claroData, etituloData } from "./caseStudies";
 import {
   resolveWorkCategory,
   WORK_CATEGORY_BY_SLUG,
@@ -24,7 +22,8 @@ import {
 export const SEED_PROJECT_IDS: Record<CaseStudyId, string> = {
   cashlog: "11111111-1111-4111-8111-111111111101",
   claro: "11111111-1111-4111-8111-111111111102",
-  abtest: "11111111-1111-4111-8111-111111111103",
+  eskgo: "11111111-1111-4111-8111-111111111110",
+  unilever: "11111111-1111-4111-8111-111111111103",
   etitulo: "11111111-1111-4111-8111-111111111104",
   bbnk: "11111111-1111-4111-8111-111111111105",
   gopan: "11111111-1111-4111-8111-111111111109",
@@ -142,6 +141,7 @@ function buildClaroLocale(locale: Locale): ProjectLocaleContent {
         kicker: page.s03.kicker,
         title: page.s03.title,
         body: joinParagraphs([
+          page.s03.body,
           page.s03.groupTitles.premissas,
           page.s03.groupTitles.restricoes,
           page.s03.groupTitles.riscos,
@@ -187,11 +187,11 @@ function buildClaroLocale(locale: Locale): ProjectLocaleContent {
   };
 }
 
-function buildAbtestLocale(locale: Locale): ProjectLocaleContent {
-  const config = caseStudyConfigs[locale].abtest;
-  const preview = workPreviewByLocale[locale].find((item) => item.id === "abtest")!;
-  const tests = abtestCaseDataContent[locale].tests;
-  const labels = abtestPageContent[locale].testDetailLabels;
+function buildUnileverLocale(locale: Locale): ProjectLocaleContent {
+  const config = caseStudyConfigs[locale].unilever;
+  const preview = workPreviewByLocale[locale].find(
+    (item) => item.id === "unilever",
+  )!;
 
   return {
     kicker: preview.kicker,
@@ -204,23 +204,54 @@ function buildAbtestLocale(locale: Locale): ProjectLocaleContent {
     tags: config.tags,
     meta: config.meta,
     about: config.about,
-    sections: tests.map((test, index) => ({
-      number: String(index + 1).padStart(2, "0"),
-      kicker: test.label,
-      title: test.title,
-      body: joinParagraphs([
-        `${labels.duration}: ${test.duration}`,
-        `${labels.device}: ${test.device}`,
-        `${labels.metric}: ${test.metric}`,
-        `${test.result} ${test.resultLabel}`,
-      ]),
-      images: [
-        {
-          src: abtestData.tests[index].image,
-          alt: abtestData.tests[index].imageAlt,
-        },
-      ],
-    })),
+    sections: [
+      {
+        number: "01",
+        kicker: locale === "pt" ? "Visão do produto" : "Product vision",
+        title:
+          locale === "pt"
+            ? "Painel de visão do produto"
+            : "Product vision board",
+        body: config.about.join("\n\n"),
+        images: [
+          {
+            src: "/images/v2/unilever/visao-produto.jpg",
+            alt:
+              locale === "pt"
+                ? "Painel de visão do produto Unilever"
+                : "Unilever product vision board",
+          },
+        ],
+      },
+      {
+        number: "02",
+        kicker: locale === "pt" ? "Cocriação" : "Co-creation",
+        title:
+          locale === "pt"
+            ? "Áreas de negócio desenhando a solução"
+            : "Business areas drawing the solution",
+        body:
+          locale === "pt"
+            ? "Síntese, Canvas MVP e ideação coletiva com storyboard da solução."
+            : "Synthesis, MVP Canvas and collective ideation with the solution storyboard.",
+        images: [
+          {
+            src: "/images/v2/unilever/cocriacao.jpg",
+            alt:
+              locale === "pt"
+                ? "Cocriação Unilever"
+                : "Unilever co-creation",
+          },
+          {
+            src: "/images/v2/unilever/prototipo.png",
+            alt:
+              locale === "pt"
+                ? "Protótipo do app Folha de Pagamento"
+                : "Payroll app prototype",
+          },
+        ],
+      },
+    ],
   };
 }
 
@@ -314,6 +345,86 @@ function buildEtituloLocale(locale: Locale): ProjectLocaleContent {
         body: page.s08.intro,
       },
     ],
+  };
+}
+
+function buildEskgoLocale(locale: Locale): ProjectLocaleContent {
+  const config = caseStudyConfigs[locale].eskgo;
+  const preview = workPreviewByLocale[locale].find((item) => item.id === "eskgo")!;
+
+  const sections =
+    locale === "pt"
+      ? [
+          {
+            number: "01",
+            kicker: "01 / 04 · Contexto",
+            title: "Do Design ao Deploy em dois dias",
+            body: joinParagraphs([
+              "Em novembro de 2026, participei do workshop prático Do Design ao Deploy (Black Builders Workshop), ministrado por Lucas Marte na AI Creative Builders.",
+              "A proposta: tirar um produto digital real do zero até a publicação, combinando design e IA.",
+            ]),
+          },
+          {
+            number: "02",
+            kicker: "02 / 04 · Metodologia",
+            title: "Ferramentas e ritmo da imersão",
+            body: "Figma, Cursor, Claude Code e Supabase — do desenho ao deploy em dois dias.",
+          },
+          {
+            number: "03",
+            kicker: "03 / 04 · Produto",
+            title: "eskgo. — assistente financeiro",
+            body: "Assistente financeiro pessoal com saldo, lançamentos, cartões, orçamentos, metas e chat assistido por IA.",
+          },
+          {
+            number: "04",
+            kicker: "04 / 04 · Protótipo navegável",
+            title: "Explore o eskgo.",
+            body: "Interaja com o protótipo publicado do assistente financeiro.",
+          },
+        ]
+      : [
+          {
+            number: "01",
+            kicker: "01 / 04 · Context",
+            title: "From Design to Deploy in two days",
+            body: joinParagraphs([
+              "In November 2026, I joined the From Design to Deploy workshop (Black Builders Workshop), taught by Lucas Marte at AI Creative Builders.",
+              "The brief: take a real digital product from zero to publish, combining design and AI.",
+            ]),
+          },
+          {
+            number: "02",
+            kicker: "02 / 04 · Method",
+            title: "Tools and immersion pace",
+            body: "Figma, Cursor, Claude Code, and Supabase — from design to deploy in two days.",
+          },
+          {
+            number: "03",
+            kicker: "03 / 04 · Product",
+            title: "eskgo. — financial assistant",
+            body: "Personal finance assistant with balance, transactions, cards, budgets, goals, and an AI-assisted chat.",
+          },
+          {
+            number: "04",
+            kicker: "04 / 04 · Navigable prototype",
+            title: "Explore eskgo.",
+            body: "Interact with the published financial-assistant prototype.",
+          },
+        ];
+
+  return {
+    kicker: preview.kicker,
+    subtitle: preview.subtitle,
+    title: config.title,
+    titleAccent: config.titleAccent,
+    description: preview.description,
+    breadcrumb: config.breadcrumb,
+    caseKicker: config.kicker,
+    tags: config.tags,
+    meta: config.meta,
+    about: config.about,
+    sections,
   };
 }
 
@@ -765,8 +876,14 @@ export const seedProjects: ManagedProject[] = [
   buildSeedProject("gerenciador-de-riscos-com-ai", "01", "", buildRiskaiLocale),
   buildSeedProject("cashlog", "02", cashlogData.researchImg, buildCashlogLocale),
   buildSeedProject("claro", "03", claroData.overviewImg, buildClaroLocale),
-  buildSeedProject("abtest", "04", abtestData.tests[0].image, buildAbtestLocale),
-  buildSeedProject("etitulo", "05", etituloData.overviewImg, buildEtituloLocale),
+  buildSeedProject("eskgo", "04", "/images/v2/eskgo-hero.jpg", buildEskgoLocale),
+  buildSeedProject(
+    "unilever",
+    "05",
+    "/images/v2/unilever/cocriacao.jpg",
+    buildUnileverLocale,
+  ),
+  buildSeedProject("etitulo", "06", etituloData.overviewImg, buildEtituloLocale),
   buildSeedProject("bbnk", "06", "/uploads/bbnk/bbnk-intro.png", buildBbnkLocale),
   buildSeedProject("gopan", "07", "/images/v2/gopan-hero.jpg", buildGopanLocale),
   buildSeedProject(
@@ -867,6 +984,40 @@ function enrichProjectFromSeed(
         [locale]: {
           ...copy,
           description: seedCopy.description,
+          meta: seedCopy.meta,
+          about: seedCopy.about,
+          sections,
+        },
+      };
+      continue;
+    }
+
+    const hasLegacyUnileverMeta =
+      updated.slug === "unilever" &&
+      (copy.meta.some((item) =>
+        /^(Contexto|Context|Formato|Format)$/i.test(item.k),
+      ) ||
+        !copy.meta.some((item) => /^(Período|Period)$/i.test(item.k)) ||
+        !copy.meta.some((item) =>
+          /^(Entregáveis|Deliverables)$/i.test(item.k),
+        ) ||
+        copy.description !== seedCopy.description ||
+        copy.meta.length !== seedCopy.meta.length ||
+        copy.meta.some(
+          (item, index) =>
+            item.k !== seedCopy.meta[index]?.k ||
+            item.v !== seedCopy.meta[index]?.v,
+        ));
+
+    if (hasLegacyUnileverMeta) {
+      enriched = true;
+      updated = {
+        ...updated,
+        [locale]: {
+          ...copy,
+          breadcrumb: seedCopy.breadcrumb,
+          description: seedCopy.description,
+          tags: seedCopy.tags,
           meta: seedCopy.meta,
           about: seedCopy.about,
           sections,

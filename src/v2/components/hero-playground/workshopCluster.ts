@@ -2,6 +2,12 @@ import { v2Theme } from "../../tokens/theme";
 import type { HeroSticky } from "./types";
 
 export const WORKSHOP_STICKY_PREFIX = "workshop-sticky";
+export type PendingTestimonial = {
+  id: string;
+  name: string;
+  message: string;
+  color: string;
+};
 
 export function isWorkshopSticky(id: string) {
   return id.startsWith(WORKSHOP_STICKY_PREFIX);

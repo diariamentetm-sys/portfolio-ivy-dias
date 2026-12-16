@@ -59,17 +59,28 @@ export const casePageSeo: Record<
       description:
         "Discovery e Service Design dos cards de vendas no portal Claro.com.br: regras de negócio, arquitetura de informação e DesignOps para o e-commerce.",
       related: [
-        { label: "Testes A/B Claro — CRO", path: "/cases/abtest" },
+        { label: "eskgo. — assistente financeiro", path: "/cases/eskgo" },
         { label: "e-Título TSE — onboarding", path: "/cases/etitulo" },
       ],
     },
-    abtest: {
-      title: "Claro A/B Tests | CRO & Experimentação | Ivy DC",
+    eskgo: {
+      title: "eskgo. | Assistente financeiro | Ivy DC",
       description:
-        "Case de CRO na Claro: testes A/B data-driven para elevar conversão, validar hipóteses de produto e evoluir a experiência digital com experimentação contínua.",
+        "Case eskgo.: assistente financeiro do workshop Do Design ao Deploy (Black Builders) — Figma, Cursor, Claude Code e Supabase, do zero ao deploy em dois dias.",
+      ogImage: "/images/v2/eskgo-hero.jpg",
       related: [
         { label: "Cards Claro AMX", path: "/cases/claro" },
-        { label: "Cashlog Raízen — UX/UI", path: "/cases/cashlog" },
+        { label: "e-Título TSE — onboarding", path: "/cases/etitulo" },
+      ],
+    },
+    unilever: {
+      title: "Unilever | Service Design e Product Discovery | ivy.dc",
+      description:
+        "Case de Service Design e Product Discovery para a Unilever, com foco em arquitetura metodológica, facilitação de Design Sprint, Employee Experience e validação de uma plataforma digital de autosserviço.",
+      ogImage: "/images/v2/unilever/cocriacao.jpg",
+      related: [
+        { label: "Polícia Federal — workshop", path: "/cases/policia-federal" },
+        { label: "Cards Claro AMX", path: "/cases/claro" },
       ],
     },
     etitulo: {
@@ -94,7 +105,7 @@ export const casePageSeo: Record<
     gopan: {
       title: "go!PAN | Banco Pan | Product Design | Ivy DC",
       description:
-        "Case go!PAN Veículos (Banco Pan): product design para crédito B2B e B2B2C — login, gestão de propostas e simulação de financiamento.",
+        "Case Banco PAN: design no ecossistema de financiamento de veículos — go!PAN, novos produtos e visão transversal do Discovery ao Delivery.",
       ogImage: "/images/v2/gopan-hero.jpg",
       related: [
         { label: "BBNK — banking as a service", path: "/cases/bbnk" },
@@ -154,17 +165,31 @@ export const casePageSeo: Record<
       description:
         "Service Design discovery for Claro.com.br sales cards: business rules, information architecture and DesignOps for the e-commerce portal.",
       related: [
-        { label: "Claro A/B tests — CRO", path: "/cases/abtest" },
+        { label: "eskgo. — financial assistant", path: "/cases/eskgo" },
         { label: "e-Título TSE — onboarding", path: "/cases/etitulo" },
       ],
     },
-    abtest: {
-      title: "Claro A/B Tests | CRO & Experimentation | Ivy DC",
+    eskgo: {
+      title: "eskgo. | Financial assistant | Ivy DC",
       description:
-        "CRO case at Claro: data-driven A/B tests to lift conversion, validate product hypotheses and evolve the digital experience through experimentation.",
+        "eskgo. case: financial assistant from the From Design to Deploy (Black Builders) workshop — Figma, Cursor, Claude Code and Supabase, zero to deploy in two days.",
+      ogImage: "/images/v2/eskgo-hero.jpg",
       related: [
         { label: "Claro AMX Cards", path: "/cases/claro" },
-        { label: "Cashlog Raízen — UX/UI", path: "/cases/cashlog" },
+        { label: "e-Título TSE — onboarding", path: "/cases/etitulo" },
+      ],
+    },
+    unilever: {
+      title: "Unilever | Service Design & Product Discovery | ivy.dc",
+      description:
+        "Service Design and Product Discovery case for Unilever, focused on methodological architecture, Design Sprint facilitation, Employee Experience and validation of a digital self-service platform.",
+      ogImage: "/images/v2/unilever/cocriacao.jpg",
+      related: [
+        {
+          label: "Federal Police — workshop",
+          path: "/cases/policia-federal",
+        },
+        { label: "Claro AMX Cards", path: "/cases/claro" },
       ],
     },
     etitulo: {
@@ -192,7 +217,7 @@ export const casePageSeo: Record<
     gopan: {
       title: "go!PAN | Banco Pan | Product Design | Ivy DC",
       description:
-        "go!PAN Veículos (Banco Pan) case: product design for B2B and B2B2C credit — login, proposal management and financing simulation.",
+        "Banco PAN case: design in the vehicle-financing ecosystem — go!PAN, new products and a transversal view from Discovery to Delivery.",
       ogImage: "/images/v2/gopan-hero.jpg",
       related: [
         { label: "BBNK — banking as a service", path: "/cases/bbnk" },

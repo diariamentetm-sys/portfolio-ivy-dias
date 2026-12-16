@@ -56,20 +56,20 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.ivydc.cx/pt/cases/abtest</loc>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.ivydc.cx/pt/cases/abtest" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.ivydc.cx/en/cases/abtest" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ivydc.cx/pt/cases/abtest" />
-    <lastmod>2026-10-09</lastmod>
+    <loc>https://www.ivydc.cx/pt/cases/unilever</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.ivydc.cx/pt/cases/unilever" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ivydc.cx/en/cases/unilever" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ivydc.cx/pt/cases/unilever" />
+    <lastmod>2026-03-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.ivydc.cx/en/cases/abtest</loc>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.ivydc.cx/pt/cases/abtest" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.ivydc.cx/en/cases/abtest" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ivydc.cx/pt/cases/abtest" />
-    <lastmod>2026-10-09</lastmod>
+    <loc>https://www.ivydc.cx/en/cases/unilever</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://www.ivydc.cx/pt/cases/unilever" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ivydc.cx/en/cases/unilever" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ivydc.cx/pt/cases/unilever" />
+    <lastmod>2026-03-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

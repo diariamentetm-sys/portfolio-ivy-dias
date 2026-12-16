@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { BlueprintCarouselScroll } from "./BlueprintCarouselScroll";
 
 /** Analogous pinks around e-Título stage `#FF58A4`. */
 export const ASIS_STICKY_PINKS = [
@@ -172,7 +173,7 @@ export function AsIsJourneyMap({
           ))}
         </div>
 
-        <div className="service-blueprint__scroll">
+        <BlueprintCarouselScroll>
           <div className="service-blueprint__track">
             <div
               className="service-blueprint__notes-row asis-journey__phases"
@@ -199,7 +200,7 @@ export function AsIsJourneyMap({
               </div>
             ))}
           </div>
-        </div>
+        </BlueprintCarouselScroll>
       </div>
     </div>
   );

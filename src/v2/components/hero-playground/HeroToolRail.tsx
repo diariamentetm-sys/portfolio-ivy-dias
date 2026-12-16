@@ -1,13 +1,20 @@
-import { type ReactNode, type SVGProps } from "react";
+import { type ComponentProps, type MouseEventHandler, type ReactNode, type SVGProps } from "react";
 import { v2Theme } from "../../tokens/theme";
 import type { HeroTool } from "./types";
 
 const ACTIVE_BG = "#E8F1FF";
 const ACTIVE_INK = "#2B6DE5";
 
+type StickyPointerHandlers = Pick<
+  ComponentProps<"button">,
+  "onPointerDown" | "onPointerUp" | "onPointerCancel" | "onLostPointerCapture"
+>;
+
 type HeroToolRailProps = {
   tool: HeroTool;
   onToolChange: (tool: HeroTool) => void;
+  stickyPointerHandlers: StickyPointerHandlers;
+  onStickyClick: MouseEventHandler<HTMLButtonElement>;
   canUndo: boolean;
   canRedo: boolean;
   onUndo: () => void;
@@ -20,6 +27,7 @@ type HeroToolRailProps = {
     shapes: string;
     connect: string;
     pen: string;
+    stamp: string;
     add: string;
     undo: string;
     redo: string;
@@ -135,6 +143,23 @@ function PenIcon() {
   );
 }
 
+function StampIcon() {
+  return (
+    <Icon>
+      <circle cx="9" cy="9" r="6.2" fill={v2Theme.colors.yellow} stroke={v2Theme.colors.ink} strokeWidth={1.2} />
+      <text
+        x="9"
+        y="12.2"
+        textAnchor="middle"
+        fontSize="8"
+        fontFamily="system-ui, sans-serif"
+      >
+        ★
+      </text>
+    </Icon>
+  );
+}
+
 function AddIcon() {
   return (
     <Icon>
@@ -203,12 +228,14 @@ function ToolButton({
   active = false,
   disabled = false,
   onClick,
+  pointerHandlers,
   children,
 }: {
   label: string;
   active?: boolean;
   disabled?: boolean;
-  onClick: () => void;
+  onClick: MouseEventHandler<HTMLButtonElement>;
+  pointerHandlers?: StickyPointerHandlers;
   children: ReactNode;
 }) {
   return (
@@ -218,6 +245,7 @@ function ToolButton({
       aria-pressed={active}
       disabled={disabled}
       onClick={onClick}
+      {...pointerHandlers}
       style={{
         width: 36,
         height: 36,
@@ -226,7 +254,8 @@ function ToolButton({
         border: "none",
         borderRadius: 10,
         padding: 0,
-        cursor: disabled ? "default" : "pointer",
+        cursor: disabled ? "default" : pointerHandlers ? "grab" : "pointer",
+        touchAction: pointerHandlers ? "none" : undefined,
         background: active ? ACTIVE_BG : "transparent",
         opacity: disabled ? 0.55 : 1,
       }}
@@ -242,6 +271,8 @@ function ToolButton({
 export function HeroToolRail({
   tool,
   onToolChange,
+  stickyPointerHandlers,
+  onStickyClick,
   canUndo,
   canRedo,
   onUndo,
@@ -272,6 +303,7 @@ export function HeroToolRail({
     { id: "shapes", label: labels.shapes, icon: <ShapesIcon /> },
     { id: "connect", label: labels.connect, icon: <ConnectIcon /> },
     { id: "pen", label: labels.pen, icon: <PenIcon /> },
+    { id: "stamp", label: labels.stamp, icon: <StampIcon /> },
   ];
 
   return (
@@ -296,7 +328,8 @@ export function HeroToolRail({
             key={item.id}
             label={item.label}
             active={tool === item.id}
-            onClick={() => onToolChange(item.id)}
+            onClick={item.id === "sticky" ? onStickyClick : () => onToolChange(item.id)}
+            pointerHandlers={item.id === "sticky" ? stickyPointerHandlers : undefined}
           >
             {item.icon}
           </ToolButton>

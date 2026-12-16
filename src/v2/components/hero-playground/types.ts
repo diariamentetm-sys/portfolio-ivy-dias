@@ -5,7 +5,13 @@ export type HeroTool =
   | "shapes"
   | "connect"
   | "pen"
+  | "stamp"
   | "add";
+
+/** Curated workshop stamps — Miro/FigJam toy language. */
+export const HERO_STAMPS = ["🔥", "👍", "⭐", "✅", "💡", "🎯"] as const;
+
+export type HeroStampEmoji = (typeof HERO_STAMPS)[number];
 
 export type HeroPoint = { x: number; y: number };
 
@@ -74,13 +80,23 @@ export type HeroNamePixel = {
   letter: string;
 };
 
+export type HeroStamp = {
+  id: string;
+  kind: "stamp";
+  x: number;
+  y: number;
+  emoji: HeroStampEmoji;
+  rotate: number;
+};
+
 export type HeroItem =
   | HeroSticky
   | HeroText
   | HeroShape
   | HeroConnector
   | HeroStroke
-  | HeroNamePixel;
+  | HeroNamePixel
+  | HeroStamp;
 
 export function createId(prefix: string) {
   return `${prefix}-${Math.random().toString(36).slice(2, 9)}`;

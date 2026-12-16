@@ -8,22 +8,41 @@ import {
 import { createPortal } from "react-dom";
 import { v2Theme } from "../../tokens/theme";
 import { BoardPresence } from "./BoardPresence";
+import {
+  BoardToys,
+  spawnReaction,
+  useStampMilestone,
+} from "./BoardToys";
 import { buildNamePixelsForBoard } from "./buildNamePixels";
+import { ConnectorSlingshot } from "./ArrowSlingshot";
 import { HeroStickerClusters } from "./HeroStickerClusters";
 import { HeroToolRail } from "./HeroToolRail";
-import { isWorkshopPixel, isWorkshopSticky } from "./workshopCluster";
+import {
+  TextSceneLayer,
+  type TextSceneHandle,
+} from "./text-scenes/TextSceneLayer";
+import { VisitorStickyFocus, type TestimonialDraft } from "./VisitorStickyFocus";
+import { isWorkshopPixel, isWorkshopSticky, type PendingTestimonial } from "./workshopCluster";
 import {
   createId,
+  HERO_STAMPS,
   type HeroItem,
   type HeroPoint,
+  type HeroSticky,
   type HeroTool,
 } from "./types";
 import { useHeroHistory } from "./useHeroHistory";
+import type { PostitFocusSeed } from "../../motion/postitFocusHome";
 
 /** Sticky slot on V2 home — keeps the rail fixed across hero → work. */
 export const BOARD_RAIL_SLOT_ID = "v2-board-rail-slot";
 
 const ACTIVE_INK = "#2B6DE5";
+const DRAG_THRESHOLD_PX = 5;
+/** Drawn connectors hang on the board, then path-morph slingshot away. */
+const CONNECTOR_HOLD_MS = 2000;
+/** Matches ConnectorSlingshot choreography (phases 1–6). */
+const CONNECTOR_FLING_MS = 2300;
 
 const STICKY_COLORS = [
   v2Theme.colors.yellow,
@@ -37,20 +56,84 @@ const PLACEHOLDER = {
   text: { pt: "texto", en: "text" },
 } as const;
 
+function seedFromElement(
+  el: HTMLElement,
+  rotate: number,
+): PostitFocusSeed {
+  const rect = el.getBoundingClientRect();
+  return {
+    left: rect.left,
+    top: rect.top,
+    width: Math.max(rect.width, 1),
+    height: Math.max(rect.height, 1),
+    rotate,
+  };
+}
+
 type HeroPlaygroundProps = {
   locale: "pt" | "en";
 };
 
 type DragState = {
   id: string;
+  pointerId: number;
+  startX: number;
+  startY: number;
   offsetX: number;
   offsetY: number;
 };
 
+type StickyPaper = {
+  color: string;
+  rotate: number;
+};
+
+type StickyGhost = StickyPaper & {
+  clientX: number;
+  clientY: number;
+};
+
+type RailStickyDrag = {
+  pointerId: number;
+  startX: number;
+  startY: number;
+  paper: StickyPaper;
+  moved: boolean;
+};
+
+function movedPastThreshold(
+  gesture: Pick<DragState, "startX" | "startY">,
+  clientX: number,
+  clientY: number,
+) {
+  return Math.hypot(clientX - gesture.startX, clientY - gesture.startY) >= DRAG_THRESHOLD_PX;
+}
+
+function moveBoardItem(items: HeroItem[], drag: DragState, point: HeroPoint) {
+  return items.map((item) => {
+    if (item.id !== drag.id || item.kind === "connector" || item.kind === "stroke") {
+      return item;
+    }
+    const x = point.x - drag.offsetX;
+    const y = point.y - drag.offsetY;
+    if (item.kind === "sticky") {
+      return { ...item, x: Math.max(0, Math.min(100, x)), y: Math.max(0, Math.min(100, y)) };
+    }
+    return { ...item, x, y };
+  });
+}
+
 type Movable = Extract<
   HeroItem,
-  { kind: "sticky" | "text" | "shape" | "namePixel" }
+  { kind: "sticky" | "text" | "shape" | "namePixel" | "stamp" }
 >;
+
+function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
 
 /**
  * @description Interactive hero canvas: ivy.DC Post-its + stickies/text/shapes/pen.
@@ -68,6 +151,8 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
     redo,
   } = useHeroHistory([]);
   const [tool, setTool] = useState<HeroTool>("select");
+  const textSceneRef = useRef<TextSceneHandle | null>(null);
+  const toolBeforeTextScene = useRef<HeroTool>("select");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [colorIndex, setColorIndex] = useState(0);
@@ -76,13 +161,47 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
   const [draftStroke, setDraftStroke] = useState<HeroPoint[] | null>(null);
   const [draftConnect, setDraftConnect] = useState<HeroPoint | null>(null);
   const [railSlot, setRailSlot] = useState<HTMLElement | null>(null);
+  const [settlingIds, setSettlingIds] = useState<ReadonlySet<string>>(
+    () => new Set(),
+  );
+  const [stampIndex, setStampIndex] = useState(0);
   const dragRef = useRef<DragState | null>(null);
   const drawingRef = useRef(false);
   const didDragRef = useRef(false);
+  const draggedStickyIdRef = useRef<string | null>(null);
+  /** Ignore textarea blur while the placing click is still settling focus. */
+  const ignoreEditBlurRef = useRef(false);
+  const [focusStickyId, setFocusStickyId] = useState<string | null>(null);
+  const [pendingTestimonials, setPendingTestimonials] = useState<PendingTestimonial[]>([]);
+  const draftContacts = useRef<Record<string, Omit<TestimonialDraft, "message">>>({});
+  const [stickyGhost, setStickyGhost] = useState<StickyGhost | null>(null);
+  const [flingingConnectors, setFlingingConnectors] = useState<ReadonlySet<string>>(
+    () => new Set(),
+  );
+  const connectorHoldTimers = useRef<Map<string, number>>(new Map());
+  const railStickyDragRef = useRef<RailStickyDrag | null>(null);
   const baselineRef = useRef<HeroItem[] | null>(null);
   const nameSeededRef = useRef(false);
+  const toysLayerRef = useRef<HTMLDivElement>(null);
   const itemsRef = useRef(items);
   itemsRef.current = items;
+  const noteStampMilestone = useStampMilestone();
+
+  const triggerSettle = useCallback((id: string) => {
+    if (prefersReducedMotion()) return;
+    setSettlingIds((prev) => {
+      const next = new Set(prev);
+      next.add(id);
+      return next;
+    });
+    window.setTimeout(() => {
+      setSettlingIds((prev) => {
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      });
+    }, 480);
+  }, []);
 
   useEffect(() => {
     setRailSlot(document.getElementById(BOARD_RAIL_SLOT_ID));
@@ -169,11 +288,12 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
           shapes: "Shapes",
           connect: "Connector",
           pen: "Pen",
+          stamp: "Stamp",
           add: "Quick sticky",
           undo: "Undo",
           redo: "Redo",
           board: "Playground board",
-          hint: "Click the board to place. Drag with Select. Delete removes.",
+          hint: "Drag a sticky note from the toolbar onto the board. Click a placed note to write or edit.",
         }
       : {
           rail: "Ferramentas do board",
@@ -183,11 +303,12 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
           shapes: "Formas",
           connect: "Conector",
           pen: "Caneta",
+          stamp: "Selo",
           add: "Post-it rápido",
           undo: "Desfazer",
           redo: "Refazer",
           board: "Board interativo",
-          hint: "Clique no board para colocar. Arraste com Selecionar. Delete remove.",
+          hint: "Arraste um post-it da barra para o quadro. Clique no papel para escrever ou editar.",
         };
 
   const toLocal = useCallback((clientX: number, clientY: number): HeroPoint | null => {
@@ -201,48 +322,56 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
     };
   }, []);
 
-  const nextStickyColor = useCallback(() => {
-    const color = STICKY_COLORS[colorIndex % STICKY_COLORS.length];
-    setColorIndex((value) => value + 1);
-    return color;
-  }, [colorIndex]);
+  const newStickyPaper = useCallback(
+    (): StickyPaper => ({
+      color: STICKY_COLORS[colorIndex % STICKY_COLORS.length],
+      rotate: Math.random() * 6 - 3,
+    }),
+    [colorIndex],
+  );
 
   const placeSticky = useCallback(
-    (point: HeroPoint) => {
-      const item: HeroItem = {
+    (point: HeroPoint, paper = newStickyPaper()) => {
+      const item: HeroSticky = {
         id: createId("sticky"),
         kind: "sticky",
         x: point.x,
         y: point.y,
         text: PLACEHOLDER.sticky[locale],
-        color: nextStickyColor(),
-        rotate: Math.random() * 6 - 3,
+        color: paper.color,
+        rotate: paper.rotate,
       };
       commit((prev) => [...prev, item]);
-      baselineRef.current = [...itemsRef.current, item];
+      setColorIndex((value) => value + 1);
       setSelectedId(item.id);
-      setEditingId(item.id);
+      setEditingId(null);
       setTool("select");
+      setStickyGhost(null);
+      triggerSettle(item.id);
     },
-    [commit, locale, nextStickyColor],
+    [commit, locale, newStickyPaper, triggerSettle],
   );
 
-  const placeText = useCallback(
+  const placeStamp = useCallback(
     (point: HeroPoint) => {
+      const emoji = HERO_STAMPS[stampIndex % HERO_STAMPS.length];
+      setStampIndex((value) => value + 1);
       const item: HeroItem = {
-        id: createId("text"),
-        kind: "text",
+        id: createId("stamp"),
+        kind: "stamp",
         x: point.x,
         y: point.y,
-        text: PLACEHOLDER.text[locale],
+        emoji,
+        rotate: Math.random() * 16 - 8,
       };
       commit((prev) => [...prev, item]);
-      baselineRef.current = [...itemsRef.current, item];
       setSelectedId(item.id);
-      setEditingId(item.id);
       setTool("select");
+      triggerSettle(item.id);
+      spawnReaction(toysLayerRef.current, point, emoji);
+      noteStampMilestone(toysLayerRef.current, point);
     },
-    [commit, locale],
+    [commit, noteStampMilestone, stampIndex, triggerSettle],
   );
 
   const placeShape = useCallback(
@@ -263,19 +392,182 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
     [commit, shapeMode],
   );
 
-  const handleToolChange = (next: HeroTool) => {
-    if (next === "add") {
-      placeSticky({
-        x: 18 + Math.random() * 18,
-        y: 28 + Math.random() * 30,
-      });
-      return;
+  const clearConnectorHold = useCallback((id: string) => {
+    const timer = connectorHoldTimers.current.get(id);
+    if (timer != null) {
+      window.clearTimeout(timer);
+      connectorHoldTimers.current.delete(id);
     }
-    setTool(next);
+  }, []);
+
+  const removeConnector = useCallback(
+    (id: string) => {
+      clearConnectorHold(id);
+      setFlingingConnectors((prev) => {
+        if (!prev.has(id)) return prev;
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      });
+      commit((prev) => prev.filter((item) => item.id !== id));
+      setSelectedId((current) => (current === id ? null : current));
+    },
+    [clearConnectorHold, commit],
+  );
+
+  const scheduleConnectorFling = useCallback(
+    (id: string) => {
+      clearConnectorHold(id);
+      if (prefersReducedMotion()) {
+        const timer = window.setTimeout(() => {
+          if (!itemsRef.current.some((item) => item.id === id)) return;
+          removeConnector(id);
+        }, CONNECTOR_HOLD_MS);
+        connectorHoldTimers.current.set(id, timer);
+        return;
+      }
+      const timer = window.setTimeout(() => {
+        connectorHoldTimers.current.delete(id);
+        if (!itemsRef.current.some((item) => item.id === id)) return;
+        setFlingingConnectors((prev) => {
+          const next = new Set(prev);
+          next.add(id);
+          return next;
+        });
+        // Safety if WAAPI finish is skipped.
+        window.setTimeout(() => removeConnector(id), CONNECTOR_FLING_MS + 180);
+      }, CONNECTOR_HOLD_MS);
+      connectorHoldTimers.current.set(id, timer);
+    },
+    [clearConnectorHold, removeConnector],
+  );
+
+  useEffect(() => {
+    return () => {
+      connectorHoldTimers.current.forEach((timer) => window.clearTimeout(timer));
+      connectorHoldTimers.current.clear();
+    };
+  }, []);
+
+  const handleTextSceneStart = useCallback(() => {
+    setTool((current) => {
+      if (current !== "text") {
+        toolBeforeTextScene.current = current;
+        return "text";
+      }
+      return current;
+    });
+  }, []);
+
+  const handleTextSceneEnd = useCallback((restoreTool: boolean) => {
+    if (restoreTool) setTool(toolBeforeTextScene.current);
+  }, []);
+
+  const handleTextSceneCancel = useCallback(() => {
+    /* tool already switched by handleToolChange when user picks another tool */
+  }, []);
+
+  const handleToolChange = (next: HeroTool) => {
+    railStickyDragRef.current = null;
+    setStickyGhost(null);
     setConnectStart(null);
     setDraftConnect(null);
     setEditingId(null);
+    if (next === "add") {
+      placeSticky({
+        x: 72 + Math.random() * 10,
+        y: 40 + Math.random() * 16,
+      });
+      return;
+    }
+
+    // T on this hero runs collaborator text scenes — no free text boxes.
+    if (next === "text") {
+      if (textSceneRef.current?.isRunning()) return;
+      toolBeforeTextScene.current = tool === "text" ? "select" : tool;
+      setTool("text");
+      textSceneRef.current?.requestStart();
+      return;
+    }
+
+    if (textSceneRef.current?.isRunning()) {
+      textSceneRef.current.cancel();
+    }
+    setTool(next);
   };
+
+  const pickUpSticky = (button: HTMLButtonElement, paper: StickyPaper) => {
+    const rect = button.getBoundingClientRect();
+    handleToolChange("sticky");
+    setSelectedId(null);
+    setStickyGhost({
+      ...paper,
+      clientX: rect.left + rect.width / 2,
+      clientY: rect.top + rect.height / 2,
+    });
+  };
+
+  const onStickyToolPointerDown = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    if (!event.isPrimary || event.button !== 0 || focusStickyId) return;
+    const paper = newStickyPaper();
+    pickUpSticky(event.currentTarget, paper);
+    railStickyDragRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      paper,
+      moved: false,
+    };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+
+  const onStickyToolPointerUp = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    const gesture = railStickyDragRef.current;
+    if (!gesture || gesture.pointerId !== event.pointerId) return;
+    railStickyDragRef.current = null;
+    if (!gesture.moved && !movedPastThreshold(gesture, event.clientX, event.clientY)) return;
+
+    const point = toLocal(event.clientX, event.clientY);
+    const dropTarget = document.elementFromPoint(event.clientX, event.clientY);
+    if (
+      point &&
+      point.x >= 0 && point.x <= 100 &&
+      point.y >= 0 && point.y <= 100 &&
+      dropTarget &&
+      boardRef.current?.contains(dropTarget) &&
+      !dropTarget.closest(".v2-hero-tool-rail")
+    ) {
+      placeSticky(point, gesture.paper);
+    } else {
+      handleToolChange("select");
+    }
+  };
+
+  const cancelStickyToolDrag = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    if (railStickyDragRef.current?.pointerId === event.pointerId) {
+      handleToolChange("select");
+    }
+  };
+
+  useEffect(() => {
+    if (tool !== "sticky") return;
+    const onMove = (event: PointerEvent) => {
+      if (!event.isPrimary) return;
+      const gesture = railStickyDragRef.current;
+      if (gesture) {
+        if (gesture.pointerId !== event.pointerId) return;
+        if (!gesture.moved && !movedPastThreshold(gesture, event.clientX, event.clientY)) return;
+        gesture.moved = true;
+      }
+      setStickyGhost((prev) =>
+        prev
+          ? { ...prev, clientX: event.clientX, clientY: event.clientY }
+          : prev,
+      );
+    };
+    window.addEventListener("pointermove", onMove);
+    return () => window.removeEventListener("pointermove", onMove);
+  }, [tool]);
 
   const updateItemText = (id: string, text: string) => {
     replaceQuiet((prev) =>
@@ -291,25 +583,67 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
     baselineRef.current = itemsRef.current;
     setSelectedId(id);
     setEditingId(id);
+    const item = itemsRef.current.find((entry) => entry.id === id);
+    if (
+      item &&
+      (item.kind === "sticky" || item.kind === "text") &&
+      item.text === PLACEHOLDER[item.kind][locale]
+    ) {
+      replaceQuiet((prev) =>
+        prev.map((entry) =>
+          entry.id === id && (entry.kind === "sticky" || entry.kind === "text")
+            ? { ...entry, text: "" }
+            : entry,
+        ),
+      );
+    }
   };
 
   const finishTextEdit = () => {
+    if (ignoreEditBlurRef.current) return;
+    const editing = itemsRef.current.find((item) => item.id === editingId);
+    if (
+      editing &&
+      (editing.kind === "sticky" || editing.kind === "text") &&
+      !editing.text.trim()
+    ) {
+      replaceQuiet((prev) =>
+        prev.map((item) =>
+          item.id === editing.id &&
+          (item.kind === "sticky" || item.kind === "text")
+            ? { ...item, text: PLACEHOLDER[item.kind][locale] }
+            : item,
+        ),
+      );
+    }
     if (baselineRef.current) {
       commitTransition(baselineRef.current, itemsRef.current);
       baselineRef.current = null;
     }
+    const settledId = editingId;
     setEditingId(null);
+    if (settledId && editing?.kind === "sticky") {
+      triggerSettle(settledId);
+    }
   };
 
   const deleteSelected = useCallback(() => {
     if (!selectedId) return;
+    clearConnectorHold(selectedId);
+    setFlingingConnectors((prev) => {
+      if (!prev.has(selectedId)) return prev;
+      const next = new Set(prev);
+      next.delete(selectedId);
+      return next;
+    });
     commit((prev) => prev.filter((item) => item.id !== selectedId));
     setSelectedId(null);
     setEditingId(null);
-  }, [commit, selectedId]);
+  }, [clearConnectorHold, commit, selectedId]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      if (focusStickyId) return;
       const target = event.target as HTMLElement | null;
       const typing =
         target?.tagName === "INPUT" ||
@@ -333,6 +667,8 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
         deleteSelected();
       }
       if (event.key === "Escape") {
+        railStickyDragRef.current = null;
+        setStickyGhost(null);
         setSelectedId(null);
         setEditingId(null);
         setConnectStart(null);
@@ -342,13 +678,24 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [deleteSelected, redo, selectedId, undo]);
+  }, [deleteSelected, focusStickyId, redo, selectedId, undo]);
 
   const onBoardPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (event.button !== 0) return;
+    if (!event.isPrimary || event.button !== 0 || railStickyDragRef.current) return;
     const target = event.target as HTMLElement;
-    if (target.closest("[data-hero-item]")) return;
+    if (!event.currentTarget.contains(target)) return;
     if (target.closest(".v2-hero-tool-rail")) return;
+
+    // Placement tools win over existing items (name pixels etc.) so stickies
+    // can be dropped anywhere on the hero — not only in empty board gaps.
+    const placing =
+      tool === "sticky" ||
+      tool === "stamp" ||
+      tool === "text" ||
+      tool === "shapes" ||
+      tool === "pen" ||
+      tool === "connect";
+    if (!placing && target.closest("[data-hero-item]")) return;
 
     const point = toLocal(event.clientX, event.clientY);
     if (!point) return;
@@ -360,11 +707,15 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
     }
 
     if (tool === "sticky") {
-      placeSticky(point);
+      placeSticky(point, stickyGhost ?? undefined);
+      return;
+    }
+    if (tool === "stamp") {
+      placeStamp(point);
       return;
     }
     if (tool === "text") {
-      placeText(point);
+      // Hero T is reserved for text scenes (no free-form text placement).
       return;
     }
     if (tool === "shapes") {
@@ -390,6 +741,7 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
       setDraftConnect(null);
       setSelectedId(item.id);
       setTool("select");
+      scheduleConnectorFling(item.id);
       return;
     }
     if (tool === "pen") {
@@ -413,19 +765,10 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
     }
 
     const drag = dragRef.current;
-    if (!drag) return;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    if (!didDragRef.current && !movedPastThreshold(drag, event.clientX, event.clientY)) return;
     didDragRef.current = true;
-    replaceQuiet((prev) =>
-      prev.map((item) => {
-        if (item.id !== drag.id) return item;
-        if (item.kind === "connector" || item.kind === "stroke") return item;
-        return {
-          ...item,
-          x: point.x - drag.offsetX,
-          y: point.y - drag.offsetY,
-        };
-      }),
-    );
+    replaceQuiet((prev) => moveBoardItem(prev, drag, point));
   };
 
   const onBoardPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -442,19 +785,28 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
     drawingRef.current = false;
     setDraftStroke(null);
 
-    if (dragRef.current) {
-      if (didDragRef.current && baselineRef.current) {
-        commitTransition(baselineRef.current, itemsRef.current);
+    const drag = dragRef.current;
+    if (drag?.pointerId === event.pointerId) {
+      const item = itemsRef.current.find((entry) => entry.id === drag.id);
+      const stickyDrop = item?.kind === "sticky" && event.type === "pointerup" &&
+        (didDragRef.current || movedPastThreshold(drag, event.clientX, event.clientY))
+        ? toLocal(event.clientX, event.clientY)
+        : null;
+      if ((didDragRef.current || stickyDrop) && baselineRef.current) {
+        const finalItems = stickyDrop
+          ? moveBoardItem(itemsRef.current, drag, stickyDrop)
+          : itemsRef.current;
+        commitTransition(baselineRef.current, finalItems);
+        if (item?.kind === "sticky") draggedStickyIdRef.current = item.id;
+        if (item?.kind === "sticky" || item?.kind === "stamp") triggerSettle(item.id);
       }
       dragRef.current = null;
       didDragRef.current = false;
       baselineRef.current = null;
     }
 
-    try {
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
-    } catch {
-      // ignore
     }
   };
 
@@ -463,6 +815,7 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
     item: Movable,
     options?: { always?: boolean },
   ) => {
+    if (!event.isPrimary || event.button !== 0 || railStickyDragRef.current) return;
     if (!options?.always && tool !== "select") return;
     event.stopPropagation();
     event.preventDefault();
@@ -470,6 +823,7 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
     if (!point) return;
     setSelectedId(item.id);
     setTool("select");
+    setStickyGhost(null);
     baselineRef.current = itemsRef.current;
 
     if (item.kind === "namePixel") {
@@ -489,19 +843,25 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
 
     dragRef.current = {
       id: item.id,
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
       offsetX: point.x - item.x,
       offsetY: point.y - item.y,
     };
     didDragRef.current = false;
-    boardRef.current?.setPointerCapture?.(event.pointerId);
+    const captureTarget = item.kind === "sticky" ? event.currentTarget : boardRef.current;
+    captureTarget?.setPointerCapture(event.pointerId);
   };
 
   const cursor =
-    tool === "pen" || tool === "connect"
-      ? "crosshair"
-      : tool === "select"
-        ? "default"
-        : "cell";
+    tool === "sticky" && stickyGhost
+      ? "none"
+      : tool === "pen" || tool === "connect"
+        ? "crosshair"
+        : tool === "select"
+          ? "default"
+          : "cell";
 
   const connectors = items.filter(
     (item): item is Extract<HeroItem, { kind: "connector" }> =>
@@ -577,43 +937,76 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
         ) : null}
       </svg>
 
-      <svg
-        aria-hidden="true"
-        width="100%"
-        height="100%"
-        style={{
-          position: "absolute",
-          inset: 0,
-          overflow: "visible",
-          pointerEvents: "none",
-        }}
-      >
-        <defs>
-          <marker
-            id="hero-arrow-head"
-            markerWidth="8"
-            markerHeight="8"
-            refX="6"
-            refY="3"
-            orient="auto"
-          >
-            <path d="M0,0 L6,3 L0,6 Z" fill={v2Theme.colors.ink} />
-          </marker>
-        </defs>
-        {connectors.map((item) => (
-          <line
-            key={item.id}
-            x1={`${item.x1}%`}
-            y1={`${item.y1}%`}
-            x2={`${item.x2}%`}
-            y2={`${item.y2}%`}
-            stroke={selectedId === item.id ? ACTIVE_INK : v2Theme.colors.ink}
-            strokeWidth={selectedId === item.id ? 2.5 : 1.8}
-            strokeLinecap="round"
-            markerEnd="url(#hero-arrow-head)"
-          />
-        ))}
-        {draftConnect && connectStart ? (
+      {connectors.map((item) => {
+        const flinging = flingingConnectors.has(item.id);
+        if (flinging) {
+          return (
+            <ConnectorSlingshot
+              key={`${item.id}-fling`}
+              x1={item.x1}
+              y1={item.y1}
+              x2={item.x2}
+              y2={item.y2}
+              durationMs={CONNECTOR_FLING_MS}
+              ink={selectedId === item.id ? ACTIVE_INK : v2Theme.colors.ink}
+              onComplete={() => removeConnector(item.id)}
+            />
+          );
+        }
+
+        const markerId = `hero-arrow-head-${item.id}`;
+        return (
+          <div key={item.id} className="v2-board-connector">
+            <svg
+              aria-hidden="true"
+              width="100%"
+              height="100%"
+              style={{ overflow: "visible", display: "block" }}
+            >
+              <defs>
+                <marker
+                  id={markerId}
+                  markerWidth="8"
+                  markerHeight="8"
+                  refX="6"
+                  refY="3"
+                  orient="auto"
+                >
+                  <path
+                    d="M0,0 L6,3 L0,6 Z"
+                    fill={
+                      selectedId === item.id ? ACTIVE_INK : v2Theme.colors.ink
+                    }
+                  />
+                </marker>
+              </defs>
+              <line
+                x1={`${item.x1}%`}
+                y1={`${item.y1}%`}
+                x2={`${item.x2}%`}
+                y2={`${item.y2}%`}
+                stroke={selectedId === item.id ? ACTIVE_INK : v2Theme.colors.ink}
+                strokeWidth={selectedId === item.id ? 2.5 : 1.8}
+                strokeLinecap="round"
+                markerEnd={`url(#${markerId})`}
+              />
+            </svg>
+          </div>
+        );
+      })}
+
+      {draftConnect && connectStart ? (
+        <svg
+          aria-hidden="true"
+          width="100%"
+          height="100%"
+          style={{
+            position: "absolute",
+            inset: 0,
+            overflow: "visible",
+            pointerEvents: "none",
+          }}
+        >
           <line
             x1={`${connectStart.x}%`}
             y1={`${connectStart.y}%`}
@@ -624,13 +1017,14 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
             strokeDasharray="4 4"
             strokeLinecap="round"
           />
-        ) : null}
-      </svg>
+        </svg>
+      ) : null}
 
       {items.map((item) => {
         if (item.kind === "stroke") return null;
 
         if (item.kind === "connector") {
+          if (flingingConnectors.has(item.id)) return null;
           return (
             <button
               key={item.id}
@@ -802,27 +1196,85 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
           );
         }
 
+        if (item.kind === "stamp") {
+          const selected = selectedId === item.id;
+          const settling = settlingIds.has(item.id);
+          return (
+            <button
+              key={item.id}
+              type="button"
+              data-hero-item={item.id}
+              className={
+                settling
+                  ? "v2-board-stamp v2-board-toy--settle"
+                  : "v2-board-stamp"
+              }
+              aria-label={`${labels.stamp} ${item.emoji}`}
+              onPointerDown={(event) => startDrag(event, item)}
+              onDoubleClick={(event) => {
+                event.stopPropagation();
+                spawnReaction(toysLayerRef.current, {
+                  x: item.x,
+                  y: item.y,
+                }, item.emoji);
+              }}
+              onClick={(event) => {
+                event.stopPropagation();
+                setSelectedId(item.id);
+              }}
+              style={{
+                position: "absolute",
+                left: `${item.x}%`,
+                top: `${item.y}%`,
+                ["--toy-rot" as string]: `${item.rotate}deg`,
+                transform: `translate(-50%, -50%) rotate(${item.rotate}deg)`,
+                outline: selected ? `2px solid ${ACTIVE_INK}` : "none",
+                outlineOffset: 3,
+                cursor: tool === "select" ? "grab" : "inherit",
+              }}
+            >
+              <span aria-hidden>{item.emoji}</span>
+            </button>
+          );
+        }
+
         if (item.kind !== "sticky") return null;
 
         const selected = selectedId === item.id;
-        const editing = editingId === item.id;
-        if (isWorkshopSticky(item.id)) return null;
+        if (isWorkshopSticky(item.id) || pendingTestimonials.some((note) => note.id === item.id)) return null;
+        const settling = settlingIds.has(item.id);
+        const focused = focusStickyId === item.id;
 
         return (
-          <div
+          <button
             key={item.id}
+            type="button"
+            draggable={false}
             data-hero-item={item.id}
-            className="v2-postit"
+            data-visitor-sticky={item.id}
+            aria-label={`${labels.sticky}: ${item.text}`}
+            className={
+              settling
+                ? "v2-visitor-sticky v2-postit v2-board-toy--settle"
+                : "v2-visitor-sticky v2-postit"
+            }
             onPointerDown={(event) => {
-              if (!editing) startDrag(event, item);
+              if (focusStickyId) return;
+              draggedStickyIdRef.current = null;
+              startDrag(event, item, { always: true });
             }}
             onDoubleClick={(event) => {
-              event.stopPropagation();
-              beginEdit(item.id);
+              if (event.shiftKey) {
+                spawnReaction(toysLayerRef.current, item);
+              }
             }}
             onClick={(event) => {
               event.stopPropagation();
+              if (event.shiftKey || (event.detail > 0 && draggedStickyIdRef.current === item.id)) return;
+              setStickyGhost(null);
+              setTool("select");
               setSelectedId(item.id);
+              setFocusStickyId(item.id);
             }}
             style={{
               position: "absolute",
@@ -830,51 +1282,29 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
               top: `${item.y}%`,
               width: 108,
               minHeight: 108,
+              ["--toy-rot" as string]: `${item.rotate}deg`,
               transform: `translate(-50%, -50%) rotate(${item.rotate}deg)`,
               background: item.color,
               padding: 10,
               outline: selected ? `2px solid ${ACTIVE_INK}` : "none",
               outlineOffset: 3,
-              cursor: tool === "select" ? "grab" : "inherit",
               boxSizing: "border-box",
               overflow: "hidden",
+              zIndex: selected || focused ? 40 : 20,
+              visibility: focused ? "hidden" : undefined,
             }}
           >
-            {editing ? (
-              <textarea
-                autoFocus
-                value={item.text}
-                aria-label={labels.sticky}
-                onChange={(event) => updateItemText(item.id, event.target.value)}
-                onBlur={finishTextEdit}
-                rows={3}
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  border: "none",
-                  resize: "none",
-                  background: "transparent",
-                  fontFamily: "var(--v2-font-body)",
-                  fontSize: 13,
-                  lineHeight: 1.35,
-                  color: v2Theme.colors.ink,
-                  outline: "none",
-                }}
-              />
-            ) : (
-              <p
-                style={{
-                  margin: 0,
-                  fontSize: 13,
-                  lineHeight: 1.35,
-                  fontWeight: 500,
-                  wordBreak: "break-word",
-                }}
-              >
-                {item.text}
-              </p>
-            )}
-          </div>
+            <span
+              style={{
+                fontSize: 13,
+                lineHeight: 1.35,
+                fontWeight: 500,
+                wordBreak: "break-word",
+              }}
+            >
+              {item.text}
+            </span>
+          </button>
         );
       })}
 
@@ -883,6 +1313,15 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
           <HeroToolRail
             tool={tool}
             onToolChange={handleToolChange}
+            stickyPointerHandlers={{
+              onPointerDown: onStickyToolPointerDown,
+              onPointerUp: onStickyToolPointerUp,
+              onPointerCancel: cancelStickyToolDrag,
+              onLostPointerCapture: cancelStickyToolDrag,
+            }}
+            onStickyClick={(event) => {
+              if (event.detail === 0) pickUpSticky(event.currentTarget, newStickyPaper());
+            }}
             canUndo={canUndo}
             canRedo={canRedo}
             onUndo={undo}
@@ -893,8 +1332,95 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
         return railSlot ? createPortal(rail, railSlot) : rail;
       })()}
 
-      <HeroStickerClusters locale={locale} boardRef={boardRef} />
+      {(() => {
+        const focused = items.find(
+          (item): item is HeroSticky =>
+            item.id === focusStickyId && item.kind === "sticky",
+        );
+        if (!focused) return null;
+        const el = document.querySelector<HTMLElement>(
+          `[data-visitor-sticky="${focused.id}"]`,
+        );
+        const seed = el
+          ? seedFromElement(el, focused.rotate)
+          : {
+              left: window.innerWidth / 2 - 54,
+              top: window.innerHeight / 2 - 54,
+              width: 108,
+              height: 108,
+              rotate: focused.rotate,
+            };
+        const draft = draftContacts.current[focused.id];
+        return (
+          <VisitorStickyFocus
+            key={focused.id}
+            seed={seed}
+            color={focused.color}
+            initialDraft={{
+              name: draft?.name ?? "",
+              email: draft?.email ?? "",
+              role: draft?.role ?? "",
+              message: focused.text === PLACEHOLDER.sticky[locale] ? "" : focused.text,
+            }}
+            stickyElement={el}
+            getPendingTarget={() =>
+              boardRef.current?.querySelector<HTMLElement>("[data-pending-testimonial-target]") ?? null
+            }
+            onClose={({ name, email, role, message }, sent) => {
+              if (sent) {
+                delete draftContacts.current[focused.id];
+                setPendingTestimonials((notes) => [
+                  { id: focused.id, name: name.trim(), message: message.trim(), color: focused.color },
+                  ...notes,
+                ]);
+              } else {
+                draftContacts.current[focused.id] = { name, email, role };
+                const next = message.trim() || PLACEHOLDER.sticky[locale];
+                if (next !== focused.text) {
+                  commit((prev) => prev.map((item) => item.id === focused.id ? { ...focused, text: next } : item));
+                }
+              }
+              setFocusStickyId(null);
+              setSelectedId(sent ? null : focused.id);
+            }}
+          />
+        );
+      })()}
+
+      <HeroStickerClusters
+        locale={locale}
+        boardRef={boardRef}
+        pendingTestimonials={pendingTestimonials}
+        showPendingTarget={focusStickyId !== null}
+      />
+      <BoardToys layerRef={toysLayerRef} />
       <BoardPresence />
+      <TextSceneLayer
+        ref={textSceneRef}
+        locale={locale === "en" ? "en" : "pt"}
+        boardRef={boardRef}
+        onSceneStart={handleTextSceneStart}
+        onSceneEnd={handleTextSceneEnd}
+        onSceneCancel={handleTextSceneCancel}
+      />
+
+      {stickyGhost
+        ? createPortal(
+            <div
+              className="v2-sticky-ghost v2-postit"
+              aria-hidden
+              style={{
+                left: stickyGhost.clientX,
+                top: stickyGhost.clientY,
+                background: stickyGhost.color,
+                transform: `translate(-50%, -50%) rotate(${stickyGhost.rotate}deg)`,
+              }}
+            >
+              <p>{PLACEHOLDER.sticky[locale]}</p>
+            </div>,
+            document.body,
+          )
+        : null}
     </div>
   );
 }

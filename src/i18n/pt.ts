@@ -197,14 +197,24 @@ export const pt: Dictionary = {
         path: "/cases/claro",
       },
       {
-        id: "abtest",
+        id: "eskgo",
         n: "04",
-        kicker: "Claro · CRO / Experimentação",
-        subtitle: "Raciocínio orientado a dados e resultado de negócio",
-        title: "Testes A/B orientados a dados",
+        kicker: "AI Creative Builders · Workshop",
+        subtitle: "Do Design ao Deploy · Lucas Marte · nov 2026",
+        title: "eskgo.",
         description:
-          "Dois experimentos que provam a hipótese com métrica de negócio — não só entrega visual, mas decisão validada em produção.",
-        path: "/cases/abtest",
+          "Assistente financeiro pessoal publicado em dois dias no Black Builders Workshop — Figma, Cursor, Claude Code e Supabase, do zero ao deploy.",
+        path: "/cases/eskgo",
+      },
+      {
+        id: "unilever",
+        n: "05",
+        kicker: "Unilever · Service Design",
+        subtitle: "Employee Experience · Folha de pagamento · 2018",
+        title: "Unilever",
+        description:
+          "O RH na palma da mão de quem está no chão de fábrica — discovery com Design Sprint e Lean Inception para um app de autosserviço.",
+        path: "/cases/unilever",
       },
       {
         id: "etitulo",
@@ -233,7 +243,7 @@ export const pt: Dictionary = {
         subtitle: "Product Designer · Tribo de Veículos",
         title: "go!PAN",
         description:
-          "Plataforma de crédito veicular B2B e B2B2C — login, gestão de propostas e simulação de financiamento para parceiros e cliente final.",
+          "Design no ecossistema de financiamento de veículos: go!PAN, novos produtos e jornadas do Discovery ao Delivery.",
         path: "/cases/gopan",
       },
       {
@@ -293,6 +303,26 @@ export const pt: Dictionary = {
           "Linha criativa sensacional: entende as necessidades do cliente e transforma em arte. A partir de ideias simples, inova e entrega trabalho de alto nível, sempre no prazo. Recomendo com certeza!",
       },
     ],
+    noteSubmit: {
+      title: "Escreva seu recado",
+      close: "Fechar recado",
+      hint: "O recado vai para o meu e-mail. Se eu aprovar, ele entra na área de Depoimentos.",
+      formName: "Nome",
+      formEmail: "Email",
+      formRole: "Cargo / contexto (opcional)",
+      formMessage: "Recado",
+      namePlaceholder: "Como posso te chamar?",
+      emailPlaceholder: "seu@email.com",
+      rolePlaceholder: "Ex.: Product Designer, colega de projeto…",
+      messagePlaceholder: "O que você gostaria de compartilhar?",
+      send: "Enviar",
+      sending: "Enviando…",
+      successTitle: "Uau, esse recado ficou o máximo!",
+      successBody:
+        "Obrigada! Ele fica aqui só para você enquanto aguarda minha aprovação.",
+      error: "Não foi possível enviar. Seu recado continua aqui; tente novamente.",
+      pending: "Aguardando aprovação",
+    },
   },
   timeline: {
     eyebrow: "(05) Trajetória",

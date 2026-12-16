@@ -104,11 +104,18 @@ export function CaseEmbed({
   const scaledWidth = designWidth * scale;
 
   return (
-    <div className="w-full" style={{ maxWidth: "100%", minWidth: 0 }}>
+    <div
+      className="flex w-full justify-center"
+      style={{ maxWidth: "100%", minWidth: 0 }}
+    >
       <div
         ref={containerRef}
         className="relative w-full overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-100 shadow-card"
-        style={{ height: frameHeight, maxWidth: "100%", minWidth: 0 }}
+        style={{
+          height: frameHeight,
+          maxWidth: designWidth,
+          minWidth: 0,
+        }}
       >
         <div
           style={{
@@ -116,6 +123,7 @@ export function CaseEmbed({
             maxWidth: "100%",
             height: frameHeight,
             overflow: "hidden",
+            margin: "0 auto",
           }}
         >
           <div

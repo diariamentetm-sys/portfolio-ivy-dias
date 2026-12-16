@@ -1,7 +1,14 @@
-import { CaseBlockSection, CaseQuote } from "../../components/cases/CaseBlocks";
+import {
+  CaseBlockSection,
+  CaseImage,
+  CaseQuote,
+} from "../../components/cases/CaseBlocks";
 import { ServiceBlueprint } from "../../components/cases/ServiceBlueprint";
+import {
+  ScratchColumns,
+  SCRATCH_STICKY_LIMES,
+} from "../../components/cases/WorkshopCraft";
 import { CaseStudyLayout } from "../../components/layout/CaseStudyLayout";
-import { PostItNote, PostItTag } from "../../components/ui/PostItTag";
 import { useContent } from "../../content/ContentContext";
 import { resolveCaseStudyConfig } from "../../data/seedProjects";
 import { useLocale } from "../../i18n/LocaleContext";
@@ -25,25 +32,22 @@ const pageCopy = {
     overviewLabel: "Visão geral",
     overviewTitle: "Padronização nacional de computadores",
     overviewBody:
-      "O Workshop de Padronização de Computadores reuniu representantes da Polícia Federal de diversas regiões do Brasil para revisar o processo de disponibilização de equipamentos e construir uma proposta de padronização nacional. O encontro combinou facilitação, roteirização e Design de Serviço — e o extrato abaixo reúne os resultados de cada ferramenta em post-its, como no workshop.",
+      "O Workshop de Padronização de Computadores reuniu representantes da Polícia Federal de diversas regiões do Brasil para revisar o processo de disponibilização de equipamentos e construir uma proposta de padronização nacional. O encontro combinou facilitação, roteirização e Design de Serviço — o extrato abaixo reúne os resultados de cada ferramenta na linguagem do workshop.",
     agendaLabel: "Agenda",
     agendaTitle: "Roteiro do workshop",
     agendaBody:
       "A sessão seguiu um roteiro claro: alinhar o desafio, mapear o cenário atual e desenhar o futuro desejado.",
     agenda: [
       {
-        n: "01",
-        t: "Alinhamento do desafio",
+        t: "01 · Alinhamento do desafio",
         d: "Construção coletiva da pergunta norteadora e alinhamento de expectativas entre as regiões.",
       },
       {
-        n: "02",
-        t: "Jornada AS IS",
+        t: "02 · Jornada AS IS",
         d: "Mapeamento do cenário de uso atual: recebimento, distribuição e renovação de equipamentos.",
       },
       {
-        n: "03",
-        t: "Jornada TO BE",
+        t: "03 · Jornada TO BE",
         d: "Desenho colaborativo do processo futuro, com responsabilidades e pontos de contato definidos.",
       },
     ],
@@ -73,7 +77,7 @@ const pageCopy = {
     hmwLabel: "How Might We",
     hmwTitle: "Problemas convertidos em oportunidades",
     hmwBody:
-      "Na dinâmica Como Podemos?, cada fricção do AS IS virou uma pergunta aberta de inovação — o registro do workshop, em post-its:",
+      "Na dinâmica Como Podemos?, cada fricção do AS IS virou uma pergunta aberta de inovação — o registro do workshop:",
     hmw: [
       "Como podemos justificar equipamentos de maior custo quando a necessidade for real?",
       "Como podemos flexibilizar a MOC sem perder controle institucional?",
@@ -85,7 +89,7 @@ const pageCopy = {
     solutionLabel: "TO BE",
     solutionTitle: "Dois fluxos da jornada futura",
     solutionBody:
-      "Na sessão de Design de Serviços, consolidamos os insights em dois service blueprints TO BE — faixa de ações do usuário e faixa de frontstage (canais e sistemas), com post-its alinhados na linha do tempo:",
+      "Na sessão de Design de Serviços, consolidamos os insights em dois service blueprints TO BE — faixa de ações do usuário e faixa de frontstage (canais e sistemas), alinhados na linha do tempo:",
     journeyLane: "jornada",
     frontstageLane: "frontstage",
     flows: [
@@ -157,11 +161,26 @@ const pageCopy = {
     resultsBody:
       "Mais do que um fluxograma, o encontro criou consenso operacional. Os principais resultados:",
     results: [
-      "Alinhamento entre áreas e regiões da Polícia Federal",
-      "Consolidação da jornada futura (TO BE)",
-      "Modelo padronizado de disponibilização",
-      "Visão compartilhada do processo",
-      "Backlog de melhorias para evolução contínua",
+      {
+        t: "Alinhamento",
+        d: "Entre áreas e regiões da Polícia Federal.",
+      },
+      {
+        t: "Jornada TO BE",
+        d: "Consolidação da jornada futura.",
+      },
+      {
+        t: "Modelo padronizado",
+        d: "Disponibilização alinhada à instituição.",
+      },
+      {
+        t: "Visão compartilhada",
+        d: "Leitura comum do processo ponta a ponta.",
+      },
+      {
+        t: "Backlog",
+        d: "Melhorias para evolução contínua.",
+      },
     ],
     nextLabel: "Próximos passos",
     nextTitle: "Visão do backlog futuro",
@@ -176,30 +195,29 @@ const pageCopy = {
       "Como podemos impedir que as localidades adquiram outros desktops / ultrabooks via T.A.C.?",
       "Como podemos evitar que equipamentos ainda úteis sejam enviados ao depósito com a chegada de novos?",
     ],
+    closingQuote:
+      "Esse workshop ilustra bem o tipo de desafio que enfrento como service designer: sintetizar, em apenas duas horas, uma quantidade massiva de informação com mais de 30 policiais na mesa — e transformar conhecimento disperso entre regiões em consenso operacional, blueprints e backlog compartilhado.",
   },
   en: {
     overviewLabel: "Overview",
     overviewTitle: "National computer standardization",
     overviewBody:
-      "The Computer Standardization Workshop brought together Federal Police representatives from regions across Brazil to review how equipment is made available and to build a national standardization proposal. Facilitation, scripting, and Service Design shaped the session — and the extract below captures each tool’s outcomes as post-its, just as in the workshop.",
+      "The Computer Standardization Workshop brought together Federal Police representatives from regions across Brazil to review how equipment is made available and to build a national standardization proposal. Facilitation, scripting, and Service Design shaped the session — the extract below captures each tool’s outcomes in the workshop language.",
     agendaLabel: "Agenda",
     agendaTitle: "Workshop script",
     agendaBody:
       "The session followed a clear path: align on the challenge, map the current scenario, and design the desired future.",
     agenda: [
       {
-        n: "01",
-        t: "Challenge alignment",
+        t: "01 · Challenge alignment",
         d: "Collective framing of the guiding question and shared expectations across regions.",
       },
       {
-        n: "02",
-        t: "AS-IS journey",
+        t: "02 · AS-IS journey",
         d: "Mapping the current scenario: receiving, distributing, and renewing equipment.",
       },
       {
-        n: "03",
-        t: "TO-BE journey",
+        t: "03 · TO-BE journey",
         d: "Collaborative design of the future process, with responsibilities and touchpoints defined.",
       },
     ],
@@ -229,7 +247,7 @@ const pageCopy = {
     hmwLabel: "How Might We",
     hmwTitle: "Problems turned into opportunities",
     hmwBody:
-      "In the How Might We exercise, each AS-IS friction became an open innovation question — the workshop record, as post-its:",
+      "In the How Might We exercise, each AS-IS friction became an open innovation question — the workshop record:",
     hmw: [
       "How might we justify higher-cost equipment when the need is real?",
       "How might we make the MOC more flexible without losing institutional control?",
@@ -241,7 +259,7 @@ const pageCopy = {
     solutionLabel: "TO BE",
     solutionTitle: "Two flows of the future journey",
     solutionBody:
-      "In the Service Design session, we consolidated insights into two TO-BE service blueprints — a user-actions lane and a frontstage lane (channels and systems), with post-its aligned on the timeline:",
+      "In the Service Design session, we consolidated insights into two TO-BE service blueprints — a user-actions lane and a frontstage lane (channels and systems), aligned on the timeline:",
     journeyLane: "journey",
     frontstageLane: "frontstage",
     flows: [
@@ -313,11 +331,26 @@ const pageCopy = {
     resultsBody:
       "More than a flowchart, the session built operational consensus. Key outcomes:",
     results: [
-      "Alignment across Federal Police areas and regions",
-      "Consolidated future journey (TO-BE)",
-      "Standardized provisioning model",
-      "Shared process vision",
-      "Improvement backlog for continuous evolution",
+      {
+        t: "Alignment",
+        d: "Across Federal Police areas and regions.",
+      },
+      {
+        t: "TO-BE journey",
+        d: "Consolidated future journey.",
+      },
+      {
+        t: "Standardized model",
+        d: "Provisioning aligned to the institution.",
+      },
+      {
+        t: "Shared vision",
+        d: "A common end-to-end process read.",
+      },
+      {
+        t: "Backlog",
+        d: "Improvements for continuous evolution.",
+      },
     ],
     nextLabel: "Next steps",
     nextTitle: "Future backlog vision",
@@ -332,9 +365,16 @@ const pageCopy = {
       "How might we prevent locations from acquiring other desktops / ultrabooks via T.A.C.?",
       "How might we avoid sending still-useful equipment to storage when new ones arrive?",
     ],
+    closingQuote:
+      "This workshop is a clear example of the kind of challenge I face as a service designer: synthesizing, in only two hours, a massive amount of information with more than 30 officers at the table — and turning knowledge scattered across regions into operational consensus, blueprints and a shared backlog.",
   },
 } as const;
 
+/**
+ * @description Case study — Polícia Federal workshop (computer standardization).
+ * @uses CaseBlockSection | CaseImage | CaseQuote | ServiceBlueprint | ScratchColumns
+ * @tokens SCRATCH_STICKY_LIMES · stage #C8E66B
+ */
 export function PoliciaFederalPage() {
   const { locale } = useLocale();
   const { content } = useContent();
@@ -354,35 +394,36 @@ export function PoliciaFederalPage() {
 
   return (
     <CaseStudyLayout config={config}>
-      <CaseBlockSection number="01" label={copy.overviewLabel} title={copy.overviewTitle}>
+      <CaseBlockSection
+        number="01"
+        label={copy.overviewLabel}
+        title={copy.overviewTitle}
+      >
         <p className="max-w-3xl body-md">{copy.overviewBody}</p>
         {heroSrc ? (
           <div className="mt-8">
-            <img
+            <CaseImage
               src={heroSrc}
               alt={`${config.title}${config.titleAccent ?? ""}`}
-              className="block h-auto w-full rounded-2xl shadow-card bg-white"
-              loading="eager"
-              decoding="async"
+              priority
             />
           </div>
         ) : null}
       </CaseBlockSection>
 
-      <CaseBlockSection number="02" label={copy.agendaLabel} title={copy.agendaTitle}>
+      <CaseBlockSection
+        number="02"
+        label={copy.agendaLabel}
+        title={copy.agendaTitle}
+      >
         <p className="max-w-3xl body-md">{copy.agendaBody}</p>
-        <div className="mt-8 grid md:grid-cols-3 gap-4">
-          {copy.agenda.map((item, index) => (
-            <PostItNote key={item.n} index={index} compact>
-              <p className="font-mono text-xs text-neutral-700">{item.n}</p>
-              <h3 className="mt-3 text-xl font-semibold text-neutral-950">
-                {item.t}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-neutral-800">
-                {item.d}
-              </p>
-            </PostItNote>
-          ))}
+        <div className="mt-8">
+          <ScratchColumns
+            columns={3}
+            sticky
+            stickyColors={SCRATCH_STICKY_LIMES}
+            items={copy.agenda}
+          />
         </div>
       </CaseBlockSection>
 
@@ -390,41 +431,40 @@ export function PoliciaFederalPage() {
         label={copy.challengeLabel}
         quote={copy.challenge}
         maxWidth="max-w-3xl"
+        showSticker={false}
       >
         <p>{copy.challengeContext}</p>
       </CaseQuote>
 
       <CaseBlockSection number="03" label={copy.asIsLabel} title={copy.asIsTitle}>
         <p className="max-w-3xl body-md">{copy.asIsBody}</p>
-        <div className="mt-8 grid md:grid-cols-3 gap-4">
-          {copy.asIs.map((item, index) => (
-            <PostItNote key={item.t} index={index + 1} compact>
-              <PostItTag index={index}>{item.t}</PostItTag>
-              <p className="mt-4 text-sm leading-relaxed text-neutral-800">
-                {item.d}
-              </p>
-            </PostItNote>
-          ))}
+        <div className="mt-8">
+          <ScratchColumns
+            columns={3}
+            sticky
+            stickyColors={SCRATCH_STICKY_LIMES}
+            items={copy.asIs}
+          />
         </div>
       </CaseBlockSection>
 
       <CaseBlockSection number="04" label={copy.hmwLabel} title={copy.hmwTitle}>
         <p className="max-w-3xl body-md">{copy.hmwBody}</p>
-        <div className="mt-8 grid sm:grid-cols-2 gap-4">
-          {copy.hmw.map((item, index) => (
-            <PostItNote key={item} index={index} compact>
-              <p className="eyebrow mb-3 text-neutral-700">
-                {locale === "pt" ? "Como podemos?" : "How might we?"}
-              </p>
-              <p className="text-sm leading-relaxed text-neutral-950 text-pretty">
-                {item}
-              </p>
-            </PostItNote>
-          ))}
+        <div className="mt-8">
+          <ScratchColumns
+            columns={2}
+            sticky
+            stickyColors={SCRATCH_STICKY_LIMES}
+            items={copy.hmw}
+          />
         </div>
       </CaseBlockSection>
 
-      <CaseBlockSection number="05" label={copy.solutionLabel} title={copy.solutionTitle}>
+      <CaseBlockSection
+        number="05"
+        label={copy.solutionLabel}
+        title={copy.solutionTitle}
+      >
         <p className="max-w-3xl body-md">{copy.solutionBody}</p>
         <div className="mt-10 flex flex-col gap-16">
           {copy.flows.map((flow, flowIndex) => (
@@ -440,33 +480,35 @@ export function PoliciaFederalPage() {
         </div>
       </CaseBlockSection>
 
-      <CaseBlockSection number="06" label={copy.resultsLabel} title={copy.resultsTitle}>
+      <CaseBlockSection
+        number="06"
+        label={copy.resultsLabel}
+        title={copy.resultsTitle}
+      >
         <p className="max-w-3xl body-md">{copy.resultsBody}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          {copy.results.map((item, index) => (
-            <PostItTag
-              key={item}
-              index={index}
-              className="max-w-full whitespace-normal text-left leading-snug"
-            >
-              {item}
-            </PostItTag>
-          ))}
+        <div className="mt-8">
+          <ScratchColumns
+            columns={3}
+            sticky
+            stickyColors={SCRATCH_STICKY_LIMES}
+            items={copy.results}
+          />
         </div>
       </CaseBlockSection>
 
       <CaseBlockSection number="07" label={copy.nextLabel} title={copy.nextTitle}>
         <p className="max-w-3xl body-md">{copy.nextBody}</p>
-        <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {copy.backlog.map((item, index) => (
-            <PostItNote key={item} index={index} tone="post-it-coral" compact>
-              <p className="text-sm leading-relaxed text-neutral-950 text-pretty">
-                {item}
-              </p>
-            </PostItNote>
-          ))}
+        <div className="mt-8">
+          <ScratchColumns
+            columns={2}
+            sticky
+            stickyColors={SCRATCH_STICKY_LIMES}
+            items={copy.backlog}
+          />
         </div>
       </CaseBlockSection>
+
+      <CaseQuote quote={copy.closingQuote} maxWidth="max-w-3xl" showSticker />
     </CaseStudyLayout>
   );
 }

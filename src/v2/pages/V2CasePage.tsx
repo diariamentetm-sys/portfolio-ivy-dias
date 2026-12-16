@@ -9,15 +9,16 @@ import { resolveCaseStudyConfig } from "../../data/seedProjects";
 import { useLocale } from "../../i18n/LocaleContext";
 import { useLocalizedPath } from "../../i18n/useLocalizedPath";
 import {
-  AbtestPage,
   BbnkPage,
   CashlogPage,
   ClaroPage,
+  EskgoPage,
   EtituloPage,
   GopanPage,
   PoliciaFederalPage,
   RiskaiPage,
   TrusthubPage,
+  UnileverPage,
 } from "../../v1-2026";
 import { getCasePageSeo } from "../../seo/pageMeta";
 import {
@@ -33,7 +34,8 @@ import "../tokens/v2-case-body.css";
 const V1_CASE_PAGES: Record<string, ComponentType> = {
   cashlog: CashlogPage,
   claro: ClaroPage,
-  abtest: AbtestPage,
+  eskgo: EskgoPage,
+  unilever: UnileverPage,
   etitulo: EtituloPage,
   bbnk: BbnkPage,
   gopan: GopanPage,
@@ -76,11 +78,13 @@ export function V2CasePage() {
 
   const heroOverrides: Record<string, string> = {
     claro: "/images/v2/claro-hero.jpg",
+    eskgo: "/images/v2/eskgo-hero.jpg",
     etitulo: "/images/v2/tse-hero.jpg",
     "gerenciador-de-riscos-com-ai": "/images/v2/petrobras-hero.png",
     cashlog: "/images/v2/raizen-hero.png",
     gopan: "/images/v2/gopan-hero.jpg",
     trusthub: "/images/v2/trusthub-hero.jpg",
+    unilever: "/images/v2/unilever/cocriacao.jpg",
   };
 
   const backgroundImage =
