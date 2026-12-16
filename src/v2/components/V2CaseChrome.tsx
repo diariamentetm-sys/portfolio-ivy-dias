@@ -29,7 +29,7 @@ export function V2CaseChrome({
   const { locale } = useLocale();
   const lp = useLocalizedPath();
   const navigate = useNavigate();
-  const enter = useCaseEnter();
+  const enter = useCaseEnter(slug);
   const [crossfade, setCrossfade] = useState<{
     color: string;
     to: string;

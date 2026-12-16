@@ -4,8 +4,10 @@ import { consumeCameFromZoom, v2Motion } from "../motion/timings";
 
 /**
  * Case content enter: drop the circle-wipe handoff veil, then fade content in.
+ * Re-runs on `slug` — case→case keeps the same route element mounted, so an
+ * empty-deps effect would leave the next-case veil stuck over blank content.
  */
-export function useCaseEnter() {
+export function useCaseEnter(slug: string) {
   const [visible, setVisible] = useState(false);
   const [fromZoom, setFromZoom] = useState(false);
 
@@ -24,6 +26,7 @@ export function useCaseEnter() {
       return () => window.cancelAnimationFrame(unveil);
     }
 
+    setVisible(false);
     const show = window.setTimeout(
       () => setVisible(true),
       v2Motion.contentEnterDelayMs,
@@ -32,7 +35,7 @@ export function useCaseEnter() {
       window.cancelAnimationFrame(unveil);
       window.clearTimeout(show);
     };
-  }, []);
+  }, [slug]);
 
   return {
     fromZoom,
