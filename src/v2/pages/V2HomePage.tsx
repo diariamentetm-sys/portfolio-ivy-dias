@@ -81,7 +81,7 @@ export function V2HomePage() {
           title: "Ivy DC | Customer Experience Specialist | UX & Service Design",
           description:
             "Portfolio of Ivy Dias de Campos: 20+ years in CX, Service Design and User Research. Real cases with TSE, Claro, Federal Police, TrustHub and B2B fintechs.",
-          roles: "Service Designer · Product Discovery · CX Designer",
+          roles: "Service Designer · Product Designer · CX Designer",
           scroll: "Scroll to see\nselected work",
           explore: "Explore case ↗",
           h1: "ivy.DC",
@@ -91,7 +91,7 @@ export function V2HomePage() {
           title: "Ivy DC | Customer Experience Specialist | UX & Service Design",
           description:
             "Portfólio de Ivy Dias de Campos: 20+ anos em CX, Service Design e User Research. Cases reais com TSE, Claro, Polícia Federal, TrustHub e fintechs B2B.",
-          roles: "Service Designer · Product Discovery · CX Designer",
+          roles: "Service Designer · Product Designer · CX Designer",
           scroll: "Scroll para ver\ntrabalhos selecionados",
           explore: "Explorar case ↗",
           h1: "ivy.DC",
