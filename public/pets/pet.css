@@ -1,0 +1,11 @@
+.embedded,.embedded body{background:transparent;overflow:hidden;margin:0}
+.embedded header,.embedded main>:not(#hole),.embedded #tag,.embedded #note{display:none}
+.embedded main{padding:0}
+.embedded #hole{width:100vw;height:100vw;margin:0}
+.embedded #hole:before{display:none}
+html.embedded,html.embedded body{margin:0!important;padding:0!important;background:transparent!important;width:100%;height:100%}
+.embedded body main{display:block!important;margin:0!important;padding:0!important}
+.embedded main #hole{position:absolute;inset:0 auto auto 0;width:100vw!important;height:100vw!important;overflow:visible}
+.embedded #hole canvas{max-height:none;max-width:none}
+.embedded #hole>canvas{height:125%!important;width:100%!important}
+.embedded #hole #dog:not(.sleep){top:9.3%;height:110%;width:110%}

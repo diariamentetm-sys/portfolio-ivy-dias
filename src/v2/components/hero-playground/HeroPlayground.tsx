@@ -26,13 +26,18 @@ import { isWorkshopPixel, isWorkshopSticky, type PendingTestimonial } from "./wo
 import {
   createId,
   HERO_STAMPS,
+  isMatilhaShape,
   type HeroItem,
+  type HeroPetName,
   type HeroPoint,
   type HeroSticky,
   type HeroTool,
 } from "./types";
 import { useHeroHistory } from "./useHeroHistory";
+import { useMatilhaPets } from "./useMatilhaPets";
+import { useTracoLivre } from "./useTracoLivre";
 import type { PostitFocusSeed } from "../../motion/postitFocusHome";
+import { useLocale } from "../../../i18n/LocaleContext";
 
 /** Sticky slot on V2 home — keeps the rail fixed across hero → work. */
 export const BOARD_RAIL_SLOT_ID = "v2-board-rail-slot";
@@ -43,6 +48,9 @@ const DRAG_THRESHOLD_PX = 5;
 const CONNECTOR_HOLD_MS = 2000;
 /** Matches ConnectorSlingshot choreography (phases 1–6). */
 const CONNECTOR_FLING_MS = 2300;
+/** Matilha black square — matches pets/board.html minimum. */
+const MATILHA_MIN_PX = 125;
+const MATILHA_DEFAULT_PX = 210;
 
 const STICKY_COLORS = [
   v2Theme.colors.yellow,
@@ -139,7 +147,14 @@ function prefersReducedMotion() {
  * @description Interactive hero canvas: ivy.DC Post-its + stickies/text/shapes/pen.
  */
 export function HeroPlayground({ locale }: HeroPlaygroundProps) {
+  const { t } = useLocale();
   const boardRef = useRef<HTMLDivElement>(null);
+  const matilhaLayerRef = useRef<HTMLDivElement>(null);
+  const tracoLayerRef = useRef<HTMLDivElement>(null);
+  const [tracoBusy, setTracoBusy] = useState(false);
+  const [tracoTick, setTracoTick] = useState(0);
+  const petInteractingRef = useRef(false);
+  const [packHost, setPackHost] = useState<HTMLElement | null>(null);
   const {
     items,
     canUndo,
@@ -160,6 +175,16 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
   const [connectStart, setConnectStart] = useState<HeroPoint | null>(null);
   const [draftStroke, setDraftStroke] = useState<HeroPoint[] | null>(null);
   const [draftConnect, setDraftConnect] = useState<HeroPoint | null>(null);
+  const [draftMatilha, setDraftMatilha] = useState<{
+    pointerId: number;
+    originX: number;
+    originY: number;
+    x: number;
+    y: number;
+    sizePct: number;
+  } | null>(null);
+  /** Sync ref so pointerup in the same gesture sees the draft (state would be stale). */
+  const draftMatilhaRef = useRef<typeof draftMatilha>(null);
   const [railSlot, setRailSlot] = useState<HTMLElement | null>(null);
   const [settlingIds, setSettlingIds] = useState<ReadonlySet<string>>(
     () => new Set(),
@@ -205,7 +230,18 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
 
   useEffect(() => {
     setRailSlot(document.getElementById(BOARD_RAIL_SLOT_ID));
+    setPackHost(boardRef.current?.closest<HTMLElement>(".v2-frame--hero") ?? null);
   }, []);
+
+  useEffect(() => {
+    if (!packHost) return;
+    const capture = tool === "pen" || tracoBusy;
+    if (capture) packHost.dataset.tracoCapture = "true";
+    else delete packHost.dataset.tracoCapture;
+    return () => {
+      delete packHost.dataset.tracoCapture;
+    };
+  }, [packHost, tool, tracoBusy]);
 
   /**
    * Seed / re-anchor ivy.DC into `.v2-hero-name-slot` so the subtitle gap
@@ -292,6 +328,7 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
           add: "Quick sticky",
           undo: "Undo",
           redo: "Redo",
+          clear: t.traco.clear,
           board: "Playground board",
           hint: "Drag a sticky note from the toolbar onto the board. Click a placed note to write or edit.",
         }
@@ -307,6 +344,7 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
           add: "Post-it rápido",
           undo: "Desfazer",
           redo: "Refazer",
+          clear: t.traco.clear,
           board: "Board interativo",
           hint: "Arraste um post-it da barra para o quadro. Clique no papel para escrever ou editar.",
         };
@@ -374,23 +412,144 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
     [commit, noteStampMilestone, stampIndex, triggerSettle],
   );
 
-  const placeShape = useCallback(
+  const placeCircle = useCallback(
     (point: HeroPoint) => {
       const item: HeroItem = {
         id: createId("shape"),
         kind: "shape",
         x: point.x,
         y: point.y,
-        shape: shapeMode,
+        shape: "circle",
         color: v2Theme.colors.ink,
       };
       commit((prev) => [...prev, item]);
       setSelectedId(item.id);
-      setShapeMode((mode) => (mode === "rect" ? "circle" : "rect"));
       setTool("select");
     },
-    [commit, shapeMode],
+    [commit],
   );
+
+  const placeMatilhaSquare = useCallback(
+    (point: HeroPoint, sizePct: number, petName?: HeroPetName) => {
+      const board = boardRef.current;
+      const layer = matilhaLayerRef.current;
+      let x = point.x;
+      let y = point.y;
+      let nextSize = sizePct;
+      if (board && layer) {
+        const boardRect = board.getBoundingClientRect();
+        const layerRect = layer.getBoundingClientRect();
+        const sizePx = (sizePct / 100) * boardRect.width;
+        const cx = boardRect.left + (point.x / 100) * boardRect.width;
+        const cy = boardRect.top + (point.y / 100) * boardRect.height;
+        x = ((cx - layerRect.left) / Math.max(layerRect.width, 1)) * 100;
+        y = ((cy - layerRect.top) / Math.max(layerRect.height, 1)) * 100;
+        nextSize = (sizePx / Math.max(layerRect.width, 1)) * 100;
+      }
+      const item: HeroItem = {
+        id: createId("shape"),
+        kind: "shape",
+        x,
+        y,
+        shape: "rect",
+        color: v2Theme.colors.ink,
+        sizePct: nextSize,
+        ...(petName ? { petName } : null),
+      };
+      commit((prev) => [...prev, item]);
+      setSelectedId(item.id);
+      setTool("select");
+    },
+    [commit],
+  );
+
+  const removeShapeById = useCallback(
+    (id: string) => {
+      commit((prev) => prev.filter((item) => item.id !== id));
+      setSelectedId((current) => (current === id ? null : current));
+    },
+    [commit],
+  );
+
+  const rememberAutoPet = useCallback(
+    (item: Extract<HeroItem, { kind: "shape" }>) => {
+      commit((prev) => (prev.some((entry) => entry.id === item.id) ? prev : [...prev, item]));
+    },
+    [commit],
+  );
+
+  const rememberPetLayout = useCallback(
+    (
+      id: string,
+      box: { x: number; y: number; sizePct: number; petName: HeroPetName },
+    ) => {
+      replaceQuiet((prev) =>
+        prev.map((item) =>
+          item.id === id && item.kind === "shape"
+            ? { ...item, x: box.x, y: box.y, sizePct: box.sizePct, petName: box.petName }
+            : item,
+        ),
+      );
+    },
+    [replaceQuiet],
+  );
+
+  useMatilhaPets({
+    boardRef,
+    layerRef: matilhaLayerRef,
+    items,
+    messages: {
+      notes: { Bibi: t.matilha.notesBibi, Belinha: t.matilha.notesBelinha },
+      ui: {
+        cuddle: t.matilha.cuddle,
+        play: t.matilha.play,
+        resize: t.matilha.resize,
+        close: t.matilha.close,
+        drag: t.matilha.drag,
+      },
+      speech: t.matilha.speech,
+    },
+    onRemoveShape: removeShapeById,
+    onAutoPet: rememberAutoPet,
+    onPetLayout: rememberPetLayout,
+    interactingRef: petInteractingRef,
+    layerReady: packHost !== null,
+  });
+
+  const tracoMessages = {
+    youStart: t.traco.youStart,
+    botPlaying: t.traco.botPlaying,
+    yourTurn: t.traco.yourTurn,
+    inking: t.traco.inking,
+    youWin: t.traco.youWin,
+    ivyWin: t.traco.ivyWin,
+    draw: t.traco.draw,
+    copyWin: t.traco.copyWin,
+    copyLose: t.traco.copyLose,
+    copyDraw: t.traco.copyDraw,
+    rematch: t.traco.rematch,
+    backToBoard: t.traco.backToBoard,
+    leave: t.traco.leave,
+    cursor: t.traco.cursor,
+    canvas: t.traco.canvas,
+    score: (you: number, ivy: number) => `${t.traco.scoreYou}  ${you}  ×  ${ivy}  ivy.dc`,
+    cell: (row: number, col: number, mark: string) =>
+      t.traco.cell
+        .replace("{row}", String(row))
+        .replace("{col}", String(col))
+        .replace("{mark}", mark || t.traco.empty),
+    soundHint: t.traco.soundHint,
+  };
+
+  const tracoRef = useTracoLivre({
+    layerRef: tracoLayerRef,
+    drawingEnabled: tool === "pen",
+    messages: tracoMessages,
+    soundEnabled: true,
+    layerReady: packHost !== null,
+    onBusyChange: setTracoBusy,
+    onHistoryChange: () => setTracoTick((value) => value + 1),
+  });
 
   const clearConnectorHold = useCallback((id: string) => {
     const timer = connectorHoldTimers.current.get(id);
@@ -492,6 +651,11 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
 
     if (textSceneRef.current?.isRunning()) {
       textSceneRef.current.cancel();
+    }
+    /* Re-click Formas toggles square (matilha) ↔ circle so consecutive dogs work. */
+    if (next === "shapes" && tool === "shapes") {
+      setShapeMode((mode) => (mode === "rect" ? "circle" : "rect"));
+      return;
     }
     setTool(next);
   };
@@ -652,13 +816,14 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
 
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "z") {
         event.preventDefault();
-        if (event.shiftKey) redo();
-        else undo();
+        if (event.shiftKey) {
+          if (!tracoRef.current?.redo()) redo();
+        } else if (!tracoRef.current?.undo()) undo();
         return;
       }
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "y") {
         event.preventDefault();
-        redo();
+        if (!tracoRef.current?.redo()) redo();
         return;
       }
       if (typing) return;
@@ -667,6 +832,7 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
         deleteSelected();
       }
       if (event.key === "Escape") {
+        tracoRef.current?.leave();
         railStickyDragRef.current = null;
         setStickyGhost(null);
         setSelectedId(null);
@@ -678,13 +844,14 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [deleteSelected, focusStickyId, redo, selectedId, undo]);
+  }, [deleteSelected, focusStickyId, redo, selectedId, tracoRef, undo]);
 
   const onBoardPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (!event.isPrimary || event.button !== 0 || railStickyDragRef.current) return;
     const target = event.target as HTMLElement;
     if (!event.currentTarget.contains(target)) return;
     if (target.closest(".v2-hero-tool-rail")) return;
+    if (target.closest(".ivy-pet") || petInteractingRef.current) return;
 
     // Placement tools win over existing items (name pixels etc.) so stickies
     // can be dropped anywhere on the hero — not only in empty board gaps.
@@ -719,7 +886,22 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
       return;
     }
     if (tool === "shapes") {
-      placeShape(point);
+      if (shapeMode === "circle") {
+        placeCircle(point);
+        return;
+      }
+      /* Black filled square → matilha: drag to size (click uses default). */
+      const draft = {
+        pointerId: event.pointerId,
+        originX: point.x,
+        originY: point.y,
+        x: point.x,
+        y: point.y,
+        sizePct: 0,
+      };
+      draftMatilhaRef.current = draft;
+      setDraftMatilha(draft);
+      event.currentTarget.setPointerCapture(event.pointerId);
       return;
     }
     if (tool === "connect") {
@@ -745,9 +927,8 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
       return;
     }
     if (tool === "pen") {
-      drawingRef.current = true;
-      setDraftStroke([point]);
-      event.currentTarget.setPointerCapture(event.pointerId);
+      /* Freehand strokes are captured by the traco layer above the letters. */
+      return;
     }
   };
 
@@ -757,6 +938,33 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
 
     if (tool === "connect" && connectStart) {
       setDraftConnect(point);
+    }
+
+    const matilhaDraft = draftMatilhaRef.current;
+    if (matilhaDraft && matilhaDraft.pointerId === event.pointerId) {
+      const board = boardRef.current;
+      if (!board) return;
+      const w = board.clientWidth;
+      const h = board.clientHeight;
+      if (w <= 0 || h <= 0) return;
+      const ox = (matilhaDraft.originX / 100) * w;
+      const oy = (matilhaDraft.originY / 100) * h;
+      const cx = (point.x / 100) * w;
+      const cy = (point.y / 100) * h;
+      let size = Math.max(Math.abs(cx - ox), Math.abs(cy - oy));
+      const maxSize = Math.min(w - 24, (h - 48) / 1.26);
+      size = Math.min(Math.max(size, 0), maxSize);
+      const left = cx < ox ? ox - size : ox;
+      const top = cy < oy ? oy - size : oy;
+      const next = {
+        ...matilhaDraft,
+        x: ((left + size / 2) / w) * 100,
+        y: ((top + size / 2) / h) * 100,
+        sizePct: (size / w) * 100,
+      };
+      draftMatilhaRef.current = next;
+      setDraftMatilha(next);
+      return;
     }
 
     if (drawingRef.current) {
@@ -772,6 +980,31 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
   };
 
   const onBoardPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const matilhaDraft = draftMatilhaRef.current;
+    if (matilhaDraft && matilhaDraft.pointerId === event.pointerId) {
+      if (event.type === "pointercancel") {
+        draftMatilhaRef.current = null;
+        setDraftMatilha(null);
+        return;
+      }
+      const board = boardRef.current;
+      const w = board?.clientWidth ?? 0;
+      const minPct = w > 0 ? (MATILHA_MIN_PX / w) * 100 : 12;
+      const defaultPct = w > 0 ? (Math.min(MATILHA_DEFAULT_PX, w * 0.22) / w) * 100 : 18;
+      const sizePct =
+        matilhaDraft.sizePct >= minPct ? matilhaDraft.sizePct : defaultPct;
+      placeMatilhaSquare(
+        {
+          x: matilhaDraft.x || matilhaDraft.originX,
+          y: matilhaDraft.y || matilhaDraft.originY,
+        },
+        sizePct,
+      );
+      draftMatilhaRef.current = null;
+      setDraftMatilha(null);
+      return;
+    }
+
     if (drawingRef.current && draftStroke && draftStroke.length > 1) {
       const item: HeroItem = {
         id: createId("stroke"),
@@ -886,7 +1119,7 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
         inset: 0,
         zIndex: 4,
         cursor,
-        touchAction: tool === "pen" ? "none" : "manipulation",
+        touchAction: tool === "pen" || tracoBusy ? "none" : "manipulation",
         containerType: "size",
       }}
     >
@@ -1054,6 +1287,8 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
         }
 
         if (item.kind === "shape") {
+          /* Matilha owns the black square chrome — avoid a second fill. */
+          if (isMatilhaShape(item)) return null;
           const selected = selectedId === item.id;
           return (
             <button
@@ -1322,10 +1557,18 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
             onStickyClick={(event) => {
               if (event.detail === 0) pickUpSticky(event.currentTarget, newStickyPaper());
             }}
-            canUndo={canUndo}
-            canRedo={canRedo}
-            onUndo={undo}
-            onRedo={redo}
+            canUndo={tracoTick >= 0 && (canUndo || Boolean(tracoRef.current?.canUndo()))}
+            canRedo={tracoTick >= 0 && (canRedo || Boolean(tracoRef.current?.canRedo()))}
+            onUndo={() => {
+              if (!tracoRef.current?.undo()) undo();
+            }}
+            onRedo={() => {
+              if (!tracoRef.current?.redo()) redo();
+            }}
+            canClear={tracoTick >= 0 && Boolean(tracoRef.current?.canClear())}
+            onClear={() => {
+              tracoRef.current?.clear();
+            }}
             labels={labels}
           />
         );
@@ -1393,6 +1636,37 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
         pendingTestimonials={pendingTestimonials}
         showPendingTarget={focusStickyId !== null}
       />
+      {packHost
+        ? createPortal(
+            <div
+              ref={matilhaLayerRef}
+              className="v2-hero-pack"
+              aria-hidden={false}
+            />,
+            packHost,
+          )
+        : null}
+      {packHost
+        ? createPortal(
+            <div
+              ref={tracoLayerRef}
+              className="v2-traco"
+              aria-hidden={false}
+            />,
+            packHost,
+          )
+        : null}
+      {draftMatilha && draftMatilha.sizePct > 0 ? (
+        <div
+          aria-hidden
+          className="v2-hero-matilha-draft"
+          style={{
+            left: `${draftMatilha.x}%`,
+            top: `${draftMatilha.y}%`,
+            width: `${draftMatilha.sizePct}%`,
+          }}
+        />
+      ) : null}
       <BoardToys layerRef={toysLayerRef} />
       <BoardPresence />
       <TextSceneLayer

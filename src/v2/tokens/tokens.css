@@ -71,6 +71,13 @@
   position: relative;
   padding: 0;
   display: block;
+  overflow: visible;
+  --ivy-pack-z: 32;
+}
+
+/* Pen, guitar, or match: keep the drawing layer above letters and dogs, under menus. */
+.v2-frame--hero[data-traco-capture="true"] .hero-design-plane-host {
+  z-index: 33;
 }
 
 /* 1366×641 design plane — contain scale keeps sticker ratios locked */
@@ -107,6 +114,46 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+/* Matilha pack — sibling of the hero plane, above letters/stickers, under toolbar. */
+.v2-hero-pack {
+  position: absolute;
+  inset: 0;
+  z-index: var(--ivy-pack-z, 8);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.v2-hero-pack .ivy-pet {
+  pointer-events: auto;
+  max-height: none;
+  flex-shrink: 0;
+  overflow: visible;
+  clip-path: none;
+}
+
+.v2-hero-pack .ivy-pet iframe {
+  background: transparent;
+  max-height: none;
+  object-fit: unset;
+  width: 100%;
+  height: 125%;
+  pointer-events: none;
+  overflow: visible;
+  clip-path: none;
+  border-radius: 0;
+}
+
+.v2-hero-matilha-draft {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  aspect-ratio: 1;
+  background: #111;
+  border-radius: 3px;
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 21;
 }
 
 .v2-hero-stickers {

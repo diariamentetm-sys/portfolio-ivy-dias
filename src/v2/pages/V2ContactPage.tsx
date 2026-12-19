@@ -1,8 +1,10 @@
+import { useEffect } from "react";
 import { SeoHead } from "../../components/seo/SeoHead";
 import { useLocale } from "../../i18n/LocaleContext";
 import { SiteHeader } from "../components/SiteHeader";
 import { useCircleExit } from "../hooks/useCircleExit";
 import { useNavStageColor } from "../hooks/useNavStageColor";
+import { ensureHomeOriginReturn } from "../motion/homeOriginReturn";
 import { v2Theme } from "../tokens/theme";
 import "../tokens/tokens.css";
 
@@ -22,6 +24,10 @@ export function V2ContactPage() {
   const { locale, t } = useLocale();
   const stageColor = useNavStageColor(v2Theme.colors.board);
   const { exitToHome, busy } = useCircleExit(stageColor);
+
+  useEffect(() => {
+    ensureHomeOriginReturn();
+  }, []);
 
   const channels: ContactChannel[] = [
     {

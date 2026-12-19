@@ -17,8 +17,10 @@ type HeroToolRailProps = {
   onStickyClick: MouseEventHandler<HTMLButtonElement>;
   canUndo: boolean;
   canRedo: boolean;
+  canClear: boolean;
   onUndo: () => void;
   onRedo: () => void;
+  onClear: () => void;
   labels: {
     rail: string;
     select: string;
@@ -31,6 +33,7 @@ type HeroToolRailProps = {
     add: string;
     undo: string;
     redo: string;
+    clear: string;
   };
 };
 
@@ -202,6 +205,21 @@ function UndoIcon({ disabled }: { disabled?: boolean }) {
   );
 }
 
+function ClearIcon({ disabled }: { disabled?: boolean }) {
+  const stroke = disabled ? "rgba(34,34,34,0.28)" : v2Theme.colors.ink;
+  return (
+    <Icon>
+      <path
+        d="M4 5.2h10M6.2 5.2V3.8h5.6v1.4M5.2 5.2l.7 9.2h6.2l.7-9.2"
+        stroke={stroke}
+        strokeWidth={1.5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Icon>
+  );
+}
+
 function RedoIcon({ disabled }: { disabled?: boolean }) {
   const stroke = disabled ? "rgba(34,34,34,0.28)" : v2Theme.colors.ink;
   return (
@@ -275,8 +293,10 @@ export function HeroToolRail({
   onStickyClick,
   canUndo,
   canRedo,
+  canClear,
   onUndo,
   onRedo,
+  onClear,
   labels,
 }: HeroToolRailProps) {
   const panelStyle = {
@@ -357,6 +377,9 @@ export function HeroToolRail({
         </ToolButton>
         <ToolButton label={labels.redo} disabled={!canRedo} onClick={onRedo}>
           <RedoIcon disabled={!canRedo} />
+        </ToolButton>
+        <ToolButton label={labels.clear} disabled={!canClear} onClick={onClear}>
+          <ClearIcon disabled={!canClear} />
         </ToolButton>
       </div>
     </aside>

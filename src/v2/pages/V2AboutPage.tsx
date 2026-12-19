@@ -11,6 +11,7 @@ import { BrandMarquee } from "../components/BrandMarquee";
 import { SiteHeader } from "../components/SiteHeader";
 import { useCircleExit } from "../hooks/useCircleExit";
 import { useNavStageColor } from "../hooks/useNavStageColor";
+import { ensureHomeOriginReturn } from "../motion/homeOriginReturn";
 import { v2Theme } from "../tokens/theme";
 import "../tokens/tokens.css";
 
@@ -95,6 +96,10 @@ export function V2AboutPage() {
   const stageColor = useNavStageColor(v2Theme.colors.board);
   const { exitToHome, busy } = useCircleExit(stageColor);
   const ink = v2Theme.colors.ink;
+
+  useEffect(() => {
+    ensureHomeOriginReturn();
+  }, []);
 
   const copy =
     locale === "en"

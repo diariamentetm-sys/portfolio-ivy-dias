@@ -208,4 +208,38 @@ export type Dictionary = {
     editEn: string;
     editPt: string;
   };
+  /** Local board pet notes (Bibi / Belinha) — not workshop testimonials. */
+  matilha: {
+    notesBibi: [string, string, string];
+    notesBelinha: [string, string, string];
+    cuddle: string;
+    play: string;
+    resize: string;
+    close: string;
+    drag: string;
+    speech: Record<string, string>;
+  };
+  /** Hero freehand recognizer: heart, guitar, hay, and the # match. */
+  traco: {
+    youStart: string;
+    botPlaying: string;
+    yourTurn: string;
+    inking: string;
+    youWin: string;
+    ivyWin: string;
+    draw: string;
+    copyWin: string;
+    copyLose: string;
+    copyDraw: string;
+    rematch: string;
+    backToBoard: string;
+    leave: string;
+    cursor: string;
+    canvas: string;
+    scoreYou: string;
+    cell: string;
+    empty: string;
+    soundHint: string;
+    clear: string;
+  };
 };
