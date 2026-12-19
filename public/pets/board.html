@@ -1,0 +1,11 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ivy.dc • Matilha</title>
+<style>*{box-sizing:border-box}body{margin:0;background:radial-gradient(#cbc9c4 1px,transparent 1px) 0 0/21px 21px,#f6f5f0;color:#222}header{text-align:center;font:italic bold 30px Georgia;letter-spacing:-2px;padding:18px}main{position:relative;width:min(96vw,790px);height:max(520px,80svh);margin:auto}</style>
+<link rel="stylesheet" href="matilha.css?v=3">
+<header>ivy.dc</header><main aria-label="Bibi e Belinha"></main>
+<script type="module">
+import {matilha} from './matilha.js?v=3'
+matilha(document.querySelector('main'),{positions(i,w,h,s){
+ const size=Math.min(s,(w-54)/2)
+ return {x:w*(i?.75:.25)-size/2,y:(h-size)/2+(w<500?(i?65:-65):0),size}
+}})
+</script></html>

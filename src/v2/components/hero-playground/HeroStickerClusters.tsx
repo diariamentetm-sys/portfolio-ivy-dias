@@ -18,6 +18,7 @@ import {
   PRESENCE_SLOTS,
 } from "../../data/heroResponsiveLayout";
 import { useHeroBreakpoint } from "../../hooks/useHeroBreakpoint";
+import { rememberHomeOrigin } from "../../motion/homeOriginReturn";
 import { samePath } from "../../motion/samePath";
 import { isBoardHandoffColor } from "../../motion/navPostitZoom";
 import { releaseNavVeil } from "../../motion/navVeil";
@@ -104,6 +105,10 @@ export function HeroStickerClusters({
 
     const to = lp(href);
     if (samePath(pathname, to)) return;
+
+    if (_key === "about" || _key === "contact") {
+      rememberHomeOrigin();
+    }
 
     const reduced =
       typeof window !== "undefined" &&

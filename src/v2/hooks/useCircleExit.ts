@@ -2,6 +2,10 @@ import { useCallback, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useLocalizedPath } from "../../i18n/useLocalizedPath";
 import { queueHomeCollapse } from "../motion/homeCollapse";
+import {
+  ensureHomeOriginReturn,
+  jumpScrollInstant,
+} from "../motion/homeOriginReturn";
 import { isBoardHandoffColor } from "../motion/navPostitZoom";
 import { releaseNavVeil } from "../motion/navVeil";
 import { consumeExitOrigin } from "../motion/timings";
@@ -28,6 +32,8 @@ export function useCircleExit(color: string, homePath = "/") {
         .matches;
       if (reduced || isBoardHandoffColor(color)) {
         releaseNavVeil(0);
+        ensureHomeOriginReturn();
+        jumpScrollInstant(0);
         navigate(lp(homePath));
         return;
       }

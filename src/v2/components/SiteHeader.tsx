@@ -24,6 +24,11 @@ import {
 import { releaseNavVeil } from "../motion/navVeil";
 import { openTestimonials } from "../motion/openTestimonials";
 import { queueHomeCollapse } from "../motion/homeCollapse";
+import {
+  ensureHomeOriginReturn,
+  jumpScrollInstant,
+  rememberHomeOrigin,
+} from "../motion/homeOriginReturn";
 import { samePath } from "../motion/samePath";
 import { v2Theme } from "../tokens/theme";
 import { CircleReveal } from "./CircleReveal";
@@ -151,6 +156,10 @@ export function SiteHeader({ brandHref = "/" }: SiteHeaderProps) {
 
     if (reduced || isBoardHandoffColor(stageColor)) {
       releaseNavVeil(0);
+      if (/\/(about|contact)\/?$/.test(pathname)) {
+        ensureHomeOriginReturn();
+        jumpScrollInstant(0);
+      }
       navigate(to);
       return;
     }
@@ -187,6 +196,10 @@ export function SiteHeader({ brandHref = "/" }: SiteHeaderProps) {
     if (samePath(pathname, to)) {
       event.preventDefault();
       return;
+    }
+
+    if (key === "about" || key === "contact") {
+      rememberHomeOrigin();
     }
 
     const reduced =

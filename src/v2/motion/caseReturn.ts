@@ -1,6 +1,7 @@
 import { projectVisuals } from "../data/projectVisuals";
 import { collapseCircleReveal } from "./circleReveal";
 import { ensureNavVeil, releaseNavVeil } from "./navVeil";
+import { clearHomeOriginReturn } from "./homeOriginReturn";
 import {
   readStageSession,
   saveStageSession,
@@ -35,6 +36,7 @@ export function rememberCaseStage(
   slug: string,
   options?: { keepScroll?: boolean },
 ): void {
+  clearHomeOriginReturn();
   const index = indexForSlug(slug);
   const existing = readStageSession();
   const same =
@@ -53,6 +55,7 @@ export function rememberCaseStage(
  * Leave a case: keep stage color veil, remember title, home plays zoom-out into it.
  */
 export function queueCaseReturn(options: CaseReturnPayload): void {
+  clearHomeOriginReturn();
   rememberCaseStage(options.slug, { keepScroll: true });
   try {
     sessionStorage.setItem(PENDING_KEY, JSON.stringify(options));

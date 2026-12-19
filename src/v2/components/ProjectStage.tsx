@@ -23,6 +23,7 @@ import {
   morphHold,
 } from "../motion/morphTimeline";
 import { peekCaseReturn } from "../motion/caseReturn";
+import { peekHomeOriginReturn } from "../motion/homeOriginReturn";
 import {
   clearStageSession,
   readStageSession,
@@ -278,11 +279,12 @@ export function ProjectStage({
     restoredSessionRef.current = true;
     const index = Math.min(Math.max(saved.activeIndex, 0), stages.length - 1);
 
-    /* Case-return animation owns scroll — only seed active index. */
+    /* Case-return and Sobre/Contato origin own scroll — only seed active index. */
+    const originReturnOwnsScroll = peekHomeOriginReturn();
     const caseReturnOwnsScroll = peekCaseReturn();
 
     const id = window.requestAnimationFrame(() => {
-      if (!caseReturnOwnsScroll) {
+      if (!caseReturnOwnsScroll && !originReturnOwnsScroll) {
         let top = saved.scrollY;
         if (top < 0) {
           const work = document.getElementById("work");

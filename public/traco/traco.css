@@ -1,0 +1,214 @@
+/* Scoped to the hero drawing layer. Do not style the portfolio chrome. */
+.v2-traco {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.v2-traco canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+  background: transparent;
+  pointer-events: none;
+}
+
+.v2-traco.is-drawing canvas,
+.v2-traco.is-busy canvas {
+  pointer-events: none;
+}
+
+.v2-traco.is-match canvas {
+  pointer-events: none;
+}
+
+.v2-traco__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.v2-traco__game {
+  --size: min(78%, 54svh, 440px);
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: var(--size);
+  height: var(--size);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.v2-traco.is-match .v2-traco__game {
+  pointer-events: auto;
+}
+
+.v2-traco__art,
+.v2-traco__cells {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.v2-traco__art {
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.v2-traco__cells {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.v2-traco__cells button {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 0;
+  touch-action: manipulation;
+}
+
+.v2-traco__cells button:disabled {
+  cursor: default;
+}
+
+.v2-traco__cells button:focus-visible {
+  outline: 2px dashed #2768f6;
+  outline-offset: -10px;
+}
+
+.v2-traco__who {
+  position: absolute;
+  bottom: calc(100% + 15px);
+  width: 100%;
+  text-align: center;
+  font-weight: 700;
+  color: #21201f;
+  pointer-events: none;
+}
+
+.v2-traco__score {
+  position: absolute;
+  top: calc(100% + 52px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font: 700 13px/1.2 Arial, sans-serif;
+  color: #21201f;
+  pointer-events: none;
+}
+
+.v2-traco__cursor {
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+  transform-origin: 0 0;
+}
+
+.v2-traco__cursor span {
+  position: absolute;
+  top: 21px;
+  left: 15px;
+  padding: 4px 11px;
+  background: #ff82b7;
+  border: 1.6px solid #211d21;
+  border-radius: 20px;
+  white-space: nowrap;
+  font: 700 13px Arial, sans-serif;
+  color: #211d21;
+  box-shadow: 1px 2px #1112;
+}
+
+.v2-traco__cursor svg {
+  width: 22px;
+  fill: #ff82b7;
+}
+
+.v2-traco__result {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  width: min(87vw, 360px);
+  padding: 11px 15px;
+  background: #ffec67;
+  box-shadow: 1px 3px 5px #0002;
+  text-align: center;
+  transform: translateX(-50%) rotate(-2deg);
+  font: italic 600 clamp(14px, 2.1vh, 18px) / 1.2 Georgia, serif;
+  color: #21201f;
+}
+
+.v2-traco__result button,
+.v2-traco__leave {
+  display: inline-block;
+  width: auto;
+  height: auto;
+  color: #222;
+  font: 700 13px Arial, sans-serif;
+  text-decoration: underline;
+  padding: 6px 9px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.v2-traco__leave {
+  position: absolute;
+  right: 4%;
+  bottom: 4%;
+  z-index: 3;
+  text-decoration: none;
+  background: #fff;
+  box-shadow: 0 2px 6px #0001;
+  padding: 8px 14px;
+  border-radius: 999px;
+  pointer-events: auto;
+}
+
+.v2-traco [hidden] {
+  display: none !important;
+}
+
+@media (max-height: 580px) {
+  .v2-traco__game {
+    --size: 47svh;
+    top: 42%;
+  }
+  .v2-traco__who {
+    bottom: calc(100% + 4px);
+  }
+  .v2-traco__result {
+    top: 102%;
+    padding: 5px;
+  }
+}
+
+@media (max-height: 530px) {
+  .v2-traco__leave {
+    bottom: 2%;
+    right: 2%;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-traco__result {
+    transform: translateX(-50%);
+  }
+}

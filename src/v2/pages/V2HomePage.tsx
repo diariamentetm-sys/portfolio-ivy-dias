@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { SeoHead } from "../../components/seo/SeoHead";
 import {
   caseStudyConfigs,
@@ -19,6 +19,7 @@ import { useHeroBreakpoint } from "../hooks/useHeroBreakpoint";
 import { projectVisuals } from "../data/projectVisuals";
 import { playQueuedCaseReturn } from "../motion/caseReturn";
 import { playQueuedHomeCollapse } from "../motion/homeCollapse";
+import { playQueuedHomeOrigin } from "../motion/homeOriginReturn";
 import { releaseNavVeil } from "../motion/navVeil";
 import { consumeCameFromZoom } from "../motion/timings";
 import "../tokens/tokens.css";
@@ -56,11 +57,21 @@ export function V2HomePage() {
   }, []);
 
   /**
+   * Sobre/Contato exit returns to the hero, even if a leftover
+   * project-gallery session is still stored.
+   */
+  useLayoutEffect(() => {
+    playQueuedHomeOrigin();
+  }, []);
+
+  /**
    * Enter expand → drop handoff veil.
    * Case exit → zoom out into that project's stage title.
    * Other exits → generic circle collapse.
    */
   useEffect(() => {
+    if (playQueuedHomeOrigin()) return;
+
     const caseReturn = playQueuedCaseReturn();
     if (caseReturn) return;
 
