@@ -110,6 +110,7 @@ export type Dictionary = {
     /** Visitor sticky → email approval flow on the hero board. */
     noteSubmit: {
       title: string;
+      readTitle: string;
       close: string;
       hint: string;
       formName: string;

@@ -113,6 +113,9 @@ export function AdminPage() {
           <button type="submit" className="btn-primary">
             {t.admin.login}
           </button>
+          <Link to="/admin/recados" className="text-sm text-center text-neutral-500 hover:text-accent">
+            Recados
+          </Link>
           <Link to="/" className="text-sm text-center text-neutral-500 hover:text-accent">
             ← Portfolio
           </Link>
@@ -156,6 +159,9 @@ export function AdminPage() {
                     : t.admin.contactTab}
             </button>
           ))}
+          <Link to="/admin/recados" className="btn-ghost px-4 py-2 text-sm">
+            Recados
+          </Link>
           <Link to="/" className="btn-ghost px-4 py-2 text-sm">
             Site
           </Link>

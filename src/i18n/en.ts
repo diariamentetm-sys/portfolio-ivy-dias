@@ -305,8 +305,9 @@ export const en: Dictionary = {
     ],
     noteSubmit: {
       title: "Write your note",
+      readTitle: "Your note",
       close: "Close note",
-      hint: "Your note goes to my inbox. If I approve it, it joins the Testimonials mural.",
+      hint: "Your note is saved for me to read. If I approve it, it joins the Testimonials mural.",
       formName: "Name",
       formEmail: "Email",
       formRole: "Role / context (optional)",
@@ -319,7 +320,7 @@ export const en: Dictionary = {
       sending: "Sending…",
       successTitle: "Wow, that note was amazing!",
       successBody:
-        "Thank you! Only you can see it here while it awaits my approval.",
+        "Thank you! The post-it stays on the board with your note while it awaits my approval.",
       error: "Couldn't send your note. It's still here; please try again.",
       pending: "Awaiting approval",
     },

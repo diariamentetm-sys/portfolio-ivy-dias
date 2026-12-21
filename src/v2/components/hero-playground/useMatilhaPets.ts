@@ -5,7 +5,7 @@ import {
   type MutableRefObject,
   type RefObject,
 } from "react";
-import { createId, isMatilhaShape, type HeroItem, type HeroPetName, type HeroShape } from "./types";
+import { createId, isMatilhaShape, petForShape, type HeroItem, type HeroPetName, type HeroShape } from "./types";
 import { heroPetPositions } from "./heroPetPositions";
 
 export type MatilhaCopy = {
@@ -319,7 +319,7 @@ export function useMatilhaPets({
           y: box.y,
           size: box.size,
           clock: "auto",
-          name: shape.petName,
+          name: shape.petName ?? petForShape(shape.shape),
         });
         opened.el.dataset.heroItem = id;
         opened.el.dataset.matilhaPet = opened.name;

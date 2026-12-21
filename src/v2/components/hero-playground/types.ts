@@ -48,20 +48,23 @@ export type HeroShape = {
   y: number;
   shape: "rect" | "circle";
   color: string;
-  /** Filled black square hosting Bibi/Belinha (size as % of board width). */
+  /** Filled black host for Bibi (rect) or Belinha (circle). Size as % of board width. */
   petName?: HeroPetName;
   sizePct?: number;
 };
 
 export function isMatilhaShape(
   item: HeroItem,
-): item is HeroShape & { shape: "rect"; sizePct: number } {
+): item is HeroShape & { sizePct: number } {
   return (
     item.kind === "shape" &&
-    item.shape === "rect" &&
     typeof item.sizePct === "number" &&
     item.sizePct > 0
   );
+}
+
+export function petForShape(shape: "rect" | "circle"): HeroPetName {
+  return shape === "circle" ? "Belinha" : "Bibi";
 }
 
 export type HeroConnector = {

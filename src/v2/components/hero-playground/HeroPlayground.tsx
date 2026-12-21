@@ -25,11 +25,12 @@ import { VisitorStickyFocus, type TestimonialDraft } from "./VisitorStickyFocus"
 import { isWorkshopPixel, isWorkshopSticky, type PendingTestimonial } from "./workshopCluster";
 import {
   createId,
-  HERO_STAMPS,
   isMatilhaShape,
+  petForShape,
   type HeroItem,
   type HeroPetName,
   type HeroPoint,
+  type HeroStampEmoji,
   type HeroSticky,
   type HeroTool,
 } from "./types";
@@ -101,6 +102,28 @@ type StickyGhost = StickyPaper & {
   clientY: number;
 };
 
+type ShapeGhost = {
+  shape: "rect" | "circle";
+  clientX: number;
+  clientY: number;
+  size: number;
+};
+
+type StampGhost = {
+  emoji: HeroStampEmoji;
+  clientX: number;
+  clientY: number;
+};
+
+function defaultMatilhaSizePx(board: HTMLElement | null) {
+  const width = board?.clientWidth ?? 0;
+  return width > 0 ? Math.min(MATILHA_DEFAULT_PX, width * 0.22) : MATILHA_DEFAULT_PX;
+}
+
+function isBoardDropPoint(point: HeroPoint) {
+  return point.x >= 0 && point.x <= 100 && point.y >= 0 && point.y <= 100;
+}
+
 type RailStickyDrag = {
   pointerId: number;
   startX: number;
@@ -171,7 +194,6 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [colorIndex, setColorIndex] = useState(0);
-  const [shapeMode, setShapeMode] = useState<"rect" | "circle">("rect");
   const [connectStart, setConnectStart] = useState<HeroPoint | null>(null);
   const [draftStroke, setDraftStroke] = useState<HeroPoint[] | null>(null);
   const [draftConnect, setDraftConnect] = useState<HeroPoint | null>(null);
@@ -189,7 +211,6 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
   const [settlingIds, setSettlingIds] = useState<ReadonlySet<string>>(
     () => new Set(),
   );
-  const [stampIndex, setStampIndex] = useState(0);
   const dragRef = useRef<DragState | null>(null);
   const drawingRef = useRef(false);
   const didDragRef = useRef(false);
@@ -200,6 +221,13 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
   const [pendingTestimonials, setPendingTestimonials] = useState<PendingTestimonial[]>([]);
   const draftContacts = useRef<Record<string, Omit<TestimonialDraft, "message">>>({});
   const [stickyGhost, setStickyGhost] = useState<StickyGhost | null>(null);
+  const [shapeGhost, setShapeGhost] = useState<ShapeGhost | null>(null);
+  const shapeGhostRef = useRef<ShapeGhost | null>(null);
+  const [stampGhost, setStampGhost] = useState<StampGhost | null>(null);
+  const stampGhostRef = useRef<StampGhost | null>(null);
+  const carryDropArmedRef = useRef(false);
+  shapeGhostRef.current = shapeGhost;
+  stampGhostRef.current = stampGhost;
   const [flingingConnectors, setFlingingConnectors] = useState<ReadonlySet<string>>(
     () => new Set(),
   );
@@ -321,14 +349,24 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
           select: "Select",
           text: "Text",
           sticky: "Sticky note",
-          shapes: "Shapes",
+          shapes: "Geometric shapes",
           connect: "Connector",
           pen: "Pen",
-          stamp: "Stamp",
+          stamp: "Stickers",
           add: "Quick sticky",
           undo: "Undo",
           redo: "Redo",
           clear: t.traco.clear,
+          square: "Square",
+          circle: "Circle",
+          stamps: {
+            "🔥": "Fire",
+            "👍": "Thumbs up",
+            "⭐": "Star",
+            "✅": "Check",
+            "💡": "Idea",
+            "🎯": "Target",
+          },
           board: "Playground board",
           hint: "Drag a sticky note from the toolbar onto the board. Click a placed note to write or edit.",
         }
@@ -337,14 +375,24 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
           select: "Selecionar",
           text: "Texto",
           sticky: "Post-it",
-          shapes: "Formas",
+          shapes: "Elementos geométricos",
           connect: "Conector",
           pen: "Caneta",
-          stamp: "Selo",
+          stamp: "Figurinhas",
           add: "Post-it rápido",
           undo: "Desfazer",
           redo: "Refazer",
           clear: t.traco.clear,
+          square: "Quadrado",
+          circle: "Círculo",
+          stamps: {
+            "🔥": "Fogo",
+            "👍": "Joinha",
+            "⭐": "Estrela",
+            "✅": "Certo",
+            "💡": "Ideia",
+            "🎯": "Alvo",
+          },
           board: "Board interativo",
           hint: "Arraste um post-it da barra para o quadro. Clique no papel para escrever ou editar.",
         };
@@ -391,9 +439,7 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
   );
 
   const placeStamp = useCallback(
-    (point: HeroPoint) => {
-      const emoji = HERO_STAMPS[stampIndex % HERO_STAMPS.length];
-      setStampIndex((value) => value + 1);
+    (point: HeroPoint, emoji: HeroStampEmoji) => {
       const item: HeroItem = {
         id: createId("stamp"),
         kind: "stamp",
@@ -405,32 +451,21 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
       commit((prev) => [...prev, item]);
       setSelectedId(item.id);
       setTool("select");
+      setStampGhost(null);
       triggerSettle(item.id);
       spawnReaction(toysLayerRef.current, point, emoji);
       noteStampMilestone(toysLayerRef.current, point);
     },
-    [commit, noteStampMilestone, stampIndex, triggerSettle],
+    [commit, noteStampMilestone, triggerSettle],
   );
 
-  const placeCircle = useCallback(
-    (point: HeroPoint) => {
-      const item: HeroItem = {
-        id: createId("shape"),
-        kind: "shape",
-        x: point.x,
-        y: point.y,
-        shape: "circle",
-        color: v2Theme.colors.ink,
-      };
-      commit((prev) => [...prev, item]);
-      setSelectedId(item.id);
-      setTool("select");
-    },
-    [commit],
-  );
-
-  const placeMatilhaSquare = useCallback(
-    (point: HeroPoint, sizePct: number, petName?: HeroPetName) => {
+  const placeMatilhaShape = useCallback(
+    (
+      point: HeroPoint,
+      sizePct: number,
+      shape: "rect" | "circle",
+      petName: HeroPetName = petForShape(shape),
+    ) => {
       const board = boardRef.current;
       const layer = matilhaLayerRef.current;
       let x = point.x;
@@ -451,16 +486,104 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
         kind: "shape",
         x,
         y,
-        shape: "rect",
+        shape,
         color: v2Theme.colors.ink,
         sizePct: nextSize,
-        ...(petName ? { petName } : null),
+        petName,
       };
       commit((prev) => [...prev, item]);
       setSelectedId(item.id);
       setTool("select");
+      setShapeGhost(null);
     },
     [commit],
+  );
+
+  const dropCarriedShape = useCallback(
+    (clientX: number, clientY: number) => {
+      const carry = shapeGhostRef.current;
+      if (!carry) return false;
+      const point = toLocal(clientX, clientY);
+      const hit = document.elementFromPoint(clientX, clientY);
+      if (
+        !point ||
+        !isBoardDropPoint(point) ||
+        hit?.closest(".v2-hero-tool-rail, .v2-tool-popover")
+      ) {
+        return false;
+      }
+      const width = boardRef.current?.clientWidth ?? 0;
+      const sizePct = width > 0 ? (carry.size / width) * 100 : 18;
+      placeMatilhaShape(point, sizePct, carry.shape);
+      return true;
+    },
+    [placeMatilhaShape, toLocal],
+  );
+
+  const dropCarriedStamp = useCallback(
+    (clientX: number, clientY: number) => {
+      const carry = stampGhostRef.current;
+      if (!carry) return false;
+      const point = toLocal(clientX, clientY);
+      const hit = document.elementFromPoint(clientX, clientY);
+      if (
+        !point ||
+        !isBoardDropPoint(point) ||
+        hit?.closest(".v2-hero-tool-rail, .v2-tool-popover")
+      ) {
+        return false;
+      }
+      placeStamp(point, carry.emoji);
+      return true;
+    },
+    [placeStamp, toLocal],
+  );
+
+  const insertStamp = useCallback(
+    (
+      emoji: HeroStampEmoji,
+      point: { clientX: number; clientY: number },
+    ) => {
+      if (textSceneRef.current?.isRunning()) textSceneRef.current.cancel();
+      const board = boardRef.current;
+      const fromKeyboard = point.clientX === 0 && point.clientY === 0;
+      const boardRect = board?.getBoundingClientRect();
+      setStickyGhost(null);
+      setShapeGhost(null);
+      setSelectedId(null);
+      setTool("stamp");
+      carryDropArmedRef.current = false;
+      setStampGhost({
+        emoji,
+        clientX: fromKeyboard && boardRect ? boardRect.left + boardRect.width / 2 : point.clientX,
+        clientY: fromKeyboard && boardRect ? boardRect.top + boardRect.height / 2 : point.clientY,
+      });
+    },
+    [],
+  );
+
+  const insertShape = useCallback(
+    (
+      shape: "rect" | "circle",
+      point: { clientX: number; clientY: number },
+    ) => {
+      if (textSceneRef.current?.isRunning()) textSceneRef.current.cancel();
+      const board = boardRef.current;
+      const fromKeyboard = point.clientX === 0 && point.clientY === 0;
+      const boardRect = board?.getBoundingClientRect();
+      setStickyGhost(null);
+      setStampGhost(null);
+      setSelectedId(null);
+      setTool("shapes");
+      carryDropArmedRef.current = false;
+      setShapeGhost({
+        shape,
+        clientX: fromKeyboard && boardRect ? boardRect.left + boardRect.width / 2 : point.clientX,
+        clientY: fromKeyboard && boardRect ? boardRect.top + boardRect.height / 2 : point.clientY,
+        size: defaultMatilhaSizePx(board),
+      });
+    },
+    [],
   );
 
   const removeShapeById = useCallback(
@@ -629,6 +752,8 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
   const handleToolChange = (next: HeroTool) => {
     railStickyDragRef.current = null;
     setStickyGhost(null);
+    setShapeGhost(null);
+    setStampGhost(null);
     setConnectStart(null);
     setDraftConnect(null);
     setEditingId(null);
@@ -651,11 +776,6 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
 
     if (textSceneRef.current?.isRunning()) {
       textSceneRef.current.cancel();
-    }
-    /* Re-click Formas toggles square (matilha) ↔ circle so consecutive dogs work. */
-    if (next === "shapes" && tool === "shapes") {
-      setShapeMode((mode) => (mode === "rect" ? "circle" : "rect"));
-      return;
     }
     setTool(next);
   };
@@ -732,6 +852,58 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
     window.addEventListener("pointermove", onMove);
     return () => window.removeEventListener("pointermove", onMove);
   }, [tool]);
+
+  const carryingShape = shapeGhost !== null;
+  const carryingStamp = stampGhost !== null;
+  const carryingBoardItem = carryingShape || carryingStamp;
+
+  useEffect(() => {
+    if (!carryingBoardItem) return;
+    const previousCursor = document.body.style.cursor;
+    document.body.style.cursor = "none";
+
+    const onMove = (event: PointerEvent) => {
+      if (!event.isPrimary) return;
+      setShapeGhost((prev) =>
+        prev ? { ...prev, clientX: event.clientX, clientY: event.clientY } : prev,
+      );
+      setStampGhost((prev) =>
+        prev ? { ...prev, clientX: event.clientX, clientY: event.clientY } : prev,
+      );
+    };
+
+    const onPress = (event: PointerEvent) => {
+      if (!event.isPrimary || event.button !== 0) return;
+      carryDropArmedRef.current = true;
+    };
+
+    const onRelease = (event: PointerEvent) => {
+      if (!event.isPrimary || !carryDropArmedRef.current) return;
+      if (
+        event.type !== "pointercancel" &&
+        (dropCarriedShape(event.clientX, event.clientY) ||
+          dropCarriedStamp(event.clientX, event.clientY))
+      ) {
+        return;
+      }
+      carryDropArmedRef.current = false;
+      setShapeGhost(null);
+      setStampGhost(null);
+      setTool("select");
+    };
+
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerdown", onPress);
+    window.addEventListener("pointerup", onRelease);
+    window.addEventListener("pointercancel", onRelease);
+    return () => {
+      document.body.style.cursor = previousCursor;
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerdown", onPress);
+      window.removeEventListener("pointerup", onRelease);
+      window.removeEventListener("pointercancel", onRelease);
+    };
+  }, [carryingBoardItem, dropCarriedShape, dropCarriedStamp]);
 
   const updateItemText = (id: string, text: string) => {
     replaceQuiet((prev) =>
@@ -831,10 +1003,28 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
         event.preventDefault();
         deleteSelected();
       }
+      if (event.key === "Enter" && (shapeGhostRef.current || stampGhostRef.current)) {
+        event.preventDefault();
+        const shapeCarry = shapeGhostRef.current;
+        const stampCarry = stampGhostRef.current;
+        const dropped = shapeCarry
+          ? dropCarriedShape(shapeCarry.clientX, shapeCarry.clientY)
+          : stampCarry
+            ? dropCarriedStamp(stampCarry.clientX, stampCarry.clientY)
+            : false;
+        if (!dropped) {
+          setShapeGhost(null);
+          setStampGhost(null);
+          setTool("select");
+        }
+        return;
+      }
       if (event.key === "Escape") {
         tracoRef.current?.leave();
         railStickyDragRef.current = null;
         setStickyGhost(null);
+        setShapeGhost(null);
+        setStampGhost(null);
         setSelectedId(null);
         setEditingId(null);
         setConnectStart(null);
@@ -844,10 +1034,11 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [deleteSelected, focusStickyId, redo, selectedId, tracoRef, undo]);
+  }, [deleteSelected, dropCarriedShape, dropCarriedStamp, focusStickyId, redo, selectedId, tracoRef, undo]);
 
   const onBoardPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (!event.isPrimary || event.button !== 0 || railStickyDragRef.current) return;
+    if (shapeGhostRef.current || stampGhostRef.current) return;
     const target = event.target as HTMLElement;
     if (!event.currentTarget.contains(target)) return;
     if (target.closest(".v2-hero-tool-rail")) return;
@@ -878,7 +1069,6 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
       return;
     }
     if (tool === "stamp") {
-      placeStamp(point);
       return;
     }
     if (tool === "text") {
@@ -886,22 +1076,6 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
       return;
     }
     if (tool === "shapes") {
-      if (shapeMode === "circle") {
-        placeCircle(point);
-        return;
-      }
-      /* Black filled square → matilha: drag to size (click uses default). */
-      const draft = {
-        pointerId: event.pointerId,
-        originX: point.x,
-        originY: point.y,
-        x: point.x,
-        y: point.y,
-        sizePct: 0,
-      };
-      draftMatilhaRef.current = draft;
-      setDraftMatilha(draft);
-      event.currentTarget.setPointerCapture(event.pointerId);
       return;
     }
     if (tool === "connect") {
@@ -993,12 +1167,14 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
       const defaultPct = w > 0 ? (Math.min(MATILHA_DEFAULT_PX, w * 0.22) / w) * 100 : 18;
       const sizePct =
         matilhaDraft.sizePct >= minPct ? matilhaDraft.sizePct : defaultPct;
-      placeMatilhaSquare(
+      placeMatilhaShape(
         {
           x: matilhaDraft.x || matilhaDraft.originX,
           y: matilhaDraft.y || matilhaDraft.originY,
         },
         sizePct,
+        "rect",
+        "Bibi",
       );
       draftMatilhaRef.current = null;
       setDraftMatilha(null);
@@ -1088,7 +1264,7 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
   };
 
   const cursor =
-    tool === "sticky" && stickyGhost
+    (tool === "sticky" && stickyGhost) || shapeGhost || stampGhost
       ? "none"
       : tool === "pen" || tool === "connect"
         ? "crosshair"
@@ -1119,7 +1295,7 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
         inset: 0,
         zIndex: 4,
         cursor,
-        touchAction: tool === "pen" || tracoBusy ? "none" : "manipulation",
+        touchAction: tool === "pen" || tracoBusy || shapeGhost || stampGhost ? "none" : "manipulation",
         containerType: "size",
       }}
     >
@@ -1476,7 +1652,8 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
         if (item.kind !== "sticky") return null;
 
         const selected = selectedId === item.id;
-        if (isWorkshopSticky(item.id) || pendingTestimonials.some((note) => note.id === item.id)) return null;
+        if (isWorkshopSticky(item.id)) return null;
+        const pendingNote = pendingTestimonials.find((note) => note.id === item.id);
         const settling = settlingIds.has(item.id);
         const focused = focusStickyId === item.id;
 
@@ -1487,12 +1664,19 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
             draggable={false}
             data-hero-item={item.id}
             data-visitor-sticky={item.id}
-            aria-label={`${labels.sticky}: ${item.text}`}
-            className={
-              settling
-                ? "v2-visitor-sticky v2-postit v2-board-toy--settle"
-                : "v2-visitor-sticky v2-postit"
+            aria-label={
+              pendingNote
+                ? `${pendingNote.name}: ${pendingNote.message} ${t.testimonials.noteSubmit.pending}`
+                : `${labels.sticky}: ${item.text}`
             }
+            className={[
+              "v2-visitor-sticky",
+              "v2-postit",
+              settling ? "v2-board-toy--settle" : "",
+              pendingNote ? "v2-visitor-sticky--pending" : "",
+            ]
+              .filter(Boolean)
+              .join(" ")}
             onPointerDown={(event) => {
               if (focusStickyId) return;
               draggedStickyIdRef.current = null;
@@ -1516,7 +1700,7 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
               left: `${item.x}%`,
               top: `${item.y}%`,
               width: 108,
-              minHeight: 108,
+              minHeight: pendingNote ? 148 : 108,
               ["--toy-rot" as string]: `${item.rotate}deg`,
               transform: `translate(-50%, -50%) rotate(${item.rotate}deg)`,
               background: item.color,
@@ -1537,8 +1721,11 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
                 wordBreak: "break-word",
               }}
             >
-              {item.text}
+              {pendingNote ? pendingNote.message : item.text}
             </span>
+            {pendingNote && (
+              <span className="v2-visitor-sticky__pending">{t.testimonials.noteSubmit.pending}</span>
+            )}
           </button>
         );
       })}
@@ -1569,6 +1756,8 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
             onClear={() => {
               tracoRef.current?.clear();
             }}
+            onPlaceStamp={insertStamp}
+            onPlaceShape={insertShape}
             labels={labels}
           />
         );
@@ -1594,29 +1783,30 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
               rotate: focused.rotate,
             };
         const draft = draftContacts.current[focused.id];
+        const pendingNote = pendingTestimonials.find((note) => note.id === focused.id);
         return (
           <VisitorStickyFocus
             key={focused.id}
             seed={seed}
             color={focused.color}
+            readOnly={Boolean(pendingNote)}
             initialDraft={{
-              name: draft?.name ?? "",
+              name: pendingNote?.name ?? draft?.name ?? "",
               email: draft?.email ?? "",
               role: draft?.role ?? "",
-              message: focused.text === PLACEHOLDER.sticky[locale] ? "" : focused.text,
+              message: pendingNote?.message ?? (focused.text === PLACEHOLDER.sticky[locale] ? "" : focused.text),
             }}
             stickyElement={el}
-            getPendingTarget={() =>
-              boardRef.current?.querySelector<HTMLElement>("[data-pending-testimonial-target]") ?? null
-            }
             onClose={({ name, email, role, message }, sent) => {
               if (sent) {
                 delete draftContacts.current[focused.id];
+                const nextMessage = message.trim();
+                commit((prev) => prev.map((item) => item.id === focused.id ? { ...focused, text: nextMessage } : item));
                 setPendingTestimonials((notes) => [
-                  { id: focused.id, name: name.trim(), message: message.trim(), color: focused.color },
+                  { id: focused.id, name: name.trim(), message: nextMessage, color: focused.color },
                   ...notes,
                 ]);
-              } else {
+              } else if (!pendingNote) {
                 draftContacts.current[focused.id] = { name, email, role };
                 const next = message.trim() || PLACEHOLDER.sticky[locale];
                 if (next !== focused.text) {
@@ -1624,7 +1814,7 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
                 }
               }
               setFocusStickyId(null);
-              setSelectedId(sent ? null : focused.id);
+              setSelectedId(focused.id);
             }}
           />
         );
@@ -1633,8 +1823,8 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
       <HeroStickerClusters
         locale={locale}
         boardRef={boardRef}
-        pendingTestimonials={pendingTestimonials}
-        showPendingTarget={focusStickyId !== null}
+        pendingTestimonials={[]}
+        showPendingTarget={false}
       />
       {packHost
         ? createPortal(
@@ -1691,6 +1881,40 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
               }}
             >
               <p>{PLACEHOLDER.sticky[locale]}</p>
+            </div>,
+            document.body,
+          )
+        : null}
+      {shapeGhost
+        ? createPortal(
+            <div
+              className={
+                shapeGhost.shape === "circle"
+                  ? "v2-shape-ghost v2-shape-ghost--circle"
+                  : "v2-shape-ghost v2-shape-ghost--rect"
+              }
+              aria-hidden
+              style={{
+                left: shapeGhost.clientX,
+                top: shapeGhost.clientY,
+                width: shapeGhost.size,
+                height: shapeGhost.size,
+              }}
+            />,
+            document.body,
+          )
+        : null}
+      {stampGhost
+        ? createPortal(
+            <div
+              className="v2-stamp-ghost"
+              aria-hidden
+              style={{
+                left: stampGhost.clientX,
+                top: stampGhost.clientY,
+              }}
+            >
+              {stampGhost.emoji}
             </div>,
             document.body,
           )

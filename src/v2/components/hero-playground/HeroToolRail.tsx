@@ -1,6 +1,16 @@
-import { type ComponentProps, type MouseEventHandler, type ReactNode, type SVGProps } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ComponentProps,
+  type MouseEventHandler,
+  type ReactNode,
+  type SVGProps,
+} from "react";
 import { v2Theme } from "../../tokens/theme";
-import type { HeroTool } from "./types";
+import { HeroToolPopover } from "./HeroToolPopover";
+import { HERO_STAMPS, type HeroStampEmoji, type HeroTool } from "./types";
 
 const ACTIVE_BG = "#E8F1FF";
 const ACTIVE_INK = "#2B6DE5";
@@ -21,6 +31,14 @@ type HeroToolRailProps = {
   onUndo: () => void;
   onRedo: () => void;
   onClear: () => void;
+  onPlaceStamp: (
+    emoji: HeroStampEmoji,
+    point: { clientX: number; clientY: number },
+  ) => void;
+  onPlaceShape: (
+    shape: "rect" | "circle",
+    point: { clientX: number; clientY: number },
+  ) => void;
   labels: {
     rail: string;
     select: string;
@@ -34,8 +52,13 @@ type HeroToolRailProps = {
     undo: string;
     redo: string;
     clear: string;
+    square: string;
+    circle: string;
+    stamps: Record<HeroStampEmoji, string>;
   };
 };
+
+type PickerId = "stamp" | "shapes";
 
 function Icon({
   children,
@@ -146,19 +169,30 @@ function PenIcon() {
   );
 }
 
-function StampIcon() {
+function StickerIcon() {
   return (
     <Icon>
-      <circle cx="9" cy="9" r="6.2" fill={v2Theme.colors.yellow} stroke={v2Theme.colors.ink} strokeWidth={1.2} />
-      <text
-        x="9"
-        y="12.2"
-        textAnchor="middle"
-        fontSize="8"
-        fontFamily="system-ui, sans-serif"
-      >
-        ★
-      </text>
+      <path
+        d="M3.6 2.6h7.6c1.2 0 2.1.9 2.1 2.1v5L9.6 15.4H3.6c-1.2 0-2.1-.9-2.1-2.1V4.7c0-1.2.9-2.1 2.1-2.1Z"
+        fill={v2Theme.colors.pink}
+        stroke={v2Theme.colors.ink}
+        strokeWidth={1.15}
+        strokeLinejoin="round"
+      />
+      <path
+        d="M13.3 9.7 9.6 15.4V11.6c0-.9.7-1.6 1.6-1.6h2.1Z"
+        fill="#FFFFFF"
+        stroke={v2Theme.colors.ink}
+        strokeWidth={1.15}
+        strokeLinejoin="round"
+      />
+      <path
+        d="M7.4 5.1 8.2 6.9l1.95.18-1.48 1.28.44 1.9L7.4 9.3 5.7 10.26l.44-1.9L4.66 7.08 6.6 6.9Z"
+        fill={v2Theme.colors.yellow}
+        stroke={v2Theme.colors.ink}
+        strokeWidth={0.65}
+        strokeLinejoin="round"
+      />
     </Icon>
   );
 }
@@ -247,6 +281,8 @@ function ToolButton({
   disabled = false,
   onClick,
   pointerHandlers,
+  buttonRef,
+  expanded,
   children,
 }: {
   label: string;
@@ -254,13 +290,18 @@ function ToolButton({
   disabled?: boolean;
   onClick: MouseEventHandler<HTMLButtonElement>;
   pointerHandlers?: StickyPointerHandlers;
+  buttonRef?: (node: HTMLButtonElement | null) => void;
+  expanded?: boolean;
   children: ReactNode;
 }) {
   return (
     <button
+      ref={buttonRef}
       type="button"
       aria-label={label}
       aria-pressed={active}
+      aria-haspopup={expanded === undefined ? undefined : "dialog"}
+      aria-expanded={expanded}
       disabled={disabled}
       onClick={onClick}
       {...pointerHandlers}
@@ -297,8 +338,83 @@ export function HeroToolRail({
   onUndo,
   onRedo,
   onClear,
+  onPlaceStamp,
+  onPlaceShape,
   labels,
 }: HeroToolRailProps) {
+  const railRef = useRef<HTMLElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const originRef = useRef<HTMLButtonElement | null>(null);
+  const stampButtonRef = useRef<HTMLButtonElement | null>(null);
+  const shapesButtonRef = useRef<HTMLButtonElement | null>(null);
+  const [picker, setPicker] = useState<PickerId | null>(null);
+  const [anchor, setAnchor] = useState({ top: 0, left: 54 });
+
+  const closePicker = (restoreFocus: boolean) => {
+    setPicker(null);
+    if (restoreFocus) originRef.current?.focus();
+  };
+
+  const measureAnchor = (button: HTMLButtonElement) => {
+    const rail = railRef.current;
+    const panel = panelRef.current;
+    if (!rail || !panel) return;
+    const railBox = rail.getBoundingClientRect();
+    const buttonBox = button.getBoundingClientRect();
+    const panelBox = panel.getBoundingClientRect();
+    const scale = rail.offsetWidth > 0 ? railBox.width / rail.offsetWidth : 1;
+    setAnchor({
+      top: (buttonBox.top + buttonBox.height / 2 - railBox.top) / scale,
+      left: (panelBox.right - railBox.left) / scale + 6,
+    });
+  };
+
+  const togglePicker = (id: PickerId, button: HTMLButtonElement) => {
+    if (picker === id) {
+      closePicker(false);
+      return;
+    }
+    originRef.current = button;
+    measureAnchor(button);
+    setPicker(id);
+  };
+
+  useLayoutEffect(() => {
+    if (!picker) return;
+    const button = picker === "stamp" ? stampButtonRef.current : shapesButtonRef.current;
+    if (button) measureAnchor(button);
+  }, [picker]);
+
+  useEffect(() => {
+    if (!picker) return;
+
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      if (railRef.current?.contains(target)) return;
+      closePicker(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      event.stopPropagation();
+      closePicker(true);
+    };
+    const onReposition = () => {
+      const button = picker === "stamp" ? stampButtonRef.current : shapesButtonRef.current;
+      if (button) measureAnchor(button);
+    };
+
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown, true);
+    window.addEventListener("resize", onReposition);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown, true);
+      window.removeEventListener("resize", onReposition);
+    };
+  }, [picker]);
+
   const panelStyle = {
     display: "flex",
     flexDirection: "column" as const,
@@ -323,11 +439,12 @@ export function HeroToolRail({
     { id: "shapes", label: labels.shapes, icon: <ShapesIcon /> },
     { id: "connect", label: labels.connect, icon: <ConnectIcon /> },
     { id: "pen", label: labels.pen, icon: <PenIcon /> },
-    { id: "stamp", label: labels.stamp, icon: <StampIcon /> },
+    { id: "stamp", label: labels.stamp, icon: <StickerIcon /> },
   ];
 
   return (
     <aside
+      ref={railRef}
       className="v2-hero-tool-rail"
       aria-label={labels.rail}
       style={{
@@ -342,18 +459,52 @@ export function HeroToolRail({
         pointerEvents: "auto",
       }}
     >
-      <div style={panelStyle} role="toolbar" aria-label={labels.rail}>
-        {primary.map((item) => (
-          <ToolButton
-            key={item.id}
-            label={item.label}
-            active={tool === item.id}
-            onClick={item.id === "sticky" ? onStickyClick : () => onToolChange(item.id)}
-            pointerHandlers={item.id === "sticky" ? stickyPointerHandlers : undefined}
-          >
-            {item.icon}
-          </ToolButton>
-        ))}
+      <div ref={panelRef} style={panelStyle} role="toolbar" aria-label={labels.rail}>
+        {primary.map((item) => {
+          const opensPicker = item.id === "stamp" || item.id === "shapes";
+          return (
+            <ToolButton
+              key={item.id}
+              label={item.label}
+              active={tool === item.id || picker === item.id}
+              expanded={opensPicker ? picker === item.id : undefined}
+              buttonRef={
+                item.id === "stamp"
+                  ? (node) => {
+                      stampButtonRef.current = node;
+                    }
+                  : item.id === "shapes"
+                    ? (node) => {
+                        shapesButtonRef.current = node;
+                      }
+                    : undefined
+              }
+              onClick={
+                item.id === "sticky"
+                  ? onStickyClick
+                  : opensPicker
+                    ? (event) => togglePicker(item.id as PickerId, event.currentTarget)
+                    : () => {
+                        closePicker(false);
+                        onToolChange(item.id);
+                      }
+              }
+              pointerHandlers={
+                item.id === "sticky"
+                  ? {
+                      ...stickyPointerHandlers,
+                      onPointerDown: (event) => {
+                        closePicker(false);
+                        stickyPointerHandlers.onPointerDown?.(event);
+                      },
+                    }
+                  : undefined
+              }
+            >
+              {item.icon}
+            </ToolButton>
+          );
+        })}
         <div
           style={{
             width: 22,
@@ -365,23 +516,83 @@ export function HeroToolRail({
         <ToolButton
           label={labels.add}
           active={tool === "add"}
-          onClick={() => onToolChange("add")}
+            onClick={() => {
+              closePicker(false);
+              onToolChange("add");
+            }}
         >
           <AddIcon />
         </ToolButton>
       </div>
 
       <div style={panelStyle} role="group" aria-label={`${labels.undo} / ${labels.redo}`}>
-        <ToolButton label={labels.undo} disabled={!canUndo} onClick={onUndo}>
+        <ToolButton
+          label={labels.undo}
+          disabled={!canUndo}
+          onClick={() => {
+            closePicker(false);
+            onUndo();
+          }}
+        >
           <UndoIcon disabled={!canUndo} />
         </ToolButton>
-        <ToolButton label={labels.redo} disabled={!canRedo} onClick={onRedo}>
+        <ToolButton
+          label={labels.redo}
+          disabled={!canRedo}
+          onClick={() => {
+            closePicker(false);
+            onRedo();
+          }}
+        >
           <RedoIcon disabled={!canRedo} />
         </ToolButton>
-        <ToolButton label={labels.clear} disabled={!canClear} onClick={onClear}>
+        <ToolButton
+          label={labels.clear}
+          disabled={!canClear}
+          onClick={() => {
+            closePicker(false);
+            onClear();
+          }}
+        >
           <ClearIcon disabled={!canClear} />
         </ToolButton>
       </div>
+
+      {picker === "stamp" ? (
+        <HeroToolPopover
+          label={labels.stamp}
+          top={anchor.top}
+          left={anchor.left}
+          options={HERO_STAMPS.map((emoji) => ({
+            id: emoji,
+            label: labels.stamps[emoji],
+            content: <span aria-hidden="true">{emoji}</span>,
+          }))}
+          onSelect={(id, point) => onPlaceStamp(id as HeroStampEmoji, point)}
+          onClose={closePicker}
+        />
+      ) : null}
+      {picker === "shapes" ? (
+        <HeroToolPopover
+          label={labels.shapes}
+          top={anchor.top}
+          left={anchor.left}
+          options={[
+            {
+              id: "rect",
+              label: labels.square,
+              content: <span className="v2-tool-popover__square" aria-hidden="true" />,
+            },
+            {
+              id: "circle",
+              label: labels.circle,
+              content: <span className="v2-tool-popover__circle" aria-hidden="true" />,
+            },
+          ]}
+          onSelect={(id, point) => onPlaceShape(id === "circle" ? "circle" : "rect", point)}
+          onClose={closePicker}
+        />
+      ) : null}
     </aside>
   );
 }

@@ -18,6 +18,7 @@ import {
 } from "./i18n/LegacyLocaleRedirect";
 import { useLocalizedPath } from "./i18n/useLocalizedPath";
 import { AdminPage } from "./pages/AdminPage";
+import { InboxAdminPage } from "./pages/InboxAdminPage";
 import { BlogPostPage } from "./pages/BlogPostPage";
 import { EntreJornadasPage } from "./pages/EntreJornadasPage";
 import {
@@ -82,6 +83,7 @@ function App() {
           <GoogleAnalytics />
           <Routes>
             <Route path="/admin" element={<AdminPage />} />
+            <Route path="/admin/recados" element={<InboxAdminPage />} />
 
             <Route path="/:locale" element={<LocaleLayout />}>
               {/* Official portfolio (former V2) */}

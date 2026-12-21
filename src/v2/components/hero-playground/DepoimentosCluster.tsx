@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { useLocale } from "../../../i18n/LocaleContext";
-import { approvedTestimonials } from "../../data/approvedTestimonials";
+import { useApprovedTestimonials } from "../../data/approvedTestimonialsStore";
 import {
   layoutBoxStyle,
   type HeroBox,
@@ -78,6 +78,7 @@ export function DepoimentosCluster({
   const openingRef = useRef(false);
   const focusRef = useRef<FocusSession | null>(null);
 
+  const approvedTestimonials = useApprovedTestimonials();
   const workshop = workshopNotes(locale);
   const items = t.testimonials.items;
   const originalNotes = workshop.map((note, index) => {
