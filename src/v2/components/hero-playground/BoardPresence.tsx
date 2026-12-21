@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { approvedTestimonials } from "../../data/approvedTestimonials";
+import { useEffect, useMemo } from "react";
+import { useApprovedTestimonials } from "../../data/approvedTestimonialsStore";
 import { v2Theme } from "../../tokens/theme";
 
 type PresencePeer = {
@@ -42,19 +42,21 @@ const PEERS: PresencePeer[] = [
   },
 ];
 
-const BOARD_PEERS = [
-  ...PEERS.map((peer) => ({ ...peer, id: peer.orbit, offset: 0 })),
-  ...approvedTestimonials.map((item, index) => {
-    const orbit = PEERS[index % PEERS.length];
-    return {
-      ...orbit,
-      id: `testimonial:${item.id}`,
-      name: item.name,
-      offset: 36 + index * 18,
-      delaySec: orbit.delaySec - 1.5,
-    };
-  }),
-];
+function boardPeers(approvedTestimonials: readonly { id: string; name: string }[]) {
+  return [
+    ...PEERS.map((peer) => ({ ...peer, id: peer.orbit, offset: 0 })),
+    ...approvedTestimonials.map((item, index) => {
+      const orbit = PEERS[index % PEERS.length];
+      return {
+        ...orbit,
+        id: `testimonial:${item.id}`,
+        name: item.name,
+        offset: 36 + index * 18,
+        delaySec: orbit.delaySec - 1.5,
+      };
+    }),
+  ];
+}
 
 function CursorPointer({ color }: { color: string }) {
   return (
@@ -84,6 +86,12 @@ function CursorPointer({ color }: { color: string }) {
  * @listens CustomEvent v2-board-nudge — short hop when toys land nearby
  */
 export function BoardPresence() {
+  const approvedTestimonials = useApprovedTestimonials();
+  const peers = useMemo(
+    () => boardPeers(approvedTestimonials),
+    [approvedTestimonials],
+  );
+
   useEffect(() => {
     const onNudge = () => {
       const root = document.querySelector(".v2-board-presence");
@@ -114,7 +122,7 @@ export function BoardPresence() {
         overflow: "hidden",
       }}
     >
-      {BOARD_PEERS.map((peer) => (
+      {peers.map((peer) => (
         <div
           key={peer.id}
           className={`v2-board-presence__orbit v2-board-presence__orbit--${peer.orbit}`}

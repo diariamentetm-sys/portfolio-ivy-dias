@@ -27,7 +27,7 @@ type VisitorStickyFocusProps = {
   color: string;
   initialDraft: TestimonialDraft;
   stickyElement: HTMLElement | null;
-  getPendingTarget: () => HTMLElement | null;
+  readOnly?: boolean;
   onClose: (draft: TestimonialDraft, sent: boolean) => void;
 };
 
@@ -49,7 +49,7 @@ export function VisitorStickyFocus({
   color,
   initialDraft,
   stickyElement,
-  getPendingTarget,
+  readOnly = false,
   onClose,
 }: VisitorStickyFocusProps) {
   const titleId = useId();
@@ -115,9 +115,9 @@ export function VisitorStickyFocus({
   useEffect(() => {
     const home = captureHomeState({
       scrollY: window.scrollY,
-      noteCount: 2,
-      getNoteElement: (index) => index === 0 ? stickyElement : getPendingTarget(),
-      getNoteRotate: (index) => index === 0 ? seed.rotate : 0,
+      noteCount: 1,
+      getNoteElement: () => stickyElement,
+      getNoteRotate: () => seed.rotate,
     });
     homeRef.current = home;
     isMounted.current = true;
@@ -197,8 +197,7 @@ export function VisitorStickyFocus({
     setContentVisible(false);
 
     const home = homeRef.current;
-    const destination = sent ? home?.noteSeeds[1] : undefined;
-    const end = destination && destination.width > 1 ? destination : home?.noteSeeds[0] ?? seed;
+    const end = home?.noteSeeds[0] ?? seed;
     const outMs = reduced ? v2Motion.reducedMaxMs : v2Motion.postitFocusOutMs;
     const paper = paperRef.current;
     const currentRect = paper?.getBoundingClientRect();
@@ -334,11 +333,18 @@ export function VisitorStickyFocus({
             .filter(Boolean)
             .join(" ")}
         >
-          <h2 id={titleId} className="v2-visitor-sticky-focus__title">{copy.title}</h2>
+          <h2 id={titleId} className="v2-visitor-sticky-focus__title">{readOnly ? copy.readTitle : copy.title}</h2>
           <div role="status">
             {submission === "sent" && <><strong>{copy.successTitle}</strong><p>{copy.successBody}</p></>}
+            {readOnly && <p>{copy.pending}</p>}
           </div>
-          {submission !== "sent" && (
+          {readOnly && (
+            <div className="v2-visitor-sticky-focus__read">
+              <p>{draft.message}</p>
+              {draft.name && <p>{draft.name}</p>}
+            </div>
+          )}
+          {!readOnly && submission !== "sent" && (
             <fieldset disabled={phase !== "focus" || submission === "sending"}>
               <label>
                 {copy.formMessage}

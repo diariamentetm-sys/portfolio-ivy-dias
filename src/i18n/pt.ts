@@ -305,8 +305,9 @@ export const pt: Dictionary = {
     ],
     noteSubmit: {
       title: "Escreva seu recado",
+      readTitle: "Seu recado",
       close: "Fechar recado",
-      hint: "O recado vai para o meu e-mail. Se eu aprovar, ele entra na área de Depoimentos.",
+      hint: "O recado fica guardado para eu ler. Se eu aprovar, ele entra na área de Depoimentos.",
       formName: "Nome",
       formEmail: "Email",
       formRole: "Cargo / contexto (opcional)",
@@ -319,7 +320,7 @@ export const pt: Dictionary = {
       sending: "Enviando…",
       successTitle: "Uau, esse recado ficou o máximo!",
       successBody:
-        "Obrigada! Ele fica aqui só para você enquanto aguarda minha aprovação.",
+        "Obrigada! O post-it continua no quadro, com o seu recado, enquanto aguarda minha aprovação.",
       error: "Não foi possível enviar. Seu recado continua aqui; tente novamente.",
       pending: "Aguardando aprovação",
     },

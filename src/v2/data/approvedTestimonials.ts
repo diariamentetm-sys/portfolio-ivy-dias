@@ -1,4 +1,4 @@
-type ApprovedTestimonial = {
+export type ApprovedTestimonial = {
   id: string;
   name: string;
   quote: string;
