@@ -13,6 +13,7 @@ export type HeroToolPopoverOption = {
 
 type HeroToolPopoverProps = {
   label: string;
+  placement?: "side" | "above";
   top: number;
   left: number;
   options: HeroToolPopoverOption[];
@@ -22,6 +23,7 @@ type HeroToolPopoverProps = {
 
 export function HeroToolPopover({
   label,
+  placement = "side",
   top,
   left,
   options,
@@ -74,7 +76,11 @@ export function HeroToolPopover({
   return (
     <div
       ref={rootRef}
-      className="v2-tool-popover"
+      className={
+        placement === "above"
+          ? "v2-tool-popover v2-tool-popover--above"
+          : "v2-tool-popover"
+      }
       role="dialog"
       aria-label={label}
       style={{ top, left }}

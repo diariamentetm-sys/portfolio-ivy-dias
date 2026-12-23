@@ -40,6 +40,7 @@ type ContentContextValue = {
   isSyncing: boolean;
   saveStatus: SaveStatus;
   saveError: string;
+  contentError: string;
   login: (password: string) => boolean;
   logout: () => void;
   updateContent: (updater: (current: SiteContent) => SiteContent) => void;
@@ -75,6 +76,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
   const [isSyncing, setIsSyncing] = useState(false);
   const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
   const [saveError, setSaveError] = useState("");
+  const [contentError, setContentError] = useState("");
 
   const contentRef = useRef(content);
   const debounceRef = useRef<number | null>(null);
@@ -92,7 +94,11 @@ export function ContentProvider({ children }: { children: ReactNode }) {
       setIsSyncing(true);
       try {
         const remote = await fetchSiteContentFromSupabase();
+        if (!cancelled && !remote) {
+          setContentError("catalog-unavailable");
+        }
         if (!cancelled && remote) {
+          setContentError("");
           const { projects, addedCount } = mergeSeedProjects(remote.projects);
           const localBlog = contentRef.current.blogPosts;
           const blogPosts = mergeBlogPosts(remote.blogPosts).map((post) => {
@@ -129,6 +135,8 @@ export function ContentProvider({ children }: { children: ReactNode }) {
             void persistSiteContentToSupabase(merged);
           }
         }
+      } catch {
+        if (!cancelled) setContentError("catalog-unavailable");
       } finally {
         if (!cancelled) setIsSyncing(false);
       }
@@ -379,6 +387,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
       isSyncing,
       saveStatus,
       saveError,
+      contentError,
       login,
       logout,
       updateContent,
@@ -398,6 +407,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
       isSyncing,
       saveStatus,
       saveError,
+      contentError,
       login,
       logout,
       updateContent,

@@ -21,6 +21,7 @@ type StickyPointerHandlers = Pick<
 >;
 
 type HeroToolRailProps = {
+  variant?: "rail" | "dock";
   tool: HeroTool;
   onToolChange: (tool: HeroTool) => void;
   stickyPointerHandlers: StickyPointerHandlers;
@@ -35,6 +36,7 @@ type HeroToolRailProps = {
     emoji: HeroStampEmoji,
     point: { clientX: number; clientY: number },
   ) => void;
+  onStampPopoverOpen?: () => void;
   onPlaceShape: (
     shape: "rect" | "circle",
     point: { clientX: number; clientY: number },
@@ -328,6 +330,7 @@ function ToolButton({
  * @description Interactive FigJam-style tool rail for the hero playground.
  */
 export function HeroToolRail({
+  variant = "rail",
   tool,
   onToolChange,
   stickyPointerHandlers,
@@ -339,6 +342,7 @@ export function HeroToolRail({
   onRedo,
   onClear,
   onPlaceStamp,
+  onStampPopoverOpen,
   onPlaceShape,
   labels,
 }: HeroToolRailProps) {
@@ -363,6 +367,19 @@ export function HeroToolRail({
     const buttonBox = button.getBoundingClientRect();
     const panelBox = panel.getBoundingClientRect();
     const scale = rail.offsetWidth > 0 ? railBox.width / rail.offsetWidth : 1;
+    if (variant === "dock") {
+      const popover = rail.querySelector<HTMLElement>(".v2-tool-popover");
+      const popBox = popover?.getBoundingClientRect();
+      const popWidth = popBox && popBox.width > 0 ? popBox.width / scale : 168;
+      const popHeight = popBox && popBox.height > 0 ? popBox.height / scale : 48;
+      setAnchor({
+        top: (buttonBox.top - railBox.top) / scale - popHeight - 12,
+        left:
+          (buttonBox.left + buttonBox.width / 2 - railBox.left) / scale -
+          popWidth / 2,
+      });
+      return;
+    }
     setAnchor({
       top: (buttonBox.top + buttonBox.height / 2 - railBox.top) / scale,
       left: (panelBox.right - railBox.left) / scale + 6,
@@ -377,13 +394,14 @@ export function HeroToolRail({
     originRef.current = button;
     measureAnchor(button);
     setPicker(id);
+    if (id === "stamp") onStampPopoverOpen?.();
   };
 
   useLayoutEffect(() => {
     if (!picker) return;
     const button = picker === "stamp" ? stampButtonRef.current : shapesButtonRef.current;
     if (button) measureAnchor(button);
-  }, [picker]);
+  }, [picker, variant]);
 
   useEffect(() => {
     if (!picker) return;
@@ -413,19 +431,21 @@ export function HeroToolRail({
       document.removeEventListener("keydown", onKeyDown, true);
       window.removeEventListener("resize", onReposition);
     };
-  }, [picker]);
+  }, [picker, variant]);
 
+  const dock = variant === "dock";
   const panelStyle = {
     display: "flex",
-    flexDirection: "column" as const,
+    flexDirection: dock ? ("row" as const) : ("column" as const),
     alignItems: "center",
-    gap: 4,
-    padding: 6,
-    background: "#FFFFFF",
-    border: "1px solid rgba(34, 34, 34, 0.1)",
-    borderRadius: 14,
-    boxShadow:
-      "0 1px 2px rgba(34, 34, 34, 0.06), 0 8px 24px rgba(34, 34, 34, 0.08)",
+    gap: dock ? 2 : 4,
+    padding: dock ? "8px 10px" : 6,
+    background: dock ? "#F7F6F4" : "#FFFFFF",
+    border: dock ? "none" : "1px solid rgba(34, 34, 34, 0.1)",
+    borderRadius: dock ? 999 : 14,
+    boxShadow: dock
+      ? "0 1px 0 rgba(255,255,255,0.7) inset, 0 8px 18px rgba(6, 14, 64, 0.16)"
+      : "0 1px 2px rgba(34, 34, 34, 0.06), 0 8px 24px rgba(34, 34, 34, 0.08)",
   };
 
   const primary: { id: HeroTool; label: string; icon: ReactNode }[] = [
@@ -445,17 +465,18 @@ export function HeroToolRail({
   return (
     <aside
       ref={railRef}
-      className="v2-hero-tool-rail"
+      className={dock ? "v2-hero-tool-rail v2-hero-tool-rail--dock" : "v2-hero-tool-rail"}
       aria-label={labels.rail}
       style={{
-        position: "absolute",
-        left: "var(--v2-tool-rail-left)",
-        top: "50%",
-        transform: "translateY(-50%)",
+        position: dock ? "relative" : "absolute",
+        left: dock ? undefined : "var(--v2-tool-rail-left)",
+        top: dock ? undefined : "50%",
+        transform: dock ? undefined : "translateY(-50%)",
         zIndex: 6,
         display: "flex",
-        flexDirection: "column",
-        gap: 10,
+        flexDirection: dock ? "row" : "column",
+        alignItems: "center",
+        gap: dock ? 8 : 10,
         pointerEvents: "auto",
       }}
     >
@@ -507,9 +528,9 @@ export function HeroToolRail({
         })}
         <div
           style={{
-            width: 22,
-            height: 1,
-            margin: "4px 0",
+            width: dock ? 1 : 22,
+            height: dock ? 22 : 1,
+            margin: dock ? "0 4px" : "4px 0",
             background: "rgba(34, 34, 34, 0.12)",
           }}
         />
@@ -523,8 +544,51 @@ export function HeroToolRail({
         >
           <AddIcon />
         </ToolButton>
+        {dock ? (
+          <>
+            <div
+              style={{
+                width: 1,
+                height: 22,
+                margin: "0 4px",
+                background: "rgba(34, 34, 34, 0.12)",
+              }}
+            />
+            <ToolButton
+              label={labels.undo}
+              disabled={!canUndo}
+              onClick={() => {
+                closePicker(false);
+                onUndo();
+              }}
+            >
+              <UndoIcon disabled={!canUndo} />
+            </ToolButton>
+            <ToolButton
+              label={labels.redo}
+              disabled={!canRedo}
+              onClick={() => {
+                closePicker(false);
+                onRedo();
+              }}
+            >
+              <RedoIcon disabled={!canRedo} />
+            </ToolButton>
+            <ToolButton
+              label={labels.clear}
+              disabled={!canClear}
+              onClick={() => {
+                closePicker(false);
+                onClear();
+              }}
+            >
+              <ClearIcon disabled={!canClear} />
+            </ToolButton>
+          </>
+        ) : null}
       </div>
 
+      {dock ? null : (
       <div style={panelStyle} role="group" aria-label={`${labels.undo} / ${labels.redo}`}>
         <ToolButton
           label={labels.undo}
@@ -557,10 +621,12 @@ export function HeroToolRail({
           <ClearIcon disabled={!canClear} />
         </ToolButton>
       </div>
+      )}
 
       {picker === "stamp" ? (
         <HeroToolPopover
           label={labels.stamp}
+          placement={dock ? "above" : "side"}
           top={anchor.top}
           left={anchor.left}
           options={HERO_STAMPS.map((emoji) => ({
@@ -575,6 +641,7 @@ export function HeroToolRail({
       {picker === "shapes" ? (
         <HeroToolPopover
           label={labels.shapes}
+          placement={dock ? "above" : "side"}
           top={anchor.top}
           left={anchor.left}
           options={[

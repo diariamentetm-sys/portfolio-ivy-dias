@@ -40,10 +40,12 @@ import { V2Shell } from "./v2/components/V2Shell";
 import { V2AboutPage } from "./v2/pages/V2AboutPage";
 import { V2CasePage } from "./v2/pages/V2CasePage";
 import { V2ContactPage } from "./v2/pages/V2ContactPage";
-import { V2HomePage } from "./v2/pages/V2HomePage";
+import IvyHomePage from "./v2/ivy/IvyHomePage";
+import IvyLibraryPage from "./v2/ivy/IvyLibraryPage";
 import { V2PostitFontPage } from "./v2/pages/V2PostitFontPage";
 import { V2PostitPocPage } from "./v2/pages/V2PostitPocPage";
 import { V2TestimonialsPage } from "./v2/pages/V2TestimonialsPage";
+import { PreviewHeroPage } from "./v2/preview/PreviewHeroPage";
 
 function RiskaiAliasRedirect() {
   const lp = useLocalizedPath();
@@ -88,7 +90,8 @@ function App() {
             <Route path="/:locale" element={<LocaleLayout />}>
               {/* Official portfolio (former V2) */}
               <Route element={<V2Shell />}>
-                <Route index element={<V2HomePage />} />
+                <Route index element={<IvyHomePage />} />
+                <Route path="biblioteca" element={<IvyLibraryPage />} />
                 <Route path="about" element={<V2AboutPage />} />
                 <Route path="testimonials" element={<V2TestimonialsPage />} />
                 <Route path="contact" element={<V2ContactPage />} />
@@ -122,6 +125,7 @@ function App() {
                 <Route path="cases/:slug" element={<DynamicCasePage />} />
               </Route>
 
+              <Route path="preview-v2" element={<PreviewHeroPage />} />
               <Route path="entre-jornadas" element={<EntreJornadasPage />} />
               <Route path="entre-jornadas/:slug" element={<BlogPostPage />} />
               <Route path="cases/riskai" element={<RiskaiAliasRedirect />} />

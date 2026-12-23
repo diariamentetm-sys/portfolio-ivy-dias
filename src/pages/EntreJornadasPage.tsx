@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { BlogEngagement } from "../components/blog/BlogEngagement";
-import { Footer } from "../components/layout/Footer";
 import { SeoHead } from "../components/seo/SeoHead";
 import { Reveal } from "../components/ui/Reveal";
 import { useContent } from "../content/ContentContext";
@@ -19,19 +18,20 @@ import { useLocale } from "../i18n/LocaleContext";
 import { localizePath } from "../i18n/localeRouting";
 import { useLocalizedPath } from "../i18n/useLocalizedPath";
 import { absoluteUrl, SITE_NAME } from "../seo/siteConfig";
-import { SiteHeader } from "../v2/components/SiteHeader";
+import { IvySiteFooter, IvySiteHeader } from "../v2/ivy/IvySiteHeader";
 import { useNavStageColor } from "../v2/hooks/useNavStageColor";
 import "../v2/tokens/tokens.css";
+import "../v2/ivy/ivy.css";
 
 /** Match home board (`--v2-board`) so zoom handoff lands on the same tone. */
-const JOURNAL_BOARD = "#e8e8e6";
+const JOURNAL_BOARD = "#ffffff";
 
 const POSTIT_ROTATES = ["-rotate-1", "rotate-1", "-rotate-1", "rotate-1"] as const;
 
 export function EntreJornadasPage() {
   const { locale, t } = useLocale();
   const lp = useLocalizedPath();
-  const { content, toggleBlogLike } = useContent();
+  const { content, toggleBlogLike, contentError } = useContent();
   const copy = t.blog;
   const [searchParams] = useSearchParams();
   const [likedIds, setLikedIds] = useState(() => readLikedPostIds());
@@ -96,7 +96,7 @@ export function EntreJornadasPage() {
         robots={activeTagSlug ? "noindex, follow" : "index, follow"}
         jsonLd={jsonLd}
       />
-      <SiteHeader />
+      <IvySiteHeader />
 
       <main style={{ paddingTop: "calc(var(--v2-header-height) + 1.5rem)" }}>
         <section className="section-narrative border-t-0 border-transparent">
@@ -133,7 +133,15 @@ export function EntreJornadasPage() {
               </Reveal>
             ) : null}
 
-            {allPosts.length === 0 ? (
+            {contentError ? (
+              <p className="mt-10 body-md" role="alert">
+                {locale === "en"
+                  ? "The remote article catalog could not be loaded. Showing the local published catalog."
+                  : "Não foi possível carregar o catálogo remoto. Exibindo o catálogo publicado local."}
+              </p>
+            ) : null}
+
+            {allPosts.length === 0 && !contentError ? (
               <p className="mt-10 body-md text-neutral-500">{copy.empty}</p>
             ) : posts.length === 0 ? (
               <p className="mt-10 body-md text-neutral-500">
@@ -211,7 +219,7 @@ export function EntreJornadasPage() {
         </section>
       </main>
 
-      <Footer />
+      <IvySiteFooter />
     </div>
   );
 }

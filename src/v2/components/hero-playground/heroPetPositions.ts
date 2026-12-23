@@ -38,6 +38,9 @@ const HARD_SELECTORS: Array<[string, string]> = [
   [".v2-hero-sticker-label", "sticker"],
   [".v2-depo-plane__heading", "depo"],
   [".v2-depo-plane__notes", "depo"],
+  [".ivy-home__header", "nav"],
+  [".ivy-home__rail-slot", "toolbar"],
+  [".ivy-home__down", "scroll"],
 ];
 
 function collectObstacles(layerEl: HTMLElement): Box[] {
@@ -59,6 +62,12 @@ function collectObstacles(layerEl: HTMLElement): Box[] {
     const label = node.getAttribute("aria-label") ?? "";
     if (!/^Post-it [ivyDC.]$/.test(label) || !(node instanceof HTMLElement)) return;
     const rect = node.getBoundingClientRect();
+    letterBoxes.push(localRect(origin, rect, "letters"));
+  });
+  document.querySelectorAll(".ivy-home__paper").forEach((node) => {
+    if (!(node instanceof HTMLElement)) return;
+    const rect = node.getBoundingClientRect();
+    if (rect.width < 4 || rect.height < 4) return;
     letterBoxes.push(localRect(origin, rect, "letters"));
   });
   const letters = union(letterBoxes);

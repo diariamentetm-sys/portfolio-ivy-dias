@@ -257,6 +257,14 @@
   transform: translateY(-50%);
 }
 
+.v2-tool-popover--above {
+  transform: none;
+}
+
+.v2-tool-popover--above .v2-tool-popover__tip {
+  display: none;
+}
+
 .v2-tool-popover__options {
   position: relative;
   z-index: 1;
@@ -587,7 +595,7 @@
     --v2-tool-rail-left: 4px;
   }
 
-  .v2-hero-tool-rail {
+  .v2-hero-tool-rail:not(.v2-hero-tool-rail--dock) {
     transform: translateY(-50%) scale(0.68) !important;
     transform-origin: left center;
     left: var(--v2-tool-rail-left) !important;
@@ -673,7 +681,7 @@
 
 /* Tablet: keep full board language, slightly quieter presence labels */
 @media (min-width: 641px) and (max-width: 1023px) {
-  .v2-hero-tool-rail {
+  .v2-hero-tool-rail:not(.v2-hero-tool-rail--dock) {
     transform: translateY(-50%) scale(0.9) !important;
     transform-origin: left center;
   }

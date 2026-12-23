@@ -20,10 +20,45 @@ const pagesByLocale = {
       type: "article",
     },
     {
+      barePath: "/about",
+      title: "Sobre | Ivy DC",
+      description:
+        "Sobre Ivy Dias — CX, Service Design e experiência de produto.",
+      type: "website",
+    },
+    {
+      barePath: "/contact",
+      title: "Contato | Ivy DC",
+      description:
+        "Canais para conversar com Ivy Dias sobre CX, Service Design e produto.",
+      type: "website",
+    },
+    {
+      barePath: "/testimonials",
+      title: "Depoimentos | Ivy DC",
+      description:
+        "Depoimentos de quem trabalhou com Ivy Dias em CX, Service Design e produto.",
+      type: "website",
+    },
+    {
       barePath: "/cases/claro",
       title: "Claro Empresas | Customer Experience | Ivy DC",
       description:
         "Discovery e Service Design dos cards de vendas no portal Claro.com.br: regras de negócio, arquitetura de informação e DesignOps para o e-commerce.",
+      type: "article",
+    },
+    {
+      barePath: "/cases/gerenciador-de-riscos-com-ai",
+      title: "RiskAI — Petrobras | Service Design | Ivy DC",
+      description:
+        "Service Design e IA generativa na Petrobras: RiskAI para gestão de riscos com discovery em cinco torres.",
+      type: "article",
+    },
+    {
+      barePath: "/cases/eskgo",
+      title: "eskgo. | Product / AI Build | Ivy DC",
+      description:
+        "Assistente financeiro criado no workshop Do Design ao Deploy (Black Builders), de zero ao publish em dois dias.",
       type: "article",
     },
     {
@@ -45,6 +80,13 @@ const pagesByLocale = {
       title: "BBNK | Banking as a Service | Ivy DC",
       description:
         "Case BBNK: experiência bancária white label e banking as a service com navegação dinâmica e foco em operações rápidas e seguras.",
+      type: "article",
+    },
+    {
+      barePath: "/cases/gopan",
+      title: "go!PAN | Product Design | Ivy DC",
+      description:
+        "Design no ecossistema de financiamento de veículos do Banco PAN — go!PAN, novos produtos e visão transversal do Discovery ao Delivery.",
       type: "article",
     },
     {
@@ -133,10 +175,45 @@ const pagesByLocale = {
       type: "article",
     },
     {
+      barePath: "/about",
+      title: "About | Ivy DC",
+      description:
+        "About Ivy Dias — CX, Service Design and product experience.",
+      type: "website",
+    },
+    {
+      barePath: "/contact",
+      title: "Contact | Ivy DC",
+      description:
+        "Channels to talk with Ivy Dias about CX, Service Design and product.",
+      type: "website",
+    },
+    {
+      barePath: "/testimonials",
+      title: "Testimonials | Ivy DC",
+      description:
+        "Testimonials from people who worked with Ivy Dias on CX, Service Design and product.",
+      type: "website",
+    },
+    {
       barePath: "/cases/claro",
       title: "Claro Empresas | Customer Experience | Ivy DC",
       description:
         "Discovery and Service Design for sales cards on Claro.com.br: business rules, information architecture and DesignOps for e-commerce.",
+      type: "article",
+    },
+    {
+      barePath: "/cases/gerenciador-de-riscos-com-ai",
+      title: "RiskAI — Petrobras | Service Design | Ivy DC",
+      description:
+        "Service Design and generative AI at Petrobras: RiskAI for risk management with discovery across five towers.",
+      type: "article",
+    },
+    {
+      barePath: "/cases/eskgo",
+      title: "eskgo. | Product / AI Build | Ivy DC",
+      description:
+        "Personal finance assistant built in the From Design to Deploy workshop (Black Builders), from zero to publish in two days.",
       type: "article",
     },
     {
@@ -158,6 +235,13 @@ const pagesByLocale = {
       title: "BBNK | Banking as a Service | Ivy DC",
       description:
         "BBNK case: white-label banking and banking-as-a-service experience with dynamic navigation and fast, secure operations.",
+      type: "article",
+    },
+    {
+      barePath: "/cases/gopan",
+      title: "go!PAN | Product Design | Ivy DC",
+      description:
+        "Design across Banco PAN’s vehicle-financing ecosystem — go!PAN, new products and a transversal view from Discovery to Delivery.",
       type: "article",
     },
     {

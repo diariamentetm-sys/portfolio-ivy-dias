@@ -92,9 +92,9 @@ export function SiteHeader({ brandHref = "/" }: SiteHeaderProps) {
     const basePath = localeInPath
       ? swapLocaleInPath(pathname, next)
       : localizePath(next, pathname);
-    /* Drop hash (#work etc.) — keeping it remounts into the work stage. */
+    const hash = typeof window !== "undefined" ? window.location.hash : "";
     const scrollY = typeof window !== "undefined" ? window.scrollY : 0;
-    navigate(`${basePath}${search}`, { replace: true });
+    navigate(`${basePath}${search}${hash}`, { replace: true });
     window.requestAnimationFrame(() => {
       window.scrollTo(0, scrollY);
     });

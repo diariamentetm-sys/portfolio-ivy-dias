@@ -4,10 +4,9 @@ import { useLocale } from "../../i18n/LocaleContext";
 import { useLocalizedPath } from "../../i18n/useLocalizedPath";
 import { projectVisuals } from "../data/projectVisuals";
 import { useCaseEnter } from "../hooks/useCaseEnter";
+import { galleryHashForSlug } from "../ivy/galleryCatalog";
 import { queueCaseReturn, rememberCaseStage } from "../motion/caseReturn";
 import { v2Motion } from "../motion/timings";
-import { v2Theme } from "../tokens/theme";
-import { readableOn } from "../utils/contrast";
 import { CircleReveal } from "./CircleReveal";
 
 type V2CaseChromeProps = {
@@ -48,7 +47,7 @@ export function V2CaseChrome({
    */
   const returnToStageTitle = () => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const to = lp("/");
+    const to = `${lp("/")}#${galleryHashForSlug(slug)}`;
     if (reduced) {
       rememberCaseStage(slug);
       navigate(to);
@@ -72,104 +71,36 @@ export function V2CaseChrome({
     setCrossfade({ color, to });
   };
 
-  /* Same stage hue, light transparency; type picks white/ink for AA on stage. */
-  const chromeFg = readableOn(stageColor, v2Theme.colors.ink, "#ffffff");
-  const chromeOnLight = chromeFg === v2Theme.colors.ink;
-
   return (
     <div
-      className="v2-root"
+      className="v2-root ivy-site ivy-case"
       style={{
-        background: stageColor,
+        background: "#fff",
+        color: "#000",
         ["--v2-case-stage" as string]: stageColor,
       }}
     >
-      <div
-        className="v2-case-chrome__bar"
-        style={{
-          position: "sticky",
-          top: 0,
-          zIndex: 30,
-          display: "grid",
-          gridTemplateColumns: "auto minmax(0, 1fr) auto",
-          alignItems: "center",
-          columnGap: 12,
-          padding: "var(--v2-space-3) var(--v2-gutter)",
-          background: `color-mix(in srgb, ${stageColor} 78%, transparent)`,
-          color: chromeFg,
-          backdropFilter: "blur(10px)",
-          WebkitBackdropFilter: "blur(10px)",
-          width: "100%",
-          maxWidth: "100%",
-          boxSizing: "border-box",
-        }}
-      >
+      <div className="ivy-case-chrome">
         <Link
           to={lp("/")}
-          aria-label="ivy.DC"
+          aria-label="Ivy Dias"
+          className="ivy-site-header__word"
           onClick={(event) => {
             event.preventDefault();
             goBrandHome();
           }}
-          style={{
-            minHeight: 44,
-            display: "inline-flex",
-            alignItems: "center",
-            lineHeight: 0,
-            flexShrink: 0,
-          }}
         >
-          <img
-            src="/images/ivy-dc-cx-logo.png"
-            alt="ivy.DC"
-            width={120}
-            height={36}
-            decoding="async"
-            style={{
-              display: "block",
-              height: 28,
-              width: "auto",
-              maxWidth: 96,
-              filter: chromeOnLight
-                ? "brightness(0)"
-                : "brightness(0) invert(1)",
-            }}
-          />
+          Ivy Dias
         </Link>
-        <span
-          className="v2-case-chrome__crumb"
-          style={{
-            fontSize: 13,
-            color: chromeFg,
-            fontWeight: 500,
-            textAlign: "center",
-            overflow: "hidden",
-            textOverflow: "ellipsis",
-            whiteSpace: "nowrap",
-            minWidth: 0,
-            paddingInline: 4,
-          }}
-        >
-          {breadcrumb}
-        </span>
+        <span className="ivy-case-chrome__crumb">{breadcrumb}</span>
         <Link
-          to={lp("/#work")}
+          to={`${lp("/")}#${galleryHashForSlug(slug)}`}
           onClick={(event) => {
             event.preventDefault();
             goHome();
           }}
-          style={{
-            fontWeight: 600,
-            fontSize: 14,
-            minHeight: 44,
-            display: "inline-flex",
-            alignItems: "center",
-            flexShrink: 0,
-            justifySelf: "end",
-            color: chromeFg,
-          }}
         >
-          {locale === "en" ? "Close" : "Fechar"}
+          {locale === "en" ? "← Projects" : "← Projetos"}
         </Link>
       </div>
 
@@ -181,7 +112,7 @@ export function V2CaseChrome({
           justifyContent: "space-between",
           gap: 16,
           padding: "var(--v2-space-4) var(--v2-gutter) var(--v2-space-5)",
-          borderTop: `1px solid color-mix(in srgb, ${v2Theme.colors.ink} 18%, transparent)`,
+          borderTop: "1px solid #000",
           maxWidth: 1200,
           margin: "0 auto",
           opacity: enter.style.opacity,
@@ -190,7 +121,7 @@ export function V2CaseChrome({
         aria-label={locale === "en" ? "Case navigation" : "Navegação do case"}
       >
         <Link
-          to={prev ? lp(`/cases/${prev.slug}`) : lp("/#work")}
+          to={prev ? lp(`/cases/${prev.slug}`) : `${lp("/")}#${galleryHashForSlug(slug)}`}
           onClick={(event) => {
             if (!prev) {
               event.preventDefault();
@@ -232,7 +163,7 @@ export function V2CaseChrome({
           </Link>
         ) : (
           <Link
-            to={lp("/#work")}
+            to={`${lp("/")}#${galleryHashForSlug(slug)}`}
             onClick={(event) => {
               event.preventDefault();
               goHome();

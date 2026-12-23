@@ -61,7 +61,7 @@ const pageCopy = {
     protoLabel: "04 / 04 · Protótipo navegável",
     protoTitle: "Explore o eskgo.",
     protoBody:
-      "Interaja com o protótipo publicado — a experiência mobile do assistente financeiro que construí no workshop.",
+      "Interaja com o protótipo publicado — o assistente financeiro que construí no workshop, na versão desktop ou mobile conforme a tela.",
   },
   en: {
     contextLabel: "01 / 04 · Context",
@@ -109,7 +109,7 @@ const pageCopy = {
     protoLabel: "04 / 04 · Navigable prototype",
     protoTitle: "Explore eskgo.",
     protoBody:
-      "Interact with the published prototype — the mobile experience of the financial assistant I built in the workshop.",
+      "Interact with the published prototype — the financial assistant I built in the workshop, in the desktop or mobile layout that fits the screen.",
   },
 } as const;
 
@@ -159,9 +159,10 @@ export function EskgoPage() {
               ? "eskgo. — protótipo navegável"
               : "eskgo. — navigable prototype"
           }
-          designWidth={390}
-          designHeight={844}
+          designWidth={1280}
+          designHeight={800}
           mobileLayout="fluid"
+          lockDesignViewport
         />
       </CaseBlockSection>
     </CaseStudyLayout>

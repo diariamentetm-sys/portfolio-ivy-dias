@@ -20,6 +20,8 @@ export function ScrollToTop() {
         const target = document.getElementById(id);
         if (target) {
           target.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else if (/^\/(pt|en)\/?$/.test(pathname)) {
+          return;
         } else {
           jumpScrollInstant(0);
         }

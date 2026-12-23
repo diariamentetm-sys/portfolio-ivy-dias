@@ -10,6 +10,11 @@ type CaseEmbedProps = {
    * `scaled` — always show the desktop design, scaled to fit (same look on mobile).
    */
   mobileLayout?: "fluid" | "scaled";
+  /**
+   * Keep the iframe layout at `designWidth` when the frame is scaled down.
+   * CSS zoom shrinks the iframe viewport, so responsive prototypes miss desktop breakpoints.
+   */
+  lockDesignViewport?: boolean;
 };
 
 type Layout =
@@ -34,6 +39,7 @@ export function CaseEmbed({
   designWidth,
   designHeight,
   mobileLayout = "fluid",
+  lockDesignViewport = false,
 }: CaseEmbedProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [layout, setLayout] = useState<Layout>({
@@ -41,7 +47,7 @@ export function CaseEmbed({
     scale: 1,
     frameHeight: designHeight,
   });
-  const [useZoom] = useState(supportsCssZoom);
+  const [useZoom] = useState(() => supportsCssZoom() && !lockDesignViewport);
 
   useEffect(() => {
     const media = window.matchMedia("(max-width: 767px)");
@@ -149,6 +155,7 @@ export function CaseEmbed({
               style={{
                 width: designWidth,
                 height: designHeight,
+                maxWidth: "none",
                 pointerEvents: "auto",
               }}
               allow="fullscreen"

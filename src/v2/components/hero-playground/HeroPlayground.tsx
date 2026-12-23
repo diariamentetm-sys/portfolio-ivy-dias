@@ -14,6 +14,7 @@ import {
   useStampMilestone,
 } from "./BoardToys";
 import { buildNamePixelsForBoard } from "./buildNamePixels";
+import { buildPreviewLetteringPixels } from "../../preview/letteringPixels";
 import { ConnectorSlingshot } from "./ArrowSlingshot";
 import { HeroStickerClusters } from "./HeroStickerClusters";
 import { HeroToolRail } from "./HeroToolRail";
@@ -39,12 +40,21 @@ import { useMatilhaPets } from "./useMatilhaPets";
 import { useTracoLivre } from "./useTracoLivre";
 import type { PostitFocusSeed } from "../../motion/postitFocusHome";
 import { useLocale } from "../../../i18n/LocaleContext";
+import {
+  FIGURINHA_BY_EMOJI,
+  createHomeFigurinhas,
+  loadFigurinhasScript,
+  warmFigurinhasMedia,
+  type IvyFigurinhasFx,
+} from "../../ivy/ivyFigurinhas";
 
 /** Sticky slot on V2 home — keeps the rail fixed across hero → work. */
 export const BOARD_RAIL_SLOT_ID = "v2-board-rail-slot";
 
 const ACTIVE_INK = "#2B6DE5";
 const DRAG_THRESHOLD_PX = 5;
+const STAMP_DRAG_THRESHOLD_PX = 6;
+const STAMP_FX_CLICK_PX = 12;
 /** Drawn connectors hang on the board, then path-morph slingshot away. */
 const CONNECTOR_HOLD_MS = 2000;
 /** Matches ConnectorSlingshot choreography (phases 1–6). */
@@ -81,6 +91,8 @@ function seedFromElement(
 
 type HeroPlaygroundProps = {
   locale: "pt" | "en";
+  /** Preview hero uses the lavender lettering instead of the yellow ivy.DC seed. */
+  variant?: "home" | "preview" | "ivy";
 };
 
 type DragState = {
@@ -169,7 +181,12 @@ function prefersReducedMotion() {
 /**
  * @description Interactive hero canvas: ivy.DC Post-its + stickies/text/shapes/pen.
  */
-export function HeroPlayground({ locale }: HeroPlaygroundProps) {
+export function HeroPlayground({
+  locale,
+  variant = "home",
+}: HeroPlaygroundProps) {
+  const preview = variant === "preview" || variant === "ivy";
+  const ivyHome = variant === "ivy";
   const { t } = useLocale();
   const boardRef = useRef<HTMLDivElement>(null);
   const matilhaLayerRef = useRef<HTMLDivElement>(null);
@@ -239,6 +256,10 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
   const itemsRef = useRef(items);
   itemsRef.current = items;
   const noteStampMilestone = useStampMilestone();
+  const figurinhasRef = useRef<IvyFigurinhasFx | null>(null);
+  const stampSkipFxRef = useRef(false);
+  const stampTravelRef = useRef(0);
+  const figurinhaPlayedAtRef = useRef(0);
 
   const triggerSettle = useCallback((id: string) => {
     if (prefersReducedMotion()) return;
@@ -262,6 +283,43 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
   }, []);
 
   useEffect(() => {
+    if (!ivyHome) return;
+    const hero = boardRef.current?.closest<HTMLElement>(".ivy-home__board");
+    if (!hero) return;
+    let cancelled = false;
+
+    let lastScrollY = window.scrollY;
+    const stopOnGallery = () => {
+      const nextY = window.scrollY;
+      const scrollStarted = nextY > lastScrollY + 2;
+      lastScrollY = nextY;
+      if (
+        (scrollStarted && nextY > 4) ||
+        hero.closest(".ivy-home")?.classList.contains("is-gallery")
+      ) {
+        figurinhasRef.current?.stop();
+      }
+    };
+
+    void loadFigurinhasScript()
+      .then(() => {
+        if (cancelled) return;
+        figurinhasRef.current = createHomeFigurinhas(hero);
+      })
+      .catch(() => {
+        figurinhasRef.current = null;
+      });
+
+    window.addEventListener("scroll", stopOnGallery, { passive: true });
+    return () => {
+      cancelled = true;
+      window.removeEventListener("scroll", stopOnGallery);
+      figurinhasRef.current?.stop();
+      figurinhasRef.current = null;
+    };
+  }, [ivyHome]);
+
+  useEffect(() => {
     if (!packHost) return;
     const capture = tool === "pen" || tracoBusy;
     if (capture) packHost.dataset.tracoCapture = "true";
@@ -281,12 +339,34 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
     if (!board) return;
 
     const layoutName = () => {
+      if (ivyHome) {
+        if (!nameSeededRef.current) {
+          nameSeededRef.current = true;
+          replaceQuiet((prev) =>
+            prev.filter(
+              (item) =>
+                item.kind !== "namePixel" &&
+                !(item.kind === "sticky" && isWorkshopSticky(item.id)),
+            ),
+          );
+        }
+        return;
+      }
       const rect = board.getBoundingClientRect();
       if (rect.width < 80 || rect.height < 80) return;
-      const pixels = buildNamePixelsForBoard(board);
+      const pixels = preview
+        ? buildPreviewLetteringPixels(board)
+        : buildNamePixelsForBoard(board);
+      if (preview && pixels.length === 0) {
+        window.setTimeout(layoutName, 80);
+        return;
+      }
       if (!nameSeededRef.current) {
         nameSeededRef.current = true;
         replaceQuiet(pixels);
+        if (preview) {
+          board.closest(".preview-v2")?.classList.add("is-lettering-live");
+        }
         return;
       }
       replaceQuiet((prev) => {
@@ -314,6 +394,8 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
                     homeX: pixel.homeX,
                     homeY: pixel.homeY,
                     size: pixel.size,
+                    paperH: pixel.paperH,
+                    paperSrc: pixel.paperSrc,
                   };
                 }
                 return {
@@ -330,17 +412,27 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
     const frame = window.requestAnimationFrame(layoutName);
     const lateA = window.setTimeout(layoutName, 100);
     const lateB = window.setTimeout(layoutName, 350);
+    const images = preview
+      ? Array.from(document.querySelectorAll<HTMLImageElement>("[data-lettering-tile]"))
+      : [];
+    images.forEach((image) => image.addEventListener("load", layoutName));
     const ro = new ResizeObserver(() => layoutName());
     ro.observe(board);
-    const slot = document.querySelector(".v2-hero-name-slot");
+    const slot = document.querySelector(
+      preview ? ".preview-v2__lettering" : ".v2-hero-name-slot",
+    );
     if (slot) ro.observe(slot);
     return () => {
       window.cancelAnimationFrame(frame);
       window.clearTimeout(lateA);
       window.clearTimeout(lateB);
+      images.forEach((image) => image.removeEventListener("load", layoutName));
       ro.disconnect();
+      if (preview) {
+        board.closest(".preview-v2")?.classList.remove("is-lettering-live");
+      }
     };
-  }, [replaceQuiet]);
+  }, [ivyHome, preview, replaceQuiet]);
 
   const labels =
     locale === "en"
@@ -453,10 +545,28 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
       setTool("select");
       setStampGhost(null);
       triggerSettle(item.id);
-      spawnReaction(toysLayerRef.current, point, emoji);
+      const effectId = ivyHome ? FIGURINHA_BY_EMOJI[emoji] : undefined;
+      if (effectId) {
+        const playPlaced = () => {
+          const trigger = document.querySelector(`[data-hero-item="${item.id}"]`);
+          const hero = boardRef.current?.closest<HTMLElement>(".ivy-home__board");
+          if (!figurinhasRef.current && hero) {
+            figurinhasRef.current = createHomeFigurinhas(hero);
+          }
+          figurinhaPlayedAtRef.current = performance.now();
+          figurinhasRef.current?.play(effectId, trigger);
+        };
+        const startPlaced = () => {
+          requestAnimationFrame(() => requestAnimationFrame(playPlaced));
+        };
+        if (window.criarFigurinhas) startPlaced();
+        else void loadFigurinhasScript().then(startPlaced).catch(() => {});
+      } else {
+        spawnReaction(toysLayerRef.current, point, emoji);
+      }
       noteStampMilestone(toysLayerRef.current, point);
     },
-    [commit, noteStampMilestone, triggerSettle],
+    [commit, ivyHome, noteStampMilestone, triggerSettle],
   );
 
   const placeMatilhaShape = useCallback(
@@ -574,6 +684,18 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
       setStickyGhost(null);
       setStampGhost(null);
       setSelectedId(null);
+      if (ivyHome) {
+        const width = board?.clientWidth ?? 1;
+        const sizePct = (defaultMatilhaSizePx(board) / Math.max(width, 1)) * 100;
+        const spawn = {
+          x: shape === "rect" ? 34 : 62,
+          y: 46,
+        };
+        setShapeGhost(null);
+        placeMatilhaShape(spawn, sizePct, shape);
+        setTool("select");
+        return;
+      }
       setTool("shapes");
       carryDropArmedRef.current = false;
       setShapeGhost({
@@ -583,7 +705,7 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
         size: defaultMatilhaSizePx(board),
       });
     },
-    [],
+    [ivyHome, placeMatilhaShape],
   );
 
   const removeShapeById = useCallback(
@@ -637,6 +759,7 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
     onPetLayout: rememberPetLayout,
     interactingRef: petInteractingRef,
     layerReady: packHost !== null,
+    requireDepoHeading: !preview,
   });
 
   const tracoMessages = {
@@ -1148,7 +1271,15 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
 
     const drag = dragRef.current;
     if (!drag || drag.pointerId !== event.pointerId) return;
-    if (!didDragRef.current && !movedPastThreshold(drag, event.clientX, event.clientY)) return;
+    const dragItem = itemsRef.current.find((entry) => entry.id === drag.id);
+    const threshold =
+      dragItem?.kind === "stamp" ? STAMP_DRAG_THRESHOLD_PX : DRAG_THRESHOLD_PX;
+    if (
+      !didDragRef.current &&
+      Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < threshold
+    ) {
+      return;
+    }
     didDragRef.current = true;
     replaceQuiet((prev) => moveBoardItem(prev, drag, point));
   };
@@ -1209,6 +1340,30 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
         if (item?.kind === "sticky") draggedStickyIdRef.current = item.id;
         if (item?.kind === "sticky" || item?.kind === "stamp") triggerSettle(item.id);
       }
+      if (item?.kind === "stamp") {
+        const travel = Math.hypot(
+          event.clientX - drag.startX,
+          event.clientY - drag.startY,
+        );
+        stampTravelRef.current = travel;
+        const dragged = travel > STAMP_FX_CLICK_PX;
+        stampSkipFxRef.current = dragged;
+        const effectId = ivyHome ? FIGURINHA_BY_EMOJI[item.emoji] : undefined;
+        if (!dragged && effectId && event.type === "pointerup") {
+          const now = performance.now();
+          if (now - figurinhaPlayedAtRef.current >= 280) {
+            figurinhaPlayedAtRef.current = now;
+            const trigger = document.querySelector(
+              `[data-hero-item="${item.id}"]`,
+            );
+            const hero = boardRef.current?.closest<HTMLElement>(".ivy-home__board");
+            if (!figurinhasRef.current && hero) {
+              figurinhasRef.current = createHomeFigurinhas(hero);
+            }
+            figurinhasRef.current?.play(effectId, trigger);
+          }
+        }
+      }
       dragRef.current = null;
       didDragRef.current = false;
       baselineRef.current = null;
@@ -1250,6 +1405,10 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
       );
     }
 
+    if (item.kind === "stamp") {
+      stampSkipFxRef.current = false;
+      stampTravelRef.current = 0;
+    }
     dragRef.current = {
       id: item.id,
       pointerId: event.pointerId,
@@ -1290,6 +1449,7 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
       onPointerUp={onBoardPointerUp}
       onPointerCancel={onBoardPointerUp}
       className="v2-hero-playground"
+      data-tool={tool}
       style={{
         position: "absolute",
         inset: 0,
@@ -1569,12 +1729,38 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
           /* Skip leftover workshop glyph piles from the broken seed. */
           if (isWorkshopPixel(item.id)) return null;
           const selected = selectedId === item.id;
+          const photographic = preview && Boolean(item.paperSrc);
+          const boardWidth = boardRef.current?.clientWidth ?? 0;
+          const boardHeight = boardRef.current?.clientHeight ?? 0;
+          const paperWidth = photographic && boardWidth > 0 ? (item.size / 100) * boardWidth : 0;
+          const paperHeight =
+            photographic && boardWidth > 0
+              ? ((item.paperH ?? item.size) / 100) * boardWidth
+              : 0;
+          const atRest =
+            Math.abs(item.x - item.homeX) < 0.01 && Math.abs(item.y - item.homeY) < 0.01;
+          const settlePixel = (value: number) => {
+            const rounded = Math.round(value);
+            return atRest && Math.abs(value - rounded) < 0.05 ? rounded : value;
+          };
+          const paperLeft = settlePixel((item.x / 100) * boardWidth - paperWidth / 2);
+          const paperTop = settlePixel((item.y / 100) * boardHeight - paperHeight / 2);
+          const settledWidth = settlePixel(paperWidth);
+          const settledHeight = settlePixel(paperHeight);
           return (
             <button
               key={item.id}
               type="button"
               data-hero-item={item.id}
-              className="v2-postit"
+              className={
+                photographic
+                  ? "v2-postit preview-v2__paper-button"
+                  : preview
+                    ? `v2-postit preview-v2__tile preview-v2__tile--${item.z % 7}${
+                        item.letter === "." ? " preview-v2__tile--lime" : ""
+                      }`
+                    : "v2-postit"
+              }
               aria-label={`Post-it ${item.letter}`}
               onPointerDown={(event) =>
                 startDrag(event, item, { always: true })
@@ -1587,23 +1773,45 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
               data-postit-color={item.color}
               style={{
                 position: "absolute",
-                left: `${item.x}%`,
-                top: `${item.y}%`,
-                width: `${item.size}cqw`,
-                aspectRatio: "1",
+                left: photographic && boardWidth > 0 ? `${paperLeft}px` : `${item.x}%`,
+                top: photographic && boardHeight > 0 ? `${paperTop}px` : `${item.y}%`,
+                width: photographic && settledWidth > 0 ? `${settledWidth}px` : `${item.size}cqw`,
+                height: photographic
+                  ? settledHeight > 0
+                    ? `${settledHeight}px`
+                    : `${item.paperH ?? item.size}cqw`
+                  : undefined,
+                aspectRatio: photographic ? undefined : "1",
                 padding: 0,
                 border: "none",
-                transform: `translate(-50%, -50%) rotate(${item.rotate}deg)`,
-                background: item.color,
-                boxShadow: item.shadow,
-                filter: `brightness(${item.shade})`,
+                transform: photographic
+                  ? `rotate(${item.rotate}deg)`
+                  : `translate(-50%, -50%) rotate(${item.rotate}deg)`,
+                backgroundColor: photographic ? "transparent" : item.color,
+                backgroundImage: photographic ? "none" : undefined,
+                boxShadow: photographic ? "none" : item.shadow,
+                filter: preview ? undefined : `brightness(${item.shade})`,
                 outline: selected ? `2px solid ${ACTIVE_INK}` : "none",
                 outlineOffset: 2,
                 cursor: "grab",
                 zIndex: 10 + item.z,
                 touchAction: "none",
               }}
-            />
+            >
+              {photographic ? (
+                <img
+                  src={item.paperSrc}
+                  alt=""
+                  draggable={false}
+                  style={{
+                    display: "block",
+                    width: "100%",
+                    height: "100%",
+                    pointerEvents: "none",
+                  }}
+                />
+              ) : null}
+            </button>
           );
         }
 
@@ -1624,6 +1832,7 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
               onPointerDown={(event) => startDrag(event, item)}
               onDoubleClick={(event) => {
                 event.stopPropagation();
+                if (ivyHome && FIGURINHA_BY_EMOJI[item.emoji]) return;
                 spawnReaction(toysLayerRef.current, {
                   x: item.x,
                   y: item.y,
@@ -1632,6 +1841,21 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
               onClick={(event) => {
                 event.stopPropagation();
                 setSelectedId(item.id);
+                const effectId = ivyHome ? FIGURINHA_BY_EMOJI[item.emoji] : undefined;
+                if (!effectId) return;
+                if (stampSkipFxRef.current || stampTravelRef.current > STAMP_FX_CLICK_PX) {
+                  stampSkipFxRef.current = false;
+                  stampTravelRef.current = 0;
+                  return;
+                }
+                const now = performance.now();
+                if (now - figurinhaPlayedAtRef.current < 280) return;
+                figurinhaPlayedAtRef.current = now;
+                const hero = boardRef.current?.closest<HTMLElement>(".ivy-home__board");
+                if (!figurinhasRef.current && hero) {
+                  figurinhasRef.current = createHomeFigurinhas(hero);
+                }
+                figurinhasRef.current?.play(effectId, event.currentTarget);
               }}
               style={{
                 position: "absolute",
@@ -1733,6 +1957,7 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
       {(() => {
         const rail = (
           <HeroToolRail
+            variant={preview ? "dock" : "rail"}
             tool={tool}
             onToolChange={handleToolChange}
             stickyPointerHandlers={{
@@ -1757,6 +1982,14 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
               tracoRef.current?.clear();
             }}
             onPlaceStamp={insertStamp}
+            onStampPopoverOpen={() => {
+              warmFigurinhasMedia();
+              if (figurinhasRef.current) {
+                figurinhasRef.current.prepare();
+                return;
+              }
+              void loadFigurinhasScript().then(() => figurinhasRef.current?.prepare());
+            }}
             onPlaceShape={insertShape}
             labels={labels}
           />
@@ -1820,12 +2053,14 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
         );
       })()}
 
-      <HeroStickerClusters
-        locale={locale}
-        boardRef={boardRef}
-        pendingTestimonials={[]}
-        showPendingTarget={false}
-      />
+      {preview ? null : (
+        <HeroStickerClusters
+          locale={locale}
+          boardRef={boardRef}
+          pendingTestimonials={[]}
+          showPendingTarget={false}
+        />
+      )}
       {packHost
         ? createPortal(
             <div
@@ -1858,7 +2093,7 @@ export function HeroPlayground({ locale }: HeroPlaygroundProps) {
         />
       ) : null}
       <BoardToys layerRef={toysLayerRef} />
-      <BoardPresence />
+      {preview ? null : <BoardPresence />}
       <TextSceneLayer
         ref={textSceneRef}
         locale={locale === "en" ? "en" : "pt"}

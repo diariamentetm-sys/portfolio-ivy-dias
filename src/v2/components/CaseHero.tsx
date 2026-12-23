@@ -27,19 +27,19 @@ export function CaseHero({
   subtitle,
   meta,
   kicker,
-  color = v2Theme.colors.yellow,
+  color: _stageColor = v2Theme.colors.yellow,
   backgroundImage,
   scrollTargetId = "case-content",
 }: CaseHeroProps) {
   const { locale } = useLocale();
   const ink = v2Theme.colors.ink;
   const white = "#ffffff";
+  const stage = "#ffffff";
   /**
-   * Normal text (≥4.5:1) and large title (≥3:1) against the stage fill.
-   * Prefer ink on light post-its; white on dark/mid stages.
+   * Internals stay black on white. The previous stage hue is kept only as a
+   * data token for return motion.
    */
-  /* Normal text AA ≥4.5:1 against the post-it stage (large title clears ≥3:1 too). */
-  const type = readableOn(color, ink, white);
+  const type = readableOn(stage, ink, white);
   /* UI separator — softer than body, still visible on stage. */
   const ruleType =
     type === white
@@ -68,9 +68,8 @@ export function CaseHero({
         isolation: "isolate",
         overflow: "hidden",
         color: type,
-        background: color,
-        /* Pull photo up under the sticky case header. */
-        marginTop: `calc(-1 * ${chromeBar})`,
+        background: stage,
+        marginTop: 0,
         height: "100svh",
         minHeight: "100svh",
         boxSizing: "border-box",
@@ -106,11 +105,11 @@ export function CaseHero({
           height: "68%",
           background: `linear-gradient(
             to top,
-            ${color} 0%,
-            ${color} 18%,
-            color-mix(in srgb, ${color} 92%, transparent) 38%,
-            color-mix(in srgb, ${color} 58%, transparent) 62%,
-            color-mix(in srgb, ${color} 22%, transparent) 82%,
+            ${stage} 0%,
+            ${stage} 18%,
+            color-mix(in srgb, ${stage} 92%, transparent) 38%,
+            color-mix(in srgb, ${stage} 58%, transparent) 62%,
+            color-mix(in srgb, ${stage} 22%, transparent) 82%,
             transparent 100%
           )`,
           zIndex: 1,
@@ -156,8 +155,8 @@ export function CaseHero({
                 letterSpacing: "0.08em",
                 textTransform: "uppercase",
                 color: type,
-                fontFamily: "var(--v2-font-body)",
-                fontWeight: 600,
+                fontFamily: "var(--ivy-mono, var(--v2-font-body))",
+                fontWeight: 400,
               }}
             >
               {kicker}
@@ -168,8 +167,8 @@ export function CaseHero({
             className="v2-case-hero__title"
             style={{
               margin: 0,
-              fontFamily: "var(--v2-font-hand), var(--v2-font-body)",
-              fontWeight: 600,
+              fontFamily: "var(--v2-font-display), var(--v2-font-body)",
+              fontWeight: 800,
               fontSize: "clamp(3rem, 16vw, 11rem)",
               lineHeight: 0.86,
               letterSpacing: "-0.02em",
@@ -182,13 +181,10 @@ export function CaseHero({
           </h1>
 
           <p
+            className="ivy-intro-case"
             style={{
               margin: 0,
               maxWidth: "42rem",
-              fontSize: "clamp(18px, 2.4vw, 22px)",
-              lineHeight: 1.45,
-              fontWeight: 500,
-              fontFamily: "var(--v2-font-body)",
               color: type,
             }}
           >

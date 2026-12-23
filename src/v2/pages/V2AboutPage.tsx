@@ -8,7 +8,9 @@ import {
 import { SeoHead } from "../../components/seo/SeoHead";
 import { useLocale } from "../../i18n/LocaleContext";
 import { BrandMarquee } from "../components/BrandMarquee";
-import { SiteHeader } from "../components/SiteHeader";
+import { AboutHighlighter } from "../ivy/AboutHighlighter";
+import { AboutScrollObjects } from "../ivy/AboutScrollObjects";
+import { IvySiteFooter, IvySiteHeader } from "../ivy/IvySiteHeader";
 import { useCircleExit } from "../hooks/useCircleExit";
 import { useNavStageColor } from "../hooks/useNavStageColor";
 import { ensureHomeOriginReturn } from "../motion/homeOriginReturn";
@@ -176,14 +178,16 @@ export function V2AboutPage() {
   } as const;
 
   return (
-    <div className="v2-root v2-board-surface" style={{ minHeight: "100svh" }}>
+    <div className="v2-root ivy-site v2-board-surface" style={{ minHeight: "100svh", background: "#fff" }}>
       <SeoHead
         title={copy.title}
         description={copy.description}
         path="/about"
         locale={locale}
       />
-      <SiteHeader />
+      <IvySiteHeader aboutAnchors />
+      <AboutHighlighter />
+      <AboutScrollObjects />
       <main
         style={{
           padding: "var(--v2-space-6) 0 var(--v2-space-5)",
@@ -193,6 +197,7 @@ export function V2AboutPage() {
         }}
       >
         <div
+          id="sobre"
           style={{
             paddingInline: "var(--v2-gutter)",
             maxWidth: 1100,
@@ -201,35 +206,49 @@ export function V2AboutPage() {
             boxSizing: "border-box",
           }}
         >
-          <p
-            style={{
-              margin: "0 0 var(--v2-space-4)",
-              fontSize: 13,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              opacity: 0.65,
-              fontFamily: "var(--v2-font-body)",
-            }}
-          >
-            {t.nav.about}
-          </p>
+          <h1>{t.nav.about}</h1>
 
           <p className="v2-about-intro">
             <span>{t.about.introBefore}</span>{" "}
-            <img
-              className="v2-about-intro__sticker"
-              src="/images/v2/hero/bobs.png?v=2"
-              alt=""
-              aria-hidden
-              loading="eager"
-              decoding="async"
-            />{" "}
+            <span className="ivy-about-icon ivy-about-icon--type" aria-hidden="true" />{" "}
             <span>{t.about.introAfter}</span>{" "}
+            <span className="ivy-about-icon ivy-about-icon--notes" aria-hidden="true" />{" "}
             <span className="v2-about-intro__muted">{t.about.introMuted}</span>{" "}
-            <span>{t.about.introClose}</span>
+            <span>
+              {t.about.introClose.includes("visão sistêmica") ? (
+                <>
+                  {t.about.introClose.split("visão sistêmica")[0]}
+                  visão sistêmica
+                  <span className="ivy-binoculars" aria-hidden="true" />
+                  {t.about.introClose.split("visão sistêmica")[1]?.split("fazer a experiência")[0]}
+                  <mark className="ivy-mark">
+                    fazer a experiência
+                    {t.about.introClose.split("fazer a experiência")[1]}
+                  </mark>
+                </>
+              ) : t.about.introClose.includes("systems thinking") ? (
+                <>
+                  {t.about.introClose.split("systems thinking")[0]}
+                  systems thinking
+                  <span className="ivy-binoculars" aria-hidden="true" />
+                  {t.about.introClose.split("systems thinking")[1]?.split("making the experience")[0]}
+                  <mark className="ivy-mark">
+                    making the experience
+                    {t.about.introClose.split("making the experience")[1]}
+                  </mark>
+                </>
+              ) : (
+                <mark className="ivy-mark">{t.about.introClose}</mark>
+              )}
+            </span>
+          </p>
+          <p className="ivy-about-meta">
+            <span>Porto / Portugal</span>
+            <a href="#trajetoria">{locale === "en" ? "My path ↓" : "Minha trajetória ↓"}</a>
           </p>
 
           <section
+            id="formacao"
             className="v2-about-education"
             aria-labelledby="v2-about-education"
             style={sectionGapStyle}
@@ -314,6 +333,7 @@ export function V2AboutPage() {
         <BrandMarquee label={t.about.brandsLabel} />
 
         <section
+          id="trajetoria"
           className="v2-about-timeline-section"
           aria-labelledby="v2-about-timeline"
         >
@@ -427,6 +447,7 @@ export function V2AboutPage() {
           }}
         >
           <section
+            id="frentes"
             className="v2-about-fronts-section"
             aria-labelledby="v2-about-fronts"
             style={sectionGapStyle}
@@ -466,6 +487,7 @@ export function V2AboutPage() {
           </p>
         </div>
       </main>
+      <IvySiteFooter />
     </div>
   );
 }

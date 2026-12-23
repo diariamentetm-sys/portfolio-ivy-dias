@@ -106,6 +106,8 @@ type UseMatilhaPetsArgs = {
   onPetLayout: (id: string, box: { x: number; y: number; sizePct: number; petName: HeroPetName }) => void;
   interactingRef: MutableRefObject<boolean>;
   layerReady: boolean;
+  /** Original home waits for the depoimentos heading. Preview has no such plane. */
+  requireDepoHeading?: boolean;
 };
 
 /**
@@ -123,6 +125,7 @@ export function useMatilhaPets({
   onPetLayout,
   interactingRef,
   layerReady,
+  requireDepoHeading = true,
 }: UseMatilhaPetsArgs) {
   const [ready, setReady] = useState(false);
   const groupRef = useRef<MatilhaGroup | null>(null);
@@ -178,8 +181,11 @@ export function useMatilhaPets({
       if (cancelled || started || !layer) return;
       if (layer.clientWidth < 80 || layer.clientHeight < 80) return;
       const lettersReady =
-        document.querySelectorAll('button[aria-label^="Post-it "]').length >= 8;
-      const depoReady = Boolean(document.querySelector(".v2-depo-plane__heading"));
+        document.querySelectorAll('button[aria-label^="Post-it "]').length >= 8 ||
+        document.querySelectorAll(".ivy-home__paper").length >= 8;
+      const depoReady =
+        !requireDepoHeading ||
+        Boolean(document.querySelector(".v2-depo-plane__heading"));
       if (!lettersReady || !depoReady) return;
       started = true;
       void loadMatilhaModule().then((matilha) => {
@@ -291,7 +297,7 @@ export function useMatilhaPets({
       groupRef.current = null;
       petsRef.current.clear();
     };
-  }, [interactingRef, layerReady, layerRef]);
+  }, [interactingRef, layerReady, layerRef, requireDepoHeading]);
 
   useEffect(() => {
     const layer = layerRef.current;

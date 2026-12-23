@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { SeoHead } from "../../components/seo/SeoHead";
 import { useLocale } from "../../i18n/LocaleContext";
-import { SiteHeader } from "../components/SiteHeader";
+import { IvySiteFooter, IvySiteHeader } from "../ivy/IvySiteHeader";
 import { useCircleExit } from "../hooks/useCircleExit";
 import { useNavStageColor } from "../hooks/useNavStageColor";
 import { ensureHomeOriginReturn } from "../motion/homeOriginReturn";
@@ -59,14 +59,14 @@ export function V2ContactPage() {
   ];
 
   return (
-    <div className="v2-root v2-board-surface" style={{ minHeight: "100svh" }}>
+    <div className="v2-root ivy-site v2-board-surface" style={{ minHeight: "100svh", background: "#fff" }}>
       <SeoHead
         title={locale === "en" ? "Contact | Ivy DC" : "Contato | Ivy DC"}
         description={t.contact.subtitle}
         path="/contact"
         locale={locale}
       />
-      <SiteHeader />
+      <IvySiteHeader />
       <img
         className="v2-contact__sticker"
         src="/images/v2/stickers/boa-noiti-contact.png"
@@ -119,6 +119,7 @@ export function V2ContactPage() {
           </button>
         </p>
       </main>
+      <IvySiteFooter />
     </div>
   );
 }
