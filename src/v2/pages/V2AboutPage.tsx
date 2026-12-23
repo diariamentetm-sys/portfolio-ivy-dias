@@ -1,44 +1,13 @@
-import {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type CSSProperties,
-} from "react";
+import { useEffect, useMemo, type ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { SeoHead } from "../../components/seo/SeoHead";
 import { useLocale } from "../../i18n/LocaleContext";
 import { BrandMarquee } from "../components/BrandMarquee";
 import { AboutHighlighter } from "../ivy/AboutHighlighter";
 import { AboutScrollObjects } from "../ivy/AboutScrollObjects";
 import { IvySiteFooter, IvySiteHeader } from "../ivy/IvySiteHeader";
-import { useCircleExit } from "../hooks/useCircleExit";
-import { useNavStageColor } from "../hooks/useNavStageColor";
 import { ensureHomeOriginReturn } from "../motion/homeOriginReturn";
-import { v2Theme } from "../tokens/theme";
 import "../tokens/tokens.css";
-
-const LANG_STICKERS: Record<"pt" | "en" | "it", { src: string; alt: string }> = {
-  pt: {
-    src: "/images/v2/stickers/lang-portuguese.png",
-    alt: "Figurinha: EnergiSa ou EnergiZa?",
-  },
-  en: {
-    src: "/images/v2/stickers/lang-english.png",
-    alt: 'Figurinha: "Put that cookie down"',
-  },
-  it: {
-    src: "/images/v2/stickers/lang-italian.png",
-    alt: 'Figurinha: "margheriti"',
-  },
-};
-
-const TIMELINE_PANEL_COLORS = [
-  v2Theme.colors.yellow,
-  v2Theme.colors.orange,
-  v2Theme.colors.lime,
-  v2Theme.colors.cyan,
-  v2Theme.colors.pink,
-] as const;
 
 const TIMELINE_STICKERS: Record<string, { src: string; alt: string }> = {
   "DC Creative": {
@@ -86,18 +55,105 @@ function timelineStickerFor(company: string) {
   );
 }
 
-function timelineItemKey(company: string, period: string) {
-  return `${company}-${period}`.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+function Words({ text }: { text: string }) {
+  return text.split(/(\s+)/).map((part, index) =>
+    part.trim() ? (
+      <span data-word="" key={`${part}-${index}`}>
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+}
+
+function splitAround(text: string, token: string) {
+  const index = text.indexOf(token);
+  if (index < 0) return null;
+  return {
+    before: text.slice(0, index),
+    token,
+    after: text.slice(index + token.length),
+  };
+}
+
+function AboutIntro({
+  locale,
+  before,
+  after,
+  muted,
+  close,
+}: {
+  locale: "pt" | "en";
+  before: string;
+  after: string;
+  muted: string;
+  close: string;
+}) {
+  const typeBreak = locale === "en" ? "advertising," : "publicidade,";
+  const roleStart =
+    locale === "en" ? "Service Design, Product Discovery" : "Service Designer, Product Discovery";
+  const roleEnd = locale === "en" ? "Customer Experience." : "Customer Experience.";
+  const vision = locale === "en" ? "systems thinking," : "visão sistêmica,";
+  const marked =
+    locale === "en"
+      ? "making the experience work end to end."
+      : "fazer a experiência funcionar de ponta a ponta.";
+
+  const typeSplit = splitAround(after, typeBreak);
+  const roleSplit = typeSplit ? splitAround(typeSplit.after, roleStart) : null;
+  const roleTail = roleSplit ? splitAround(roleSplit.after, roleEnd) : null;
+  const visionSplit = splitAround(close, vision);
+  const markSplit = visionSplit ? splitAround(visionSplit.after, marked) : splitAround(close, marked);
+
+  const role: ReactNode = roleSplit && roleTail ? (
+    <em>
+      <Words text={`${roleSplit.token}${roleTail.before}`} />
+      <i className="ivy-about-icon ivy-about-icon--notes" aria-hidden="true" />
+      <Words text={roleTail.token} />
+    </em>
+  ) : (
+    <Words text={after} />
+  );
+
+  return (
+    <p className="ivy-about-intro" data-locale={locale}>
+      <Words text={`${before} `} />
+      {typeSplit && roleSplit && roleTail ? (
+        <>
+          <Words text={typeSplit.before + typeSplit.token} />
+          <i className="ivy-about-icon ivy-about-icon--type" aria-hidden="true" />
+          <Words text={roleSplit.before} />
+          {role}
+          <Words text={roleTail.after} />
+        </>
+      ) : (
+        <Words text={after} />
+      )}{" "}
+      <Words text={muted} />{" "}
+      {visionSplit && markSplit ? (
+        <>
+          <Words text={visionSplit.before} />
+          <Words text={visionSplit.token} />
+          <i className="ivy-binoculars" aria-hidden="true" />
+          <Words text={markSplit.before} />
+          <mark>
+            <Words text={markSplit.token} />
+          </mark>
+          <Words text={markSplit.after} />
+        </>
+      ) : (
+        <Words text={close} />
+      )}
+    </p>
+  );
 }
 
 /**
- * @description v2 About — bio, formação, línguas, marcas, trajetória + frentes.
+ * @description v2 About — approved Sobre composition with full locale copy.
  */
 export function V2AboutPage() {
   const { locale, t } = useLocale();
-  const stageColor = useNavStageColor(v2Theme.colors.board);
-  const { exitToHome, busy } = useCircleExit(stageColor);
-  const ink = v2Theme.colors.ink;
 
   useEffect(() => {
     ensureHomeOriginReturn();
@@ -109,76 +165,24 @@ export function V2AboutPage() {
           title: "About | Ivy DC",
           description:
             "About Ivy Dias — CX, Service Design and product experience.",
-          back: "Back to home",
         }
       : {
           title: "Sobre | Ivy DC",
           description:
             "Sobre Ivy Dias — CX, Service Design e experiência de produto.",
-          back: "Voltar à home",
         };
 
-  /* One-stage journey: past → present, masked panels in the same space. */
   const timelineItems = useMemo(
     () => [...t.timeline.items].reverse(),
     [t.timeline.items],
   );
-  const timelineTrackRef = useRef<HTMLDivElement>(null);
-  const [activeTimelineIndex, setActiveTimelineIndex] = useState(0);
-  const activeTimelineItem =
-    timelineItems[activeTimelineIndex] ?? timelineItems[0];
-  const activeTimelineKey = activeTimelineItem
-    ? timelineItemKey(activeTimelineItem.company, activeTimelineItem.period)
-    : "";
-
-  useEffect(() => {
-    const track = timelineTrackRef.current;
-    if (!track || timelineItems.length === 0) return;
-
-    const updateActiveFromScroll = () => {
-      const rect = track.getBoundingClientRect();
-      const trackTop = window.scrollY + rect.top;
-      const usable = Math.max(track.offsetHeight - window.innerHeight, 1);
-      const progress = (window.scrollY - trackTop) / usable;
-      const index = Math.min(
-        timelineItems.length - 1,
-        Math.max(0, Math.round(progress * (timelineItems.length - 1))),
-      );
-      setActiveTimelineIndex((prev) => (prev === index ? prev : index));
-    };
-
-    updateActiveFromScroll();
-    window.addEventListener("scroll", updateActiveFromScroll, { passive: true });
-    window.addEventListener("resize", updateActiveFromScroll);
-    return () => {
-      window.removeEventListener("scroll", updateActiveFromScroll);
-      window.removeEventListener("resize", updateActiveFromScroll);
-    };
-  }, [timelineItems]);
-
-  const scrollToTimelineIndex = (index: number) => {
-    const track = timelineTrackRef.current;
-    if (!track || timelineItems.length <= 1) {
-      setActiveTimelineIndex(index);
-      return;
-    }
-    const rect = track.getBoundingClientRect();
-    const trackTop = window.scrollY + rect.top;
-    const usable = Math.max(track.offsetHeight - window.innerHeight, 1);
-    const targetY =
-      trackTop + (index / (timelineItems.length - 1)) * usable;
-    window.scrollTo({ top: targetY, behavior: "smooth" });
-    setActiveTimelineIndex(index);
-  };
-
-  const sectionGapStyle = {
-    marginTop: "calc(var(--v2-space-5) + var(--v2-about-section-gap))",
-    paddingTop: "var(--v2-space-4)",
-    borderTop: `1px solid color-mix(in srgb, ${ink} 14%, transparent)`,
-  } as const;
+  const education = useMemo(
+    () => [...t.about.education].reverse(),
+    [t.about.education],
+  );
 
   return (
-    <div className="v2-root ivy-site v2-board-surface" style={{ minHeight: "100svh", background: "#fff" }}>
+    <div className="v2-root ivy-site ivy-about" id="topo">
       <SeoHead
         title={copy.title}
         description={copy.description}
@@ -188,306 +192,116 @@ export function V2AboutPage() {
       <IvySiteHeader aboutAnchors />
       <AboutHighlighter />
       <AboutScrollObjects />
-      <main
-        style={{
-          padding: "var(--v2-space-6) 0 var(--v2-space-5)",
-          width: "100%",
-          boxSizing: "border-box",
-          overflowX: "clip",
-        }}
-      >
-        <div
-          id="sobre"
-          style={{
-            paddingInline: "var(--v2-gutter)",
-            maxWidth: 1100,
-            margin: "0 auto",
-            width: "100%",
-            boxSizing: "border-box",
-          }}
-        >
-          <h1>{t.nav.about}</h1>
-
-          <p className="v2-about-intro">
-            <span>{t.about.introBefore}</span>{" "}
-            <span className="ivy-about-icon ivy-about-icon--type" aria-hidden="true" />{" "}
-            <span>{t.about.introAfter}</span>{" "}
-            <span className="ivy-about-icon ivy-about-icon--notes" aria-hidden="true" />{" "}
-            <span className="v2-about-intro__muted">{t.about.introMuted}</span>{" "}
-            <span>
-              {t.about.introClose.includes("visão sistêmica") ? (
-                <>
-                  {t.about.introClose.split("visão sistêmica")[0]}
-                  visão sistêmica
-                  <span className="ivy-binoculars" aria-hidden="true" />
-                  {t.about.introClose.split("visão sistêmica")[1]?.split("fazer a experiência")[0]}
-                  <mark className="ivy-mark">
-                    fazer a experiência
-                    {t.about.introClose.split("fazer a experiência")[1]}
-                  </mark>
-                </>
-              ) : t.about.introClose.includes("systems thinking") ? (
-                <>
-                  {t.about.introClose.split("systems thinking")[0]}
-                  systems thinking
-                  <span className="ivy-binoculars" aria-hidden="true" />
-                  {t.about.introClose.split("systems thinking")[1]?.split("making the experience")[0]}
-                  <mark className="ivy-mark">
-                    making the experience
-                    {t.about.introClose.split("making the experience")[1]}
-                  </mark>
-                </>
-              ) : (
-                <mark className="ivy-mark">{t.about.introClose}</mark>
-              )}
-            </span>
-          </p>
-          <p className="ivy-about-meta">
-            <span>Porto / Portugal</span>
-            <a href="#trajetoria">{locale === "en" ? "My path ↓" : "Minha trajetória ↓"}</a>
-          </p>
-
-          <section
-            id="formacao"
-            className="v2-about-education"
-            aria-labelledby="v2-about-education"
-            style={sectionGapStyle}
-          >
-            <p id="v2-about-education" className="v2-about-education__label">
-              {t.about.educationLabel}
-            </p>
-            <ul className="v2-about-education__list">
-              {t.about.education.map((item) => (
-                <li key={item.school} className="v2-about-education__card">
-                  <h3 className="v2-about-education__school">{item.school}</h3>
-                  <p className="v2-about-education__degree">{item.degree}</p>
-                  <p className="v2-about-education__period">{item.period}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section
-            aria-labelledby="v2-about-languages"
-            style={sectionGapStyle}
-          >
-            <p
-              id="v2-about-languages"
-              style={{
-                margin: "0 0 var(--v2-space-4)",
-                fontSize: 12,
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                opacity: 0.55,
-                fontFamily: "var(--v2-font-body)",
-                fontWeight: 500,
-              }}
-            >
-              {t.about.languagesLabel}
-            </p>
-
-            <ul className="v2-about-languages">
-              {t.about.languages.map((lang) => {
-                const sticker = LANG_STICKERS[lang.id];
-                return (
-                  <li
-                    key={lang.id}
-                    className="v2-about-languages__card"
-                    tabIndex={0}
-                  >
-                    <img
-                      className="v2-about-languages__sticker"
-                      src={sticker.src}
-                      alt={sticker.alt}
-                      loading="eager"
-                      decoding="async"
-                    />
-                    <div className="v2-about-languages__copy">
-                      <h3 className="v2-about-languages__name">{lang.name}</h3>
-                      <p className="v2-about-languages__level">{lang.level}</p>
-                      <ul className="v2-about-languages__bullets">
-                        <li>{lang.body}</li>
-                      </ul>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-
-          <p
-            style={{
-              margin: "calc(50px + var(--v2-about-section-gap)) 0 var(--v2-space-3)",
-              fontSize: 12,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              opacity: 0.55,
-              fontFamily: "var(--v2-font-body)",
-              fontWeight: 500,
-            }}
-          >
-            {t.about.brandsLabel}
-          </p>
-        </div>
-
-        <BrandMarquee label={t.about.brandsLabel} />
-
-        <section
-          id="trajetoria"
-          className="v2-about-timeline-section"
-          aria-labelledby="v2-about-timeline"
-        >
-          <div
-            ref={timelineTrackRef}
-            className="v2-about-timeline-track"
-            style={
-              {
-                "--v2-timeline-count": timelineItems.length,
-              } as CSSProperties
-            }
-          >
-            <div className="v2-about-timeline">
-              <div className="v2-about-timeline-section__head">
-                <p className="v2-about-timeline-section__eyebrow">
-                  {t.nav.timeline}
-                </p>
-                <h2
-                  id="v2-about-timeline"
-                  className="v2-about-timeline-section__title"
-                >
-                  {t.timeline.title}
-                </h2>
-              </div>
-
-              <div className="v2-about-timeline__body">
-                <nav
-                  className="v2-about-timeline__years"
-                  aria-label={t.nav.timeline}
-                >
-                  {timelineItems.map((item, index) => {
-                    const key = timelineItemKey(item.company, item.period);
-                    const active = key === activeTimelineKey;
-                    return (
-                      <button
-                        key={key}
-                        type="button"
-                        className={
-                          active
-                            ? "v2-about-timeline__year is-active"
-                            : "v2-about-timeline__year"
-                        }
-                        aria-current={active ? "true" : undefined}
-                        onClick={() => scrollToTimelineIndex(index)}
-                      >
-                        <h3 className="v2-about-timeline__year-label">
-                          {item.period}
-                        </h3>
-                      </button>
-                    );
-                  })}
-                </nav>
-
-                <div className="v2-about-timeline__stage" aria-live="polite">
-                  {timelineItems.map((item, index) => {
-                    const key = timelineItemKey(item.company, item.period);
-                    const active = index === activeTimelineIndex;
-                    const panelColor =
-                      TIMELINE_PANEL_COLORS[index % TIMELINE_PANEL_COLORS.length];
-                    const sticker = timelineStickerFor(item.company);
-                    return (
-                      <article
-                        key={key}
-                        className={
-                          active
-                            ? "v2-about-timeline__panel is-active"
-                            : "v2-about-timeline__panel"
-                        }
-                        style={
-                          {
-                            "--v2-timeline-panel": panelColor,
-                          } as CSSProperties
-                        }
-                        aria-hidden={active ? undefined : true}
-                        tabIndex={active ? 0 : undefined}
-                      >
-                        <div className="v2-about-timeline__copy">
-                          {sticker ? (
-                            <img
-                              className="v2-about-timeline__sticker"
-                              src={sticker.src}
-                              alt={sticker.alt}
-                              loading="lazy"
-                              decoding="async"
-                            />
-                          ) : null}
-                          <h2 className="v2-about-timeline__company">
-                            {item.company}
-                          </h2>
-                          <p className="v2-about-timeline__role">{item.role}</p>
-                          <p className="v2-about-timeline__scope">
-                            {item.scope}
-                          </p>
-                        </div>
-                      </article>
-                    );
-                  })}
-                </div>
-              </div>
+      <main>
+        <section className="ivy-about-hero" id="sobre">
+          <div className="ivy-about-stage">
+            <div className="ivy-about-copy">
+              <h1>{t.nav.about}</h1>
+              <AboutIntro
+                locale={locale}
+                before={t.about.introBefore}
+                after={t.about.introAfter}
+                muted={t.about.introMuted}
+                close={t.about.introClose}
+              />
+              <div className="ivy-about-pen" aria-hidden="true" />
+            </div>
+            <div className="ivy-about-meta">
+              <span>Porto / Portugal</span>
+              <a href="#trajetoria">
+                {locale === "en" ? "My path ↓" : "Minha trajetória ↓"}
+              </a>
             </div>
           </div>
         </section>
 
-        <div
-          style={{
-            paddingInline: "var(--v2-gutter)",
-            maxWidth: 1100,
-            margin: "0 auto",
-            width: "100%",
-            boxSizing: "border-box",
-          }}
-        >
-          <section
-            id="frentes"
-            className="v2-about-fronts-section"
-            aria-labelledby="v2-about-fronts"
-            style={sectionGapStyle}
-          >
-            <h2 id="v2-about-fronts" className="v2-about-fronts-section__title">
-              {t.about.frontsTitle}
-            </h2>
-            <ul className="v2-about-fronts">
-              {t.specialties.items.map((item) => (
-                <li key={item.num} className="v2-about-fronts__card">
-                  <p className="v2-about-fronts__num">{item.num}</p>
-                  <h3 className="v2-about-fronts__title">{item.title}</h3>
-                  <p className="v2-about-fronts__desc">{item.desc}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
+        <section className="ivy-about-path" id="trajetoria">
+          <h2>{t.nav.timeline}</h2>
+          <p>{t.timeline.title}</p>
+          <nav className="ivy-about-years" aria-label={t.nav.timeline}>
+            {timelineItems.map((item, index) => (
+              <a key={item.period} href={`#etapa${index}`}>
+                {item.period}
+              </a>
+            ))}
+          </nav>
+          {timelineItems.map((item, index) => {
+            const sticker = timelineStickerFor(item.company);
+            return (
+              <article key={`${item.company}-${item.period}`} id={`etapa${index}`}>
+                <div className="ivy-about-num">{String(index + 1).padStart(2, "0")}</div>
+                <div className="ivy-about-story">
+                  <div>
+                    <small>{item.period}</small>
+                    <h3>{item.company}</h3>
+                    <p className="ivy-about-role">{item.role}</p>
+                    {sticker ? (
+                      <img src={sticker.src} alt={sticker.alt} loading="lazy" decoding="async" />
+                    ) : null}
+                  </div>
+                  <p>{item.scope}</p>
+                </div>
+              </article>
+            );
+          })}
+        </section>
 
-          <p style={{ marginTop: "var(--v2-space-5)" }}>
-            <button
-              type="button"
-              onClick={() => void exitToHome()}
-              disabled={busy}
-              style={{
-                border: "none",
-                background: "transparent",
-                padding: 0,
-                font: "inherit",
-                fontWeight: 600,
-                color: "inherit",
-                cursor: busy ? "wait" : "pointer",
-                minHeight: 44,
-              }}
-            >
-              ← {copy.back}
-            </button>
-          </p>
-        </div>
+        <section className="ivy-about-fronts" id="frentes">
+          <div>
+            <h2>{locale === "en" ? "Bottom line," : "Resumo da ópera,"}</h2>
+            <p>
+              {locale === "en"
+                ? "I can be really good on these fronts"
+                : "posso ser muito boa atuando nessas frentes"}
+            </p>
+          </div>
+          <div>
+            {t.specialties.items.map((item, index) => (
+              <details key={item.num} open={index === 0}>
+                <summary>
+                  <small>{item.num}</small> {item.title}
+                </summary>
+                <p>{item.desc}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section className="ivy-about-study" id="formacao">
+          <h2>{t.about.educationLabel}</h2>
+          <div className="ivy-about-cards ivy-about-cards--study">
+            {education.map((item) => (
+              <article className="ivy-about-card" key={item.school}>
+                <small>{item.period}</small>
+                <div>
+                  <h3>{item.school}</h3>
+                  <p>{item.degree}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <h2>{t.about.languagesLabel}</h2>
+          <div className="ivy-about-cards ivy-about-cards--lang">
+            {t.about.languages.map((lang) => (
+              <article className="ivy-about-card" key={lang.id}>
+                <small>{lang.level}</small>
+                <div>
+                  <h3>{lang.name}</h3>
+                  <p>{lang.body}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <h2>{t.about.brandsLabel}</h2>
+          <BrandMarquee label={t.about.brandsLabel} />
+        </section>
       </main>
-      <IvySiteFooter />
+      <IvySiteFooter contactLead />
+      <p className="ivy-about-home">
+        <Link to={`/${locale}`}>
+          {locale === "en" ? "← Back to home" : "← Voltar à home"}
+        </Link>
+      </p>
     </div>
   );
 }

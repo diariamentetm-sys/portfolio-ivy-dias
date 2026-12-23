@@ -19,6 +19,7 @@ import { V2CaseChrome } from "../components/V2CaseChrome";
 import { projectVisuals } from "../data/projectVisuals";
 import { v2Theme } from "../tokens/theme";
 import "../tokens/tokens.css";
+import "../ivy/internas.css";
 
 const theme = projectVisuals.find((item) => item.slug === "claro");
 
@@ -63,21 +64,27 @@ export function V2ClaroPage() {
           kicker={config.kicker}
           subtitle={config.subtitle}
           meta={config.meta}
+          stats={config.headerStats}
           color={stageColor}
-          backgroundImage="/images/v2/claro-hero.jpg"
         />
 
         <div id="case-content">
-        <EditorialSection
-          number="00"
-          title={locale === "en" ? "About the project" : "Sobre o projeto"}
-        >
-          {config.about.map((paragraph) => (
-            <p key={paragraph.slice(0, 32)} style={{ margin: "0 0 1rem" }}>
-              {paragraph}
-            </p>
-          ))}
-        </EditorialSection>
+        <section className="v2-editorial ivy-case-dark" id="contexto">
+          <div className="ivy-case-tag">
+            <span>
+              [ 01 / {locale === "en" ? "Context" : "Contexto"} ]
+            </span>
+            <span>claro ↘</span>
+          </div>
+          <h2 className="ivy-case-sr">
+            {locale === "en" ? "About the project" : "Sobre o projeto"}
+          </h2>
+          <div className="v2-editorial__body ivy-case-dark__copy">
+            {config.about.map((paragraph) => (
+              <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+            ))}
+          </div>
+        </section>
 
         <EditorialSection number="01" title={page.sections.s01.title}>
           <p style={{ marginTop: 0 }}>{page.sections.s01.body}</p>

@@ -409,6 +409,9 @@ export const en: Dictionary = {
     allWork: "← All work",
     aboutProject: "About the project",
     alsoSee: "Also see",
+    context: "Context",
+    endStudy: "End of study",
+    backTop: "Back to top ↑",
   },
   blog: {
     eyebrow: "Between Journeys",

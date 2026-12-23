@@ -7,7 +7,7 @@ export function AboutScrollObjects() {
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const nodes = document.querySelectorAll<HTMLElement>(
-      ".v2-about-education__card, .v2-about-languages__card, .v2-about-timeline__panel, .v2-about-fronts__card",
+      ".ivy-about-card, .ivy-about-story, .ivy-about-fronts details",
     );
     if (reduced) {
       nodes.forEach((node) => node.classList.add("is-inview"));

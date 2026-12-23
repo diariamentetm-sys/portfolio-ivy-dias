@@ -30,6 +30,8 @@ import { V2CaseChrome } from "../components/V2CaseChrome";
 import { projectVisuals } from "../data/projectVisuals";
 import "../tokens/tokens.css";
 import "../tokens/v2-case-body.css";
+import "../ivy/internas.css";
+import "../ivy/ivy-case-body.css";
 
 const V1_CASE_PAGES: Record<string, ComponentType> = {
   cashlog: CashlogPage,
@@ -115,12 +117,15 @@ export function V2CasePage() {
           kicker={config.kicker}
           subtitle={config.subtitle}
           meta={config.meta}
+          stats={config.headerStats}
           color={visual.themeColor}
-          backgroundImage={backgroundImage}
         />
 
         <div id="case-content" style={{ width: "100%", maxWidth: "100%", minWidth: 0, overflowX: "clip" }}>
-          <CaseChromeProvider mode="v2">
+          <CaseChromeProvider
+            mode="v2"
+            caseName={visual.heroName ?? visual.displayName}
+          >
             <LegacyBody />
           </CaseChromeProvider>
         </div>

@@ -61,9 +61,7 @@ export function IvySiteHeader({ aboutAnchors = false }: IvySiteHeaderProps) {
           ? locale === "en"
             ? "Close"
             : "Fechar"
-          : locale === "en"
-            ? "Menu"
-            : "Menu"}
+          : "Menu"}
       </button>
       <nav
         id={menuId}
@@ -84,25 +82,34 @@ export function IvySiteHeader({ aboutAnchors = false }: IvySiteHeaderProps) {
         <button type="button" onClick={switchLocale}>
           {otherLocale.toUpperCase()}
         </button>
-        {aboutAnchors ? (
-          <Link to={`/${locale}/contact`}>
-            {locale === "en" ? "Contact ↗" : "Contato ↗"}
-          </Link>
-        ) : null}
       </nav>
+      <Link className="ivy-site-header__cta" to={`/${locale}/contact`}>
+        {locale === "en" ? "Contact ↗" : "Contato ↗"}
+      </Link>
     </header>
   );
 }
 
-export function IvySiteFooter() {
+export function IvySiteFooter({ contactLead = false }: { contactLead?: boolean }) {
   const { locale, t } = useLocale();
   return (
-    <footer className="ivy-site-footer">
-      <Link to={`/${locale}`}>{locale === "en" ? "Home" : "Início"}</Link>
-      <Link to={`/${locale}/about`}>{t.nav.about}</Link>
-      <Link to={`/${locale}/entre-jornadas`}>{t.nav.blog}</Link>
-      <Link to={`/${locale}/testimonials`}>{t.nav.testimonials}</Link>
-      <Link to={`/${locale}/contact`}>{t.nav.contact}</Link>
+    <footer className="ivy-site-footer" id="rodape">
+      <div className="ivy-site-footer__links">
+        <Link to={`/${locale}`}>{locale === "en" ? "← Home" : "← Início"}</Link>
+        <Link to={`/${locale}/about`}>{t.nav.about}</Link>
+        <Link to={`/${locale}/entre-jornadas`}>{t.nav.blog}</Link>
+        <Link to={`/${locale}/testimonials`}>{t.nav.testimonials}</Link>
+        <Link to={`/${locale}/contact`}>{t.nav.contact}</Link>
+        <a href="#topo">{locale === "en" ? "Top ↑" : "Topo ↑"}</a>
+      </div>
+      {contactLead ? (
+        <h2>
+          <Link to={`/${locale}/contact`}>
+            {locale === "en" ? "Let's talk" : "Vamos conversar"}
+            <span>?</span>
+          </Link>
+        </h2>
+      ) : null}
     </footer>
   );
 }
