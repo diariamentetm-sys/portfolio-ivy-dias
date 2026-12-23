@@ -24,13 +24,13 @@ export const FIGURINHA_BY_EMOJI: Partial<Record<string, IvyFigurinhaId>> = {
   "🎯": "alvo",
 };
 
-const SCRIPT_SRC = "/figurinhas/v3/efeitos.js?v=v3";
+const SCRIPT_SRC = "/figurinhas/v3/efeitos.js?v=rasgo-1";
 const MEDIA_ROOT = "/figurinhas/v3/media/";
 const WARM_FILES = ["bracos.png", "fx.png", "extintor.png", "pista.jpg"] as const;
 let scriptPromise: Promise<void> | null = null;
 
 function scriptIsCurrent(script: HTMLScriptElement | null) {
-  return Boolean(script?.src.includes("/figurinhas/v3/efeitos.js"));
+  return Boolean(script?.src.endsWith(SCRIPT_SRC));
 }
 
 export function warmFigurinhasMedia() {
