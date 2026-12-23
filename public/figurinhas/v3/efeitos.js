@@ -109,48 +109,125 @@ function play(id,trigger){
  run(copy,[...kf,{translate:'0px 0px',rotate:'1080deg',filter:'none'}],9950)})
  }later(stop,10000)
  }else{
- const box=root.getBoundingClientRect(), clamp=x=>Math.max(0,Math.min(1,x))
- const notes=items.map(n=>{const a=n.getBoundingClientRect(),copy=copyNote(n);return{copy,x:a.left-box.left,y:a.top-box.top,W:a.width,H:a.height}})
- if(!notes.length){msg('Não encontrei os post-its da hero.');later(stop,2000);return}
- const cx=notes.reduce((s,n)=>s+n.x+n.W/2,0)/notes.length,cy=notes.reduce((s,n)=>s+n.y+n.H/2,0)/notes.length
- const c=node('inset:0;width:100%;height:100%','canvas'),g=c.getContext('2d')
- const ratio=Math.min(1.6,1400/w);c.width=w*ratio;c.height=h*ratio;g.scale(ratio,ratio)
- const ext=node('width:'+Math.min(w*.34,h*.42)+'px;transform-origin:10% 59%;','img');ext.src=src('extintor.png');ext.alt='Extintor'
- const start=performance.now(),size=Math.min(w*.34,h*.42)
- function draw(now){
- const t=(now-start)/1000
- g.clearRect(0,0,w,h)
- const foam=clamp((t-2.45)/1.6),enter=clamp((t-1.6)/.75),out=clamp((t-4.45)/.72)
- const X=w-size*.95+(1-enter+out)*size*1.3,Y=Math.min(h-size*1.1,cy+Math.min(h*.18,150)-size*.64)
- ext.style.left=X+'px';ext.style.top=Y+'px';ext.style.opacity=low?enter-out:1
- const ox=X+size*.05,oy=Y+size*.64
- ext.style.transform='rotate('+Math.atan2(oy-cy,ox-cx)+'rad)'
- for(const {copy,x,y,W,H} of notes){
- const age=t-.18-1.35*x/w-.2*Math.sin(y*.08),burn=clamp(age/1.35),restore=clamp((t-4.05-(1-x/w)*.55)/.76)
- const cut=burn*(1-restore),fire=clamp(age*5)*clamp((3.95-t-(x/w)*1.23)*3)
- copy.style.clipPath='inset(0 0 '+cut*100+'% 0)'
- copy.style.filter='brightness('+(1-.81*cut)+') sepia('+cut+') saturate('+(1+cut*6)+')'
- if(!fire)continue
- for(let j=0;j<4;j++){
- const u=x+W*(j+.5)/4,v=y+H*(1-cut*.9),a=low?0:now*.013+x+j*3
- const len=(H*.85+9)*(1+.42*Math.sin(a*1.1)+.28*Math.cos(y+x*2+j*9))*fire
- g.globalAlpha=fire;const flame=g.createLinearGradient(u,v,u,v-len);flame.addColorStop(0,'#ffb100');flame.addColorStop(.42,'#ff5000');flame.addColorStop(1,'#ff190032');g.fillStyle=flame;g.beginPath();g.moveTo(u-W*.31,v+2);g.quadraticCurveTo(u-W*.17,v-len*.48,u+W*.21*Math.sin(a),v-len);g.quadraticCurveTo(u+W*.28,v-len*.39,u+W*.28,v+2);g.fill()
- g.fillStyle='#ffdc42';g.beginPath();g.ellipse(u,v-len*.19,W*.15,len*.19,0,0,7);g.fill()
- if(!low){g.fillStyle='#ffd064';g.fillRect(u+5*Math.sin(a),v-len-((t*44+x+j*4)%30),2,2)}
- }
- }
- g.globalAlpha=1
- if(t>2.35&&t<4.7){
- const strength=clamp((t-2.35)*5)*clamp((4.7-t)*2)
- for(let i=0;i<165;i++){
- let u=((low?0:t*1.35)+i*.618)%1,px=ox-(ox-w*.03)*u,py=oy+(cy-oy)*Math.min(u*3,1)+Math.sin(i*565.31)*u*Math.min(h*.24,w*.18)
- const r=(3+u*Math.min(55,w*.065))*(.8+.25*Math.sin(i))
- const grad=g.createRadialGradient(px,py,0,px,py,r);grad.addColorStop(0,'rgba(250,254,255,'+strength*(1-u*.68)+')');grad.addColorStop(1,'#ffffff00')
- g.fillStyle=grad;g.fillRect(px-r,py-r,2*r,2*r)
- }}
- frame=requestAnimationFrame(draw)
- }
- frame=requestAnimationFrame(draw);later(stop,5600)
+   // All coordinates are in hero pixels, including transformed gallery tiles.
+   const box=root.getBoundingClientRect()
+   const notes=items.filter(n=>n.complete && n.naturalWidth).map(n=>{
+     const a=n.getBoundingClientRect()
+     return {n,x:a.left-box.left,y:a.top-box.top,W:a.width,H:a.height}
+   })
+   if(!notes.length){stop();return false}
+   if(low){
+     items.forEach(n=>run(n,[{filter:'none'},{filter:'sepia(1) saturate(4)'},{filter:'none'}],1300))
+     later(stop,1350)
+     return true
+   }
+   const clamp=x=>Math.min(1,Math.max(0,x))
+   const ease=x=>clamp(x)**2*(3-2*clamp(x))
+   const left=Math.min(...notes.map(p=>p.x)),right=Math.max(...notes.map(p=>p.x+p.W))
+   const top=Math.min(...notes.map(p=>p.y)),bottom=Math.max(...notes.map(p=>p.y+p.H))
+   const cy=(bottom+top)/2,span=Math.max(1,right-left)
+   const canvas=node('inset:0;width:100%;height:100%','canvas')
+   const g=canvas.getContext('2d'),ratio=Math.min(devicePixelRatio||1,1600/w,2)
+   canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);g.scale(ratio,ratio)
+   const size=Math.min(w*.31,h*.34)
+   const ext=node('width:'+size+'px;transform-origin:5% 59%;opacity:0','img')
+   ext.src=src('extintor.png');ext.alt='Extintor'
+   const start=performance.now()
+   // Propagate heat up from each irregular paper edge on a low-resolution grid.
+   const field=document.createElement('canvas'),scale=Math.min(1,440/w)
+   const cols=field.width=Math.ceil(w*scale),rows=field.height=Math.ceil(h*scale)
+   const ctx=field.getContext('2d'),pixels=ctx.createImageData(cols,rows)
+   const colors=new Uint32Array(pixels.data.buffer)
+   const palette=new Uint32Array(256)
+   for(let i=0;i<256;i++){
+     const v=i/255
+     palette[i]=255 | (Math.round(244*v**1.5)<<8) | (Math.round(164*v**5)<<16) | (Math.round(255*ease((v-.08)*1.6))<<24)
+   }
+   const heat=new Float32Array(cols*rows)
+   const minRow=Math.max(0,Math.floor(top*scale)-64),maxRow=Math.min(rows-2,Math.ceil(bottom*scale)+1)
+   const clouds=Array.from({length:220},()=>[Math.random(),Math.random()-.5,Math.random()])
+   const mist=document.createElement('canvas');mist.width=mist.height=64
+   const brush=mist.getContext('2d'),fade=brush.createRadialGradient(32,32,0,32,32,32)
+   fade.addColorStop(0,'#fff');fade.addColorStop(.42,'#e1f3ffd0');fade.addColorStop(1,'#daefff00')
+   brush.fillStyle=fade;brush.fillRect(0,0,64,64)
+   function paper({n,x,y,W,H},t){
+     const u=(x-left)/span
+     const age=t-.15-u*1.52-.18*Math.sin(y*.08+x)
+     const restore=ease((t-4.01-(1-u)*.55)/.76)
+     const burn=ease(age/1.82)*(.76+.17*Math.sin(x+y))*(1-restore)
+     const power=ease(age*4)*(1-ease((t-2.55-(1-u)*1.12)/.43))
+     if(burn===0){g.drawImage(n,x,y,W,H);return}
+     g.save();g.beginPath();g.moveTo(x,y);g.lineTo(x+W,y)
+     for(let j=16;j>=0;j--){
+       const px=x+W*j/16
+       const noise=.08*Math.sin(px*.31+y)+.045*Math.sin(px*.81)+.024*Math.sin(px*1.7)
+       const py=y+H*clamp(1-burn+noise*Math.min(burn*5,1))
+       g.lineTo(px,py)
+       if(power>.01){
+         const row=Math.floor(py*scale),col=Math.floor(px*scale)
+         if(row>0&&row<rows-1&&col>0&&col<cols-1){
+           const index=row*cols+col,energy=(155+100*Math.random())*power
+           heat[index]=heat[index-1]=heat[index+1]=energy
+           heat[index-cols]=energy*.87
+         }
+       }
+     }
+     g.closePath();g.clip();g.drawImage(n,x,y,W,H)
+     const edge=y+H*(1-burn),shade=g.createLinearGradient(0,edge-H*.32,0,edge+H*.08)
+     shade.addColorStop(0,'#47160100');shade.addColorStop(.5,'#672d0dce')
+     shade.addColorStop(.78,'#21130efa');shade.addColorStop(1,'#fc5c0c')
+     g.globalAlpha=clamp(burn*8);g.fillStyle=shade;g.fillRect(x,y,W,H)
+     g.restore()
+   }
+   function flames(t){
+     for(let row=minRow;row<=maxRow;row++){
+       const wind=Math.sin(row*.18+t*5)*.4
+       for(let i=row*cols+1;i<(row+1)*cols-1;i++){
+         const k=i+cols+(Math.random()+wind>.7?1:-1)
+         const value=Math.max(0,(heat[k]+heat[k+1]+heat[k-1]+heat[i])*.25-2-Math.random()*8)
+         colors[i]=palette[Math.floor(Math.max(value,heat[i]))]
+         heat[i]=value
+       }
+     }
+     ctx.putImageData(pixels,0,0)
+     g.drawImage(field,0,0,cols/scale,rows/scale)
+   }
+   function spray(t){
+     const enter=ease((t-1.6)/.73),exit=ease((t-4.32)/.88)
+     const ox=w-size*1.11+(1-enter+exit)*size*1.2
+     const oy=Math.min(h-size*.49,cy+Math.min(h*.21,w*.23))
+     const target=right-span*(.23+.72*ease((t-2.32)/1.44))
+     const angle=Math.min(.91,Math.atan2(oy-cy,Math.max(size*.8,ox-target)))
+     ext.style.left=ox-size*.05+'px';ext.style.top=oy-size*.646+'px'
+     ext.style.transform='rotate('+angle+'rad)';ext.style.opacity=enter-exit
+     const pressure=ease((t-2.25)*6)*(1-ease((t-3.85)*2))
+     if(!pressure)return
+     const distance=Math.hypot(ox-target,oy-cy)
+     for(const [offset,spread,r] of clouds){
+       const u=(offset+t*1.74)%1
+       const length=u*distance*1.1
+       const drift=spread*u*Math.min(170,w*.2)
+       const radius=(3+u*Math.min(w*.057,58))*(.45+r)
+       const x=ox-Math.cos(angle)*length+Math.sin(angle)*drift
+       const y=oy-Math.sin(angle)*length-Math.cos(angle)*drift+u*u*14
+       g.globalAlpha=pressure*(1-u**3)*(.15+.45*r)
+       g.drawImage(mist,x-radius,y-radius,radius*2,radius*2)
+     }
+     g.globalAlpha=1
+   }
+   let last=-100
+   function draw(now){
+     const t=(now-start)/1000
+     if(now-last>=30){
+       last=now;g.clearRect(0,0,w,h)
+       for(const note of notes)paper(note,t)
+       if(t<4.4)flames(t)
+       spray(t)
+     }
+     frame=requestAnimationFrame(draw)
+   }
+   for(const {n} of notes){saved.push([n,n.style.visibility]);n.style.visibility='hidden'}
+   draw(start);later(stop,5400)
  }
  return true
 }
