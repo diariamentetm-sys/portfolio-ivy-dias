@@ -4,8 +4,8 @@ window.criarFigurinhas=({hero,notas})=>{
 let current,video
 function prepare(){
  if(video)return
- video=document.createElement('video');video.muted=video.playsInline=true;video.preload='auto';video.poster=src('ivy-alvo-v2.jpg')
- for(const ext of ['mp4','webm']){const s=document.createElement('source');s.src=src('ivy-alvo-v2.'+ext);s.type='video/'+ext;video.append(s)}
+ video=document.createElement('video');video.muted=video.playsInline=true;video.preload='auto';video.poster=src('ivy-alvo-v3.jpg')
+ for(const ext of ['mp4','webm']){const s=document.createElement('source');s.src=src('ivy-alvo-v3.'+ext);s.type='video/'+ext;video.append(s)}
 }
 function stop(){current?.()}
 function key(e){if(e.key==='Escape')stop()}
@@ -20,6 +20,10 @@ function play(id,trigger){
  const w=root.clientWidth,h=root.clientHeight,low=matchMedia('(prefers-reduced-motion:reduce)').matches
  let extra=()=>{}
  const saved=[]
+ for(const stamp of hero.querySelectorAll('.v2-board-stamp,.v2-stamp-ghost')){
+   saved.push([stamp,stamp.style.visibility])
+   stamp.style.visibility='hidden'
+ }
  function copyNote(n){
  const rect=n.getBoundingClientRect(),b=root.getBoundingClientRect(),cs=getComputedStyle(n)
  const img=node('left:'+(rect.x-b.x)+'px;top:'+(rect.y-b.y)+'px;width:'+rect.width+'px;height:'+rect.height+'px;','img')
@@ -48,20 +52,38 @@ function play(id,trigger){
  [[0,1050],[750,1050],[930,995],[1199,995]],
  [[0,1312],[1199,1312]]]
  for(let i=0;i<12;i++){
- const j=(i+Math.floor(i/4))%4,r=i%2,s=Math.min(w*.48,h*.445),dy=[0,331,662,995][j]
+ const j=(i+Math.floor(i/4))%4,r=i%2,s=Math.min(w*.48,h*.445)*(1-.095*(i*7%3)),dy=[0,331,662,995][j]
  const line=edges[j].concat(edges[j+1].slice().reverse()).map(([x,y])=>100*x/1199+'% '+100*y/1312+'%').join(',')
  const wrap=node((r?'right':'left')+':0;top:'+((i>>1)*15.9+1.5)+'%;width:'+s+'px;height:'+s*.33+'px;transform:scaleX('+(r?-1:1)+')')
  const arm=document.createElement('div');wrap.append(arm)
  arm.style.cssText='position:absolute;left:0;width:100%;aspect-ratio:1199/1312;top:'+(-dy*s/1199)+'px;background:url("'+src('bracos.png')+'") center/contain no-repeat;clip-path:polygon('+line+')'
- run(wrap,low?[{opacity:0},{opacity:1},{opacity:0}]:[-105,-1,-9,0,-108].map((x,k)=>({translate:(r?-x:x)+'% 0',offset:[0,.24,.48,.72,1][k]})),2450,i*65)
+ run(wrap,low?[{opacity:0},{opacity:1},{opacity:0}]:[-105,-1,-9,0,-108].map((x,k)=>({translate:(r?-x:x)+'% 0',offset:[0,.24,.48,.72,1][k]})),2450,((i*5)%12)*65)
  }later(stop,3300)
  }else if(id==='alvo'){
  prepare();const rect=trigger?.getBoundingClientRect(),box=root.getBoundingClientRect()
- const x=rect?rect.left+rect.width/2-box.left:w/2,y=rect?rect.top+rect.height/2-box.top:h/2
- let screen=node('inset:0;background:#050505;display:grid;place-items:center;transform-origin:'+x+'px '+y+'px')
- screen.append(video);video.style.cssText='width:100%;height:100%;object-fit:contain;position:absolute'
- if(!low)run(screen,[{clipPath:'circle(0px at '+x+'px '+y+'px)',transform:'scale(1.5)'},{clipPath:'circle('+Math.hypot(w,h)+'px at '+x+'px '+y+'px)',transform:'none'}],275,0,'ease-out')
- video.onended=()=>{screen.remove();msg('Na mosca!');later(stop,1300)}
+ const x=rect?.width?rect.left+rect.width/2-box.left:w/2
+ const y=rect?.height?rect.top+rect.height/2-box.top:h/2
+ const screen=node('inset:0;overflow:hidden;background:#d3bcab;transform-origin:'+x+'px '+y+'px')
+ // Fill any extra space with the soft background of the shot, keeping fruit and eyes in frame.
+ const back=document.createElement('div')
+ back.style.cssText='position:absolute;inset:-12%;background:url("'+video.poster+'") right top/650% 130%;filter:blur(26px)'
+ const portrait=w/h<1.1
+ const width=portrait?Math.max(w,Math.min(w*1.82,h*16/9)):h*16/9
+ const height=width*9/16
+ video.style.cssText='position:absolute;left:50%;top:50%;width:'+width+'px;height:'+height+'px;transform:translate(-50%,-50%);object-fit:cover'
+ if(height<h-1){
+   const mask='linear-gradient(transparent,black 4%,black 98%,transparent)'
+   video.style.maskImage=mask;video.style.webkitMaskImage=mask
+ }
+ screen.append(back,video)
+ if(!low)run(screen,[
+   {clipPath:'circle(1px at '+x+'px '+y+'px)',transform:'scale(1.22)'},
+   {clipPath:'circle('+Math.hypot(w,h)+'px at '+x+'px '+y+'px)',transform:'none'}
+ ],175,0,'cubic-bezier(.15,.7,.25,1)')
+ video.onended=()=>{
+   if(!low)run(screen,[{opacity:1},{opacity:0}],240)
+   later(()=>{screen.remove();msg('Na mosca!');later(stop,900)},low?0:240)
+ }
  const fail=()=>{if(current===session){screen.remove();msg('Vídeo indisponível. Tente novamente.');later(stop,1800)}}
  const session=current;video.onerror=fail;video.play().catch(fail);later(stop,11000)
  }else if(id==='luz'){
