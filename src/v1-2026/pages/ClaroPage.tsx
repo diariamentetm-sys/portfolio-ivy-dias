@@ -9,7 +9,6 @@ import { TargetVoteDiagram } from "../../components/cases/TargetVoteDiagram";
 import {
   HandwritingTitle,
   ScratchColumns,
-  ScratchDivider,
 } from "../../components/cases/WorkshopCraft";
 import { CaseStudyLayout } from "../../components/layout/CaseStudyLayout";
 import { MiroUserChip } from "../../components/ui/MiroUserChip";
@@ -44,6 +43,7 @@ export function ClaroPage() {
     })),
   );
 
+  const maxParticipants = Math.max(1, ...caseData.funil.map(({ n }) => Number(n)));
   const ruleGroups = [
     {
       title: page.sections.s03.groupTitles.premissas,
@@ -90,7 +90,7 @@ export function ClaroPage() {
                 <div className="h-2 rounded-full bg-neutral-200">
                   <div
                     className="h-2 rounded-full"
-                    style={{ width: item.w, backgroundColor: "#DC2626" }}
+                    style={{ width: `${100 * Number(item.n) / maxParticipants}%`, backgroundColor: "var(--ivy-blue)" }}
                   />
                 </div>
                 <div className="claro-funil-board__metric text-sm text-neutral-500">
@@ -114,20 +114,20 @@ export function ClaroPage() {
         title={page.sections.s02.title}
       >
         <p className="max-w-3xl body-md">{page.sections.s02.body}</p>
-        <p className="mt-6 eyebrow mb-3">{page.sections.s02.macroLabel}</p>
-        <div className="v2-case-about__tags">
-          {caseData.macro.map((item) => (
-            <span key={item} className="v2-case-about__tag">
-              {item}
-            </span>
-          ))}
-        </div>
-        <p className="mt-5 eyebrow mb-3">{page.sections.s02.compLabel}</p>
-        <div className="v2-case-about__tags">
-          {caseData.comp.map((item) => (
-            <span key={item} className="v2-case-about__tag">
-              {item}
-            </span>
+        <div className="case-scenarios">
+          {[
+            { label: page.sections.s02.macroLabel, items: caseData.macro },
+            { label: page.sections.s02.compLabel, items: caseData.comp },
+          ].map(({ label, items }) => (
+            <section key={label}>
+              <h3>
+                <span>{items.length}</span>{" "}
+                {label.replace(/^\d+\s*/, "")}
+              </h3>
+              <ul>
+                {items.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            </section>
           ))}
         </div>
       </CaseSection>
@@ -138,11 +138,11 @@ export function ClaroPage() {
         title={page.sections.s03.title}
       >
         <p className="max-w-3xl body-md">{page.sections.s03.body}</p>
-        <div className="claro-rules-columns mt-8">
+        <div className="case-criteria">
           {ruleGroups.map((group) => (
-            <div key={group.title} className="claro-rules-columns__col">
+            <div key={group.title} className="case-criteria__column">
               <HandwritingTitle>{group.title}</HandwritingTitle>
-              <ScratchColumns items={group.items} columns={1} sticky />
+              <ul>{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
             </div>
           ))}
         </div>
@@ -176,12 +176,11 @@ export function ClaroPage() {
         title={page.sections.s05.title}
         divided
       >
-        <HandwritingTitle>{page.sections.s05.productGoalLabel}</HandwritingTitle>
-        <p className="mt-3 max-w-3xl text-lg leading-relaxed text-neutral-950 text-pretty">
-          {page.sections.s05.productGoal}
-        </p>
-        <ScratchDivider />
-        <div className="mt-2 grid md:grid-cols-2 gap-8">
+        <div className="case-mvp">
+          <div className="case-mvp__goal">
+            <HandwritingTitle>{page.sections.s05.productGoalLabel}</HandwritingTitle>
+            <p className="max-w-3xl body-md">{page.sections.s05.productGoal}</p>
+          </div>
           <div>
             <HandwritingTitle>
               {page.sections.s05.expectedResultsLabel}

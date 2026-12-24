@@ -1,4 +1,4 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, useMatch } from "react-router-dom";
 import { useLocale } from "../../i18n/LocaleContext";
 import { V2PresenceCursor } from "./V2PresenceCursor";
 import "../tokens/tokens.css";
@@ -10,11 +10,12 @@ import "../ivy/internas.css";
  */
 export function V2Shell() {
   const { locale } = useLocale();
+  const home = useMatch("/:locale");
 
   return (
     <>
       <Outlet />
-      <V2PresenceCursor locale={locale} />
+      {home && <V2PresenceCursor locale={locale} />}
     </>
   );
 }
