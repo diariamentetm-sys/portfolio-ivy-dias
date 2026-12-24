@@ -154,9 +154,16 @@ export function ClaroPage() {
         title={page.sections.s04.title}
       >
         <p className="max-w-3xl body-md">{page.sections.s04.body}</p>
-        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-neutral-700">
-          {page.sections.s04.voteLegend}
-        </p>
+        <div className="case-methods">
+          <article>
+            <h3>{page.sections.s04.diagramLabel}</h3>
+            <p className="body-md">{page.sections.s04.diagram}</p>
+          </article>
+          <article>
+            <h3>Zen Voting</h3>
+            <p className="body-md">{page.sections.s04.voteLegend}</p>
+          </article>
+        </div>
         <div className="mt-6">
           <TargetVoteDiagram
             primary={caseData.regrasP}
@@ -168,6 +175,21 @@ export function ClaroPage() {
             locale={locale}
           />
         </div>
+        <div className="case-finding">
+          <h3>{page.sections.s04.findingLabel}</h3>
+          <dl>
+            {[...caseData.regrasP, ...caseData.regrasS, ...caseData.regrasT]
+              .sort((a, b) => b.v - a.v)
+              .slice(0, 3)
+              .map(({ t, v }) => (
+                <div key={t}>
+                  <dt>{t}</dt>
+                  <dd><strong>{v}</strong> {page.sections.s04.voteUnit}</dd>
+                </div>
+              ))}
+          </dl>
+          <p className="max-w-3xl body-md">{page.sections.s04.finding}</p>
+        </div>
       </CaseSection>
 
       <CaseSection
@@ -176,6 +198,7 @@ export function ClaroPage() {
         title={page.sections.s05.title}
         divided
       >
+        <p className="max-w-3xl body-md">{page.sections.s05.intro}</p>
         <div className="case-mvp">
           <div className="case-mvp__goal">
             <HandwritingTitle>{page.sections.s05.productGoalLabel}</HandwritingTitle>

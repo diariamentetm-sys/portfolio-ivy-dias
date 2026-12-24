@@ -945,3 +945,35 @@ html:has(.ivy-case) .v2-postit-focus__quote {
   .ivy-case .claro-funil-board__rows > .grid > :nth-child(2) { grid-area: 2 / 1 / 3 / -1; }
   .ivy-case .claro-funil-board__metric { text-align: right; }
 }
+
+.ivy-case .case-methods,
+.ivy-case .case-finding dl {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  margin: 24px 0;
+}
+.ivy-case .case-methods article {
+  padding: var(--case-inset);
+  border-radius: var(--ivy-radius);
+  background: var(--ivy-lav);
+  color: var(--ivy-ink);
+}
+.ivy-case .case-methods article + article { background: var(--ivy-lime); }
+.ivy-case .case-methods p { margin: 0; max-width: 52ch; }
+.ivy-case .case-finding { margin-top: clamp(32px, 5vw, 72px); }
+.ivy-case .case-finding dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  border-top: 1px solid #bbb;
+  padding-top: 16px;
+  gap: 8px;
+}
+.ivy-case .case-finding dd { margin: 0; font: 400 14px var(--ivy-mono); }
+.ivy-case .case-finding dd strong {
+  font: 800 clamp(48px, 5vw, 72px)/1 var(--ivy-font);
+  letter-spacing: -.05em;
+  color: var(--ivy-blue);
+}
+.ivy-case .case-finding dt { font: 600 18px/1.3 var(--ivy-font); }

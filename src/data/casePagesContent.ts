@@ -67,7 +67,7 @@ export const caseStudyConfigs: Record<
       title: "Cards ",
       titleAccent: "Claro AMX",
       subtitle:
-        "Service Design nos cards de vendas Claro AMX: discovery de regras de negócio, arquitetura de informação e hierarquia visual no e-commerce.",
+        "Como definir o que merece destaque em um card de vendas quando até 45 pessoas participam da discussão?",
       tags: [],
       meta: [
         { k: "Papel", v: "Service Designer" },
@@ -78,8 +78,8 @@ export const caseStudyConfigs: Record<
         { k: "Entregável", v: "Redesign dos Cards" },
       ],
       about: [
-        "Atuei como service designer no time de DesignOps da Claro na condução do discovery do componente Card de vendas para o portal Claro.com.br.",
-        "O objetivo era consolidar as regras de negócio e a arquitetura de informação que dariam base aos novos modelos de card — um primeiro caminho a ser priorizado dentro de um momento de definição do processo de design.",
+        "Como service designer no time de DesignOps da Claro, conduzi o discovery dos cards de venda do portal Claro.com.br.",
+        "Minha tarefa era reunir as regras de negócio que cada área conhecia e ajudar o time a decidir o que o cliente precisava ver primeiro.",
       ],
       next: { label: "Próximo: eskgo. →", path: "/cases/eskgo" },
     },
@@ -377,7 +377,7 @@ export const caseStudyConfigs: Record<
       title: "Claro AMX ",
       titleAccent: "Cards",
       subtitle:
-        "Service Design for Claro AMX sales cards: business-rules discovery, information architecture, and visual hierarchy in e-commerce.",
+        "How do you decide what deserves space on a sales card when up to 45 people have a say?",
       tags: [],
       meta: [
         { k: "Role", v: "Service Designer" },
@@ -388,8 +388,8 @@ export const caseStudyConfigs: Record<
         { k: "Deliverable", v: "Card redesign" },
       ],
       about: [
-        "I worked as a service designer on Claro's DesignOps team, leading discovery for the sales Card component on the Claro.com.br portal.",
-        "The goal was to consolidate the business rules and information architecture that would underpin the new card models — a first path to prioritize during a pivotal moment in defining the design process.",
+        "As a service designer on Claro’s DesignOps team, I led discovery for the sales cards on Claro.com.br.",
+        "I brought together business rules from across the company and helped the team decide what customers should see first.",
       ],
       next: { label: "Next: eskgo. →", path: "/cases/eskgo" },
     },
@@ -678,9 +678,9 @@ export const claroStepsContent: Record<Locale, Step[]> = {
   pt: [
     { n: "01", label: "Contexto e alinhamento" },
     { n: "02", label: "Objetivos e cenários de uso" },
-    { n: "03", label: "Promessas, restrições e riscos" },
-    { n: "04", label: "Diagrama de alto nível" },
-    { n: "05", label: "MVP de cenários" },
+    { n: "03", label: "Premissas, restrições e riscos" },
+    { n: "04", label: "Diagrama de alvo" },
+    { n: "05", label: "MVP Canvas" },
     { n: "06", label: "Co-criação com o e-commerce" },
   ],
   en: [
@@ -688,7 +688,7 @@ export const claroStepsContent: Record<Locale, Step[]> = {
     { n: "02", label: "Goals and use scenarios" },
     { n: "03", label: "Assumptions, constraints, and risks" },
     { n: "04", label: "Target diagram" },
-    { n: "05", label: "Scenario MVP" },
+    { n: "05", label: "MVP Canvas" },
     { n: "06", label: "Co-creation with e-commerce" },
   ],
 };
@@ -2308,6 +2308,10 @@ export type ClaroPageContent = {
       title: string;
       body: string;
       voteLegend: string;
+      diagram: string;
+      diagramLabel: string;
+      finding: string;
+      findingLabel: string;
       voteUnit: string;
       ringLabels: { primary: string; secondary: string; tertiary: string };
       regrasLabels: { primary: string; secondary: string; tertiary: string };
@@ -2316,6 +2320,7 @@ export type ClaroPageContent = {
       kicker: string;
       title: string;
       productGoalLabel: string;
+      intro: string;
       productGoal: string;
       expectedResultsLabel: string;
       validationMetricsLabel: string;
@@ -2338,25 +2343,25 @@ export const claroPageContent: Record<Locale, ClaroPageContent> = {
     sections: {
       s01: {
         kicker: "Kick Off · 42 pessoas",
-        title: "Contexto e alinhamento inicial",
+        title: "quanto cabe em um card de vendas?",
         body: [
-          "Os cards de vendas do e-commerce da Claro concentravam uma grande quantidade de informações comerciais, como franquias de internet, bônus, benefícios, preços promocionais e condições de contratação. A complexidade desses atributos levantava a hipótese de sobrecarga cognitiva, especialmente durante a comparação entre os pacotes disponíveis. Somada à necessidade de adequação da identidade visual às diretrizes da marca AMX (América Móvil), essa demanda representou uma oportunidade de repensar a arquitetura da informação e a hierarquia visual dos componentes, favorecendo a escaneabilidade das ofertas, a consistência visual da marca e a autonomia do consumidor na tomada de decisão de compra.",
-          "A partir desse contexto, iniciamos um processo de discovery para a reformulação dos cards de vendas, envolvendo profissionais de toda a esteira do e-commerce. Por meio da facilitação de dinâmicas colaborativas com gerentes de produto, leads de squads, product managers, product owners, tech leads e designers de interface, resgatamos o histórico da iniciativa, os resultados de testes, as validações de POCs e as hipóteses de uso anteriormente levantadas. O objetivo era construir um entendimento compartilhado dos desafios e cocriar uma nova estrutura de cards que conciliasse as necessidades dos consumidores, os objetivos comerciais, as particularidades técnicas e as diretrizes da marca AMX.",
+          "Franquia de internet, bônus, preço promocional, condições de contratação. Agora imagine comparar dois planos com tudo isso na tela do celular. Como saber, de relance, o que muda de um para o outro?",
+          "A Claro precisava adequar os cards à identidade visual da América Móvil (AMX). Aproveitei a mudança para investigar com as equipes de produto, tecnologia e design se o excesso de informação poderia dificultar a comparação. No primeiro encontro, revisitamos testes, provas de conceito e hipóteses que as equipes já tinham levantado.",
         ],
         funilLabel: "Funil de participação",
       },
       s02: {
-        kicker: "Sessão 1 · 45 participantes",
-        title: "Objetivos e cenários de uso",
-        body: "O time descreveu os objetivos e cenários dos cards a serem criados. Essa etapa gerou oito macro cenários e três cenários complementares que estruturaram todo o escopo do projeto.",
+        kicker: "Cenários · 45 participantes",
+        title: "um componente, onze cenários de uso.",
+        body: "O que um plano de celular e uma TV por assinatura têm em comum na hora da compra? Mapeamos onde os cards apareceriam e o que eles precisavam comunicar em cada situação. A lista cresceu quando incluímos a vitrine, o carrinho e as regras de preço.",
         macroLabel: "8 macro cenários",
         compLabel: "3 cenários complementares",
       },
       s03: {
-        kicker: "Sessão 2 · 29 participantes",
-        title: "Premissas, restrições e riscos",
+        kicker: "Restrições · 29 participantes",
+        title: "o que precisávamos respeitar.",
         body:
-          "Nesse momento da reunião, os participantes definiram juntos as premissas adequadas ao projeto, as restrições — o que não pode ocorrer no output de entrega e nos resultados — e quais riscos podem surgir após a entrega.",
+          "No celular, o card precisava caber em uma tela e ter um único botão de ação principal. E havia uma questão anterior ao desenho. Os sistemas da Claro conseguiriam fornecer todas as informações da oferta? Organizamos as respostas em três grupos.",
         groupTitles: {
           premissas: "Premissas",
           restricoes: "Restrições",
@@ -2364,11 +2369,15 @@ export const claroPageContent: Record<Locale, ClaroPageContent> = {
         },
       },
       s04: {
-        kicker: "Sessão 2",
-        title: "Diagrama de Alvo · Zen Voting",
-        body: "O time escreveu em post-its as regras de negócio que deveriam compor os novos cards e as posicionou no diagrama, categorizando-as como prioritárias, secundárias ou terciárias. A votação gerou uma hierarquia clara de regras de negócio.",
+        kicker: "Priorização · 29 participantes",
+        title: "se tudo é prioridade, o que vem primeiro?",
+        body: "Com espaço para uma única ação principal, qual botão deveria ganhar destaque no card? Para conduzir essa discussão, combinei duas ferramentas.",
         voteLegend:
-          "No Diagrama de Alvo, as regras de negócio ficam em post-its nas faixas primária, secundária e terciária. O número em cada post-it é o resultado do Zen Voting — quantos participantes votaram naquela regra.",
+          "Cada participante votou nas regras que considerava mais importantes. O número em cada post-it mostra quantos votos aquela regra recebeu.",
+        diagramLabel: "Diagrama de alvo",
+        diagram: "Cada regra de negócio virou um post-it. O grupo posicionou as notas em três faixas. Quanto mais perto do centro, maior a prioridade.",
+        findingLabel: "o que a equipe priorizou",
+        finding: "O botão para contratar, comprar ou agendar uma visita recebeu 12 votos. Ver detalhes recebeu 8. Com o limite de uma ação principal, a votação nos deu um critério para destacar a contratação e manter os detalhes em segundo plano.",
         voteUnit: "votos",
         ringLabels: {
           primary: "Primeiro",
@@ -2382,23 +2391,24 @@ export const claroPageContent: Record<Locale, ClaroPageContent> = {
         },
       },
       s05: {
-        kicker: "Reunião final · 12 participantes",
-        title: "MVP Canvas",
+        kicker: "MVP Canvas · 12 participantes",
+        title: "como saber se o novo card funciona?",
+        intro: "No encontro final, usamos o MVP Canvas para definir como avaliar os novos cards. Quantas pessoas concluiriam a compra? Quanto esforço isso exigiria delas? Para acompanhar essas duas questões, incluímos a taxa de conversão e o índice de esforço do cliente (CES) entre as métricas.",
         productGoalLabel: "Objetivo do produto",
         productGoal:
-          "Padronizar todos os cards de venda presentes nas jornadas de sites e e-commerce e reformular a arquitetura de informação em busca de consistência visual, contemplando todas as personas e dispositivos com prioridade mobile first.",
+          "Padronizar a apresentação das ofertas no site e no e-commerce da Claro, começando pela experiência no celular.",
         expectedResultsLabel: "Resultados esperados",
         validationMetricsLabel: "Métricas de validação",
       },
       s06: {
         kicker: "Depois do discovery",
-        title: "Co-criação com a esteira de e-commerce",
-        body: "Concluída a definição das regras de negócio, avançamos para reuniões de co-criação com designers e contents da esteira de e-commerce da Claro. Foi nesse trabalho conjunto, traduzindo a priorização e a arquitetura de informação em decisões de layout, que chegamos ao resultado final dos cards.",
-        jointWorkTitle: "Trabalho conjunto",
+        title: "das regras de negócio aos oito cards.",
+        body: "Nas sessões de cocriação, trabalhei com designers e profissionais de conteúdo do e-commerce para traduzir a ordem de prioridade em decisões de layout. O desafio era manter o preço e a ação de compra fáceis de localizar, mesmo quando mudava o produto.",
+        jointWorkTitle: "O que comparar",
         jointWorkBody:
-          "Designers da esteira de e-commerce e o time de DesignOps definindo, em conjunto, o formato final do componente.",
+          "Compare o card do plano de celular com o de um aparelho. Onde você procura o preço? E onde encontra o que cada oferta inclui?",
         cardsReadyBody:
-          "cenários de card prontos para produção, do desenho ao desenvolvimento.",
+          "modelos de card prontos para desenvolvimento.",
         cardArchLabel:
           "Arquitetura do card · requisitos por ordem de disposição",
         finalSetLabel:
@@ -2410,25 +2420,25 @@ export const claroPageContent: Record<Locale, ClaroPageContent> = {
     sections: {
       s01: {
         kicker: "Kick Off · 42 people",
-        title: "Context and initial alignment",
+        title: "how much can one sales card hold?",
         body: [
-          "Claro’s e-commerce sales cards concentrated a large volume of commercial information — data allowances, bonuses, benefits, promotional pricing, and contract terms. That complexity raised the hypothesis of cognitive overload, especially when comparing packages. Combined with the need to align the visual identity to AMX (América Móvil) brand guidelines, this demand became an opportunity to rethink information architecture and visual hierarchy — improving offer scannability, brand visual consistency, and customer autonomy in purchase decisions.",
-          "From that context, we started a discovery process to redesign the sales cards, involving professionals across the e-commerce pipeline. Through collaborative workshops with product managers, squad leads, product owners, tech leads, and interface designers, we recovered the initiative’s history — test results, POC validations, and previously mapped usage hypotheses. The goal was to build a shared understanding of the challenges and co-create a new card structure that balanced customer needs, commercial goals, technical constraints, and AMX brand guidelines.",
+          "Data allowances, bonuses, promotional prices, contract terms. Now imagine comparing two plans on a phone. How quickly could you spot the difference?",
+          "Claro needed to align its cards with América Móvil’s brand guidelines. I used the redesign to explore whether too much information might make plans harder to compare. At kickoff, the product, engineering and design teams revisited earlier tests, proofs of concept and open questions.",
         ],
         funilLabel: "Participation funnel",
       },
       s02: {
-        kicker: "Session 1 · 45 participants",
-        title: "Goals and use scenarios",
-        body: "The team described the goals and scenarios for the cards to be created. This stage produced eight macro scenarios and three complementary scenarios that structured the entire project scope.",
+        kicker: "Use cases · 45 participants",
+        title: "one component, eleven use cases.",
+        body: "What do mobile plans and TV subscriptions have in common at checkout? We mapped where each card would appear and what it needed to communicate. The scope grew as we considered the storefront, the cart and pricing rules.",
         macroLabel: "8 macro scenarios",
         compLabel: "3 complementary scenarios",
       },
       s03: {
-        kicker: "Session 2 · 29 participants",
-        title: "Assumptions, constraints, and risks",
+        kicker: "Constraints · 29 participants",
+        title: "what shaped our decisions.",
         body:
-          "In this part of the session, participants jointly defined the assumptions suited to the project, the constraints — what must not happen in the delivery output and results — and which risks may arise after delivery.",
+          "On mobile, each card had to fit on one screen with a single primary action. Before tackling the layout, we had another question. Could Claro’s systems supply every detail of the offer? We sorted our findings into three groups.",
         groupTitles: {
           premissas: "Assumptions",
           restricoes: "Constraints",
@@ -2436,11 +2446,15 @@ export const claroPageContent: Record<Locale, ClaroPageContent> = {
         },
       },
       s04: {
-        kicker: "Session 2",
-        title: "Target Diagram · Zen Voting",
-        body: "The team wrote business rules for the new cards on post-its and placed them on the diagram, categorizing them as primary, secondary, or tertiary. Voting produced a clear hierarchy of business rules.",
+        kicker: "Prioritization · 29 participants",
+        title: "if everything is a priority, what comes first?",
+        body: "With room for one primary action, which button deserved the most attention? I used two tools to guide the discussion.",
         voteLegend:
-          "In the Target Diagram, business rules sit on post-its across the primary, secondary, and tertiary rings. The number on each post-it is the Zen Voting result — how many participants voted for that rule.",
+          "Participants voted for the rules they considered most important. Each note shows how many votes that rule received.",
+        diagramLabel: "Target diagram",
+        diagram: "We put each business rule on a sticky note. The team placed the notes in three rings, with the highest priorities closest to the center.",
+        findingLabel: "what the team prioritized",
+        finding: "The action to subscribe, buy or book a visit received 12 votes. View details received 8. With room for a single primary action, the vote gave us a reason to emphasize the purchase and keep details secondary.",
         voteUnit: "votes",
         ringLabels: {
           primary: "First",
@@ -2454,23 +2468,24 @@ export const claroPageContent: Record<Locale, ClaroPageContent> = {
         },
       },
       s05: {
-        kicker: "Final meeting · 12 participants",
-        title: "MVP Canvas",
+        kicker: "MVP Canvas · 12 participants",
+        title: "how would we know the card worked?",
+        intro: "At our final meeting, we used the MVP Canvas to plan how to assess the redesign. Conversion rate would track purchases, while CES would help us understand customer effort.",
         productGoalLabel: "Product goal",
         productGoal:
-          "Standardize all sales cards across website and e-commerce journeys and redesign the information architecture for visual consistency, covering all personas and devices with a mobile-first priority.",
+          "Standardize how offers appear across Claro’s website and online store, starting with mobile.",
         expectedResultsLabel: "Expected outcomes",
         validationMetricsLabel: "Validation metrics",
       },
       s06: {
         kicker: "After discovery",
-        title: "Co-creation with the e-commerce pipeline",
-        body: "Once business rules were defined, we moved to co-creation sessions with designers and content specialists on Claro's e-commerce pipeline. It was through this joint work — translating prioritization and information architecture into layout decisions — that we reached the final card outcome.",
-        jointWorkTitle: "Joint work",
+        title: "from business rules to eight cards.",
+        body: "In co-design sessions, I worked with e-commerce designers and content specialists to translate priorities into layout decisions. Our challenge was to keep the price and purchase action easy to find across different products.",
+        jointWorkTitle: "What to compare",
         jointWorkBody:
-          "E-commerce pipeline designers and the DesignOps team jointly defining the component's final format.",
+          "Compare the mobile plan with the device offer. Where do you look for the price? Where do you find what each offer includes?",
         cardsReadyBody:
-          "card scenarios ready for production, from design to development.",
+          "card designs ready for development.",
         cardArchLabel: "Card architecture · requirements by display order",
         finalSetLabel: "Final set · 8 cards, from design to development",
       },
