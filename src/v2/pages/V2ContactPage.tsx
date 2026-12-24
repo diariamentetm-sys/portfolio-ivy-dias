@@ -59,7 +59,7 @@ export function V2ContactPage() {
   ];
 
   return (
-    <div className="v2-root ivy-site v2-board-surface" style={{ minHeight: "100svh", background: "#fff" }}>
+    <div className="v2-root ivy-site" id="topo" style={{ minHeight: "100svh", background: "#fff" }}>
       <SeoHead
         title={locale === "en" ? "Contact | Ivy DC" : "Contato | Ivy DC"}
         description={t.contact.subtitle}

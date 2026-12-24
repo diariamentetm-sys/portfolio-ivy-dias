@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { BlogEngagement } from "../components/blog/BlogEngagement";
 import { SeoHead } from "../components/seo/SeoHead";
-import { Reveal } from "../components/ui/Reveal";
 import { useContent } from "../content/ContentContext";
 import {
   blogPostHasTag,
@@ -22,6 +21,7 @@ import { IvySiteFooter, IvySiteHeader } from "../v2/ivy/IvySiteHeader";
 import { useNavStageColor } from "../v2/hooks/useNavStageColor";
 import "../v2/tokens/tokens.css";
 import "../v2/ivy/ivy.css";
+import "../v2/ivy/internas.css";
 
 /** Match home board (`--v2-board`) so zoom handoff lands on the same tone. */
 const JOURNAL_BOARD = "#ffffff";
@@ -86,7 +86,7 @@ export function EntreJornadasPage() {
   };
 
   return (
-    <div className="v2-root journal-page min-h-screen text-neutral-950 v2-board-surface">
+    <div className="v2-root ivy-site journal-page min-h-screen text-neutral-950" id="topo">
       <SeoHead
         title={copy.seoTitle}
         description={copy.seoDescription}
@@ -98,14 +98,14 @@ export function EntreJornadasPage() {
       />
       <IvySiteHeader />
 
-      <main style={{ paddingTop: "calc(var(--v2-header-height) + 1.5rem)" }}>
+      <main>
         <section className="section-narrative border-t-0 border-transparent">
           <div className="max-w-7xl mx-auto">
-            <Reveal className="flex flex-wrap gap-5 items-end justify-between">
+            <div className="flex flex-wrap gap-5 items-end justify-between">
               <div className="max-w-3xl">
-                <p className="eyebrow mb-5 text-accent">{copy.eyebrow}</p>
+                <p className="eyebrow mb-5">{copy.eyebrow}</p>
                 <h1 className="section-h2">{copy.title}</h1>
-                <p className="mt-5 body-md md:text-lg text-neutral-600 max-w-2xl">
+                <p className="mt-5 body-md md:text-lg max-w-2xl">
                   {copy.subtitle}
                 </p>
               </div>
@@ -113,24 +113,17 @@ export function EntreJornadasPage() {
                 {String(posts.length).padStart(2, "0")}{" "}
                 {locale === "en" ? "articles" : "artigos"}
               </p>
-            </Reveal>
+            </div>
 
             {activeTopic ? (
-              <Reveal className="mt-6">
-                <p className="text-sm text-neutral-600">
-                  {copy.filteringBy}:{" "}
-                  <span className="font-semibold text-neutral-950">
-                    {activeTopic.label}
-                  </span>
-                  {" · "}
-                  <Link
-                    to={lp("/entre-jornadas")}
-                    className="font-semibold text-accent hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                  >
-                    {copy.clearFilter}
-                  </Link>
-                </p>
-              </Reveal>
+              <p className="mt-6 text-sm">
+                {copy.filteringBy}:{" "}
+                <span className="font-semibold">{activeTopic.label}</span>
+                {" · "}
+                <Link to={lp("/entre-jornadas")} className="font-semibold">
+                  {copy.clearFilter}
+                </Link>
+              </p>
             ) : null}
 
             {contentError ? (
@@ -159,7 +152,7 @@ export function EntreJornadasPage() {
                   const number = String(index + 1).padStart(2, "0");
 
                   return (
-                    <Reveal key={post.id} delay={index * 60} className="h-full">
+                    <div key={post.id} className="h-full">
                       <Link
                         to={lp(`/entre-jornadas/${post.slug}`)}
                         className="group block h-full"
@@ -210,7 +203,7 @@ export function EntreJornadasPage() {
                           </div>
                         </article>
                       </Link>
-                    </Reveal>
+                    </div>
                   );
                 })}
               </div>

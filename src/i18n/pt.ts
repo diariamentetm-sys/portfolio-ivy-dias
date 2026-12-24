@@ -411,6 +411,9 @@ export const pt: Dictionary = {
     allWork: "← Todos os trabalhos",
     aboutProject: "Sobre o projeto",
     alsoSee: "Veja também",
+    context: "Contexto",
+    endStudy: "Fim do estudo",
+    backTop: "Voltar ao início ↑",
   },
   blog: {
     eyebrow: "Entre Jornadas",

@@ -4,8 +4,8 @@ window.criarFigurinhas=({hero,notas})=>{
 let current,video
 function prepare(){
  if(video)return
- video=document.createElement('video');video.muted=video.playsInline=true;video.preload='auto';video.poster=src('alvo-rasgo.jpg')
- for(const ext of ['mp4','webm']){const s=document.createElement('source');s.src=src('alvo-rasgo.'+ext);s.type='video/'+ext;video.append(s)}
+ video=document.createElement('video');video.muted=video.playsInline=true;video.preload='auto';video.poster=src('/ensaio-alvo/media/tiro.jpg')
+ for(const ext of ['mp4','webm']){const s=document.createElement('source');s.src=src('/ensaio-alvo/media/tiro.'+ext);s.type='video/'+ext;video.append(s)}
 }
 function stop(){current?.()}
 function key(e){if(e.key==='Escape')stop()}
@@ -71,91 +71,58 @@ function play(id,trigger){
    hero.style.zIndex=String(level)
    hero.before(root)
    root.style.cssText='position:fixed;overflow:hidden;pointer-events:none;left:'+box.left+'px;top:'+box.top+'px;width:'+w+'px;height:'+h+'px;z-index:'+(level-1)
-   const scene=node('inset:0;overflow:hidden;background:#d6bfae')
-   const back=document.createElement('div')
-   back.style.cssText='position:absolute;inset:-10%;background:url("'+video.poster+'") right top/730% 125%;filter:blur(30px)'
-   const width=Math.min(h*16/9,Math.max(w*1.88,w))
-   video.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:'+width+'px;height:auto;max-width:none;display:block'
-   if(width*9/16<h-1){
-     const mask='linear-gradient(transparent,black 4%,black 98%,transparent)'
-     video.style.maskImage=mask;video.style.webkitMaskImage=mask
-   }
-   scene.append(back,video)
+   const v=video,H=Math.min(h,w*1.14),W=H*16/9
+   root.style.background='linear-gradient(#cab4a4,#f2d6c6)'
+   v.style.cssText='position:absolute;max-width:none;left:'+(w-W)/2+'px;top:'+(h-H)/2+'px;width:'+W+'px;height:'+H+'px'
+   shadow.append(v)
+   const paper=node('inset:0;background:#fff9ed')
    const front=document.createElement('div')
-   front.style.cssText='position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:9998'
-   hero.append(front)
+   front.style.cssText=root.style.cssText
+   front.style.background='transparent'
+   front.style.zIndex=String(level+1)
+   hero.after(front)
    const dart=document.createElement('div')
-   dart.style.cssText='position:absolute;left:'+x+'px;top:'+y+'px;width:'+Math.min(460,w*.61)+'px;height:54px;margin-top:-27px;transform-origin:0 50%;filter:drop-shadow(3px 10px 6px #0006)'
+   dart.style.cssText='position:absolute;width:'+Math.min(460,w*.68)+'px;height:44px;transform-origin:0 50%;filter:drop-shadow(3px 7px 4px #18081155)'
    dart.innerHTML='<svg viewBox="0 0 460 54" width="100%" height="100%" preserveAspectRatio="none"><path fill="#422516" d="M25 22H460V32H25z"/><path fill="#d2a165" d="M25 24H460V27H25z"/><path fill="#1e1b21" d="M0 27L64 6 50 27 64 48Z"/><path fill="#c6c6d0" d="M0 27L64 6 50 27Z"/><path fill="#e1d4ff" d="M330 21L369 1 454 1 432 21ZM330 33L369 53 454 53 432 33Z"/></svg>'
    front.append(dart)
-   const rim=node('inset:0;filter:drop-shadow(0 6px 12px #14090399)')
-   const edges=[-1,1].map(()=>{const e=document.createElement('div');e.style.cssText='position:absolute;inset:0;background:linear-gradient(95deg,#dccfc1,#fff 40%,#ede2d6)';rim.append(e);return e})
-   const pieces=items.map(n=>{
-     const r=n.getBoundingClientRect()
-     return {n,dir:r.left+r.width/2-box.left<x? -1:1,dist:Math.hypot(r.left-box.left-x,r.top-box.top-y)}
+   const oldClip=hero.style.clipPath
+   const dx=w/2-W*26/1280-x,dy=h/2-H*208/720-y,L=Math.hypot(dx,dy)||1,size=Math.hypot(w,h)
+   const notes=items.map(i=>{
+     const b=i.getBoundingClientRect(),rx=b.left+b.width/2-box.left-x,ry=b.top+b.height/2-box.top-y
+     const d=(rx*dy-ry*dx)/L,u=(rx*dx+ry*dy)/L
+     return [i,Math.sign(d)*Math.max(0,1-Math.abs(d)/(h*.28))*Math.max(0,1-Math.abs(u)/w),i.style.transform]
    })
-   const points=Array.from({length:85},(_,i)=>{
-     const v=h*i/84
-     return {v,jag:Math.sin(i*37)*5+Math.cos(i*13.9)*3+Math.sin(i*.48)*7,dy:v-y}
-   })
-   const previousClip=hero.style.clipPath
-   const clean=()=>{
-     hero.style.clipPath=previousClip;hero.style.zIndex=oldZ;front.remove()
-     window.removeEventListener('resize',stop)
-     video.onplaying=null
+   extra=()=>{
+     hero.style.clipPath=oldClip;hero.style.zIndex=oldZ;front.remove()
+     for(const [i,,old] of notes)i.style.transform=old
    }
-   extra=clean
-   window.addEventListener('resize',stop)
-   function tear(q){
-     const sides=[-1,1].map((dir,k)=>{
-       const inner=[],outer=[]
-       for(const {v,jag,dy} of points){
-         const local=Math.max(0,Math.min(1,(q-Math.abs(dy)/h*.26)/.74))
-         const distance=(dir<0?x:w-x)+48
-         const seam=x+(w*.5-x)*local*(1-local)*1.5+local*(jag+dy*.06)+dir*distance*local**1.45
-         const lip=local>0?(4+Math.abs(jag)*.6)*Math.min(1,local*8):0
-         inner.push(seam+'px '+v+'px')
-         outer.push((seam-dir*lip)+'px '+v+'px')
-       }
-       edges[k].style.clipPath='polygon('+inner.concat(outer.reverse()).join(',')+')'
-       return inner
-     })
-     hero.style.clipPath='polygon(0 0,'+sides[0].join(',')+',0 100%,0 0,100% 0,100% 100%,'+sides[1].reverse().join(',')+',100% 0,0 0)'
-   }
-   function animateTear(reverse){
-     const begin=performance.now(),duration=low?1:reverse?390:530
-     const step=now=>{
-       const u=Math.max(0,Math.min(1,(now-begin)/duration))
-       const q=reverse?1-u*u*(3-2*u):u
-       tear(q)
-       scene.style.transform='scale('+(low?1:1.28-.28*q)+')'
-       scene.style.filter='brightness('+(.55+.45*q)+')'
-       if(u<1)frame=requestAnimationFrame(step)
-       else if(reverse)stop()
-     }
-     frame=requestAnimationFrame(step)
-   }
-   if(!low)run(dart,[
-     {transform:'rotate(14deg) translateX('+w+'px) scale(2.7)'},
-     {transform:'rotate(14deg) translateX(0) scale(.8)',offset:.54},
-     {transform:'rotate(14deg) translateX(-12px) scale(.02)',opacity:0}
-   ],280,0,'ease-out')
-   else dart.hidden=true
-   const finish=()=>{
-     if(current!==session)return
-     if(!low)for(const {n,dir} of pieces)run(n,[{translate:dir*w+'px 0'},{translate:'0px 0px'}],365,0,'ease-out')
-     animateTear(true)
-   }
-   video.onended=finish
-   video.onerror=()=>{if(current===session)stop()}
-   later(()=>{
-     if(!low)for(const {n,dir,dist} of pieces){
-       run(n,[{translate:'0px 0px',rotate:'0deg'},{translate:dir*w+'px '+(dist%130-65)+'px',rotate:dir*26+'deg'}],470,Math.min(85,dist*.14),'ease-in')
-     }
-     animateTear(false)
-   },low?0:105)
-   later(()=>{video.play().catch(()=>{if(current===session)stop()})},low?0:530)
+   v.onerror=()=>{if(current===session)stop()}
+   v.play().catch(()=>{if(current===session)stop()})
    later(stop,6500)
+ const points=Array.from({length:210},(_,i)=>{let a=i*Math.PI/105,l=.86+.034*Math.sin(312*i)+.025*Math.sin(i*2.7)+.081*Math.cos(5*a)+.045*Math.sin(13*a)+.1*Math.cos(2*a);return [Math.cos(a)*l,Math.sin(a)*l,4+9*Math.abs(Math.sin(172*i))]})
+ function openHole(t){
+ let f=Math.min(1,t/.208),cx=x+dx*f,cy=y+dy*f,R=size*(.32*f*f+Math.max(0,t-.208)*5)
+ for(let [el,offset] of [[hero,1],[paper,0]]){
+ let p=points.map(([u,z,k])=>{let rad=R+k*offset*f;return (cx+u*rad).toFixed(1)+'px '+(cy+z*rad).toFixed(1)+'px'})
+ el.style.clipPath='polygon(evenodd,0px 0px,100% 0px,100% 100%,0px 100%,0px 0px,'+p.join(',')+','+p[0]+',0px 0px)'
+ }
+ if(!low)for(let [i,k,old] of notes)i.style.transform=(old==='none'?'':old)+' '+'translateY('+k*f*34+'px) rotate('+k*f*22+'deg)'
+ }
+ let finish
+ function draw(now){
+ if(current!==session)return
+ let t=v.currentTime
+ if(low){hero.style.clipPath=paper.style.clipPath="inset(100%)";if(v.ended)return stop()}else if(v.ended||t>=1.41){
+ finish??=now;let q=(now-finish)/320;if(q>=1)return stop()
+ openHole(.46*(1-q)**1.65)
+ }else if(t<.49)openHole(t)
+ else hero.style.clipPath=paper.style.clipPath='inset(100%)'
+ let p=t*24/5
+ dart.hidden=low||p>Math.max(2.42,size/L+1)
+ if(!dart.hidden)Object.assign(dart.style,{left:x+p*dx+'px',top:y+p*dy-22+'px',transform:'rotate('+Math.atan2(-dy,-dx)+'rad) scale('+Math.max(.32,1.36-p*.72)+')'})
+ frame=requestAnimationFrame(draw)
+ }
+ draw(performance.now())
  }else if(id==='luz'){
  const session=current
  audio=new Audio(src('disco.mp3'));audio.play().catch(()=>{if(session===current)msg('Som indisponível')})

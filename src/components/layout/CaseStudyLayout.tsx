@@ -9,7 +9,7 @@ import type { CaseStudyConfig } from "../../types/portfolio";
 import { getManagedProject } from "../../utils/projectMedia";
 import { SeoHead } from "../seo/SeoHead";
 import { PostItTag } from "../ui/PostItTag";
-import { useCaseChromeMode } from "./CaseChromeContext";
+import { useCaseChromeMode, useCaseChromeName } from "./CaseChromeContext";
 import { Footer } from "./Footer";
 
 type CaseStudyLayoutProps = {
@@ -25,6 +25,7 @@ export function CaseStudyLayout({
   ogImage,
 }: CaseStudyLayoutProps) {
   const chromeMode = useCaseChromeMode();
+  const caseName = useCaseChromeName();
   const { locale, t } = useLocale();
   const lp = useLocalizedPath();
   const { content } = useContent();
@@ -41,33 +42,27 @@ export function CaseStudyLayout({
     config.about.find((paragraph) => paragraph.trim().length > 40)?.trim() ??
     config.subtitle;
 
-  /* V2 host owns chrome + hero — V1 content, V2 editorial skin. */
+  /* V2 host owns chrome + hero — V1 content, Petrobras template skin. */
   if (chromeMode === "v2") {
+    const contextName = caseName ?? config.title;
     return (
       <div className="v2-legacy-case-body">
-        <section className="v2-case-section" aria-label={t.caseChrome.aboutProject}>
-          <header className="v2-case-section__head">
-            <p className="eyebrow">00</p>
-            <h2 className="v2-case-about__title">{t.caseChrome.aboutProject}</h2>
-          </header>
-          <div className="v2-case-section__body">
+        <section
+          className="v2-case-section ivy-case-dark"
+          id="contexto"
+          aria-label={t.caseChrome.aboutProject}
+        >
+          <div className="ivy-case-tag">
+            <span>[ 01 / {t.caseChrome.context} ]</span>
+            <span>{contextName} ↘</span>
+          </div>
+          <h2 className="ivy-case-sr">{t.caseChrome.aboutProject}</h2>
+          <div className="v2-case-section__body ivy-case-dark__copy">
             {config.about.map((paragraph) => (
-              <p key={paragraph.slice(0, 24)} style={{ margin: "0 0 1rem" }}>
-                {paragraph}
-              </p>
+              <p key={paragraph.slice(0, 24)}>{paragraph}</p>
             ))}
-            {config.headerStats ? (
-              <div className="v2-case-about__stats">
-                {config.headerStats.map((stat) => (
-                  <div key={stat.label} className="v2-case-about__stat">
-                    <div className="v2-case-about__stat-value">{stat.value}</div>
-                    <div className="v2-case-about__stat-label">{stat.label}</div>
-                  </div>
-                ))}
-              </div>
-            ) : null}
             {config.tags.length ? (
-              <div className="v2-case-about__tags" style={{ marginTop: "1.25rem" }}>
+              <div className="v2-case-about__tags">
                 {config.tags.map((tag) => (
                   <span key={tag} className="v2-case-about__tag">
                     {tag}
