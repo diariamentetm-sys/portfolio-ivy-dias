@@ -17,15 +17,15 @@ const HERO_SRC = "/images/v2/eskgo-hero.jpg";
 const pageCopy = {
   pt: {
     contextLabel: "01 / 04 · Contexto",
-    contextTitle: "Do Design ao Deploy em dois dias",
+    contextTitle: "dois dias para publicar meu primeiro protótipo do eskgo.",
     contextBody: [
-      "Em novembro de 2026, participei do workshop prático Do Design ao Deploy — também promovido como Black Builders Workshop — ministrado pelo designer e educador Lucas Marte, pela escola AI Creative Builders.",
-      "A proposta era clara: tirar um produto digital real do zero até a publicação, mesmo sem background de programação, combinando ferramentas de interface e inteligência artificial.",
+      "Escolhi um problema do dia a dia. Ao abrir a conta, vejo o saldo. Mas como entender quais lançamentos me trouxeram até ali?",
+      "Em novembro de 2026, levei essa ideia ao workshop Do Design ao Deploy, da AI Creative Builders, com Lucas Marte. Saí de lá com o eskgo., um assistente financeiro que eu mesma desenhei e publiquei.",
     ],
     methodLabel: "02 / 04 · Metodologia",
-    methodTitle: "Ferramentas e ritmo da imersão",
+    methodTitle: "do primeiro fluxo à publicação.",
     methodBody:
-      "Ao longo de dois dias, o treinamento conectou desenho de produto, geração assistida por IA e deploy. Trabalhamos com Figma, Cursor, Claude Code e Supabase — cada ferramenta cobrindo um pedaço do caminho entre a intenção e o produto publicado.",
+      "No Figma, defini o caminho entre a visão geral e os detalhes da conta. Com Cursor e Claude Code, implementei as telas e pude conferir no navegador se esse caminho funcionava como eu imaginava.",
     methodItems: [
       {
         t: "Interface",
@@ -41,9 +41,9 @@ const pageCopy = {
       },
     ],
     productLabel: "03 / 04 · Produto",
-    productTitle: "eskgo. — assistente financeiro",
+    productTitle: "os lançamentos por trás do saldo.",
     productBody:
-      "O eskgo. nasceu nesse ritmo de imersão: um assistente financeiro pessoal para acompanhar saldo, lançamentos, cartões, orçamentos e metas. Mais do que um mock estático, publiquei um produto com o qual dá para entrar, explorar e conversar com o assistente sobre a própria vida financeira.",
+      "O saldo foi o ponto de partida. Para investigar o que mudou, a pessoa pode consultar os lançamentos e recorrer ao assistente. Esse percurso orientou a organização das telas.",
     productItems: [
       {
         t: "Gestão do dia a dia",
@@ -59,21 +59,21 @@ const pageCopy = {
       },
     ],
     protoLabel: "04 / 04 · Protótipo navegável",
-    protoTitle: "Explore o eskgo.",
+    protoTitle: "experimente o eskgo.",
     protoBody:
-      "Interaja com o protótipo publicado — o assistente financeiro que construí no workshop, na versão desktop ou mobile conforme a tela.",
+      "Abra o protótipo e escolha um lançamento. Use esse lançamento como ponto de partida para uma conversa com o assistente.",
   },
   en: {
     contextLabel: "01 / 04 · Context",
-    contextTitle: "From Design to Deploy in two days",
+    contextTitle: "two days to publish my first eskgo. prototype.",
     contextBody: [
-      "In November 2026, I joined the hands-on workshop From Design to Deploy — also promoted as Black Builders Workshop — taught by designer and educator Lucas Marte through the AI Creative Builders school.",
-      "The brief was clear: take a real digital product from zero to publish, even without a coding background, by combining interface tools and AI.",
+      "I started with an everyday question. I can see my balance, but which transactions got me there?",
+      "In November 2026, I took that idea to Lucas Marte’s Do Design ao Deploy workshop at AI Creative Builders. I left with eskgo., a personal finance assistant I designed and published myself.",
     ],
     methodLabel: "02 / 04 · Method",
-    methodTitle: "Tools and immersion pace",
+    methodTitle: "from the first flow to a live product.",
     methodBody:
-      "Across two days, the training connected product design, AI-assisted generation, and deploy. We worked with Figma, Cursor, Claude Code, and Supabase — each covering a stretch of the path from intent to a published product.",
+      "In Figma, I mapped the path from the account overview to the details. I used Cursor and Claude Code to implement the screens and check that path in the browser.",
     methodItems: [
       {
         t: "Interface",
@@ -89,9 +89,9 @@ const pageCopy = {
       },
     ],
     productLabel: "03 / 04 · Product",
-    productTitle: "eskgo. — financial assistant",
+    productTitle: "the transactions behind the balance.",
     productBody:
-      "eskgo. came out of that immersion pace: a personal finance assistant for balance, transactions, cards, budgets, and goals. More than a static mock, I published a product you can sign into, explore, and talk to about your own finances.",
+      "The balance was my starting point. To investigate a change, people can review transactions and ask the assistant. I organized the screens around that sequence.",
     productItems: [
       {
         t: "Day-to-day management",
@@ -107,9 +107,9 @@ const pageCopy = {
       },
     ],
     protoLabel: "04 / 04 · Navigable prototype",
-    protoTitle: "Explore eskgo.",
+    protoTitle: "try eskgo.",
     protoBody:
-      "Interact with the published prototype — the financial assistant I built in the workshop, in the desktop or mobile layout that fits the screen.",
+      "Open the prototype and pick a transaction. Use that transaction to start a conversation with the assistant.",
   },
 } as const;
 

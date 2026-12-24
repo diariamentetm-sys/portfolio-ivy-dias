@@ -37,25 +37,23 @@ const PROTO_MOSAIC_SRC = "/images/v2/unilever/prototipo-mosaico.jpg";
 const pageCopy = {
   pt: {
     s01Label: "01 · Contexto e desafio",
-    s01Title: "A autonomia começa pelo acesso à informação",
+    s01Title: "consultar o próprio pagamento ainda dependia de outra pessoa.",
     s01Body: [
-      "Consultar um holerite, compreender os valores recebidos e esclarecer dúvidas sobre pagamentos são necessidades recorrentes na vida de qualquer trabalhador.",
-      "Na Unilever, o desafio era digitalizar essa experiência para os profissionais do chão de fábrica, considerando diferentes níveis de letramento digital, limitações de acesso aos sistemas corporativos e particularidades da rotina industrial.",
-      "Durante minha atuação no Studio Digital da Stefanini, fui responsável por estruturar e facilitar um processo de discovery que permitisse investigar essas necessidades, alinhar expectativas das áreas de negócio e validar hipóteses para a construção de uma plataforma de autosserviço.",
+      "Para parte da equipe da fábrica, acessar o holerite e entender os valores recebidos exigia a ajuda de um intermediário.",
+      "Na Stefanini, estruturei e facilitei o discovery de um aplicativo de RH para a Unilever. Começamos pela consulta ao pagamento, uma tarefa pessoal que o funcionário precisava conseguir fazer sozinho.",
     ],
     s01ChallengeLabel: "O desafio",
     s01Challenge:
-      "Como proporcionar autonomia aos funcionários operacionais na gestão de suas informações de pagamento, por meio de uma experiência digital simples, intuitiva e adequada à sua realidade?",
+      "O desafio era dar acesso às informações de pagamento também a quem tinha pouca familiaridade com sistemas digitais.",
 
     s02Label: "02 · Arquitetura do discovery",
-    s02Title: "Desenhar o processo antes de desenhar o produto",
+    s02Title: "um roteiro para decidir em conjunto.",
     s02Body: [
-      "Para atender às particularidades do projeto, estruturei uma facilitação combinando ferramentas de Design Sprint, Lean Inception e Design Thinking, orientadas pela lógica de divergência e convergência do Double Diamond.",
-      "Cada dinâmica foi selecionada considerando sua contribuição para as decisões que precisávamos tomar ao longo da imersão. O resultado de uma atividade servia como insumo para a seguinte, estabelecendo uma sequência de construção coletiva do conhecimento.",
+      "Combinei ferramentas de Design Sprint e Lean Inception na Sprint 0. Organizei a agenda em torno das decisões que precisávamos tomar sobre a jornada e o primeiro protótipo.",
     ],
     s02ApproachLabel: "Abordagem metodológica · Double Diamond",
     s02ApproachLead:
-      "A facilitação foi desenhada como uma aplicação do Double Diamond: dois ciclos de divergência e convergência — do problema à solução — com um Pre-game preparatório antes do primeiro diamante.",
+      "O duplo diamante deu ritmo à oficina. Primeiro exploramos as dificuldades e escolhemos o problema. Depois abrimos espaço para várias propostas e selecionamos as que iriam para o teste.",
     s02DiamondAria: "Double Diamond aplicado à Sprint 0 Unilever",
     s02DiamondPhases: [
       {
@@ -177,19 +175,16 @@ const pageCopy = {
     s02GalleryLabel: "Registros do projeto",
 
     s03Label: "03 · Facilitação e imersão",
-    s03Title: "Construindo um ambiente favorável à colaboração",
+    s03Title: "RH, departamento pessoal e tecnologia na mesma mesa.",
     s03Body: [
-      "A qualidade das decisões de um workshop está diretamente relacionada à capacidade de seus participantes de compartilhar conhecimento, questionar premissas e contribuir para a construção da solução.",
-      "Para favorecer essa troca, incorporei ao roteiro princípios de Thinking Environment, atividades de integração, regras de colaboração e um Parking Lot para registrar questões que precisariam ser retomadas ao longo do processo.",
-      "Com representantes de Recursos Humanos, Departamento Pessoal e Tecnologia, conduzimos as primeiras dinâmicas de alinhamento estratégico.",
+      "Cada área conhecia uma parte do atendimento. Para ouvir as três, usei práticas do Thinking Environment e atividades que davam aos participantes tempo para formular suas ideias antes da discussão em grupo.",
     ],
     s03WorkshopAlt: "Cocriação na mesa — participantes desenhando telas do app",
 
     s04Label: "04 · Jornadas AS-IS e TO-BE",
-    s04Title: "Compreender a realidade de quem está na fábrica",
+    s04Title: "os pontos em que o funcionário precisava de ajuda.",
     s04Body: [
-      "O mapeamento da jornada atual permitiu explorar a experiência dos funcionários na consulta às informações de pagamento, identificando pontos de contato, comportamentos, dificuldades e oportunidades.",
-      "A partir desse entendimento, construímos uma jornada futura orientada à autonomia digital.",
+      "No mapa da jornada atual, acompanhamos a consulta às informações de pagamento. Na jornada proposta, redesenhamos os trechos em que uma dificuldade de acesso ou navegação levava o funcionário a procurar outra pessoa.",
     ],
     s04AsIsAlt: "Regras de negócio e jornada do usuário mapeadas à mão",
     s04AsIsLabel: "Jornada AS-IS",
@@ -280,11 +275,10 @@ const pageCopy = {
     s04ToBePhases: [{ label: "Jornada futura", count: 5 }],
 
     s05Label: "05 · Product Discovery e priorização",
-    s05Title: "Das necessidades dos usuários às decisões de produto",
+    s05Title: "das necessidades às funções do aplicativo.",
     s05Body: [
-      "Com a jornada futura estruturada, iniciamos um exercício de tradução das necessidades identificadas em funcionalidades.",
-      "Os participantes trabalharam em duplas, utilizando cartões que relacionavam perfis de usuários a situações-problema. A atividade estimulava a concepção de soluções contextualizadas na rotina dos funcionários.",
-      "Em seguida, conduzimos um silent brainstorm para consolidar as funcionalidades, relacionando cada proposta a uma persona e à tarefa que ela precisava realizar. As funcionalidades foram discutidas sob duas perspectivas: o valor gerado para o negócio e a complexidade estimada de implementação.",
+      "Em duplas, os participantes relacionaram perfis de funcionários às suas necessidades usando cartões. Depois, numa rodada de brainstorming silencioso, cada pessoa registrou as funções que poderiam atender a essas necessidades.",
+      "O canvas de visão reuniu as escolhas do grupo e orientou a etapa de desenho.",
     ],
     s05VisionLabel: "Visão do Produto · Folha de Pagamento",
     s05VisionTitle: "Canvas de visão do produto",
@@ -323,12 +317,10 @@ const pageCopy = {
       "Para colaboradores da Unilever — especialmente profissionais operacionais com pouca familiaridade com sistemas e sem acesso ao e-mail corporativo — cujo problema é a dificuldade de acessar, compreender e gerir informações de pagamento, o UNA App é um hub de soluções de RH que proporciona autossuficiência por meio de uma experiência simples, intuitiva e que dispense treinamento; diferente de alternativas como Gen.te, ADP Global View, Workday e Mix Web, nosso produto prioriza orientação contextual, histórico comparativo, consulta e download de holerites, explicação dos campos, senha única, padronização de layout e busca.",
 
     s06Label: "06 · Cocriação e prototipação",
-    s06Title: "Quando as áreas de negócio também desenham",
+    s06Title: "uma ideia para o RH veio da Netflix.",
     s06Body: [
-      "Com as principais decisões de produto encaminhadas, avançamos para a materialização das ideias.",
-      "Por meio de Lightning Demos, os participantes buscaram referências em diferentes segmentos, explorando padrões de navegação e soluções que poderiam ser adaptadas ao contexto da Unilever.",
-      "Uma das propostas utilizava plataformas como Netflix e Ingresso.com como inspiração para organizar as funcionalidades em cards, favorecendo uma arquitetura modular que pudesse receber novos serviços de RH.",
-      "Na sequência, a Ideação em Quatro Passos permitiu que cada participante desenvolvesse sua própria proposta de solução.",
+      "Nas Lightning Demos, o grupo buscou referências em outros setores. Uma proposta se inspirou na Netflix e no Ingresso.com para organizar os serviços em cards. A ideia permitia acrescentar serviços de RH à medida que o aplicativo crescesse.",
+      "Com a Ideação em Quatro Passos, cada participante desenhou sua proposta antes da seleção coletiva.",
     ],
     s06IdeationLabel: "Ideação em Quatro Passos",
     s06Ideation: [
@@ -341,18 +333,16 @@ const pageCopy = {
     ],
     s06StoryLabel: "Storyboard e prototipação",
     s06StoryBody:
-      "As propostas selecionadas serviram de base para a construção coletiva do storyboard, consolidando os principais fluxos e comportamentos da aplicação. O storyboard orientou o trabalho de prototipação realizado pela equipe de design, materializando a experiência em um fluxo navegável.",
+      "Montamos um storyboard com as propostas escolhidas. A equipe de design usou essa sequência de cenas para criar o protótipo navegável.",
     s06StoryAlt: "Storyboard da solução com cards de funcionalidades",
     s06Credits: "UI Designer: Jhony Gomes · Content Designer: Mariana Amorim",
     s06ProtoAlt: "Protótipo do UNA App — tela inicial no dispositivo",
     s06ProtoMosaicAlt: "Mosaico de telas do protótipo UNA App",
 
     s07Label: "07 · Experimentação e validação",
-    s07Title: "Da sala de workshop ao chão de fábrica",
+    s07Title: "nove funcionários testaram o protótipo em Valinhos.",
     s07Body: [
-      "A etapa de experimentação levou a solução concebida durante a imersão até seu público final.",
-      "Na fábrica da Unilever em Valinhos, nove funcionários participaram dos testes de usabilidade do protótipo, permitindo observar como a proposta se comportava diante das necessidades e expectativas de seus futuros usuários.",
-      "A estratégia de avaliação contemplava a execução de tarefas, a compreensão dos fluxos e a percepção sobre a interface.",
+      "Na fábrica, acompanhamos a execução das tarefas e ouvimos como os funcionários interpretavam as telas. O protótipo teve uma taxa de sucesso ponderada de 86,6%.",
     ],
     s07ResultsTitle: "Resultados consolidados",
     s07ResultsMetrics: [
@@ -408,12 +398,12 @@ const pageCopy = {
       },
     ],
     s07Close:
-      "Os aprendizados dessa etapa forneceram insumos para o refinamento da experiência e a evolução do produto.",
+      "Um pedido dos participantes foi poder acompanhar o andamento das solicitações. Essa demanda entrou no planejamento das próximas versões.",
 
     s08Label: "08 · Resultados e melhoria contínua",
-    s08Title: "Roadmap de evolução a partir da validação",
+    s08Title: "o acompanhamento dos pedidos entrou na terceira onda.",
     s08Body:
-      "Os aprendizados da imersão e dos testes com usuários operacionais viraram um roadmap de melhorias em três ondas — do valor imediato em pagamentos e RH à autogestão e, depois, à comunicação e ao tracking.",
+      "Organizamos as melhorias em três ondas. As consultas de pagamento e os serviços de RH vieram primeiro, seguidos pela autogestão e, depois, pela comunicação e pelo acompanhamento de solicitações.",
     s08RoadmapLabel: "Roadmap de melhorias",
     s08RoadmapTitle: "Três ondas até a visão futura",
     s08Waves: [
@@ -454,29 +444,27 @@ const pageCopy = {
 
     closingLabel: "EMPLOYEE EXPERIENCE · UNILEVER",
     closingQuote:
-      "Esse projeto ilustra uma das competências que considero fundamentais na minha atuação como service designer: desenhar o próprio processo de discovery, combinando metodologias e encadeando dinâmicas de forma que o conhecimento construído coletivamente se transforme em decisões de produto, passíveis de serem experimentadas e validadas com usuários reais.",
+      "Quando montei a oficina, pensei no que cada atividade precisava deixar para a seguinte. Os cartões ajudaram a escolher funcionalidades, os desenhos viraram cenas e, em Valinhos, pudemos observar nove pessoas tentando usar o que o grupo havia imaginado.",
   },
   en: {
     s01Label: "01 · Context and challenge",
-    s01Title: "Autonomy starts with access to information",
+    s01Title: "checking a payslip still meant asking for help.",
     s01Body: [
-      "Checking a payslip, understanding amounts received and clarifying payment questions are recurring needs in any worker’s life.",
-      "At Unilever, the challenge was to digitize that experience for factory-floor professionals, considering different levels of digital literacy, limited access to corporate systems and the specifics of industrial routines.",
-      "During my time at Stefanini’s Digital Studio, I structured and facilitated a discovery process to investigate those needs, align business expectations and validate hypotheses for building a self-service platform.",
+      "Some factory employees needed another person’s help to find their payslip and understand the figures.",
+      "At Stefanini, I planned and facilitated discovery for a Unilever HR app. We started with a personal task employees needed to handle independently.",
     ],
     s01ChallengeLabel: "The challenge",
     s01Challenge:
-      "How might we give operational employees autonomy over their payment information through a digital experience that is simple, intuitive and suited to their reality?",
+      "The service had to work for people with little experience using digital systems.",
 
     s02Label: "02 · Discovery architecture",
-    s02Title: "Design the process before designing the product",
+    s02Title: "a plan for making decisions together.",
     s02Body: [
-      "To fit the project’s specifics, I structured a facilitation combining Design Sprint, Lean Inception and Design Thinking tools, guided by the Double Diamond’s diverge–converge logic.",
-      "Each dynamic was chosen for the decisions we needed to make during the immersion. One activity’s output became the next one’s input, building collective knowledge in sequence.",
+      "I combined Design Sprint and Lean Inception tools in Sprint 0. I built the agenda around the decisions we needed to make about the journey and the first prototype.",
     ],
     s02ApproachLabel: "Methodological approach · Double Diamond",
     s02ApproachLead:
-      "The facilitation was designed as an application of the Double Diamond: two diverge–converge cycles — from problem to solution — with a preparatory Pre-game before the first diamond.",
+      "The double diamond shaped the workshop. We explored the difficulties and chose a problem, then generated several ideas and selected what to test.",
     s02DiamondAria: "Double Diamond applied to Unilever Sprint 0",
     s02DiamondPhases: [
       {
@@ -598,19 +586,16 @@ const pageCopy = {
     s02GalleryLabel: "Project records",
 
     s03Label: "03 · Facilitation and immersion",
-    s03Title: "Building an environment that favors collaboration",
+    s03Title: "bringing HR, payroll and technology into the room.",
     s03Body: [
-      "Workshop decision quality is directly tied to participants’ ability to share knowledge, question assumptions and contribute to the solution.",
-      "To support that exchange, I brought Thinking Environment principles, integration activities, collaboration rules and a Parking Lot into the script to capture issues to revisit later.",
-      "With HR, Payroll and Technology representatives, we ran the first strategic alignment dynamics.",
+      "Each team knew part of the service. I used Thinking Environment practices to give participants time to form their own ideas before the group discussion.",
     ],
     s03WorkshopAlt: "Co-creation at the table — participants sketching app screens",
 
     s04Label: "04 · AS-IS and TO-BE journeys",
-    s04Title: "Understanding the reality of people in the factory",
+    s04Title: "where employees needed help.",
     s04Body: [
-      "Mapping the current journey explored how employees check payment information — touchpoints, behaviors, friction and opportunities.",
-      "From that understanding, we built a future journey oriented to digital autonomy.",
+      "We mapped how employees checked their pay. In the proposed journey, we redesigned the steps where access or navigation issues led people to seek help.",
     ],
     s04AsIsAlt: "Handwritten business rules and user journey",
     s04AsIsLabel: "AS-IS journey",
@@ -701,11 +686,10 @@ const pageCopy = {
     s04ToBePhases: [{ label: "Future journey", count: 5 }],
 
     s05Label: "05 · Product Discovery and prioritization",
-    s05Title: "From user needs to product decisions",
+    s05Title: "from employee needs to app features.",
     s05Body: [
-      "With the future journey structured, we translated identified needs into features.",
-      "Participants worked in pairs with cards linking user profiles to problem situations, stimulating solutions grounded in employees’ routines.",
-      "We then ran a silent brainstorm to consolidate features, relating each proposal to a persona and the task they needed to complete. Features were discussed through two lenses: business value and estimated implementation complexity.",
+      "In pairs, participants used cards to match employee profiles with needs. In a silent brainstorming round, each person suggested features to meet those needs.",
+      "The vision canvas captured the group’s choices and guided the design work.",
     ],
     s05VisionLabel: "Product Vision · Payroll",
     s05VisionTitle: "Product vision canvas",
@@ -744,12 +728,10 @@ const pageCopy = {
       "For Unilever employees — especially operational professionals with little systems familiarity and no corporate email — whose problem is difficulty accessing, understanding and managing payment information, UNA App is an HR solutions hub that enables self-sufficiency through a simple, intuitive experience that needs no training; unlike alternatives such as Gen.te, ADP Global View, Workday and Mix Web, our product prioritizes contextual guidance, comparative history, payslip view and download, field explanations, a single password, layout standardization and search.",
 
     s06Label: "06 · Co-creation and prototyping",
-    s06Title: "When business areas also draw",
+    s06Title: "an idea for HR came from Netflix.",
     s06Body: [
-      "With key product decisions underway, we moved into materializing ideas.",
-      "Through Lightning Demos, participants looked for references across segments, exploring navigation patterns and solutions that could be adapted to Unilever’s context.",
-      "One proposal used platforms like Netflix and Ingresso.com as inspiration to organize features as cards, supporting a modular architecture that could later host new HR services.",
-      "Four-step ideation then let each participant develop their own solution proposal.",
+      "During Lightning Demos, participants looked outside HR for ideas. One proposal borrowed the card layout of Netflix and Ingresso.com so new services could be added as the app grew.",
+      "Each participant then used the four-step sketch process to develop an idea before the group made its selection.",
     ],
     s06IdeationLabel: "Four-step ideation",
     s06Ideation: [
@@ -762,18 +744,16 @@ const pageCopy = {
     ],
     s06StoryLabel: "Storyboard and prototyping",
     s06StoryBody:
-      "Selected proposals fed a collective storyboard, consolidating the main flows and behaviors of the application. The storyboard guided prototyping by the design team, turning the experience into a navigable flow.",
+      "We assembled the selected ideas into a storyboard. The design team used those scenes to build the interactive prototype.",
     s06StoryAlt: "Solution storyboard with feature cards",
     s06Credits: "UI Designer: Jhony Gomes · Content Designer: Mariana Amorim",
     s06ProtoAlt: "UNA App prototype — home screen on device",
     s06ProtoMosaicAlt: "UNA App prototype screen mosaic",
 
     s07Label: "07 · Experimentation and validation",
-    s07Title: "From the workshop room to the factory floor",
+    s07Title: "nine employees tested the prototype in Valinhos.",
     s07Body: [
-      "Experimentation took the immersion solution to its final audience.",
-      "At Unilever’s Valinhos factory, nine employees joined usability tests of the prototype, showing how the proposal behaved against future users’ needs and expectations.",
-      "The evaluation strategy covered task completion, flow understanding and interface perception.",
+      "At the factory, we observed employees completing tasks and listened to how they interpreted the screens. The prototype reached a weighted task success rate of 86.6%.",
     ],
     s07ResultsTitle: "Consolidated results",
     s07ResultsMetrics: [
@@ -829,12 +809,12 @@ const pageCopy = {
       },
     ],
     s07Close:
-      "Learnings from this stage fed experience refinement and product evolution.",
+      "Participants wanted to track their requests. That need became part of the release plan.",
 
     s08Label: "08 · Results and continuous improvement",
-    s08Title: "Evolution roadmap from validation",
+    s08Title: "request tracking went into the third wave.",
     s08Body:
-      "Immersion and operational-user testing learnings became a three-wave improvement roadmap — from immediate value in payroll and HR access, to self-service, then communication and tracking.",
+      "We planned three waves of improvements. Payroll and HR access came first, followed by self-service, then communication and request tracking.",
     s08RoadmapLabel: "Improvement roadmap",
     s08RoadmapTitle: "Three waves to the future vision",
     s08Waves: [
@@ -875,7 +855,7 @@ const pageCopy = {
 
     closingLabel: "EMPLOYEE EXPERIENCE · UNILEVER",
     closingQuote:
-      "This project illustrates one of the competencies I consider fundamental in my work as a service designer: designing the discovery process itself — combining methods and sequencing dynamics so that knowledge built collectively becomes product decisions that can be tested and validated with real users.",
+      "When I planned the workshop, I thought about what each activity needed to leave behind for the next. The cards helped us choose features, the sketches became scenes, and in Valinhos we watched nine people try out what the group had imagined.",
   },
 } as const;
 

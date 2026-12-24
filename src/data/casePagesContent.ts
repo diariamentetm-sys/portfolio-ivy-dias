@@ -42,7 +42,7 @@ export const caseStudyConfigs: Record<
       title: "Cashlog",
       titleAccent: " — Raízen",
       subtitle:
-        "UX/UI na Raízen: plataforma Cashlog com machine learning para aprovar demandas de investimento em Varejo, Aviação, LD&T e B2B.",
+        "Quatro áreas da Raízen e um critério comum para priorizar investimentos.",
       tags: ["UX Research", "UI Design", "Machine Learning", "MJV"],
       meta: [
         { k: "Papel", v: "UX / UI Designer" },
@@ -67,7 +67,7 @@ export const caseStudyConfigs: Record<
       title: "Cards ",
       titleAccent: "Claro AMX",
       subtitle:
-        "Como definir o que merece destaque em um card de vendas quando até 45 pessoas participam da discussão?",
+        "Até 45 pessoas participaram da definição do que o cliente veria primeiro ao comparar ofertas da Claro.",
       tags: [],
       meta: [
         { k: "Papel", v: "Service Designer" },
@@ -92,7 +92,7 @@ export const caseStudyConfigs: Record<
       title: "eskgo.",
       titleAccent: "",
       subtitle:
-        "Assistente financeiro criado no workshop Do Design ao Deploy (Black Builders), de zero ao publish em dois dias.",
+        "Um assistente financeiro que desenhei e publiquei em dois dias.",
       tags: ["Product Design", "AI", "Cursor", "Supabase", "Deploy"],
       meta: [
         { k: "Papel", v: "Product Designer / Builder" },
@@ -120,7 +120,7 @@ export const caseStudyConfigs: Record<
       title: "Unilever",
       titleAccent: "",
       subtitle:
-        "O RH na palma da mão de quem está no chão de fábrica",
+        "O acesso ao holerite na rotina de quem trabalha no chão de fábrica.",
       tags: [
         "Service Design",
         "Product Discovery",
@@ -158,7 +158,7 @@ export const caseStudyConfigs: Record<
       title: "e-Título",
       titleAccent: "",
       subtitle:
-        "Service Design no onboarding do e-Título (TSE): cidadania digital com acessibilidade e jornada As-Is / To-Be.",
+        "Do cadastro à ativação, um novo percurso para o eleitor acessar o e-Título.",
       tags: [
         "Service Design",
         "Discovery",
@@ -199,7 +199,7 @@ export const caseStudyConfigs: Record<
       title: "Banco ",
       titleAccent: "BBNK",
       subtitle:
-        "UX/UI para banking as a service: plataforma white label BBNK com experiência bancária digital ágil e segura.",
+        "Um banco digital que outras empresas podiam oferecer com a própria marca.",
       tags: ["UX", "UI", "Inovação", "Fintech", "BaaS"],
       meta: [
         { k: "Papel", v: "Consultora de inovação, UX, UI" },
@@ -222,7 +222,7 @@ export const caseStudyConfigs: Record<
       title: "go!",
       titleAccent: "PAN",
       subtitle:
-        "Design no ecossistema de financiamento de veículos do Banco PAN — go!PAN, novos produtos e visão transversal do Discovery ao Delivery.",
+        "O trabalho de quem simula e acompanha o financiamento de um veículo no Banco PAN.",
       tags: [
         "Product Design",
         "UX/UI",
@@ -251,7 +251,7 @@ export const caseStudyConfigs: Record<
       title: "Trust",
       titleAccent: "Hub",
       subtitle:
-        "UX/UI para PME: conta digital TrustHub com arquitetura de informação e fluxos de gestão financeira.",
+        "A rotina de pequenas empresas que pagam fornecedores e conferem transferências.",
       tags: ["UX", "UI", "Fintech", "Arquitetura da Informação", "Tritone"],
       meta: [
         { k: "Papel", v: "UX/UI Designer" },
@@ -281,7 +281,7 @@ export const caseStudyConfigs: Record<
       title: "Polícia ",
       titleAccent: "Federal",
       subtitle:
-        "Design de serviço na Polícia Federal: workshop nacional de padronização de computadores (AS IS → TO BE).",
+        "Mais de 30 policiais reunidos para definir um processo nacional de distribuição e renovação de computadores.",
       tags: [
         "Design de Serviço",
         "Facilitação",
@@ -316,7 +316,7 @@ export const caseStudyConfigs: Record<
       title: "RiskAI",
       titleAccent: " — Petrobras",
       subtitle:
-        "Service Design e IA generativa na Petrobras: RiskAI para gestão de riscos com discovery em cinco torres.",
+        "O caminho entre uma dúvida do analista de riscos e a fonte que sustenta sua decisão.",
       tags: [
         "Service Design",
         "Lean Inception",
@@ -352,7 +352,7 @@ export const caseStudyConfigs: Record<
       title: "Cashlog",
       titleAccent: " — Raízen",
       subtitle:
-        "UX/UI at Raízen: Cashlog platform with machine learning to approve investment demands across Retail, Aviation, LD&T, and B2B.",
+        "Four Raízen business units and a common way to prioritize investments.",
       tags: ["UX Research", "UI Design", "Machine Learning", "MJV"],
       meta: [
         { k: "Role", v: "UX / UI Designer" },
@@ -377,7 +377,7 @@ export const caseStudyConfigs: Record<
       title: "Claro AMX ",
       titleAccent: "Cards",
       subtitle:
-        "How do you decide what deserves space on a sales card when up to 45 people have a say?",
+        "Up to 45 people helped decide what customers would see first when comparing Claro offers.",
       tags: [],
       meta: [
         { k: "Role", v: "Service Designer" },
@@ -402,7 +402,7 @@ export const caseStudyConfigs: Record<
       title: "eskgo.",
       titleAccent: "",
       subtitle:
-        "Financial assistant built in the From Design to Deploy (Black Builders) workshop — zero to publish in two days.",
+        "A personal finance assistant I designed and published in two days.",
       tags: ["Product Design", "AI", "Cursor", "Supabase", "Deploy"],
       meta: [
         { k: "Role", v: "Product Designer / Builder" },
@@ -429,7 +429,7 @@ export const caseStudyConfigs: Record<
       kicker: "Case study · Service Design",
       title: "Unilever",
       titleAccent: "",
-      subtitle: "HR in the palm of the hand for people on the factory floor",
+      subtitle: "Making payslips accessible to people working on the factory floor.",
       tags: [
         "Service Design",
         "Product Discovery",
@@ -467,7 +467,7 @@ export const caseStudyConfigs: Record<
       title: "e-Título",
       titleAccent: "",
       subtitle:
-        "Service Design for e-Título (TSE) onboarding: digital citizenship with accessibility and As-Is / To-Be journeys.",
+        "A more accessible path from registration to activation in Brazil’s digital voter ID app.",
       tags: [
         "Service Design",
         "Discovery",
@@ -508,7 +508,7 @@ export const caseStudyConfigs: Record<
       title: "BBNK ",
       titleAccent: "Bank",
       subtitle:
-        "UX/UI for banking as a service: white-label BBNK platform with a fast, secure digital banking experience.",
+        "A digital bank that businesses could offer under their own brand.",
       tags: ["UX", "UI", "Innovation", "Fintech", "BaaS"],
       meta: [
         { k: "Role", v: "Innovation, UX & UI consultant" },
@@ -531,7 +531,7 @@ export const caseStudyConfigs: Record<
       title: "go!",
       titleAccent: "PAN",
       subtitle:
-        "Design in Banco PAN’s vehicle-financing ecosystem — go!PAN, new products and a transversal view from Discovery to Delivery.",
+        "Designing for the people who prepare and track vehicle financing at Banco PAN.",
       tags: [
         "Product Design",
         "UX/UI",
@@ -560,7 +560,7 @@ export const caseStudyConfigs: Record<
       title: "Trust",
       titleAccent: "Hub",
       subtitle:
-        "UX/UI for SMBs: TrustHub digital account with information architecture and financial-management flows.",
+        "Everyday banking for small businesses that pay suppliers and track transfers.",
       tags: ["UX", "UI", "Fintech", "Information Architecture", "Tritone"],
       meta: [
         { k: "Role", v: "UX/UI Designer" },
@@ -590,7 +590,7 @@ export const caseStudyConfigs: Record<
       title: "Federal ",
       titleAccent: "Police",
       subtitle:
-        "Service Design at Brazil's Federal Police: national computer standardization workshop (AS-IS → TO-BE).",
+        "More than 30 officers working out a national process for distributing and replacing computers.",
       tags: [
         "Service Design",
         "Facilitation",
@@ -625,7 +625,7 @@ export const caseStudyConfigs: Record<
       title: "RiskAI",
       titleAccent: " — Petrobras",
       subtitle:
-        "Service Design and generative AI at Petrobras: RiskAI for risk management with discovery across five towers.",
+        "From a risk analyst’s question to the evidence behind a decision.",
       tags: [
         "Service Design",
         "Lean Inception",
@@ -2196,8 +2196,8 @@ export const cashlogPageContent: Record<Locale, CashlogPageContent> = {
     sections: {
       s01: {
         kicker: "Contexto · Kick off",
-        title: "O Desafio Raízen",
-        body: "A Raízen necessitava de uma solução eficiente para a aprovação de demandas de linhas de investimento abrangendo diversas áreas de atuação: Varejo, Aviação, LD&T e B2B. A resposta foi a criação do Cashlog, uma interface que utiliza machine learning para otimizar a tomada de decisões — acessada por 8 perfis, de operadores a diretores, com painel administrativo para gestão das configurações.",
+        title: "quatro áreas precisavam decidir onde investir.",
+        body: "No Cashlog, uma solicitação de investimento passava por pessoas com responsabilidades diferentes, de operadores a diretores. Meu desafio na Raízen era desenhar uma plataforma que apoiasse essas decisões com machine learning e desse visibilidade ao andamento de cada pedido.",
         stats: [
           { label: "Áreas", value: "Varejo · Aviação · LD&T · B2B" },
           { label: "Perfis", value: "8 tipos de usuários" },
@@ -2206,26 +2206,26 @@ export const cashlogPageContent: Record<Locale, CashlogPageContent> = {
       },
       s02: {
         kicker: "Discovery · 15 entrevistas",
-        title: "Pesquisa e Imersão",
-        body: "Realizei pesquisas qualitativas com 15 profissionais representando os diferentes perfis de usuários da plataforma. As entrevistas e sessões de observação nos ajudaram a entender profundamente suas necessidades, frustrações e expectativas no fluxo atual de aprovação de demandas.",
+        title: "o mesmo pedido visto por oito perfis.",
+        body: "Entrevistei e observei 15 profissionais. Acompanhar o trabalho de quem abria um pedido e de quem o aprovava me ajudou a identificar quais informações cada perfil precisava receber para seguir em frente.",
         profilesLabel: "8 perfis de usuários identificados",
       },
       s03: {
         kicker: "Discovery · Definição",
-        title: "Definição e Síntese",
-        body: "Com base nos insights coletados, redefinimos o escopo inicial do projeto, identificando claramente os problemas a resolver. O mapeamento de fluxos revelou gargalos críticos na comunicação entre as áreas de Varejo e Aviação, o que nos permitiu unificar os critérios de priorização no algoritmo de machine learning.",
+        title: "a prioridade precisava de um critério comum.",
+        body: "Ao mapear os fluxos, encontramos falhas de comunicação entre Varejo e Aviação. Isso mudou o escopo do projeto. Antes de avançar com as telas, unificamos os critérios que o algoritmo usaria para priorizar as solicitações.",
         discoveriesLabel: "Principais descobertas",
       },
       s04: {
         kicker: "Delivery · Ideação",
-        title: "Ideação e Co-criação",
-        body: "Sessões de brainstorming, design sprint e co-criação com a equipe técnica e de produto da Raízen resultaram em três diretrizes centrais de design, além de um userflow completo — do login à aprovação de demanda (PEP).",
+        title: "do login à aprovação do investimento.",
+        body: "No Design Sprint, reuni as equipes de produto e tecnologia para explorar alternativas. Das sessões de brainstorming saíram três diretrizes de design. Usamos os wireframes para percorrer o fluxo até a aprovação da demanda PEP.",
         wireframesLabel: "Wireframes",
       },
       s05: {
         kicker: "Delivery · Prototipação",
-        title: "Prototipação de Alta Fidelidade",
-        body: "Fluxos em alta fidelidade, sistema de design e handoff. O dashboard reúne indicadores de solicitações em aprovação, holding e aprovadas, gráficos de dispêndio x plano e a rede de colaboradores — dando visibilidade completa do pipeline de investimento.",
+        title: "as pendências ganharam espaço no painel.",
+        body: "No protótipo de alta fidelidade, o painel separa pedidos em análise, em espera e aprovados. Quem acompanha os investimentos também pode comparar o gasto com o planejado. O sistema de design documentou os componentes para a entrega ao desenvolvimento.",
         paletteLabel: "Paleta do produto",
         uiScreensLabel: "Telas em alta fidelidade",
         protoLabel: "Protótipo navegável",
@@ -2238,8 +2238,8 @@ export const cashlogPageContent: Record<Locale, CashlogPageContent> = {
     sections: {
       s01: {
         kicker: "Context · Kick off",
-        title: "The Raízen Challenge",
-        body: "Raízen needed an efficient solution for approving investment line demands across multiple business areas: Retail, Aviation, LD&T, and B2B. The answer was Cashlog — an interface that uses machine learning to optimize decision-making, accessed by 8 profiles from operators to directors, with an admin panel for configuration management.",
+        title: "four business units needed to prioritize investments.",
+        body: "At Raízen, investment requests passed through several hands, from operators to directors. My task was to design Cashlog so people could follow each request and use machine learning to support decisions.",
         stats: [
           { label: "Areas", value: "Retail · Aviation · LD&T · B2B" },
           { label: "Profiles", value: "8 user types" },
@@ -2248,26 +2248,26 @@ export const cashlogPageContent: Record<Locale, CashlogPageContent> = {
       },
       s02: {
         kicker: "Discovery · 15 interviews",
-        title: "Research and Immersion",
-        body: "I conducted qualitative research with 15 professionals representing the platform's different user profiles. Interviews and observation sessions helped us deeply understand their needs, frustrations, and expectations in the current demand approval flow.",
+        title: "eight perspectives on one request.",
+        body: "I interviewed and observed 15 people. Following both the people submitting requests and those approving them helped me identify what information each person needed to move forward.",
         profilesLabel: "8 user profiles identified",
       },
       s03: {
         kicker: "Discovery · Definition",
-        title: "Definition and Synthesis",
-        body: "Based on the insights gathered, we redefined the project's initial scope, clearly identifying the problems to solve. Flow mapping revealed critical bottlenecks in communication between Retail and Aviation, allowing us to unify prioritization criteria in the machine learning algorithm.",
+        title: "priorities needed a common basis.",
+        body: "Mapping the flows revealed communication gaps between Retail and Aviation. That changed the scope. Before moving ahead with the screens, we agreed on common criteria for the algorithm to prioritize requests.",
         discoveriesLabel: "Key findings",
       },
       s04: {
         kicker: "Delivery · Ideation",
-        title: "Ideation and Co-creation",
-        body: "Brainstorming sessions, design sprints, and co-creation with Raízen's technical and product teams resulted in three core design principles, plus a complete user flow — from login to demand approval (PEP).",
+        title: "from sign-in to investment approval.",
+        body: "During the design sprint, product and engineering explored alternatives together. Brainstorming gave us three design principles. We used wireframes to walk through the flow up to PEP approval.",
         wireframesLabel: "Wireframes",
       },
       s05: {
         kicker: "Delivery · Prototyping",
-        title: "High-Fidelity Prototyping",
-        body: "High-fidelity flows, design system, and handoff. The dashboard brings together indicators for requests in approval, on hold, and approved, spend vs. plan charts, and the collaborator network — providing full visibility into the investment pipeline.",
+        title: "pending requests in plain sight.",
+        body: "The high-fidelity dashboard separates requests under review, on hold and approved. Teams can also compare actual spending with the plan. The design system documented the components for engineering handoff.",
         paletteLabel: "Product palette",
         uiScreensLabel: "High-fidelity screens",
         protoLabel: "Navigable prototype",
@@ -2343,9 +2343,9 @@ export const claroPageContent: Record<Locale, ClaroPageContent> = {
     sections: {
       s01: {
         kicker: "Kick Off · 42 pessoas",
-        title: "quanto cabe em um card de vendas?",
+        title: "muita informação para uma tela de celular.",
         body: [
-          "Franquia de internet, bônus, preço promocional, condições de contratação. Agora imagine comparar dois planos com tudo isso na tela do celular. Como saber, de relance, o que muda de um para o outro?",
+          "Franquia de internet, bônus, preço promocional, condições de contratação. Ao comparar dois planos no celular, o cliente precisava identificar rapidamente o que mudava de uma oferta para outra.",
           "A Claro precisava adequar os cards à identidade visual da América Móvil (AMX). Aproveitei a mudança para investigar com as equipes de produto, tecnologia e design se o excesso de informação poderia dificultar a comparação. No primeiro encontro, revisitamos testes, provas de conceito e hipóteses que as equipes já tinham levantado.",
         ],
         funilLabel: "Funil de participação",
@@ -2353,7 +2353,7 @@ export const claroPageContent: Record<Locale, ClaroPageContent> = {
       s02: {
         kicker: "Cenários · 45 participantes",
         title: "um componente, onze cenários de uso.",
-        body: "O que um plano de celular e uma TV por assinatura têm em comum na hora da compra? Mapeamos onde os cards apareceriam e o que eles precisavam comunicar em cada situação. A lista cresceu quando incluímos a vitrine, o carrinho e as regras de preço.",
+        body: "Um plano de celular e uma assinatura de TV precisavam compartilhar a mesma estrutura de card. Mapeamos as informações de cada oferta e as variações de apresentação na vitrine e no carrinho.",
         macroLabel: "8 macro cenários",
         compLabel: "3 cenários complementares",
       },
@@ -2361,7 +2361,7 @@ export const claroPageContent: Record<Locale, ClaroPageContent> = {
         kicker: "Restrições · 29 participantes",
         title: "o que precisávamos respeitar.",
         body:
-          "No celular, o card precisava caber em uma tela e ter um único botão de ação principal. E havia uma questão anterior ao desenho. Os sistemas da Claro conseguiriam fornecer todas as informações da oferta? Organizamos as respostas em três grupos.",
+          "No celular, o card precisava caber em uma tela e ter uma única ação principal. A equipe também identificou o risco de os sistemas da Claro não fornecerem todos os dados da oferta.",
         groupTitles: {
           premissas: "Premissas",
           restricoes: "Restrições",
@@ -2371,7 +2371,7 @@ export const claroPageContent: Record<Locale, ClaroPageContent> = {
       s04: {
         kicker: "Priorização · 29 participantes",
         title: "se tudo é prioridade, o que vem primeiro?",
-        body: "Com espaço para uma única ação principal, qual botão deveria ganhar destaque no card? Para conduzir essa discussão, combinei duas ferramentas.",
+        body: "Contratar e ver detalhes disputavam o mesmo espaço. Para decidir qual ação destacar, combinei duas ferramentas.",
         voteLegend:
           "Cada participante votou nas regras que considerava mais importantes. O número em cada post-it mostra quantos votos aquela regra recebeu.",
         diagramLabel: "Diagrama de alvo",
@@ -2392,8 +2392,8 @@ export const claroPageContent: Record<Locale, ClaroPageContent> = {
       },
       s05: {
         kicker: "MVP Canvas · 12 participantes",
-        title: "como saber se o novo card funciona?",
-        intro: "No encontro final, usamos o MVP Canvas para definir como avaliar os novos cards. Quantas pessoas concluiriam a compra? Quanto esforço isso exigiria delas? Para acompanhar essas duas questões, incluímos a taxa de conversão e o índice de esforço do cliente (CES) entre as métricas.",
+        title: "os critérios para avaliar os novos cards.",
+        intro: "No encontro final, usamos o MVP Canvas para planejar a avaliação. A taxa de conversão indicaria a proporção de compras concluídas. O CES registraria o esforço percebido pelo cliente.",
         productGoalLabel: "Objetivo do produto",
         productGoal:
           "Padronizar a apresentação das ofertas no site e no e-commerce da Claro, começando pela experiência no celular.",
@@ -2406,7 +2406,7 @@ export const claroPageContent: Record<Locale, ClaroPageContent> = {
         body: "Nas sessões de cocriação, trabalhei com designers e profissionais de conteúdo do e-commerce para traduzir a ordem de prioridade em decisões de layout. O desafio era manter o preço e a ação de compra fáceis de localizar, mesmo quando mudava o produto.",
         jointWorkTitle: "O que comparar",
         jointWorkBody:
-          "Compare o card do plano de celular com o de um aparelho. Onde você procura o preço? E onde encontra o que cada oferta inclui?",
+          "Compare o plano de celular com a oferta de um aparelho. Repare onde o preço aparece e como cada card apresenta os itens incluídos.",
         cardsReadyBody:
           "modelos de card prontos para desenvolvimento.",
         cardArchLabel:
@@ -2420,9 +2420,9 @@ export const claroPageContent: Record<Locale, ClaroPageContent> = {
     sections: {
       s01: {
         kicker: "Kick Off · 42 people",
-        title: "how much can one sales card hold?",
+        title: "a lot of information for a small screen.",
         body: [
-          "Data allowances, bonuses, promotional prices, contract terms. Now imagine comparing two plans on a phone. How quickly could you spot the difference?",
+          "Data allowances, bonuses, promotional prices, contract terms. Customers comparing two plans on a phone needed to spot the differences at a glance.",
           "Claro needed to align its cards with América Móvil’s brand guidelines. I used the redesign to explore whether too much information might make plans harder to compare. At kickoff, the product, engineering and design teams revisited earlier tests, proofs of concept and open questions.",
         ],
         funilLabel: "Participation funnel",
@@ -2430,7 +2430,7 @@ export const claroPageContent: Record<Locale, ClaroPageContent> = {
       s02: {
         kicker: "Use cases · 45 participants",
         title: "one component, eleven use cases.",
-        body: "What do mobile plans and TV subscriptions have in common at checkout? We mapped where each card would appear and what it needed to communicate. The scope grew as we considered the storefront, the cart and pricing rules.",
+        body: "Mobile plans and TV subscriptions needed to share a card structure. We mapped the information each offer required and how it would appear in the storefront and cart.",
         macroLabel: "8 macro scenarios",
         compLabel: "3 complementary scenarios",
       },
@@ -2438,7 +2438,7 @@ export const claroPageContent: Record<Locale, ClaroPageContent> = {
         kicker: "Constraints · 29 participants",
         title: "what shaped our decisions.",
         body:
-          "On mobile, each card had to fit on one screen with a single primary action. Before tackling the layout, we had another question. Could Claro’s systems supply every detail of the offer? We sorted our findings into three groups.",
+          "On mobile, each card had to fit on one screen with a single primary action. The team also flagged a risk that Claro’s systems might not supply every offer detail.",
         groupTitles: {
           premissas: "Assumptions",
           restricoes: "Constraints",
@@ -2448,7 +2448,7 @@ export const claroPageContent: Record<Locale, ClaroPageContent> = {
       s04: {
         kicker: "Prioritization · 29 participants",
         title: "if everything is a priority, what comes first?",
-        body: "With room for one primary action, which button deserved the most attention? I used two tools to guide the discussion.",
+        body: "Signing up and viewing details competed for the same space. I combined two tools to help the team decide which action to emphasize.",
         voteLegend:
           "Participants voted for the rules they considered most important. Each note shows how many votes that rule received.",
         diagramLabel: "Target diagram",
@@ -2469,8 +2469,8 @@ export const claroPageContent: Record<Locale, ClaroPageContent> = {
       },
       s05: {
         kicker: "MVP Canvas · 12 participants",
-        title: "how would we know the card worked?",
-        intro: "At our final meeting, we used the MVP Canvas to plan how to assess the redesign. Conversion rate would track purchases, while CES would help us understand customer effort.",
+        title: "how we would assess the new cards.",
+        intro: "At our final meeting we used the MVP Canvas to plan the evaluation. Conversion rate would track completed purchases, while CES would capture how much effort customers felt the task required.",
         productGoalLabel: "Product goal",
         productGoal:
           "Standardize how offers appear across Claro’s website and online store, starting with mobile.",
@@ -2483,7 +2483,7 @@ export const claroPageContent: Record<Locale, ClaroPageContent> = {
         body: "In co-design sessions, I worked with e-commerce designers and content specialists to translate priorities into layout decisions. Our challenge was to keep the price and purchase action easy to find across different products.",
         jointWorkTitle: "What to compare",
         jointWorkBody:
-          "Compare the mobile plan with the device offer. Where do you look for the price? Where do you find what each offer includes?",
+          "Compare the mobile plan and device offer. Notice where the price appears and how each card presents what’s included.",
         cardsReadyBody:
           "card designs ready for development.",
         cardArchLabel: "Card architecture · requirements by display order",
@@ -2629,12 +2629,12 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
     sections: {
       challenge: {
         label: "O desafio",
-        title: "Onboarding inclusivo desde o primeiro toque",
+        title: "o primeiro acesso já era parte do serviço.",
         tool: "Kick off + alinhamento de motivadores do negócio",
         toolLabel: "Ferramenta",
-        body: "A entrega de uma nova jornada de onboarding, home e menu para o e-Título com acessibilidade como foco central. Mais do que adaptar um fluxo existente, buscamos repensar a forma como os eleitores acessam o app, garantindo uma experiência fluida e inclusiva desde o primeiro toque na tela.",
+        body: "Para usar o e-Título, o eleitor precisava passar pelo cadastro e confirmar a identidade. Uma instrução difícil de entender nessa etapa podia impedir o acesso a todo o restante do aplicativo.",
         invite:
-          "O convite: transformar o acesso ao e-Título em uma jornada mais ágil, inclusiva e estratégica — com acessibilidade como padrão, não como ajuste posterior.",
+          "Conduzi a frente de experiência para repensar o primeiro acesso, a tela inicial e o menu com a equipe do TSE.",
       },
       motivators: {
         label: "Motivadores",
@@ -2655,8 +2655,8 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
       },
       s01: {
         label: "01 / 08 · Visão geral",
-        title: "Um serviço tratado como ecossistema, não apenas como interface",
-        body: "Atuei como Service Designer responsável pela condução estratégica do projeto, liderando a frente de experiência e articulando um time multidisciplinar, com apoio das disciplinas de UX, Consumer Insights e Comunicação para garantir uma leitura sistêmica da jornada.",
+        title: "o acesso dependia de mais de uma tela.",
+        body: "Acompanhei o percurso do cadastro ao suporte para entender em que ponto a pessoa conseguia avançar sozinha e quando precisava de ajuda.",
         metaLabels: [
           { k: "Papel", v: "Lead Service Designer" },
           { k: "Empresa", v: "Hitss / Claro Brasil" },
@@ -2671,39 +2671,39 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
       },
       s02: {
         label: "Imersão",
-        title: "Imersão",
+        title: "o que os eleitores diziam enquanto tentavam entrar.",
         tool: "Investigações contextuais · protocolo Think aloud",
         toolLabel: "Ferramenta",
-        body: "Mapeamos o As-Is da jornada integral do eleitor — do cadastro e validação ao uso, suporte e advocacia — a partir de investigações contextuais com usuários realizando o processo de onboarding, aliadas ao protocolo Think aloud. A leitura cruzou momentos, ações, dores e emoções para revelar onde o serviço exigia resiliência do cidadão.",
+        body: "Usamos o protocolo Think Aloud durante o primeiro acesso. Enquanto os eleitores diziam em voz alta o que esperavam de cada passo, registramos ações, dúvidas e emoções no mapa da jornada atual.",
         mapTitle: "Mapeamento da jornada As-Is",
         momentLane: "Momento e ações",
         painLane: "Dores",
         emotionLane: "Emoções",
         verbatimsTitle: "O que os eleitores falam sobre o app atual",
         verbatimsSourceLabel: "Fonte",
-        lensesTitle: "Três lentes sobre a experiência",
+        lensesTitle: "a mesma jornada sob três perspectivas.",
         lensesBody:
-          "Além da jornada e dos verbatims, triangulamos a leitura do e-Título sob três perspectivas: análise heurística da interface, revisão de comunicação e benchmarking de boas práticas de mercado — para entender onde o serviço falhava e o que o mercado já resolvia melhor.",
+          "Para entender as dificuldades observadas no primeiro acesso, revisamos a interface, os textos e as soluções adotadas por outros serviços de identidade digital.",
         heuristicLabel: "Usabilidade",
         heuristicTitle: "Análise heurística",
         heuristicBody:
-          "Usamos as 10 heurísticas de Nielsen como técnica de avaliação de usabilidade para detectar barreiras na experiência. Na aplicação atual, identificamos problemas em 8 das 10 heurísticas analisadas:",
+          "Aplicamos as dez heurísticas de Nielsen para identificar barreiras de uso e comparar nossa avaliação com os relatos dos eleitores.",
         communicationLabel: "Comunicação",
         communicationTitle: "Comunicação",
         communicationBody:
-          "Ao longo da imersão, buscamos melhorias para os textos — tornando a linguagem mais inclusiva e os termos mais claros para qualquer eleitor.",
+          "Revisamos termos e instruções com apoio do guia de linguagem inclusiva do TSE.",
         communicationRef:
           "Referência: Guia de linguagem inclusiva do TSE (tse.jus.br).",
         marketLabel: "Mercado",
-        marketTitle: "Como agregar valor ao e-Título?",
+        marketTitle: "referências de identidade digital.",
         marketBody:
           "No benchmarking de negócios, olhamos referências nacionais e internacionais de identidade digital, serviços públicos e apps de inclusão — buscando padrões que pudessem elevar autenticação, onboarding, acessibilidade e confiança no e-Título.",
         lensesClose:
-          "Juntas, essas lentes confirmaram o diagnóstico da jornada As-Is: o eleitor carregava a complexidade do serviço — na memória, na recuperação de erros e na linguagem — enquanto o mercado já apontava caminhos mais guiados, seguros e inclusivos.",
+          "Os achados se encontravam em três pontos. O eleitor precisava lembrar informações, interpretar termos pouco familiares e descobrir como corrigir erros.",
       },
       s03: {
         label: "Metodologia",
-        title: "Como conduzimos o Discovery",
+        title: "da observação ao teste do novo acesso.",
         phases: [
           {
             left: {
@@ -2745,9 +2745,9 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
       },
       s04: {
         label: "Definição",
-        title: "Personas",
+        title: "sete perfis para orientar as escolhas.",
         intro:
-          "Na Definição, sintetizamos a imersão em personas e oportunidades de produto — perfis que carregam as dores, motivações e barreiras da Justiça Eleitoral digital.",
+          "Reunimos motivações e barreiras em sete personas. Usamos esses perfis para explorar 70 ideias de funcionalidades e elaborar duas propostas de jornada futura.",
         insightsLabel: "Insights",
         insights: [
           { value: "7", label: "personas" },
@@ -2767,13 +2767,13 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
       },
       s06: {
         label: "Principais dores identificadas",
-        title: "Onde a jornada As-Is quebrava",
+        title: "os pontos em que o eleitor perdia o caminho.",
       },
       s07: {
         label: "07 / 08 · Jornada To Be",
-        title: "Um novo onboarding, acessível por padrão",
+        title: "um novo percurso em três etapas.",
         intro:
-          "Nova jornada de onboarding projetada para acessibilidade, segurança e inclusão digital na Justiça Eleitoral — em 12 etapas.",
+          "Organizamos os 12 passos do novo onboarding em entrada, identificação e ativação. O mapa mostra a sequência proposta para o eleitor confirmar a identidade e começar a usar o aplicativo.",
         mapTitle: "Jornada To-Be · Onboarding",
         phases: [
           { label: "Entrada", count: 3 },
@@ -2783,9 +2783,9 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
       },
       s08: {
         label: "08 / 08 · Melhoria contínua",
-        title: "Oportunidades de evolução do serviço",
+        title: "as próximas melhorias do serviço.",
         intro:
-          "A partir das dores e insights, emergiram oportunidades claras — organizadas por horizonte de impacto para orientar o roadmap.",
+          "Distribuímos as oportunidades por horizonte de impacto para ajudar a equipe do TSE a planejar as próximas entregas.",
       },
       closing: {
         kicker: "Novo onboarding e-Título · TSE",
@@ -2799,12 +2799,12 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
     sections: {
       challenge: {
         label: "The challenge",
-        title: "Inclusive onboarding from the first tap",
+        title: "access starts at the first tap.",
         tool: "Kickoff + business-driver alignment",
         toolLabel: "Tool",
-        body: "Delivering a new onboarding journey, home, and menu for e-Título with accessibility as the central focus. More than adapting an existing flow, we sought to rethink how voters access the app, ensuring a fluid and inclusive experience from the first touch on the screen.",
+        body: "Before using e-Título, voters had to register and confirm their identity. A confusing instruction at this point could keep them out of the entire app.",
         invite:
-          "The brief: turn access to e-Título into a more agile, inclusive and strategic journey — with accessibility as the default, not a later retrofit.",
+          "I led the experience work with Brazil’s electoral court to rethink onboarding, the home screen and the menu.",
       },
       motivators: {
         label: "Drivers",
@@ -2825,8 +2825,8 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
       },
       s01: {
         label: "01 / 08 · Overview",
-        title: "A service treated as an ecosystem, not just an interface",
-        body: "I served as Lead Service Designer, steering the project's strategic direction, leading the experience workstream, and coordinating a multidisciplinary team — with support from UX, Consumer Insights, and Communications to ensure a systemic reading of the journey.",
+        title: "access depended on more than one screen.",
+        body: "I followed the journey from registration to support to see when voters could proceed on their own and when they needed help.",
         metaLabels: [
           { k: "Role", v: "Lead Service Designer" },
           { k: "Company", v: "Hitss / Claro Brasil" },
@@ -2841,39 +2841,39 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
       },
       s02: {
         label: "Immersion",
-        title: "Immersion",
+        title: "listening as voters tried to sign in.",
         tool: "Contextual inquiry · Think-aloud protocol",
         toolLabel: "Tool",
-        body: "We mapped the full As-Is voter journey — from registration and validation through use, support, and advocacy — through contextual investigations with users completing onboarding, paired with a Think-aloud protocol. The reading crossed moments, actions, pains, and emotions to show where the service demanded resilience from citizens.",
+        body: "We used a think-aloud protocol during onboarding. As voters described what they expected at each step, we mapped actions, questions and emotions on the current journey.",
         mapTitle: "As-Is journey mapping",
         momentLane: "Moment and actions",
         painLane: "Pains",
         emotionLane: "Emotions",
         verbatimsTitle: "What voters say about the current app",
         verbatimsSourceLabel: "Source",
-        lensesTitle: "Three lenses on the experience",
+        lensesTitle: "three perspectives on the same journey.",
         lensesBody:
-          "Beyond the journey and verbatims, we triangulated the e-Título reading through three perspectives: heuristic analysis of the interface, a communication review, and market best-practice benchmarking — to see where the service failed and what the market already solved better.",
+          "To understand where people struggled, we reviewed the interface, the wording and how other digital identity services handled onboarding.",
         heuristicLabel: "Usability",
         heuristicTitle: "Heuristic analysis",
         heuristicBody:
-          "We used Nielsen’s 10 heuristics as a usability evaluation technique to detect barriers in the experience. In the current app, we found issues in 8 of the 10 heuristics analyzed:",
+          "We used Nielsen’s ten usability heuristics to identify barriers and compare our assessment with voters’ accounts.",
         communicationLabel: "Communication",
         communicationTitle: "Communication",
         communicationBody:
-          "Throughout immersion, we looked for text improvements — making language more inclusive and terms clearer for every voter.",
+          "We used the electoral court’s inclusive language guide to review terms and instructions.",
         communicationRef:
           "Reference: TSE inclusive-language guide (tse.jus.br).",
         marketLabel: "Market",
-        marketTitle: "How to add value to e-Título?",
+        marketTitle: "digital identity benchmarks.",
         marketBody:
           "In business benchmarking, we studied national and international references in digital identity, public services, and inclusion apps — looking for patterns that could raise authentication, onboarding, accessibility, and trust in e-Título.",
         lensesClose:
-          "Together, these lenses confirmed the As-Is diagnosis: voters were carrying the service’s complexity — in memory, error recovery, and language — while the market already pointed to more guided, secure, and inclusive paths.",
+          "Three demands kept surfacing. Voters had to recall information, interpret unfamiliar terms and work out how to recover from errors.",
       },
       s03: {
         label: "Methodology",
-        title: "How we ran Discovery",
+        title: "from observation to testing a new way in.",
         phases: [
           {
             left: {
@@ -2915,9 +2915,9 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
       },
       s04: {
         label: "Definition",
-        title: "Personas",
+        title: "seven profiles to guide decisions.",
         intro:
-          "In Definition, we synthesized immersion into personas and product opportunities — profiles that carry the pains, motivations, and barriers of digital Electoral Justice.",
+          "We grouped motivations and barriers into seven personas. Those profiles helped us explore 70 feature ideas and develop two possible future journeys.",
         insightsLabel: "Insights",
         insights: [
           { value: "7", label: "personas" },
@@ -2937,13 +2937,13 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
       },
       s06: {
         label: "Key pain points identified",
-        title: "Where the As-Is journey broke",
+        title: "where voters lost their way.",
       },
       s07: {
         label: "07 / 08 · To-Be journey",
-        title: "A new onboarding, accessible by default",
+        title: "a new path in three stages.",
         intro:
-          "New onboarding journey designed for accessibility, security, and digital inclusion in Electoral Justice — in 12 steps.",
+          "We grouped the 12 onboarding steps into entry, identity verification and activation. The map shows how voters would confirm their identity and start using the app.",
         mapTitle: "To-Be journey · Onboarding",
         phases: [
           { label: "Entry", count: 3 },
@@ -2953,9 +2953,9 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
       },
       s08: {
         label: "08 / 08 · Continuous improvement",
-        title: "Service evolution opportunities",
+        title: "what comes next for the service.",
         intro:
-          "From pain points and insights, clear opportunities emerged — organized by impact horizon to guide the roadmap.",
+          "We grouped opportunities by when they could make a difference to help the electoral court plan future releases.",
       },
       closing: {
         kicker: "New e-Título onboarding · TSE",

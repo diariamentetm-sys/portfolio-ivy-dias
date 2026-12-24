@@ -21,16 +21,16 @@ const JORNADA_OPERADOR_SRC = "/images/v2/gopan/jornada-operador.jpg";
 const pageCopy = {
   pt: {
     contextLabel: "01 · Contexto",
-    contextTitle: "Design no ecossistema de financiamento de veículos",
+    contextTitle: "o financiamento começa na loja.",
     contextBody: [
-      "Minha passagem pelo Banco PAN foi marcada por uma atuação no pilar de veículos — transitando entre estratégia de produto, design de serviços e construção de interfaces digitais.",
-      "Como Product Designer da tribo de veículos, fui responsável pelas definições de design da stream de parceiros e clientes finais — acompanhando diferentes produtos, jornadas e perfis de usuários dentro de um mesmo ecossistema de negócio.",
+      "Uma pessoa escolhe um carro e quer saber se a parcela cabe no orçamento. Para chegar a essa resposta, o lojista e o operador precisam trocar informações com o banco.",
+      "Como Product Designer na área de veículos do Banco PAN, acompanhei esse percurso pela perspectiva de quem prepara e acompanha a proposta.",
     ],
     gopanLabel: "02 · go!PAN",
-    gopanTitle: "A evolução de uma plataforma B2B",
+    gopanTitle: "uma proposta, três pontos de vista.",
     gopanBody: [
-      "O go!PAN — plataforma de simulação e captação de propostas de financiamento de veículos — foi minha frente principal como Product Designer. O produto envolvia operadores, lojistas e gestores, cada um com necessidades, responsabilidades e permissões específicas.",
-      "Atuei em uma squad ágil, com entregas priorizadas a cada sprint e alinhadas com Product Owners e o GPM da tribo de veículos. Nas investigações e validações do projeto, trabalhei em dupla com um researcher. Do Discovery ao Delivery, conduzi o entendimento das regras de negócio, a concepção de soluções, o refinamento de interfaces e o handoff para desenvolvimento.",
+      "No go!PAN, operadores, lojistas e gestores trabalhavam com a mesma proposta, cada um com suas permissões. Antes de desenhar uma ação, eu precisava saber quem podia executá-la e em que etapa.",
+      "Investiguei as regras com um pesquisador, alinhei as prioridades com os responsáveis pelo produto e acompanhei o desenho das telas até a entrega para desenvolvimento.",
     ],
     discoveryLabel: "Discovery",
     discoveryTitle: "Onde investiguei",
@@ -73,13 +73,13 @@ const pageCopy = {
       },
     ],
     serviceLabel: "03 · Design de serviços",
-    serviceTitle: "Mapear o ecossistema para decidir melhor",
+    serviceTitle: "a passagem da proposta entre loja e banco.",
     serviceBody:
-      "Para tirar decisões de interface do vácuo, mapeei o ecossistema em camadas — do banco à loja, do operador aos canais de apoio. O recorte mais crítico para o dia a dia do go!PAN foi a jornada do operador: onde a operação acontece, onde a fricção aparece e onde o design precisa responder.",
+      "Usei o service blueprint para colocar lado a lado o trabalho da loja, do operador e do banco. Assim, eu conseguia localizar de quem dependia a próxima ação antes de decidir o que mostrar na interface.",
     serviceBlueprintLabel: "Mapa da operação",
     serviceBlueprintTitle: "Jornada do operador · go!PAN",
     serviceBlueprintBody:
-      "O blueprint organiza pré-operar, operar e pós-operar — cruzando ações do Banco Pan, da loja e do operador com dores, oportunidades e canais. Foi a base para priorizar Discovery e Delivery sem perder a visão sistêmica.",
+      "Leia o mapa na horizontal para acompanhar a operação. Na vertical, veja como as responsabilidades se distribuem em cada etapa.",
     serviceBlueprintAlt:
       "Blueprint da jornada do operador go!PAN: fases pré-operar, operar e pós-operar com camadas de banco, loja, operador, dores, oportunidades e canais de apoio",
     serviceOtherLabel: "Outros mapeamentos do ecossistema",
@@ -92,15 +92,15 @@ const pageCopy = {
       },
     ],
     flowsLabel: "04 · Fluxos",
-    flowsTitle: "Como trabalho com fluxos de interface",
+    flowsTitle: "duas maneiras de identificar o veículo.",
     flowsBody:
-      "Com a jornada mapeada, desdobro os caminhos da interface — cenários principais, ramificações e exceções. No fluxo de simulação de leves, por exemplo, detalhei a busca por placa versus a captação manual, com estados preenchidos e variações quando o retorno do sistema exige mais dados do operador.",
+      "Na simulação de veículos leves, desenhei no Figma dois caminhos para identificar o veículo. Um começa pela busca da placa. O outro permite preencher os dados manualmente. O fluxo mostra onde cada escolha leva o operador.",
     flowsImageAlt:
       "Fluxo Figma Simulação — Leves: cenários de busca por placa e captação manual com ramificações e estados de interface",
     screensLabel: "05 · Telas go!PAN",
-    screensTitle: "A plataforma em operação",
+    screensTitle: "do acesso à escolha da parcela.",
     screensIntro:
-      "Três recortes da experiência que evoluí no go!PAN — do acesso à gestão de propostas e ao resultado da simulação.",
+      "Estas três telas mostram como o parceiro entra no go!PAN, acompanha o andamento das propostas e compara as condições de financiamento.",
     loginTitle: "Acesso go!PAN Veículos",
     loginBody:
       "Entrada na plataforma com identidade go!PAN e Banco Pan, autenticação e onboarding do parceiro no fluxo de crédito.",
@@ -111,9 +111,9 @@ const pageCopy = {
     simulacaoBody:
       "Escolha de prazos e parcelas, resumo do financiamento e continuidade da proposta aprovada.",
     beyondLabel: "06 · Além do go!PAN",
-    beyondTitle: "Concepção de novos produtos",
+    beyondTitle: "novos produtos para a área de veículos.",
     beyondBody:
-      "Paralelamente, participei da concepção de novos produtos — com abordagem mais exploratória para materializar novas propostas de valor.",
+      "Em paralelo ao go!PAN, participei da concepção de novos produtos. Usei o benchmarking para comparar alternativas e os canvases de negócio e de MVP para delimitar o que valia prototipar primeiro.",
     beyondItems: [
       {
         t: "Simulador institucional",
@@ -132,16 +132,16 @@ const pageCopy = {
   },
   en: {
     contextLabel: "01 · Context",
-    contextTitle: "Design in the vehicle-financing ecosystem",
+    contextTitle: "financing starts at the dealership.",
     contextBody: [
-      "My time at Banco PAN was defined by work inside the vehicles pillar — moving between product strategy, service design and digital interface building.",
-      "As Product Designer on the vehicles tribe, I owned design decisions for the partner and end-customer stream — following different products, journeys and user profiles inside one business ecosystem.",
+      "A buyer picks a car and wants to know whether the monthly payment fits their budget. To answer, the dealer and the financing agent need information from the bank.",
+      "As a Product Designer in Banco PAN’s vehicle finance team, I followed that process from the perspective of the people preparing and tracking the application.",
     ],
     gopanLabel: "02 · go!PAN",
-    gopanTitle: "Evolving a B2B platform",
+    gopanTitle: "one application, three perspectives.",
     gopanBody: [
-      "go!PAN — a platform for simulating and capturing vehicle-financing proposals — was my main front as Product Designer. The product involved operators, dealers and managers, each with specific needs, responsibilities and permissions.",
-      "I worked in an agile squad, with deliveries prioritized every sprint and aligned with Product Owners and the vehicles tribe’s GPM. On project investigations and validations, I paired with a researcher. From Discovery to Delivery, I led business-rule understanding, solution design, interface refinement and handoff to engineering.",
+      "Agents, dealers and managers worked on the same application with different permissions. Before designing an action, I needed to know who could take it and when.",
+      "I investigated the rules with a researcher, agreed on priorities with product leads and took the screens through to developer handoff.",
     ],
     discoveryLabel: "Discovery",
     discoveryTitle: "Where I investigated",
@@ -184,13 +184,13 @@ const pageCopy = {
       },
     ],
     serviceLabel: "03 · Service design",
-    serviceTitle: "Mapping the ecosystem to decide better",
+    serviceTitle: "how the application changes hands.",
     serviceBody:
-      "To keep interface decisions grounded, I mapped the ecosystem in layers — from the bank to the dealership, from the operator to support channels. The most critical cut for go!PAN’s day-to-day was the operator journey: where the operation happens, where friction shows up, and where design has to respond.",
+      "I used a service blueprint to compare what the dealer, agent and bank did at each stage. That helped me identify who had to act next before deciding what the interface should show.",
     serviceBlueprintLabel: "Operations map",
     serviceBlueprintTitle: "Operator journey · go!PAN",
     serviceBlueprintBody:
-      "The blueprint lays out pre-operate, operate and post-operate — crossing Banco Pan, dealership and operator actions with pains, opportunities and channels. It became the base for prioritizing Discovery and Delivery without losing the systemic view.",
+      "Read across to follow the process. Read down to see who is responsible at each stage.",
     serviceBlueprintAlt:
       "go!PAN operator journey blueprint: pre-operate, operate and post-operate phases with bank, dealership, operator, pains, opportunities and support channel layers",
     serviceOtherLabel: "Other ecosystem mappings",
@@ -203,15 +203,15 @@ const pageCopy = {
       },
     ],
     flowsLabel: "04 · Flows",
-    flowsTitle: "How I work with interface flows",
+    flowsTitle: "two ways to identify the vehicle.",
     flowsBody:
-      "With the journey mapped, I break down the interface paths — main scenarios, branches and exceptions. In the light-vehicle simulation flow, for example, I detailed license-plate search versus manual capture, with filled states and variations when the system response requires more data from the operator.",
+      "For passenger vehicle quotes, I mapped two ways to identify the vehicle in Figma. Agents can look up the license plate or enter the details manually. The flow shows where each choice leads.",
     flowsImageAlt:
       "Figma flow Simulation — Light vehicles: license-plate search and manual capture scenarios with branches and interface states",
     screensLabel: "05 · go!PAN screens",
-    screensTitle: "The platform in operation",
+    screensTitle: "from sign-in to monthly payments.",
     screensIntro:
-      "Three slices of the experience I evolved on go!PAN — from access to proposal management and simulation results.",
+      "These screens show how partners sign in, track applications and compare financing terms.",
     loginTitle: "go!PAN Veículos access",
     loginBody:
       "Platform entry with go!PAN and Banco Pan identity, authentication and partner onboarding into the credit flow.",
@@ -222,9 +222,9 @@ const pageCopy = {
     simulacaoBody:
       "Term and installment selection, financing summary and next step for an approved proposal.",
     beyondLabel: "06 · Beyond go!PAN",
-    beyondTitle: "Conception of new products",
+    beyondTitle: "new products for vehicle finance.",
     beyondBody:
-      "In parallel, I joined the conception of new products — with a more exploratory approach to materialize new value propositions.",
+      "Alongside go!PAN, I helped explore new products. I used benchmarking to compare alternatives and business and MVP canvases to decide what to prototype first.",
     beyondItems: [
       {
         t: "Institutional simulator",

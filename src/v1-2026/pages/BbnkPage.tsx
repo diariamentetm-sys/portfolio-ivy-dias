@@ -21,29 +21,29 @@ const VISAO_GERAL_SRC = "/uploads/bbnk/bbnk-visao-geral.png?v=20260728u";
 const pageCopy = {
   pt: {
     overviewLabel: "01 / 03 · Visão geral",
-    overviewTitle: "Banking as a Service com entregas rápidas",
+    overviewTitle: "uma plataforma bancária para várias marcas.",
     overviewBody:
-      "Com o BBNK, buscamos entregar gestão financeira de forma intuitiva, personalizada e integrada aos seus negócios e dia a dia. Focados no seu sucesso, criamos o seu banco e o seu futuro, de forma simples e rápida.",
+      "O BBNK oferecia uma plataforma bancária que outras empresas podiam apresentar com a própria marca. Como consultora de UX e UI, trabalhei na parte que precisava continuar familiar para o cliente a cada troca de identidade visual. Isso incluía a posição das informações e o destaque dado à próxima ação.",
     visualLabel: "02 / 03 · Conceito visual",
-    visualTitle: "Minimalista, vibrante e clean",
+    visualTitle: "a cor orienta a navegação.",
     visualBody:
-      "O conceito visual apresenta-se de forma minimalista, com cores vibrantes e um layout clean. Com uma interface intuitiva, a navegação é fácil e dinâmica, permitindo ao usuário realizar suas operações de forma rápida e segura.",
+      "Usei a cor para chamar atenção para as ações e deixei espaço entre os grupos de informação. Compare as telas abaixo e repare no que chama seu olhar primeiro em cada uma.",
     protoLabel: "03 / 03 · Protótipo navegável",
-    protoTitle: "Explore a experiência BBNK",
-    protoBody: "Interaja com o protótipo abaixo — layout adaptado para mobile e desktop.",
+    protoTitle: "da tela à próxima ação.",
+    protoBody: "No protótipo, escolha uma ação e siga o caminho até a tela seguinte. Experimente o mesmo percurso no celular e no computador.",
   },
   en: {
     overviewLabel: "01 / 03 · Overview",
-    overviewTitle: "Banking as a Service with fast delivery",
+    overviewTitle: "one banking platform for multiple brands.",
     overviewBody:
-      "With BBNK, we aim to deliver financial management in an intuitive, personalized way, integrated into business and daily life — building your bank and your future, simply and quickly.",
+      "BBNK offered a banking platform that businesses could put their own brand on. As a UX and UI consultant, I focused on what customers should still recognize when the branding changes. That included where information appears and how the next action stands out.",
     visualLabel: "02 / 03 · Visual concept",
-    visualTitle: "Minimal, vibrant, and clean",
+    visualTitle: "color guides navigation.",
     visualBody:
-      "The visual concept is minimalist, with vibrant colors and a clean layout. An intuitive interface keeps navigation easy and dynamic so users can complete operations quickly and securely.",
+      "I used color to draw attention to actions and spacing to separate groups of information. Compare what catches your eye first on each screen.",
     protoLabel: "03 / 03 · Navigable prototype",
-    protoTitle: "Explore the BBNK experience",
-    protoBody: "Interact with the prototype below — responsive layout for mobile and desktop.",
+    protoTitle: "from one screen to the next.",
+    protoBody: "Pick an action in the prototype and follow it to the next screen. Try the same path on mobile and desktop.",
   },
 } as const;
 

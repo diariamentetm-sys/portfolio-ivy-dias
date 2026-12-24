@@ -45,29 +45,29 @@ function resolveTrusthubOverviewSrc(src: string) {
 const pageCopy = {
   pt: {
     overviewLabel: "Visão geral",
-    overviewTitle: "Conta digital para pequenas empresas",
+    overviewTitle: "a rotina de pagamentos de uma pequena empresa.",
     overviewBody:
-      "A TrustHub reúne as principais funcionalidades de uma conta digital em uma única plataforma, oferecendo uma experiência simples e intuitiva para a gestão financeira de pequenas empresas. O projeto contemplou o desenvolvimento da landing page institucional e da interface da plataforma, abrangendo funcionalidades como pagamentos, depósitos, transferências, extratos consolidados e área de suporte, com foco em uma navegação organizada, consistente e de fácil utilização.",
+      "Para quem administra uma pequena empresa, conferir um pagamento e repetir uma transferência são tarefas próximas. Na TrustHub, trabalhei na página de apresentação da Conta Pag Digital e na interface que reunia pagamentos, depósitos, transferências, extratos e suporte.",
     uiLabel: "Interface",
-    uiTitle: "Transferências na Conta Pag Digital",
+    uiTitle: "o caminho entre o histórico e os favorecidos.",
     uiBody:
-      "Telas da área de transferências — histórico de movimentações e gestão de favorecidos — com navegação clara e leitura rápida dos dados financeiros.",
+      "Imagine que você precisa pagar novamente um fornecedor. No histórico, a referência é uma transação que já aconteceu. Na lista de favorecidos, é a pessoa ou empresa que vai receber. As telas mostram como organizei a informação para cada uma dessas buscas.",
     challengeLabel: "Desafio",
     challenge:
-      "Meu desafio foi transformar processos financeiros em uma experiência digital simples, intuitiva e acessível, organizando diferentes funcionalidades em uma interface capaz de proporcionar mais clareza e agilidade na rotina das pequenas empresas.",
+      "O nome de um fornecedor pode ser a pista para encontrar um comprovante ou o ponto de partida para um novo pagamento. Desenhei a área de transferências pensando nessas duas intenções.",
   },
   en: {
     overviewLabel: "Overview",
-    overviewTitle: "A digital account for small businesses",
+    overviewTitle: "everyday payments for a small business.",
     overviewBody:
-      "TrustHub brings the core features of a digital account into a single platform, offering a simple and intuitive experience for small-business financial management. The project covered the institutional landing page and the platform interface — payments, deposits, transfers, consolidated statements, and support — with organized, consistent, easy-to-use navigation.",
+      "For a small business owner, checking a payment and repeating a transfer are closely related tasks. I worked on the Conta Pag Digital landing page and the interface that brought payments, deposits, transfers, statements and support together.",
     uiLabel: "Interface",
-    uiTitle: "Transfers in Conta Pag Digital",
+    uiTitle: "from past transfers to saved recipients.",
     uiBody:
-      "Screens from the transfers area — transaction history and recipient management — with clear navigation and fast scanning of financial data.",
+      "Imagine paying a supplier again. In the transaction history, you look for a past payment. In the recipient list, you look for a person or company. The screens show how I organized information around those two searches.",
     challengeLabel: "Challenge",
     challenge:
-      "My challenge was to turn financial processes into a simple, intuitive, accessible digital experience — organizing many features in an interface that brings more clarity and agility to small-business routines.",
+      "A supplier’s name can help someone find a past payment or start a new one. I designed the transfers area around those two intentions.",
   },
 } as const;
 

@@ -298,13 +298,13 @@ function PhaseRoadmap({
 const pageCopy = {
   pt: {
     challengeLabel: "O desafio",
-    challengeTitle: "Cinco torres, um processo fragmentado",
+    challengeTitle: "cinco áreas, cinco maneiras de avaliar riscos.",
     challengeTool: "Briefing + alinhamento de motivadores do negócio",
     toolLabel: "Ferramenta",
     challengeBody:
-      "A Petrobras gerencia riscos em cinco frentes — GIR, Projetos, Estocásticos, Operacional e Crédito — e cada torre havia desenvolvido seu próprio jeito de lidar com normas, inspeções, recomendações de seguradoras e históricos de decisão. O trabalho era tecnicamente sólido, mas operacionalmente fragmentado: informação espalhada, retrabalho constante e decisões que dependiam demais da memória de especialistas.",
+      "Na Petrobras, uma análise podia depender de uma norma, de uma inspeção ou de uma recomendação da seguradora. Parte do histórico das decisões estava na memória de quem já tinha enfrentado um caso parecido.",
     challengeInvite:
-      "O convite: transformar a gestão de riscos em um processo mais ágil, integrado e inteligente — com experiência unificada para decidir com velocidade e consistência.",
+      "Meu primeiro passo foi entender como cada área buscava essas referências e em que momento um assistente de IA poderia ajudar.",
     motivatorsLabel: "Motivadores",
     motivators: [
       {
@@ -321,10 +321,10 @@ const pageCopy = {
       },
     ],
     discoveryLabel: "Discovery",
-    discoveryTitle: "Triplo diamante, cinco movimentos",
+    discoveryTitle: "da rotina dos analistas ao primeiro protótipo.",
     discoveryTool: "Roteiro de Discovery (Imersão → Melhoria Contínua)",
     discoveryBody:
-      "Para chegar lá, estruturamos o discovery no modelo de triplo diamante — da escuta profunda ao roadmap evolutivo, com gates de decisão entre cada fase.",
+      "Organizamos o discovery em cinco etapas com o triplo diamante. O quadro do Miro reúne as entrevistas e os mapas que usamos para comparar a rotina das áreas antes de definir o escopo do RiskAI.",
     discoveryMilestones: [
       {
         label: "Brief",
@@ -387,17 +387,17 @@ const pageCopy = {
     discoveryImageCaption:
       "Board Miro Petrobras — personas, observações transversais e jornadas AS-IS do discovery.",
     immersionLabel: "Imersão",
-    immersionTitle: "Ouvindo as cinco torres",
+    immersionTitle: "a busca por uma referência atravessava várias fontes.",
     immersionTool:
       "Entrevistas em profundidade · Jornadas AS-IS · Microjornadas",
     immersionBody:
-      "Campo com GIR, Projetos, Estocásticos, Operacional e Crédito gerou um volume que confirmou a hipótese: o problema não era falta de dado — era falta de conexão entre eles.",
+      "Nas entrevistas, acompanhamos o caminho entre uma dúvida e a informação usada para tomar uma decisão. Ao decompor as jornadas atuais em microjornadas, vimos quanto trabalho dava reunir dados que já existiam.",
     stats: [
       { v: "30+", l: "Insights iniciais" },
       { v: "39", l: "Jornadas mapeadas" },
       { v: "100+", l: "Oportunidades" },
     ],
-    definitionTitle: "Dores e oportunidades por torre",
+    definitionTitle: "o que se repetia e o que era próprio de cada área.",
     painsLabel: "Dores recorrentes",
     painsTool: "Síntese de dores a partir das jornadas AS-IS",
     pains: [
@@ -479,10 +479,10 @@ const pageCopy = {
       },
     ],
     personasLabel: "Definição",
-    personasTitle: "Quinze pessoas, uma dor comum",
+    personasTitle: "quinze perfis, uma preocupação com a confiança.",
     personasTool: "Personas (extraídas das entrevistas reais)",
     personasBody:
-      "Construímos 15 personas a partir de entrevistas reais. Em contextos diferentes, as frustrações convergem: confiança, tempo e retrabalho.",
+      "Construímos 15 personas a partir das entrevistas. Os relatos voltavam ao tempo gasto nas buscas, ao retrabalho de repetir consultas e à confiança na resposta.",
     featuredPersonas: [
       {
         name: "Humberto",
@@ -544,10 +544,10 @@ const pageCopy = {
       "Igor · Crédito",
     ],
     visionLabel: "Lean Inception",
-    visionTitle: "O que estávamos construindo,\nem uma frase",
+    visionTitle: "uma visão comum para o RiskAI.",
     visionTool: "Canvas Visão do produto",
     visionBody:
-      "Realizamos rodadas de Lean Inception para equalizar as informações coletadas em todas as entrevistas, catalogadas nas jornadas AS-IS transversais e nas microjornadas de cada persona. A partir desse material, reunimos as torres para discutir a definição do possível MVP — calls que reuniram os profissionais de cada torre, com o objetivo de aproveitar melhor as ideias e levantar cenários. Nesse contexto, também participaram os profissionais responsáveis pela solução técnica, entre eles o cientista de dados especialista em soluções com IA.",
+      "Nas rodadas de Lean Inception, reunimos os achados das cinco áreas. O canvas de visão nos ajudou a explicitar para quem estávamos desenhando o assistente e qual tarefa ele deveria facilitar primeiro.",
     lean: [
       {
         k: "Para",
@@ -571,7 +571,7 @@ const pageCopy = {
       },
     ],
     canvasLabel: "Product Canvas",
-    canvasTitle: "Doze blocos para dar corpo à visão",
+    canvasTitle: "o escopo do produto em doze blocos.",
     canvasTool: "Product Canvas (12 blocos)",
     canvasName: "RiskAI · Product Canvas",
     canvas: [
@@ -625,15 +625,15 @@ const pageCopy = {
       },
     ],
     ideationLabel: "Ideação",
-    ideationTitle: "Dos refinamentos técnicos e de negócios ao Blueprint TO-BE",
+    ideationTitle: "o que acontece por trás de uma consulta.",
     ideationTool: "Cocriação · Blueprint TO-BE do MVP",
     ideationBody:
-      "Com o entendimento do MVP e de suas funcionalidades, realizamos refinamentos técnicos e de negócios para mapear, em detalhe, o blueprint da primeira onda do projeto.",
+      "Com as equipes de negócio e tecnologia, desenhamos o service blueprint do MVP. Para cada ação do analista, registramos a resposta que apareceria na tela e o trabalho que o sistema precisaria executar nos bastidores.",
     journeyLane: "Momento",
     userActionLane: "Ações do usuário",
     systemLane: "Frontstage",
     backstageLane: "Backstage",
-    blueprintTitle: "Blue print to be – fluxo do MVP",
+    blueprintTitle: "service blueprint do MVP",
     blueprintStages: [
       {
         journey: "Login",
@@ -711,10 +711,10 @@ const pageCopy = {
       },
     ],
     flowsLabel: "Fluxos conversacionais",
-    flowsTitle: "Mesma cadência, quatro fontes",
+    flowsTitle: "quatro fontes, uma conversa.",
     flowsTool: "Roteiros conversacionais Usuário ↔ Sistema · Protótipo Figma",
     flowsBody:
-      "Depois do blueprint do MVP, construímos um fluxo conversacional para guiar a experiência do protótipo. Quatro roteiros compartilham a mesma narrativa Usuário ↔ Sistema — só muda a base consultada. O produto não reinventa a interação a cada conhecimento.",
+      "Escrevemos quatro roteiros para o protótipo no Figma. A base consultada mudava, mas o analista podia seguir a mesma sequência para formular a pergunta e ler a resposta.",
     flows: [
       {
         source: "Inspeções",
@@ -734,10 +734,10 @@ const pageCopy = {
       },
     ],
     validationLabel: "Validação",
-    validationTitle: "Testando com quem vive o problema",
+    validationTitle: "a resposta também precisava inspirar confiança.",
     validationTool: "Testes de usabilidade qualitativos · CES (Customer Effort Score)",
     validationBody:
-      "Validamos o protótipo funcional do MVP com as personas mapeadas no projeto — cinco entrevistas qualitativas em testes ágeis, no modelo de validação que busca descobrir pelo menos 85% dos problemas críticos. A leitura foi ratificada pela medição de CES (1 a 7).",
+      "Em cinco entrevistas qualitativas, observamos como os participantes usavam o protótipo. Com o Customer Effort Score (CES), pedimos que avaliassem o esforço em uma escala de 1 a 7.",
     cesAverage: "6,2",
     cesAverageLabel: "CES médio de navegação",
     cesNoteValue: "20+",
@@ -784,7 +784,7 @@ const pageCopy = {
       },
     ],
     validationInsight:
-      "O RiskAI saiu validado em essência. As fricções não estavam no valor da solução, e sim na necessidade de reforçar clareza conceitual, orientação de navegação e transparência da informação para perfis mais conservadores.",
+      "A nota de esforço contava parte da história. Nas conversas, apareceram dúvidas sobre os conceitos usados, o caminho a seguir e a origem da informação. Esses pontos orientaram os ajustes propostos para o assistente.",
     roadmapLabel: "Roadmap do MVP",
     roadmapTitle: "Sete ondas até a visão futura",
     roadmapTool: "Sequenciador de funcionalidades",
@@ -859,7 +859,7 @@ const pageCopy = {
       },
     ],
     phasesLabel: "Melhoria contínua",
-    phasesTitle: "Três fases de evolução",
+    phasesTitle: "as próximas entregas em três fases.",
     phasesTool: "Roadmap de produto (Quick Wins → Consolidação → Diferenciação)",
     phases: [
       {
@@ -912,17 +912,17 @@ const pageCopy = {
     closeQuote:
       "A tecnologia só ajuda de verdade quando resolve a dor de quem está no dia a dia — seja o Humberto que só confia no que já é padrão, seja o Eduardo que só quer parar de brigar com PDFs.",
     closeBody:
-      "Do desafio de unificar cinco torres fragmentadas até um roadmap de mais de 60 iniciativas futuras, o RiskAI nasceu da escuta. A validação confirmou a leitura; o roadmap garante que o produto continue evoluindo com a mesma disciplina.",
+      "Foi o percurso de uma consulta, da dúvida inicial à conferência da fonte, que me ajudou a ligar o trabalho de pesquisa às decisões sobre o assistente.",
   },
   en: {
     challengeLabel: "The challenge",
-    challengeTitle: "Five towers, one fragmented process",
+    challengeTitle: "five teams, five approaches to risk.",
     challengeTool: "Briefing + business-driver alignment",
     toolLabel: "Tool",
     challengeBody:
-      "Petrobras manages risk across five fronts — GIR, Projects, Stochastic, Operational and Credit — and each tower had developed its own way of handling standards, inspections, insurer recommendations and decision history. The work was technically solid but operationally fragmented: scattered information, constant rework and decisions that relied too heavily on a few specialists’ memory.",
+      "At Petrobras, an assessment could depend on a standard, an inspection or an insurer’s recommendation. Some decisions lived in the memories of specialists who had handled similar cases.",
     challengeInvite:
-      "The brief: turn risk management into a more agile, integrated and intelligent process — with a unified experience to decide faster and more consistently.",
+      "I started by tracing how each team found those references and where an AI assistant could help.",
     motivatorsLabel: "Drivers",
     motivators: [
       {
@@ -939,10 +939,10 @@ const pageCopy = {
       },
     ],
     discoveryLabel: "Discovery",
-    discoveryTitle: "Triple diamond, five moves",
+    discoveryTitle: "from analysts’ daily work to a first prototype.",
     discoveryTool: "Discovery roadmap (Immersion → Continuous improvement)",
     discoveryBody:
-      "We structured discovery on a triple-diamond model — from deep listening to an evolutionary roadmap, with decision gates between each phase.",
+      "We organized discovery into five stages using the triple diamond. The Miro board brings together the interviews and maps we used to compare daily routines before setting the scope of RiskAI.",
     discoveryMilestones: [
       {
         label: "Brief",
@@ -1005,16 +1005,16 @@ const pageCopy = {
     discoveryImageCaption:
       "Petrobras Miro board — personas, cross-cutting observations and AS-IS journeys from discovery.",
     immersionLabel: "Immersion",
-    immersionTitle: "Listening to the five towers",
+    immersionTitle: "one search could span several sources.",
     immersionTool: "In-depth interviews · AS-IS journeys · Micro-journeys",
     immersionBody:
-      "Fieldwork with GIR, Projects, Stochastic, Operational and Credit produced a volume that confirmed the hypothesis: the problem wasn’t lack of data — it was lack of connection between them.",
+      "In interviews, we traced the path from an initial question to the evidence behind a decision. Breaking each journey into smaller tasks revealed how much effort went into connecting existing information.",
     stats: [
       { v: "30+", l: "Initial insights" },
       { v: "39", l: "Journeys mapped" },
       { v: "100+", l: "Opportunities" },
     ],
-    definitionTitle: "Pains and opportunities by tower",
+    definitionTitle: "shared problems and local needs.",
     painsLabel: "Recurring pains",
     painsTool: "Pain synthesis from the AS-IS journeys",
     pains: [
@@ -1096,10 +1096,10 @@ const pageCopy = {
       },
     ],
     personasLabel: "Definition",
-    personasTitle: "Fifteen people, one shared pain",
+    personasTitle: "fifteen profiles with a shared concern about trust.",
     personasTool: "Personas (extracted from real interviews)",
     personasBody:
-      "We built 15 personas from real interviews. Across different contexts, frustrations converge: trust, time and rework.",
+      "We built 15 personas from interviews. Three themes kept coming up across profiles. People spent time searching, repeated earlier work and needed a way to trust the answer.",
     featuredPersonas: [
       {
         name: "Humberto",
@@ -1161,10 +1161,10 @@ const pageCopy = {
       "Igor · Credit",
     ],
     visionLabel: "Lean Inception",
-    visionTitle: "What we were building,\nin one sentence",
+    visionTitle: "a shared direction for RiskAI.",
     visionTool: "Product Vision Canvas",
     visionBody:
-      "We ran Lean Inception rounds to equalize the information collected across all interviews, catalogued in the cross-cutting AS-IS journeys and in each persona’s micro-journeys. From that material, we brought the towers together to discuss a possible MVP — calls that gathered professionals from every tower, with the goal of making the most of ideas and surfacing scenarios. The professionals responsible for the technical solution also joined, including the data scientist specialized in AI solutions.",
+      "During Lean Inception sessions we brought together findings from all five teams. The vision canvas helped us agree on who the assistant would serve and which task it should support first.",
     lean: [
       {
         k: "For",
@@ -1188,7 +1188,7 @@ const pageCopy = {
       },
     ],
     canvasLabel: "Product Canvas",
-    canvasTitle: "Twelve blocks to embody the vision",
+    canvasTitle: "the scope in twelve blocks.",
     canvasTool: "Product Canvas (12 blocks)",
     canvasName: "RiskAI · Product Canvas",
     canvas: [
@@ -1242,15 +1242,15 @@ const pageCopy = {
       },
     ],
     ideationLabel: "Ideation",
-    ideationTitle: "From technical and business refinements to TO-BE Blueprint",
+    ideationTitle: "behind a query.",
     ideationTool: "Co-creation · MVP TO-BE Blueprint",
     ideationBody:
-      "With a clear understanding of the MVP and its features, we ran technical and business refinements to map the blueprint of the project’s first wave in detail.",
+      "Business and engineering teams joined us to map the MVP in a service blueprint. For each analyst action, we described the visible response and the work the system would do behind the scenes.",
     journeyLane: "Moment",
     userActionLane: "User actions",
     systemLane: "Frontstage",
     backstageLane: "Backstage",
-    blueprintTitle: "Blue print to be – MVP flow",
+    blueprintTitle: "MVP service blueprint",
     blueprintStages: [
       {
         journey: "Login",
@@ -1328,10 +1328,10 @@ const pageCopy = {
       },
     ],
     flowsLabel: "Conversational flows",
-    flowsTitle: "Same cadence, four sources",
+    flowsTitle: "four sources, one conversation.",
     flowsTool: "User ↔ System conversational scripts · Figma prototype",
     flowsBody:
-      "After the MVP blueprint, we built a conversational flow to guide the prototype experience. Four scripts share the same User ↔ System narrative — only the consulted base changes. The product doesn’t reinvent interaction for every knowledge source.",
+      "We wrote four scripts for the Figma prototype. The source changed while analysts followed the same steps to ask a question and read the answer.",
     flows: [
       {
         source: "Inspections",
@@ -1351,10 +1351,10 @@ const pageCopy = {
       },
     ],
     validationLabel: "Validation",
-    validationTitle: "Testing with people who live the problem",
+    validationTitle: "the answer had to earn trust.",
     validationTool: "Qualitative usability tests · CES (Customer Effort Score)",
     validationBody:
-      "We validated the functional MVP prototype with the personas mapped in the project — five qualitative interviews in agile tests, using a validation model designed to surface at least 85% of critical issues. The reading was ratified by CES measurement (1 to 7).",
+      "In five qualitative interviews we observed how participants used the prototype. We also asked them to rate effort on a seven-point Customer Effort Score scale.",
     cesAverage: "6.2",
     cesAverageLabel: "Average navigation CES",
     cesNoteValue: "20+",
@@ -1401,7 +1401,7 @@ const pageCopy = {
       },
     ],
     validationInsight:
-      "RiskAI left validated in essence. Friction wasn’t in the solution’s value, but in reinforcing conceptual clarity, navigation guidance and information transparency for more conservative profiles.",
+      "The effort score told part of the story. Participants also had questions about terminology, where to go next and where the information came from. Those concerns shaped our proposed refinements.",
     roadmapLabel: "MVP roadmap",
     roadmapTitle: "Seven waves to the future vision",
     roadmapTool: "Feature sequencer",
@@ -1476,7 +1476,7 @@ const pageCopy = {
       },
     ],
     phasesLabel: "Continuous improvement",
-    phasesTitle: "Three evolution phases",
+    phasesTitle: "the next releases in three phases.",
     phasesTool: "Product roadmap (Quick Wins → Consolidation → Differentiation)",
     phases: [
       {
@@ -1529,7 +1529,7 @@ const pageCopy = {
     closeQuote:
       "Technology only truly helps when it solves the pain of people in the day-to-day — whether Humberto, who only trusts what’s already standard, or Eduardo, who just wants to stop fighting PDFs.",
     closeBody:
-      "From unifying five fragmented towers to a roadmap of 60+ future initiatives, RiskAI was born from listening. Validation confirmed the reading; the roadmap keeps the product evolving with the same discipline.",
+      "Following a query from the first question to the source check helped me connect the research to specific decisions about the assistant.",
   },
 } as const;
 

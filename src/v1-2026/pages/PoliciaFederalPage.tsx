@@ -30,13 +30,13 @@ function withOverviewCacheBust(src: string) {
 const pageCopy = {
   pt: {
     overviewLabel: "Visão geral",
-    overviewTitle: "Padronização nacional de computadores",
+    overviewTitle: "duas horas para mapear um processo nacional.",
     overviewBody:
-      "O Workshop de Padronização de Computadores reuniu representantes da Polícia Federal de diversas regiões do Brasil para revisar o processo de disponibilização de equipamentos e construir uma proposta de padronização nacional. O encontro combinou facilitação, roteirização e Design de Serviço — o extrato abaixo reúne os resultados de cada ferramenta na linguagem do workshop.",
+      "Reuni mais de 30 policiais de diferentes regiões para discutir como a Polícia Federal recebe, distribui e renova computadores. Meu trabalho como service designer era tornar as diferenças locais visíveis e ajudar o grupo a construir uma referência comum.",
     agendaLabel: "Agenda",
-    agendaTitle: "Roteiro do workshop",
+    agendaTitle: "o roteiro de um encontro com mais de 30 pessoas.",
     agendaBody:
-      "A sessão seguiu um roteiro claro: alinhar o desafio, mapear o cenário atual e desenhar o futuro desejado.",
+      "Dividi o encontro em três momentos. Primeiro delimitamos o desafio. Depois, quem conhecia a operação descreveu o processo atual. Reservamos a parte final para desenhar as mudanças em conjunto.",
     agenda: [
       {
         t: "01 · Alinhamento do desafio",
@@ -52,9 +52,9 @@ const pageCopy = {
       },
     ],
     asIsLabel: "AS IS",
-    asIsTitle: "Jornada do cenário atual",
+    asIsTitle: "o caminho do equipamento até a unidade.",
     asIsBody:
-      "Especialistas compartilharam o funcionamento real do processo enquanto os demais participantes registravam dificuldades e oportunidades. Três frentes estruturaram o mapa:",
+      "Enquanto os especialistas descreviam cada etapa, os demais participantes registravam dificuldades no mapa da jornada atual. Assim, podíamos localizar uma falha no recebimento, na distribuição ou na renovação.",
     asIs: [
       {
         t: "Recebimento",
@@ -75,9 +75,9 @@ const pageCopy = {
     challengeContext:
       "O workshop partiu dessa pergunta para revisar um processo que precisava ser mais padronizado, eficiente e aderente às diferentes realidades da instituição.",
     hmwLabel: "How Might We",
-    hmwTitle: "Problemas convertidos em oportunidades",
+    hmwTitle: "cada dificuldade virou uma pauta de trabalho.",
     hmwBody:
-      "Na dinâmica Como Podemos?, cada fricção do AS IS virou uma pergunta aberta de inovação — o registro do workshop:",
+      "Usei a dinâmica Como Podemos? para transformar os problemas do mapa em perguntas que o grupo pudesse explorar. Abaixo, cada proposta de discussão aparece junto da situação que a motivou.",
     hmw: [
       "Como podemos justificar equipamentos de maior custo quando a necessidade for real?",
       "Como podemos flexibilizar a MOC sem perder controle institucional?",
@@ -87,9 +87,9 @@ const pageCopy = {
       "Como podemos rever a obrigatoriedade de determinados equipamentos?",
     ],
     solutionLabel: "TO BE",
-    solutionTitle: "Dois fluxos da jornada futura",
+    solutionTitle: "distribuir e renovar exigem caminhos diferentes.",
     solutionBody:
-      "Na sessão de Design de Serviços, consolidamos os insights em dois service blueprints TO BE — faixa de ações do usuário e faixa de frontstage (canais e sistemas), alinhados na linha do tempo:",
+      "Desenhamos dois service blueprints. O primeiro acompanha o equipamento do recebimento à distribuição. O segundo começa com a necessidade de substituição. Em cada etapa, a linha de baixo mostra o canal ou sistema que apoia a ação de cima.",
     journeyLane: "jornada",
     frontstageLane: "frontstage",
     flows: [
@@ -157,9 +157,9 @@ const pageCopy = {
       },
     ],
     resultsLabel: "Resultado",
-    resultsTitle: "O que o workshop consolidou",
+    resultsTitle: "os acordos que saíram do encontro.",
     resultsBody:
-      "Mais do que um fluxograma, o encontro criou consenso operacional. Os principais resultados:",
+      "Os dois mapas deram às equipes regionais uma referência para discutir o mesmo processo, etapa por etapa. Estes foram os pontos de acordo.",
     results: [
       {
         t: "Alinhamento",
@@ -183,9 +183,9 @@ const pageCopy = {
       },
     ],
     nextLabel: "Próximos passos",
-    nextTitle: "Visão do backlog futuro",
+    nextTitle: "o que ficou para as próximas oficinas.",
     nextBody:
-      "O time identificou algumas dores na atual jornada, formando um composto de dores a serem abordadas em dinâmicas futuras.",
+      "As questões que ainda dependiam de discussão entraram no backlog. Ele registra onde as equipes precisam retomar o trabalho.",
     backlog: [
       "Como podemos aumentar a vida útil dos desktops que estão fora da garantia?",
       "Como podemos estender a vida útil dos equipamentos Ultrabook?",
@@ -196,17 +196,17 @@ const pageCopy = {
       "Como podemos evitar que equipamentos ainda úteis sejam enviados ao depósito com a chegada de novos?",
     ],
     closingQuote:
-      "Esse workshop ilustra bem o tipo de desafio que enfrento como service designer: sintetizar, em apenas duas horas, uma quantidade massiva de informação com mais de 30 policiais na mesa — e transformar conhecimento disperso entre regiões em consenso operacional, blueprints e backlog compartilhado.",
+      "Em duas horas, conseguimos colocar experiências de várias regiões no mesmo mapa. Para mim, o ganho foi sair da sala sabendo onde já havia acordo e onde ainda precisávamos ouvir as equipes.",
   },
   en: {
     overviewLabel: "Overview",
-    overviewTitle: "National computer standardization",
+    overviewTitle: "two hours to map a national process.",
     overviewBody:
-      "The Computer Standardization Workshop brought together Federal Police representatives from regions across Brazil to review how equipment is made available and to build a national standardization proposal. Facilitation, scripting, and Service Design shaped the session — the extract below captures each tool’s outcomes in the workshop language.",
+      "More than 30 federal police officers from across Brazil joined the workshop to discuss how they receive, distribute and replace computers. As the service designer, I helped the group compare local practices and agree on a common approach.",
     agendaLabel: "Agenda",
-    agendaTitle: "Workshop script",
+    agendaTitle: "a workshop plan for more than 30 people.",
     agendaBody:
-      "The session followed a clear path: align on the challenge, map the current scenario, and design the desired future.",
+      "I split the session into three parts. We agreed on the scope, heard from the people doing the work and reserved the last part for designing changes together.",
     agenda: [
       {
         t: "01 · Challenge alignment",
@@ -222,9 +222,9 @@ const pageCopy = {
       },
     ],
     asIsLabel: "AS IS",
-    asIsTitle: "Current-state journey",
+    asIsTitle: "how a computer reaches a field office.",
     asIsBody:
-      "Specialists shared how the process really worked while others captured friction and opportunities. Three fronts structured the map:",
+      "As specialists walked us through the process, other participants marked problems on the current journey map. We could then see whether each issue occurred during receipt, distribution or replacement.",
     asIs: [
       {
         t: "Receiving",
@@ -245,9 +245,9 @@ const pageCopy = {
     challengeContext:
       "The workshop started from this question to revise a process that needed to be more standardized, efficient, and aligned with the institution’s diverse realities.",
     hmwLabel: "How Might We",
-    hmwTitle: "Problems turned into opportunities",
+    hmwTitle: "turning problems into design prompts.",
     hmwBody:
-      "In the How Might We exercise, each AS-IS friction became an open innovation question — the workshop record:",
+      "I used How Might We prompts to turn the issues on our map into topics the group could explore. Each prompt sits alongside the situation that inspired it.",
     hmw: [
       "How might we justify higher-cost equipment when the need is real?",
       "How might we make the MOC more flexible without losing institutional control?",
@@ -257,9 +257,9 @@ const pageCopy = {
       "How might we revisit mandatory requirements for certain equipment?",
     ],
     solutionLabel: "TO BE",
-    solutionTitle: "Two flows of the future journey",
+    solutionTitle: "distribution and replacement follow different paths.",
     solutionBody:
-      "In the Service Design session, we consolidated insights into two TO-BE service blueprints — a user-actions lane and a frontstage lane (channels and systems), aligned on the timeline:",
+      "We built two service blueprints. One tracks a computer from receipt to distribution. The other starts when a computer needs replacing. At each step, the lower lane shows the channel or system supporting the action above.",
     journeyLane: "journey",
     frontstageLane: "frontstage",
     flows: [
@@ -327,9 +327,9 @@ const pageCopy = {
       },
     ],
     resultsLabel: "Outcome",
-    resultsTitle: "What the workshop consolidated",
+    resultsTitle: "what the group agreed on.",
     resultsBody:
-      "More than a flowchart, the session built operational consensus. Key outcomes:",
+      "With both maps in hand, regional teams could compare the same steps. These were the points they agreed on.",
     results: [
       {
         t: "Alignment",
@@ -353,9 +353,9 @@ const pageCopy = {
       },
     ],
     nextLabel: "Next steps",
-    nextTitle: "Future backlog vision",
+    nextTitle: "the next workshop agenda.",
     nextBody:
-      "The team identified pain points in the current journey, forming a set of issues to address in future workshops.",
+      "We added unresolved issues to a backlog so the teams could pick up where the workshop ended.",
     backlog: [
       "How might we increase the lifespan of desktops that are out of warranty?",
       "How might we extend the lifespan of Ultrabook equipment?",
@@ -366,7 +366,7 @@ const pageCopy = {
       "How might we avoid sending still-useful equipment to storage when new ones arrive?",
     ],
     closingQuote:
-      "This workshop is a clear example of the kind of challenge I face as a service designer: synthesizing, in only two hours, a massive amount of information with more than 30 officers at the table — and turning knowledge scattered across regions into operational consensus, blueprints and a shared backlog.",
+      "In two hours, we put experiences from different regions on the same map. I left knowing where teams agreed and where we still needed to listen.",
   },
 } as const;
 
