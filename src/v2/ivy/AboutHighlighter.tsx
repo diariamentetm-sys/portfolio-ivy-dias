@@ -58,19 +58,21 @@ export function AboutHighlighter() {
     let lines: Line[] = [];
     let offset = 0;
     let distance = 1;
-    let pending = false;
+    let frame = 0;
+    let disposed = false;
+    let progress = 0;
+    let previousTime = 0;
+    const icons = currentIcons();
+    const words = currentWords();
+    const shifts = new Map<HTMLElement, Animation>();
+    const thresholds = new Map<HTMLElement, number>();
     let size = 0;
     let total = 0;
     let startAt = 0;
     let hashRestored = false;
 
     const draw = () => {
-      pending = false;
       if (!lines.length) return;
-      const progress = clamp(
-        (Math.max(offset, header.offsetHeight) - hero.getBoundingClientRect().top) /
-          distance,
-      );
       const drawn = startAt + (total - startAt) * progress;
       const line =
         lines.find((item) => drawn <= item.end + size * 1.6) ??
@@ -105,14 +107,11 @@ export function AboutHighlighter() {
           }
         }
       }
-      for (const icon of currentIcons()) {
-        const at = Number(icon.dataset.at ?? 0);
-        icon.style.setProperty("--v", String(clamp((drawn - at) / (0.75 * size))));
-      }
+
     };
 
     const measure = () => {
-      if (copy.getBoundingClientRect().width < 40) return;
+      if (disposed || copy.getBoundingClientRect().width < 40) return;
       hero.classList.add("is-ready");
       offset = Math.min(
         header.offsetHeight,
@@ -123,16 +122,16 @@ export function AboutHighlighter() {
       copy.querySelectorAll(".ivy-ink").forEach((node) => node.remove());
       lines = [];
       size = parseFloat(getComputedStyle(paragraph).fontSize);
-      const box = copy.getBoundingClientRect();
+
       const shouldMark = highlightTokens(paragraph);
-      const words = currentWords();
+
       if (!words.length) return;
 
       words.forEach((el, index) => {
-        const rect = el.getBoundingClientRect();
-        const left = rect.left - box.left;
-        const right = rect.right - box.left;
-        const y = rect.top - box.top + rect.height * 0.57;
+        // Layout offsets exclude the animated translation of each word.
+        const left = el.offsetLeft;
+        const right = left + el.offsetWidth;
+        const y = el.offsetTop + el.offsetHeight * 0.57;
         let row = lines[lines.length - 1];
         if (!row || Math.abs(row.y - y) > size * 0.55) {
           row = {
@@ -149,7 +148,7 @@ export function AboutHighlighter() {
         row.right = right;
         row.end = row.start + right - row.left;
         const at = row.start + left - row.left;
-        row.words.push({ el, at, width: rect.width });
+        row.words.push({ el, at, width: right - left });
         const icon = el.nextElementSibling;
         if (icon?.tagName === "I") icon.setAttribute("data-at", String(row.end));
         if (shouldMark(el)) {
@@ -188,13 +187,64 @@ export function AboutHighlighter() {
           mark.el = ink;
         }
       }
+      // Anchor each trigger to the closed paragraph so a line wrap cannot retrigger it.
+      if (!icons.some(icon => icon.classList.contains("is-popped"))) {
+        icons.forEach((icon, index) => {
+          const at = Number(icon.dataset.at);
+          const fraction = (at - startAt) / Math.max(1, total - startAt);
+          thresholds.set(icon, Number.isFinite(fraction)
+            ? Math.min(.93, Math.max(.055, fraction))
+            : [.22, .47, .74][index] ?? .75);
+        });
+      }
       draw();
     };
 
+    const reflow = (changes: HTMLElement[]) => {
+      const before = words.map(word => word.getBoundingClientRect());
+      shifts.forEach(animation => animation.cancel());
+      shifts.clear();
+      changes.forEach(icon => icon.classList.toggle("is-popped"));
+      measure();
+      const after = words.map(word => word.getBoundingClientRect());
+      words.forEach((word, i) => {
+        if (!word.animate) return;
+        const dx = before[i].left - after[i].left;
+        const dy = before[i].top - after[i].top;
+        if (Math.abs(dx) + Math.abs(dy) < 1) return;
+        // Don't send a wrapped word flying across the paragraph.
+        const wrapped = Math.abs(dx) > size * 4;
+        const animation = word.animate([
+          { transform: wrapped ? "translateY(.16em)" : `translate(${dx}px,${dy}px)`,
+            ...(wrapped ? { opacity: 0 } : {}) },
+          { transform: "translate(0,0)" },
+        ], { duration: wrapped ? 190 : 320, easing: "cubic-bezier(.2,.8,.25,1)" });
+        shifts.set(word, animation);
+        animation.onfinish = () => shifts.delete(word);
+      });
+    };
+
+    const tick = (now: number) => {
+      frame = 0;
+      if (disposed || !lines.length) return;
+      const target = clamp((Math.max(offset, header.offsetHeight) -
+        hero.getBoundingClientRect().top) / distance);
+      const dt = Math.min(48, now - previousTime || 16);
+      previousTime = now;
+      progress += (target - progress) * (1 - Math.exp(-dt / 75));
+      if (Math.abs(target - progress) < .0003) progress = target;
+      const changes = icons.filter(icon => {
+        const at = thresholds.get(icon) ?? 1;
+        return icon.classList.contains("is-popped")
+          ? progress < at - .035 : progress >= at;
+      });
+      if (changes.length) reflow(changes);
+      else draw();
+      if (progress !== target) frame = requestAnimationFrame(tick);
+    };
+
     const onScroll = () => {
-      if (pending) return;
-      pending = true;
-      requestAnimationFrame(draw);
+      if (!frame) frame = requestAnimationFrame(tick);
     };
 
     const observer = window.ResizeObserver ? new ResizeObserver(measure) : null;
@@ -204,7 +254,8 @@ export function AboutHighlighter() {
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("pageshow", measure);
     measure();
-    const frame = requestAnimationFrame(() => {
+    onScroll();
+    const initial = requestAnimationFrame(() => {
       measure();
       requestAnimationFrame(measure);
     });
@@ -212,7 +263,11 @@ export function AboutHighlighter() {
     void document.fonts?.ready.then(measure);
 
     return () => {
+      disposed = true;
       observer?.disconnect();
+      shifts.forEach(animation => animation.cancel());
+      cancelAnimationFrame(initial);
+      icons.forEach(icon => icon.classList.remove("is-popped"));
       cancelAnimationFrame(frame);
       window.clearTimeout(timer);
       window.removeEventListener("resize", measure);

@@ -52,10 +52,11 @@ html:has(.ivy-case) {
   font: 560 clamp(23px, min(3.05vw, 5.25svh), 80px) / 1.13 var(--ivy-font);
   letter-spacing: -0.041em;
   text-align: center;
-  text-wrap: balance;
+  text-wrap: wrap;
 }
 
 .ivy-about-intro span[data-word] {
+  display: inline-block;
   opacity: 0.6;
 }
 
@@ -75,8 +76,8 @@ html:has(.ivy-case) {
   vertical-align: -0.08em;
   background: url("/ivy/about/objects.png") no-repeat;
   background-size: 200% 200%;
-  opacity: var(--v, 0);
-  transform: scale(calc(0.38 + 0.62 * var(--v, 0))) rotate(var(--rot));
+  transform: rotate(var(--rot));
+  transform-origin: 50% 80%;
   filter: drop-shadow(0 3px 2px #0002);
   mask: none;
 }
@@ -1205,26 +1206,41 @@ html:has(.ivy-case) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .ivy-about-icon,
-  .ivy-binoculars {
-    animation: ivy-about-drift 3.2s ease-in-out infinite alternate;
+  .ivy-about-intro i:not(.is-popped) { display: none; }
+  .ivy-about-intro i.is-popped {
+    --lift: -.52em;
+    --tilt: 16deg;
+    --pop: 580ms;
+    --float: 3.2s;
+    animation: ivy-object-pop var(--pop) both,
+      ivy-about-drift var(--float) var(--pop) ease-in-out infinite alternate;
   }
+  .ivy-about-intro i.ivy-about-icon--notes.is-popped {
+    --lift: -.72em;
+    --tilt: -22deg;
+    --pop: 650ms;
+    --float: 2.6s;
+  }
+  .ivy-about-intro i.ivy-binoculars.is-popped {
+    --lift: -.38em;
+    --tilt: 12deg;
+    --pop: 510ms;
+    --float: 3.6s;
+  }
+}
 
-  .ivy-about-icon--notes {
-    animation-delay: -2s;
-    animation-duration: 2.6s;
-  }
-
-  .ivy-binoculars {
-    animation-delay: -1s;
-    animation-duration: 3.6s;
-  }
+@keyframes ivy-object-pop {
+  0% { opacity: 0; transform: translateY(.38em) rotate(var(--tilt)) scale(.12); animation-timing-function: ease-out; }
+  32% { opacity: 1; transform: translateY(var(--lift)) rotate(calc(var(--rot) - var(--tilt))) scale(1.09); animation-timing-function: ease-in; }
+  62% { transform: translateY(.05em) rotate(var(--rot)) scale(1.03,.94); animation-timing-function: ease-out; }
+  79% { transform: translateY(-.13em) rotate(calc(var(--rot) + 3deg)) scale(1.02); }
+  100% { transform: rotate(var(--rot)); }
 }
 
 @keyframes ivy-about-drift {
   from {
-    translate: 0 -0.1em;
-    rotate: -4deg;
+    translate: 0 0;
+    rotate: 0deg;
   }
   to {
     translate: 0 0.09em;

@@ -190,7 +190,7 @@ export function V2AboutPage() {
         locale={locale}
       />
       <IvySiteHeader />
-      <AboutHighlighter />
+      <AboutHighlighter key={locale} />
       <AboutScrollObjects />
       <main>
         <section className="ivy-about-hero" id="sobre">
