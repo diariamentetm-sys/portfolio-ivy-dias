@@ -72,7 +72,7 @@ function toLayerPercent(layer: HTMLElement, x: number, y: number, size: number) 
   };
 }
 
-const MATILHA_ASSET = "v=10";
+const MATILHA_ASSET = "v=11";
 
 async function loadMatilhaModule() {
   const href = `${window.location.origin}/pets/matilha.js?${MATILHA_ASSET}`;
