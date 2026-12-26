@@ -903,8 +903,7 @@ export function HeroPlayground({
     if (next === "text") {
       if (textSceneRef.current?.isRunning()) return;
       toolBeforeTextScene.current = tool === "text" ? "select" : tool;
-      setTool("text");
-      textSceneRef.current?.requestStart();
+      if (!textSceneRef.current?.requestStart()) setTool("select");
       return;
     }
 
@@ -989,6 +988,7 @@ export function HeroPlayground({
 
   useEffect(() => {
     if (!suspended) return;
+    if (textSceneRef.current?.isRunning()) textSceneRef.current.cancel();
     figurinhasRef.current?.stop();
     setStampGhost(null);
     setShapeGhost(null);
