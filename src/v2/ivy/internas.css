@@ -33,9 +33,9 @@ html:has(.ivy-case) {
 .ivy-about-stage {
   display: grid;
   place-items: center;
-  min-height: calc(100svh - 78px);
+  min-height: 0;
   position: relative;
-  padding: 4vw 0 7vw;
+  padding: clamp(42px, 4vw, 88px) 0 max(76px, 7vw);
   overflow: hidden;
 }
 
@@ -141,10 +141,11 @@ html:has(.ivy-case) {
 }
 
 @media screen {
+  .ivy-about main { overflow-anchor: none; }
   .ivy-about-hero.is-ready::after {
     content: "";
     display: block;
-    height: 175svh;
+    height: var(--ivy-travel, 0px);
   }
 
   .ivy-about-hero.is-ready .ivy-about-stage {

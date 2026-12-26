@@ -56,8 +56,11 @@ export function AboutHighlighter() {
     }
 
     let lines: Line[] = [];
-    let offset = 0;
-    let distance = 1;
+    let distance = Math.round(window.innerHeight * 1.66);
+    let viewportWidth = window.innerWidth;
+    let travel = 0;
+    let padding = 0;
+    let skipIntro = false;
     let frame = 0;
     let disposed = false;
     let progress = 0;
@@ -93,7 +96,15 @@ export function AboutHighlighter() {
         (1 - clamp((progress - 0.965) / 0.035)) *
           (1 - 0.38 * Math.sin(jump * Math.PI)),
       );
+      // Only revealed lines contribute to the visible height. The full paragraph
+      // remains measurable so wrapping and pen coordinates stay stable.
+      let height = 0;
       for (const row of lines) {
+        const first = row.words[0];
+        const lead = Math.max(startAt, first.at - size * 2.4);
+        const shown = first.at <= startAt ? 1 : clamp((drawn - lead) / (first.at - lead));
+        const bottom = row.y + size * .58;
+        height += Math.max(0, bottom - height) * shown;
         for (const word of row.words) {
           const end = word.at + word.width;
           const fade = Math.min(end - startAt, word.width + size * 2.4);
@@ -109,18 +120,21 @@ export function AboutHighlighter() {
           }
         }
       }
-
+      copy.style.height = `${Math.ceil(height)}px`;
+      const top = Math.min(header.offsetHeight, window.innerHeight - padding - height);
+      hero.style.setProperty("--ivy-about-offset", `${top}px`);
+      hero.style.setProperty("--ivy-travel", `${travel}px`);
     };
 
     const measure = () => {
       if (disposed || copy.getBoundingClientRect().width < 40) return;
       hero.classList.add("is-ready");
-      offset = Math.min(
-        header.offsetHeight,
-        window.innerHeight - stage.offsetHeight,
-      );
-      hero.style.setProperty("--ivy-about-offset", `${offset}px`);
-      distance = Math.max(1, (hero.offsetHeight - stage.offsetHeight) * 0.95);
+      if (viewportWidth !== window.innerWidth) {
+        viewportWidth = window.innerWidth;
+        distance = Math.round(window.innerHeight * 1.66);
+      }
+      const style = getComputedStyle(stage);
+      padding = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
       copy.querySelectorAll(".ivy-ink").forEach((node) => node.remove());
       lines = [];
       size = parseFloat(getComputedStyle(paragraph).fontSize);
@@ -170,7 +184,8 @@ export function AboutHighlighter() {
         const target = document.getElementById(
           decodeURIComponent(window.location.hash.slice(1)),
         );
-        if (target) {
+        if (target && !hero.contains(target)) {
+          skipIntro = true;
           requestAnimationFrame(() => {
             target.scrollIntoView({ block: "start" });
           });
@@ -228,8 +243,11 @@ export function AboutHighlighter() {
     const tick = (now: number) => {
       frame = 0;
       if (disposed || !lines.length) return;
-      const target = clamp((Math.max(offset, header.offsetHeight) -
-        hero.getBoundingClientRect().top) / distance);
+      const scrolled = Math.max(0, header.offsetHeight - hero.getBoundingClientRect().top);
+      travel = skipIntro ? distance : Math.min(distance, scrolled);
+      const target = travel / distance;
+      if (skipIntro || scrolled > distance + 100) progress = target;
+      skipIntro = false;
       const dt = Math.min(48, now - previousTime || 16);
       previousTime = now;
       progress += (target - progress) * (1 - Math.exp(-dt / 75));
@@ -248,9 +266,22 @@ export function AboutHighlighter() {
       if (!frame) frame = requestAnimationFrame(tick);
     };
 
+    // Expand before the browser resolves a section link, otherwise its target
+    // moves away as the previously collapsed intro grows.
+    const expandForLink = (event: MouseEvent) => {
+      if (!(event.target instanceof Element) || event.ctrlKey || event.metaKey ||
+          event.shiftKey || event.altKey || event.button !== 0) return;
+      const link = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!link || link.hash === "#topo" || link.hash === "#sobre" || !link.hash) return;
+      if (!document.getElementById(link.hash.slice(1))) return;
+      skipIntro = true;
+      cancelAnimationFrame(frame);
+      tick(performance.now());
+    };
+    document.addEventListener("click", expandForLink, true);
     const observer = window.ResizeObserver ? new ResizeObserver(measure) : null;
-    observer?.observe(stage);
-    observer?.observe(copy);
+    observer?.observe(paragraph);
+    observer?.observe(header);
     window.addEventListener("resize", measure);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("pageshow", measure);
@@ -265,6 +296,10 @@ export function AboutHighlighter() {
 
     return () => {
       disposed = true;
+      document.removeEventListener("click", expandForLink, true);
+      copy.style.removeProperty("height");
+      hero.style.removeProperty("--ivy-travel");
+      hero.style.removeProperty("--ivy-about-offset");
       observer?.disconnect();
       shifts.forEach(animation => animation.cancel());
       cancelAnimationFrame(initial);
