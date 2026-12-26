@@ -570,13 +570,20 @@ html:has(.ivy-case) {
   color: var(--ivy-blue);
 }
 
+.journal-page:not(.ivy-article) h1.section-h2,
+.ivy-site .ivy-case-hero h1,
+.ivy-case .ivy-case-hero h1 {
+  font-family: var(--ivy-font);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.017em;
+  text-transform: lowercase;
+}
+
 .ivy-site .ivy-case-hero h1,
 .ivy-case .ivy-case-hero h1 {
   margin: 1.2vw 0 1.6vw -0.036em;
   font-size: clamp(64px, 16vw, 220px);
-  line-height: 1.04;
-  letter-spacing: -0.017em;
-  text-transform: lowercase;
 }
 
 .ivy-case-hero h1::after {
