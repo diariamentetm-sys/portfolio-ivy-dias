@@ -42,7 +42,7 @@ export const caseStudyConfigs: Record<
       title: "Cashlog",
       titleAccent: " — Raízen",
       subtitle:
-        "Quatro áreas da Raízen e um critério comum para priorizar investimentos.",
+        "Pesquisa e design de interface para o Cashlog, plataforma da Raízen que usa machine learning para apoiar a aprovação de investimentos.",
       tags: ["UX Research", "UI Design", "Machine Learning", "MJV"],
       meta: [
         { k: "Papel", v: "UX / UI Designer" },
@@ -67,7 +67,7 @@ export const caseStudyConfigs: Record<
       title: "Cards ",
       titleAccent: "Claro AMX",
       subtitle:
-        "Até 45 pessoas participaram da definição do que o cliente veria primeiro ao comparar ofertas da Claro.",
+        "Service Design para mapear os requisitos dos novos cards de venda do claro.com.br e facilitar a comparação de ofertas.",
       tags: [],
       meta: [
         { k: "Papel", v: "Service Designer" },
@@ -92,7 +92,7 @@ export const caseStudyConfigs: Record<
       title: "eskgo.",
       titleAccent: "",
       subtitle:
-        "Direção criativa para um assistente financeiro concebido por Lucas Marte.",
+        "Direção criativa para definir a identidade visual do eskgo., aplicativo de finanças pessoais idealizado por Lucas Marte.",
       tags: ["Direção criativa","Identidade visual"],
       meta: [
         { k: "Papel", v: "Direção criativa" },
@@ -120,7 +120,7 @@ export const caseStudyConfigs: Record<
       title: "Unilever",
       titleAccent: "",
       subtitle:
-        "O acesso ao holerite na rotina de quem trabalha no chão de fábrica.",
+        "Facilitação do Product Discovery de uma plataforma de autosserviço para que funcionários das fábricas da Unilever consultem seus holerites.",
       tags: [
         "Service Design",
         "Product Discovery",
@@ -158,7 +158,7 @@ export const caseStudyConfigs: Record<
       title: "e-Título",
       titleAccent: "",
       subtitle:
-        "Liderança da squad de CX e coordenação do cronograma de Product Discovery do e-Título.",
+        "Liderança da squad de CX e coordenação do Product Discovery para simplificar o primeiro acesso ao e-Título, app do título de eleitor digital.",
       tags: [
         "Service Design",
         "Discovery",
@@ -199,7 +199,7 @@ export const caseStudyConfigs: Record<
       title: "Banco ",
       titleAccent: "BBNK",
       subtitle:
-        "Um banco digital que outras empresas podiam oferecer com a própria marca.",
+        "Consultoria de UX e UI para a plataforma bancária do BBNK, que permite a empresas oferecer serviços financeiros com marca própria.",
       tags: ["UX", "UI", "Inovação", "Fintech", "BaaS"],
       meta: [
         { k: "Papel", v: "Consultora de inovação, UX, UI" },
@@ -222,7 +222,7 @@ export const caseStudyConfigs: Record<
       title: "go!",
       titleAccent: "PAN",
       subtitle:
-        "O trabalho de quem simula e acompanha o financiamento de um veículo no Banco PAN.",
+        "Product Design para a simulação e o acompanhamento de propostas de financiamento de veículos no go!PAN, plataforma do Banco PAN.",
       tags: [
         "Product Design",
         "UX/UI",
@@ -251,7 +251,7 @@ export const caseStudyConfigs: Record<
       title: "Trust",
       titleAccent: "Hub",
       subtitle:
-        "A rotina de pequenas empresas que pagam fornecedores e conferem transferências.",
+        "UX e UI para o histórico de movimentações e a gestão de favorecidos na conta digital da TrustHub para pequenas empresas.",
       tags: ["UX", "UI", "Fintech", "Arquitetura da Informação", "Tritone"],
       meta: [
         { k: "Papel", v: "UX/UI Designer" },
@@ -281,7 +281,7 @@ export const caseStudyConfigs: Record<
       title: "Polícia ",
       titleAccent: "Federal",
       subtitle:
-        "Mais de 30 policiais reunidos para definir um processo nacional de distribuição e renovação de computadores.",
+        "Planejamento e facilitação de um workshop de Service Design para padronizar a distribuição e a renovação de computadores na Polícia Federal.",
       tags: [
         "Design de Serviço",
         "Facilitação",
@@ -316,7 +316,7 @@ export const caseStudyConfigs: Record<
       title: "RiskAI",
       titleAccent: " — Petrobras",
       subtitle:
-        "O caminho entre uma dúvida do analista de riscos e a fonte que sustenta sua decisão.",
+        "Service Design para mapear como a Petrobras avalia riscos e definir onde um assistente de IA poderia apoiar os analistas.",
       tags: [
         "Service Design",
         "Lean Inception",
@@ -352,7 +352,7 @@ export const caseStudyConfigs: Record<
       title: "Cashlog",
       titleAccent: " — Raízen",
       subtitle:
-        "Four Raízen business units and a common way to prioritize investments.",
+        "UX research and interface design for Cashlog, a Raízen platform that uses machine learning to support investment approvals.",
       tags: ["UX Research", "UI Design", "Machine Learning", "MJV"],
       meta: [
         { k: "Role", v: "UX / UI Designer" },
@@ -377,7 +377,7 @@ export const caseStudyConfigs: Record<
       title: "Claro AMX ",
       titleAccent: "Cards",
       subtitle:
-        "Up to 45 people helped decide what customers would see first when comparing Claro offers.",
+        "Service design to map requirements for new sales cards on claro.com.br and define how customers compare offers.",
       tags: [],
       meta: [
         { k: "Role", v: "Service Designer" },
@@ -402,7 +402,7 @@ export const caseStudyConfigs: Record<
       title: "eskgo.",
       titleAccent: "",
       subtitle:
-        "Creative direction for a personal finance assistant conceived by Lucas Marte.",
+        "Creative direction for the visual identity of eskgo., a personal finance app conceived by Lucas Marte.",
       tags: ["Creative direction","Visual identity"],
       meta: [
         { k: "Role", v: "Creative direction" },
@@ -429,7 +429,7 @@ export const caseStudyConfigs: Record<
       kicker: "Case study · Service Design",
       title: "Unilever",
       titleAccent: "",
-      subtitle: "Making payslips accessible to people working on the factory floor.",
+      subtitle: "Facilitation of product discovery for a self-service platform where Unilever factory workers can check their payslips.",
       tags: [
         "Service Design",
         "Product Discovery",
@@ -467,7 +467,7 @@ export const caseStudyConfigs: Record<
       title: "e-Título",
       titleAccent: "",
       subtitle:
-        "Leading the CX squad and coordinating the product discovery schedule for e-Título.",
+        "CX squad leadership and product discovery coordination to simplify registration and first-time access to Brazil’s e-Título digital voter ID app.",
       tags: [
         "Service Design",
         "Discovery",
@@ -508,7 +508,7 @@ export const caseStudyConfigs: Record<
       title: "BBNK ",
       titleAccent: "Bank",
       subtitle:
-        "A digital bank that businesses could offer under their own brand.",
+        "UX and UI consulting for BBNK’s banking platform, which lets companies offer financial services under their own brand.",
       tags: ["UX", "UI", "Innovation", "Fintech", "BaaS"],
       meta: [
         { k: "Role", v: "Innovation, UX & UI consultant" },
@@ -531,7 +531,7 @@ export const caseStudyConfigs: Record<
       title: "go!",
       titleAccent: "PAN",
       subtitle:
-        "Designing for the people who prepare and track vehicle financing at Banco PAN.",
+        "Product design for vehicle financing simulations and application tracking on Banco PAN’s go!PAN platform.",
       tags: [
         "Product Design",
         "UX/UI",
@@ -560,7 +560,7 @@ export const caseStudyConfigs: Record<
       title: "Trust",
       titleAccent: "Hub",
       subtitle:
-        "Everyday banking for small businesses that pay suppliers and track transfers.",
+        "Information architecture and UI design for transaction history and payee management in TrustHub’s small business banking account.",
       tags: ["UX", "UI", "Fintech", "Information Architecture", "Tritone"],
       meta: [
         { k: "Role", v: "UX/UI Designer" },
@@ -590,7 +590,7 @@ export const caseStudyConfigs: Record<
       title: "Federal ",
       titleAccent: "Police",
       subtitle:
-        "More than 30 officers working out a national process for distributing and replacing computers.",
+        "Planning and facilitation of a service design workshop to standardize computer distribution and replacement across Brazil’s Federal Police.",
       tags: [
         "Service Design",
         "Facilitation",
@@ -625,7 +625,7 @@ export const caseStudyConfigs: Record<
       title: "RiskAI",
       titleAccent: " — Petrobras",
       subtitle:
-        "From a risk analyst’s question to the evidence behind a decision.",
+        "Service design to map how Petrobras assesses risk and identify where an AI assistant could support analysts.",
       tags: [
         "Service Design",
         "Lean Inception",

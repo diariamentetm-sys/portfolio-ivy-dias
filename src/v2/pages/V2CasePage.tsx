@@ -3,7 +3,7 @@ import { Navigate, useParams } from "react-router-dom";
 import { CaseChromeProvider } from "../../components/layout/CaseChromeContext";
 import { SeoHead } from "../../components/seo/SeoHead";
 import { useContent } from "../../content/ContentContext";
-import type { CaseStudyId } from "../../data/casePagesContent";
+import { caseStudyConfigs, type CaseStudyId } from "../../data/casePagesContent";
 import { cashlogData } from "../../data/caseStudies";
 import { resolveCaseStudyConfig } from "../../data/seedProjects";
 import { useLocale } from "../../i18n/LocaleContext";
@@ -115,7 +115,7 @@ export function V2CasePage() {
         <CaseHero
           name={visual.heroName ?? visual.displayName}
           kicker={config.kicker}
-          subtitle={config.subtitle}
+          subtitle={caseStudyConfigs[locale][caseId].subtitle}
           meta={config.meta}
           stats={config.headerStats}
           color={visual.themeColor}
