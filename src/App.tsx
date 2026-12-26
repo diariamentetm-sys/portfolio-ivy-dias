@@ -99,6 +99,8 @@ function App() {
                 <Route path="cases/:slug" element={<V2CasePage />} />
                 <Route path="postit-poc" element={<V2PostitPocPage />} />
                 <Route path="postit-font" element={<V2PostitFontPage />} />
+                <Route path="entre-jornadas" element={<EntreJornadasPage />} />
+                <Route path="entre-jornadas/:slug" element={<BlogPostPage />} />
               </Route>
 
               {/* Archived V1 portfolio */}
@@ -126,8 +128,6 @@ function App() {
               </Route>
 
               <Route path="preview-v2" element={<PreviewHeroPage />} />
-              <Route path="entre-jornadas" element={<EntreJornadasPage />} />
-              <Route path="entre-jornadas/:slug" element={<BlogPostPage />} />
               <Route path="cases/riskai" element={<RiskaiAliasRedirect />} />
 
               {/* Old preview URLs */}

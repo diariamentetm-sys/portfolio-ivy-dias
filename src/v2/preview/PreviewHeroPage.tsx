@@ -11,7 +11,7 @@ import {
 import "../tokens/tokens.css";
 import { layoutIvyDc } from "./glyphs";
 import { PostitLettering } from "./PostitLettering";
-import { PreviewCursors } from "./PreviewCursors";
+import { V2PresenceCursor } from "../components/V2PresenceCursor";
 import "./preview.css";
 
 const COPY = {
@@ -26,8 +26,6 @@ const COPY = {
     testimonials: "Depoimentos",
     journal: "Entre Jornadas",
     projectsAccess: "Projetos",
-    you: "você",
-    me: "eu",
   },
   en: {
     title: "New hero preview | Ivy DC",
@@ -40,8 +38,6 @@ const COPY = {
     testimonials: "Testimonials",
     journal: "Entre Jornadas",
     projectsAccess: "Projects",
-    you: "you",
-    me: "me",
   },
 } as const;
 
@@ -135,7 +131,7 @@ export function PreviewHeroPage() {
       </nav>
 
       <div id={BOARD_RAIL_SLOT_ID} className="preview-v2__rail-slot" />
-      <PreviewCursors youLabel={copy.you} meLabel={copy.me} />
+      <V2PresenceCursor locale={locale} />
     </div>
   );
 }

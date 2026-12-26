@@ -71,10 +71,6 @@
     var(--ivy-blue);
 }
 
-body:has(.ivy-home__board > [style*="z-index:9999"]) .v2-presence-layer,
-body:has(.ivy-home__board > [style*="z-index: 9999"]) .v2-presence-layer {
-  visibility: hidden;
-}
 
 .ivy-home__header,
 .ivy-home__pager,
@@ -157,15 +153,7 @@ body:has(.ivy-home__board > [style*="z-index: 9999"]) .v2-presence-layer {
   transform: translateX(-50%);
 }
 
-.ivy-home .v2-hero-tool-rail--dock {
-  display: flex;
-  flex-direction: row;
-  gap: 6px;
-  padding: 8px 10px;
-  background: #fff;
-  border-radius: 999px;
-  box-shadow: 0 10px 28px #0003;
-}
+.ivy-home .v2-hero-tool-rail--dock { padding: 0; overflow: visible; }
 
 .ivy-home .v2-hero-tool-rail--dock button {
   width: clamp(42px, 3.8vw, 68px) !important;
@@ -185,7 +173,7 @@ body:has(.ivy-home__board > [style*="z-index: 9999"]) .v2-presence-layer {
   display: block;
   width: 101%;
   height: 101%;
-  filter: drop-shadow(1px 9px 5px #09052a58);
+  filter: drop-shadow(0 2px 2px #16093622) drop-shadow(1px 7px 5px #1007343d);
   pointer-events: none;
 }
 
@@ -845,12 +833,7 @@ body:has(.ivy-home__board > [style*="z-index: 9999"]) .v2-presence-layer {
     max-width: calc(100vw - 16px);
   }
 
-  .ivy-home .v2-hero-tool-rail--dock {
-    max-width: calc(100vw - 16px);
-    gap: 4px;
-    padding: 6px 8px;
-    overflow-x: auto;
-  }
+  .ivy-home .v2-hero-tool-rail--dock { padding: 0; overflow: visible; }
 
   .ivy-home .v2-hero-tool-rail--dock button {
     width: 34px !important;
@@ -884,14 +867,11 @@ body:has(.ivy-home__board > [style*="z-index: 9999"]) .v2-presence-layer {
 }
 
 @media (max-width: 520px) {
-  .ivy-home .v2-hero-tool-rail--dock {
-    gap: 2px;
-    padding: 6px;
-  }
+  .ivy-home .v2-hero-tool-rail--dock { padding: 0; overflow: visible; }
 
   .ivy-home .v2-hero-tool-rail--dock button {
-    width: 28px !important;
-    height: 34px !important;
+    width: clamp(32px, 11vw, 42px) !important;
+    height: 40px !important;
   }
 }
 
@@ -923,3 +903,7 @@ body:has(.ivy-home__board > [style*="z-index: 9999"]) .v2-presence-layer {
   }
 }
 
+
+.v2-hero-tool-rail--dock button:hover,
+.v2-hero-tool-rail--dock button:focus-visible { background: #e7e4f2 !important; }
+.v2-hero-tool-rail--dock button:first-child[aria-pressed=true] { background: transparent !important; }

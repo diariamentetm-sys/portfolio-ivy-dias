@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { v2Theme } from "../tokens/theme";
 import "../tokens/tokens.css";
 
-const SELF_COLOR = v2Theme.colors.cyan;
+const SELF_COLOR = "#d6fa19";
 const ACTIVE_CLASS = "v2-presence-active";
 
 function CursorPointer({ color }: { color: string }) {
@@ -35,10 +34,10 @@ type V2PresenceCursorProps = {
 /**
  * @description Site-wide Miro/FigJam “euzinho” cursor — follows the pointer on every v2 screen.
  */
-export function V2PresenceCursor({ locale }: V2PresenceCursorProps) {
+export function V2PresenceCursor(_props: V2PresenceCursorProps) {
   const selfRef = useRef<HTMLDivElement>(null);
   const [enabled, setEnabled] = useState(false);
-  const selfLabel = locale === "en" ? "me" : "euzinho";
+  const selfLabel = "euzinho";
 
   useEffect(() => {
     const fine = window.matchMedia("(pointer: fine)");
@@ -61,6 +60,8 @@ export function V2PresenceCursor({ locale }: V2PresenceCursorProps) {
 
     const paint = () => {
       frame = 0;
+      selfEl.style.setProperty("--label-x", pendingX > window.innerWidth - 84 ? "-74px" : "0px");
+      selfEl.style.setProperty("--label-y", pendingY > window.innerHeight - 48 ? "-44px" : "0px");
       selfEl.style.transform = `translate3d(${pendingX}px, ${pendingY}px, 0)`;
     };
 
@@ -79,6 +80,7 @@ export function V2PresenceCursor({ locale }: V2PresenceCursorProps) {
     };
 
     const onMove = (event: PointerEvent) => {
+      if (event.pointerType === "touch") return hide();
       show();
       pendingX = event.clientX;
       pendingY = event.clientY;
@@ -87,13 +89,13 @@ export function V2PresenceCursor({ locale }: V2PresenceCursorProps) {
 
     const onLeave = () => hide();
 
-    window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("pointermove", onMove, { passive: true, capture: true });
     document.documentElement.addEventListener("mouseleave", onLeave);
     window.addEventListener("blur", onLeave);
 
     return () => {
       if (frame) window.cancelAnimationFrame(frame);
-      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointermove", onMove, true);
       document.documentElement.removeEventListener("mouseleave", onLeave);
       window.removeEventListener("blur", onLeave);
       root.classList.remove(ACTIVE_CLASS);
@@ -109,7 +111,7 @@ export function V2PresenceCursor({ locale }: V2PresenceCursorProps) {
       style={{
         position: "fixed",
         inset: 0,
-        zIndex: 10000,
+        zIndex: 2147483646,
         pointerEvents: "none",
         overflow: "hidden",
       }}
@@ -130,7 +132,7 @@ export function V2PresenceCursor({ locale }: V2PresenceCursorProps) {
           <CursorPointer color={SELF_COLOR} />
           <span
             className="v2-board-presence__label"
-            style={{ background: SELF_COLOR }}
+            style={{ background: SELF_COLOR, transform: "translate(var(--label-x), var(--label-y))" }}
           >
             {selfLabel}
           </span>

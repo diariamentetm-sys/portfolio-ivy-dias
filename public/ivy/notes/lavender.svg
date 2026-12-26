@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" preserveAspectRatio="none">
+  <linearGradient id="paper" x2="0.08" y2="1">
+    <stop offset="0" stop-color="#ede6ff"/>
+    <stop offset="0.13" stop-color="#ddd2ff"/>
+    <stop offset="0.86" stop-color="#c9b9fb"/>
+    <stop offset="1" stop-color="#d5c7ff"/>
+  </linearGradient>
+  <path fill="url(#paper)" d="M0 0H200V198Q110 201 0 197Z"/>
+</svg>
