@@ -48,7 +48,7 @@ export function IvySiteHeader({ aboutAnchors = false }: IvySiteHeaderProps) {
   return (
     <header className="ivy-site-header">
       <Link className="ivy-site-header__word" to={`/${locale}`}>
-        Ivy Dias
+        <img src="/ivy/ivy-dc-black.svg" width="200" height="83" alt="Ivy DC" />
       </Link>
       <button
         type="button"

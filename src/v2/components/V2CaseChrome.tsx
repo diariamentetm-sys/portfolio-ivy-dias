@@ -133,14 +133,14 @@ export function V2CaseChrome({
       <div className="ivy-case-chrome">
         <Link
           to={lp("/")}
-          aria-label="Ivy Dias"
+          aria-label="Ivy DC"
           className="ivy-site-header__word"
           onClick={(event) => {
             event.preventDefault();
             goBrandHome();
           }}
         >
-          Ivy Dias
+          <img src="/ivy/ivy-dc-black.svg" width="200" height="83" alt="Ivy DC" />
         </Link>
         <span className="ivy-case-chrome__crumb" hidden>
           {breadcrumb}

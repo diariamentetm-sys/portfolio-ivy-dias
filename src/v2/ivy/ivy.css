@@ -67,7 +67,7 @@
   overflow: hidden;
   isolation: isolate;
   background:
-    radial-gradient(rgba(0, 0, 0, 0.25) 0.9px, transparent 1.2px) center / 26px 26px,
+    radial-gradient(rgba(0, 0, 0, 0.43) 1.1px, transparent 1.45px) center / 26px 26px,
     url("/ivy/board.png") center / 320px,
     var(--ivy-blue);
 }
@@ -101,13 +101,13 @@
   min-height: 44px;
   flex: none;
 }
-.ivy-home__word img {
+.ivy-home__word img, .ivy-site-header__word img {
   display: block;
   width: clamp(76px, 7.5vw, 128px);
   height: auto;
 }
 @media (max-width: 420px) {
-  .ivy-home__word img { width: 17vw; }
+  .ivy-home__word img, .ivy-site-header__word img { width: 17vw; }
 }
 
 .ivy-home__nav,
