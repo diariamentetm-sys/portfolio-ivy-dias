@@ -358,17 +358,16 @@ function buildEskgoLocale(locale: Locale): ProjectLocaleContent {
           {
             number: "01",
             kicker: "01 / 04 · Contexto",
-            title: "Do briefing ao aplicativo em dois dias",
+            title: "Do design à publicação",
             body: joinParagraphs([
-              "No workshop Do Design ao Deploy, da AI Creative Builders, tive dois dias para transformar um briefing em um aplicativo de finanças pessoais.",
-              "Comecei pela análise dos requisitos. Parte das regras de negócio estava implícita no briefing, então precisei interpretar o que a proposta pedia e decidir como isso se traduziria no uso do aplicativo.",
+              "No workshop Do Design ao Deploy, de Lucas Marte, da AI Creative Builders, desenhei e desenvolvi o aplicativo com apoio de IA e o publiquei na Vercel em dois dias.",
             ]),
           },
           {
             number: "02",
             kicker: "02 / 04 · Metodologia",
             title: "Como construí o eskgo.",
-            body: "Na pesquisa e no benchmarking, reuni referências e comparei diferentes formas de organizar as informações financeiras. Essas referências orientaram a definição da solução e a direção criativa do eskgo. Usei ferramentas de IA ao longo de todo o processo. Defini a identidade visual, desenvolvi o app com IA, integrei o banco de dados e publiquei na Vercel.",
+            body: "Usei ferramentas de IA em cada etapa, da criação da interface à integração com o banco de dados. Defini a identidade visual, desenvolvi o app com IA, integrei o banco de dados e publiquei na Vercel.",
           },
           {
             number: "03",
@@ -387,17 +386,16 @@ function buildEskgoLocale(locale: Locale): ProjectLocaleContent {
           {
             number: "01",
             kicker: "01 / 04 · Context",
-            title: "From brief to working app in two days",
+            title: "From design to deployment",
             body: joinParagraphs([
-              "At AI Creative Builders’ Do Design ao Deploy workshop, I had two days to turn a brief into a personal finance app.",
-              "I started by analyzing the requirements. Some business rules were implicit in the brief, so I had to interpret them and decide how they would shape the way people used the app.",
+              "During Lucas Marte’s two-day Do Design ao Deploy workshop at AI Creative Builders, I designed eskgo., built the app with AI tools and deployed it to production on Vercel.",
             ]),
           },
           {
             number: "02",
             kicker: "02 / 04 · Method",
             title: "How I built eskgo.",
-            body: "Through research and benchmarking, I compared different ways of organizing financial information. Those findings shaped the product and its visual identity. I used AI tools throughout the process. I defined the visual identity, built the app with AI tools, integrated the database and deployed to Vercel.",
+            body: "I used AI tools at every stage, from interface design to database integration. I defined the visual identity, built the app with AI tools, integrated the database and deployed to Vercel.",
           },
           {
             number: "03",
@@ -1107,8 +1105,8 @@ export function managedProjectToCaseStudyConfig(
   // Replace stale workshop and onboarding credits in older project records.
   const legacyWorkshop = id === "eskgo" && (
     !copy.meta.some(item => /^(Papel|Role)$/i.test(item.k) && /^Product Builder$/i.test(item.v)) ||
-    copy.meta.some(item => /^(Briefing|Brief)$/i.test(item.k) || /Lucas Marte/i.test(item.v) && item.k === "Workshop") ||
-    /Lucas Marte/i.test(JSON.stringify(copy.about))
+    copy.meta.some(item => /^(Briefing|Brief)$/i.test(item.k) || /Lucas Marte/i.test(item.v)) ||
+    /requisitos|requirements|Lucas Marte definiu|Lucas Marte provided/i.test(JSON.stringify(copy.about))
   );
   const legacyTse = id === "etitulo" && !/squad de CX|CX squad/i.test(
     [copy.description, JSON.stringify(copy.about)].join(" ")

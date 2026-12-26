@@ -92,7 +92,7 @@ export const caseStudyConfigs: Record<
       title: "eskgo.",
       titleAccent: "",
       subtitle:
-        "Direção criativa e desenvolvimento com IA de um app de finanças pessoais, da análise de requisitos à publicação na Vercel.",
+        "Design e desenvolvimento com IA de um aplicativo de finanças pessoais, publicado na Vercel em dois dias.",
       tags: ["Direção criativa", "Desenvolvimento com IA", "Banco de dados", "Vercel"],
       meta: [
         { k: "Papel", v: "Product Builder" },
@@ -100,14 +100,9 @@ export const caseStudyConfigs: Record<
         { k: "Escola", v: "AI Creative Builders" },
         { k: "Período", v: "Novembro 2026" },
         { k: "Duração", v: "2 dias" },
-        {
-          k: "Professor",
-          v: "Lucas Marte",
-        },
       ],
       about: [
-        "No workshop Do Design ao Deploy, da AI Creative Builders, tive dois dias para transformar um briefing em um aplicativo de finanças pessoais.",
-        "Como Product Builder, analisei os requisitos, pesquisei aplicativos de referência, defini a solução e a identidade visual, desenvolvi o aplicativo com apoio de IA, integrei o banco de dados e publiquei a aplicação na Vercel.",
+        "No workshop Do Design ao Deploy, de Lucas Marte, da AI Creative Builders, desenhei e desenvolvi o aplicativo com apoio de IA e o publiquei na Vercel em dois dias.",
       ],
       next: { label: "Próximo: e-Título (TSE) →", path: "/cases/etitulo" },
     },
@@ -402,7 +397,7 @@ export const caseStudyConfigs: Record<
       title: "eskgo.",
       titleAccent: "",
       subtitle:
-        "Creative direction and AI-assisted development of a personal finance app, from requirements analysis to deployment on Vercel.",
+        "Design and AI-assisted development of a personal finance app, deployed to Vercel in two days.",
       tags: ["Creative direction", "AI-assisted development", "Database integration", "Vercel"],
       meta: [
         { k: "Role", v: "Product Builder" },
@@ -410,14 +405,9 @@ export const caseStudyConfigs: Record<
         { k: "School", v: "AI Creative Builders" },
         { k: "Period", v: "November 2026" },
         { k: "Duration", v: "2 days" },
-        {
-          k: "Instructor",
-          v: "Lucas Marte",
-        },
       ],
       about: [
-        "At AI Creative Builders’ Do Design ao Deploy workshop, I had two days to turn a brief into a personal finance app.",
-        "As Product Builder, I analyzed requirements, benchmarked finance apps, defined the solution and its visual identity, developed the app with AI tools, connected it to a database and deployed it to Vercel.",
+        "During Lucas Marte’s two-day Do Design ao Deploy workshop at AI Creative Builders, I designed eskgo., built the app with AI tools and deployed it to production on Vercel.",
       ],
       next: { label: "Next: e-Título (TSE) →", path: "/cases/etitulo" },
     },

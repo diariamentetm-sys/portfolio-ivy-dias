@@ -17,15 +17,14 @@ const HERO_SRC = "/images/v2/eskgo-hero.jpg";
 const pageCopy = {
   pt: {
     contextLabel: "01 / 04 · Contexto",
-    contextTitle: "do briefing ao aplicativo em dois dias.",
+    contextTitle: "do design à publicação.",
     contextBody: [
-      "No workshop Do Design ao Deploy, da AI Creative Builders, tive dois dias para transformar um briefing em um aplicativo de finanças pessoais.",
-      "Comecei pela análise dos requisitos. Parte das regras de negócio estava implícita no briefing, então precisei interpretar o que a proposta pedia e decidir como isso se traduziria no uso do aplicativo.",
+      "No workshop Do Design ao Deploy, de Lucas Marte, da AI Creative Builders, desenhei e desenvolvi o aplicativo com apoio de IA e o publiquei na Vercel em dois dias.",
     ],
     methodLabel: "02 / 04 · Metodologia",
     methodTitle: "como construí o eskgo.",
     methodBody:
-      "Na pesquisa e no benchmarking, reuni referências e comparei diferentes formas de organizar as informações financeiras. Essas referências orientaram a definição da solução e a direção criativa do eskgo. Usei ferramentas de IA ao longo de todo o processo.",
+      "Usei ferramentas de IA em cada etapa, da criação da interface à integração com o banco de dados.",
     methodItems: [
       {
         t: "Direção criativa",
@@ -65,15 +64,14 @@ const pageCopy = {
   },
   en: {
     contextLabel: "01 / 04 · Context",
-    contextTitle: "from brief to working app in two days.",
+    contextTitle: "from design to deployment.",
     contextBody: [
-      "At AI Creative Builders’ Do Design ao Deploy workshop, I had two days to turn a brief into a personal finance app.",
-      "I started by analyzing the requirements. Some business rules were implicit in the brief, so I had to interpret them and decide how they would shape the way people used the app.",
+      "During Lucas Marte’s two-day Do Design ao Deploy workshop at AI Creative Builders, I designed eskgo., built the app with AI tools and deployed it to production on Vercel.",
     ],
     methodLabel: "02 / 04 · Method",
     methodTitle: "how I built eskgo.",
     methodBody:
-      "Through research and benchmarking, I compared different ways of organizing financial information. Those findings shaped the product and its visual identity. I used AI tools throughout the process.",
+      "I used AI tools at every stage, from interface design to database integration.",
     methodItems: [
       {
         t: "Creative direction",
