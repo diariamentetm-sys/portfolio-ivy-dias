@@ -228,6 +228,24 @@
   z-index: 700;
 }
 
+.ivy-home__project-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 760;
+  pointer-events: none;
+  transition: opacity 270ms ease-out, visibility 0s;
+}
+
+.ivy-home__project-frame[aria-hidden="true"] {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 220ms ease-in, visibility 0s 220ms;
+}
+
+.ivy-home__project-frame[aria-hidden="false"] :is(button, a) {
+  pointer-events: auto;
+}
+
 .ivy-home__pager {
   top: 15%;
   z-index: 760;
@@ -253,10 +271,20 @@
 
 .ivy-home__details {
   bottom: 5%;
-  border-top: 1px solid #fff8;
+  padding-bottom: 0;
   padding-top: 1.5vw;
   gap: 1em;
   z-index: 760;
+}
+
+.ivy-home__details::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: #fff8;
+  transform: translateZ(0);
+  pointer-events: none;
 }
 
 .ivy-home__details h2 {
@@ -291,9 +319,11 @@
 
 .ivy-home__copy > div {
   grid-area: 1 / 1;
+  transition: opacity 210ms ease-out 140ms, visibility 0s 140ms;
 }
 
 .ivy-home__copy > div[aria-hidden="true"] {
+  transition: opacity 140ms ease-in, visibility 0s 140ms;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;

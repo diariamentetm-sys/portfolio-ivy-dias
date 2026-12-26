@@ -9,6 +9,7 @@ import {
   type RefObject,
 } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { jumpScrollInstant } from "../motion/homeOriginReturn";
 import { galleryProjects, type GalleryProject } from "./galleryCatalog";
 import { brandShape, titleShape, type LetterPoint, type LetterShape } from "./lettering";
 
@@ -90,6 +91,9 @@ export function IvyGallery({
     [],
   );
 
+  // Touch navigation changes the selected project without moving Safari's viewport.
+  const touchPaging = useMemo(() =>
+    typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches, []);
   const stepFor = useCallback(() => {
     const board = boardRef.current;
     return Math.max(Math.round((board?.clientHeight ?? window.innerHeight) * 0.94), 1);
@@ -101,9 +105,9 @@ export function IvyGallery({
     setSize({ w: board.clientWidth, h: board.clientHeight });
     const rail = board.parentElement;
     if (rail) {
-      rail.style.height = `${board.clientHeight + stepFor() * projects.length}px`;
+      rail.style.height = touchPaging ? "auto" : `${board.clientHeight + stepFor() * projects.length}px`;
     }
-  }, [boardRef, projects.length, stepFor]);
+  }, [boardRef, projects.length, stepFor, touchPaging]);
 
   // Only the animation owns fractional positions. Scroll and gestures select stops.
   const settle = useCallback((index: number, immediate = false) => {
@@ -133,13 +137,14 @@ export function IvyGallery({
   const jump = useCallback((index: number, immediate = false, syncHash = true) => {
     const next = Math.max(0, Math.min(projects.length, index));
     settle(next, immediate);
-    window.scrollTo({ top: stepFor() * next, behavior: "instant" });
+    const top = touchPaging ? 0 : stepFor() * next;
+    if (Math.abs(window.scrollY - top) > 1) jumpScrollInstant(top);
     if (!syncHash) return;
     const hash = next === 0 ? "" : "#" + projects[next - 1].hash;
     if (location.hash !== hash) {
       navigate({ pathname: location.pathname, search: location.search, hash }, { replace: true });
     }
-  }, [location, navigate, projects, settle, stepFor]);
+  }, [location, navigate, projects, settle, stepFor, touchPaging]);
 
   const initialized = useRef(false);
   const jumpRef = useRef(jump);
@@ -149,11 +154,11 @@ export function IvyGallery({
     measure();
     const hash = location.hash.slice(1);
     const index = projects.findIndex(p => p.hash === hash || p.slug === hash) + 1;
-    if (index !== target.current || Math.abs(window.scrollY - index * stepFor()) > 1) {
+    if (index !== target.current || (!touchPaging && Math.abs(window.scrollY - index * stepFor()) > 1)) {
       jump(index, !initialized.current, false);
     }
     initialized.current = true;
-  }, [location.hash, jump, measure, projects, stepFor]);
+  }, [location.hash, jump, measure, projects, stepFor, touchPaging]);
 
   useEffect(() => {
     const board = boardRef.current;
@@ -165,9 +170,10 @@ export function IvyGallery({
       const overflow = Math.max(0, window.scrollY - projects.length * step);
       measure();
       step = stepFor();
-      window.scrollTo({top: target.current * step + overflow, behavior: "instant"});
+      if (!touchPaging) jumpScrollInstant(target.current * step + overflow);
     };
     const scroll = () => {
+      if (touchPaging) return;
       clearTimeout(timer);
       // Scrollbar, keyboard scrolling and assistive navigation.
       const raw = window.scrollY / step;
@@ -182,7 +188,7 @@ export function IvyGallery({
     };
     let touch: {x:number; y:number; index:number} | null = null;
     const interactive = "input,textarea,[contenteditable=true],.v2-hero-tool-rail,.v2-tool-popover,.ivy-pet,[data-hero-item]";
-    const atFooter = () => window.scrollY > projects.length * step + 1;
+    const atFooter = () => window.scrollY > (touchPaging ? 1 : projects.length * step + 1);
     const start = (e: TouchEvent) => {
       touch = null;
       if (e.touches.length !== 1 || atFooter() || (e.target as Element).closest(interactive)) return;
@@ -239,7 +245,7 @@ export function IvyGallery({
       window.removeEventListener("scroll", scroll);
       window.removeEventListener("resize", resize);
     };
-  }, [boardRef, measure, projects.length, settle, stepFor]);
+  }, [boardRef, measure, projects.length, settle, stepFor, touchPaging]);
 
   useEffect(() => () => cancelAnimationFrame(animation.current), []);
 
@@ -255,12 +261,12 @@ export function IvyGallery({
     visibility: opacity === 0 ? "hidden" as const : "visible" as const,
     pointerEvents: progress < 1 ? "none" as const : "auto" as const,
   };
-  // The frame only fades when crossing the home/gallery boundary.
-  const frameStyle = origin.show === 0 || destination === 0 ? copyStyle : undefined;
   const galleryOn = show > 0;
   const current: GalleryProject | undefined =
     show > 0 ? projects[show - 1] : undefined;
 
+  const frameIndex = show || destination || origin.show || 1;
+  const frameProject = projects[frameIndex - 1];
   const hideTools = destination > 0 || progress < 1;
   useLayoutEffect(() => {
     onGalleryChange?.(hideTools);
@@ -400,11 +406,11 @@ export function IvyGallery({
         ))}
       </div>
 
-      {galleryOn && current ? (
-        <>
-          <div style={frameStyle} className="ivy-home__pager">
+      {frameProject && (
+        <div className="ivy-home__project-frame" aria-hidden={!galleryOn}>
+          <div className="ivy-home__pager">
             <div>
-              <b>{String(show).padStart(2, "0")}</b> /{" "}
+              <b>{String(frameIndex).padStart(2, "0")}</b> /{" "}
               {String(projects.length).padStart(2, "0")}
               {locale === "en" ? " selected work" : " trabalhos selecionados"}
             </div>
@@ -412,15 +418,15 @@ export function IvyGallery({
               <button
                 type="button"
                 aria-label={locale === "en" ? "Previous project" : "Projeto anterior"}
-                onClick={() => jump(show - 1)}
+                onClick={() => jump(frameIndex - 1)}
               >
                 ←
               </button>
               <button
-                disabled={show === projects.length}
+                disabled={frameIndex === projects.length}
                 type="button"
                 aria-label={locale === "en" ? "Next project" : "Próximo projeto"}
-                onClick={() => jump(show + 1)}
+                onClick={() => jump(frameIndex + 1)}
               >
                 →
               </button>
@@ -433,23 +439,24 @@ export function IvyGallery({
               </button>
             </div>
           </div>
-          <div style={frameStyle} className="ivy-home__details" data-case-stage-title={current.slug}>
+          <div className="ivy-home__details">
             {/* A shared grid cell reserves the tallest copy at each viewport width. */}
-            <div className="ivy-home__copy" style={frameStyle ? undefined : copyStyle}>
+            <div className="ivy-home__copy" data-case-stage-title={frameProject.slug}>
               {projects.map((project, index) => (
-                <div key={project.slug} aria-hidden={show !== index + 1}>
+                <div key={project.slug} aria-hidden={frameIndex !== index + 1}>
                   <h2>{project.displayName}</h2>
                   <p>{project.editorialTitle}</p>
                   <p>{project.description}</p>
                 </div>
               ))}
             </div>
-            <Link className="ivy-home__open" to={`/${locale}${current.path}`}>
+            <Link className="ivy-home__open" to={`/${locale}${frameProject.path}`}>
               {locale === "en" ? "Open project ↗" : "Abrir projeto ↗"}
             </Link>
           </div>
-        </>
-      ) : (
+        </div>
+      )}
+      {!galleryOn && (
         <p style={{ ...copyStyle, pointerEvents: "none" }} className="ivy-home__sub">Service Design / Product Discovery / CX</p>
       )}
 
