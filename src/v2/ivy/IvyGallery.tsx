@@ -191,6 +191,7 @@ export function IvyGallery({
     const atFooter = () => window.scrollY > (touchPaging ? 1 : projects.length * step + 1);
     const start = (e: TouchEvent) => {
       touch = null;
+      if (board.hasAttribute("data-traco-active")) return;
       if (e.touches.length !== 1 || atFooter() || (e.target as Element).closest(interactive)) return;
       const tool = board.querySelector<HTMLElement>(".v2-hero-playground")?.dataset.tool;
       if (!target.current && tool && tool !== "select") return;
@@ -215,6 +216,10 @@ export function IvyGallery({
     };
     let last = -Infinity, total = 0, consumed = false;
     const wheel = (e: WheelEvent) => {
+      if (board.hasAttribute("data-traco-active")) {
+        if (e.cancelable && !e.ctrlKey && !(e.target as Element).closest(".v2-traco__game")) e.preventDefault();
+        return;
+      }
       if (e.ctrlKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY) || atFooter()) return;
       const now = performance.now();
       if (now - last > 170) { total = 0; consumed = false; }
@@ -307,6 +312,7 @@ export function IvyGallery({
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      if (boardRef.current?.hasAttribute("data-traco-active")) return;
       const target = event.target as HTMLElement | null;
       if (
         target &&
@@ -340,7 +346,7 @@ export function IvyGallery({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [current, destination, jump, locale, navigate, projects.length, show]);
+  }, [boardRef, current, destination, jump, locale, navigate, projects.length, show]);
 
   const onPointerDown = (event: ReactPointerEvent<HTMLButtonElement>, id: string) => {
     if (hideTools) return;

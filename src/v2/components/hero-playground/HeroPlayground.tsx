@@ -988,6 +988,7 @@ export function HeroPlayground({
 
   useEffect(() => {
     if (!suspended) return;
+    tracoRef.current?.leave();
     if (textSceneRef.current?.isRunning()) textSceneRef.current.cancel();
     figurinhasRef.current?.stop();
     setStampGhost(null);
@@ -996,7 +997,7 @@ export function HeroPlayground({
     setTool("select");
     setSelectedId(null);
     setEditingId(null);
-  }, [suspended]);
+  }, [suspended, tracoRef]);
 
   const carryingShape = shapeGhost !== null;
   const carryingStamp = stampGhost !== null;

@@ -50,7 +50,8 @@ export function mountTraco(root, options = {}) {
   const getMessages = () => ({ ...DEFAULT_MESSAGES, ...(options.getMessages?.() || {}) });
   const soundAllowed = () => options.isSoundEnabled?.() !== false;
   const notifyBusy = () => {
-    const busy = Boolean(playing || instrument);
+    const busy = !destroyed && Boolean(playing || instrument || effects.length);
+    host.toggleAttribute("data-traco-active", busy);
     root.classList.toggle("is-busy", busy);
     root.classList.toggle("is-match", playing);
     options.onBusyChange?.(busy);
@@ -59,7 +60,8 @@ export function mountTraco(root, options = {}) {
   let messages = getMessages();
   let w = 0;
   let h = 0;
-  let ink = "#21201f";
+  const cobalt = !!root.closest(".ivy-home, .preview-v2");
+  const ink = cobalt ? "#fff" : "#21201f";
   let width = 3;
   let live = [];
   let active = null;
@@ -218,7 +220,7 @@ export function mountTraco(root, options = {}) {
         i,
         t,
         dx: Math.random() * 100 - 50,
-        color: ["#e7317b", "#141414", "#375fea", "#009979"][i % 4],
+        color: cobalt ? ["#fff", "#d6fa19", "#d5c9ff"][i % 3] : ["#e7317b", "#141414", "#375fea", "#009979"][i % 4],
       });
     }
     wake();
@@ -232,7 +234,7 @@ export function mountTraco(root, options = {}) {
     return {
       scale,
       x: Math.max(pad, Math.min(w - pad, b.x)),
-      y: Math.max(py, Math.min(h - 78 - py, b.y)),
+      y: Math.max(py + Math.min(80, h * 0.16), Math.min(h - 42 - py, b.y)),
       a: b.a,
     };
   }
@@ -413,7 +415,7 @@ export function mountTraco(root, options = {}) {
       if (!old || p.color !== old.color || p.width !== old.width) {
         if (old) g.stroke();
         g.beginPath();
-        g.strokeStyle = "#000";
+        g.strokeStyle = ink;
         g.lineWidth = p.width / scale;
         g.moveTo(px, py);
       } else g.lineTo(px, py);
@@ -449,7 +451,7 @@ export function mountTraco(root, options = {}) {
       wake();
       return;
     }
-    const black = "#000";
+    const outlineInk = ink;
     g.globalAlpha = motion.matches ? fade : 1;
     let old;
     for (let i = 0; i <= N; i += 1) {
@@ -467,8 +469,8 @@ export function mountTraco(root, options = {}) {
         g.beginPath();
         g.strokeStyle =
           t >= 1080
-            ? black
-            : `color-mix(in srgb, ${p.color} ${100 * (1 - smooth((t - 250) / 830))}%, black)`;
+            ? outlineInk
+            : `color-mix(in srgb, ${p.color} ${100 * (1 - smooth((t - 250) / 830))}%, ${outlineInk})`;
         g.lineWidth = p.width / scale;
         g.moveTo(px, py);
       } else g.lineTo(px, py);
@@ -480,25 +482,25 @@ export function mountTraco(root, options = {}) {
     for (const r of [49, 43]) {
       g.beginPath();
       g.arc(-139, 0, r, 0, tau);
-      g.strokeStyle = black;
+      g.strokeStyle = outlineInk;
       g.lineWidth = 2;
       g.stroke();
     }
-    stroke(black, 15, -250, -47, -250, 47);
-    stroke(black, 2.4, -44, -22, -44, 22);
-    stroke(black, 3, 251, -14, 251, 14);
+    stroke(outlineInk, 15, -250, -47, -250, 47);
+    stroke(outlineInk, 2.4, -44, -22, -44, 22);
+    stroke(outlineInk, 3, 251, -14, 251, 14);
     for (let i = 0; i < 13; i += 1) {
       const u = 251 - 539 * (1 - 2 ** (-i / 12));
       const v = 14 + (251 - u) * 0.029;
-      stroke(black, 1.45, u, -v, u, v);
-      if ([3, 5, 7, 9, 12].includes(i)) circle(u + 10, 0, 3, black);
+      stroke(outlineInk, 1.45, u, -v, u, v);
+      if ([3, 5, 7, 9, 12].includes(i)) circle(u + 10, 0, 3, outlineInk);
     }
     for (let i = 0; i < 6; i += 1) {
       const s = i < 3 ? -1 : 1;
       const tx = 282 + 20 * (i < 3 ? i : 5 - i);
-      stroke(black, 3, tx, s * 19, tx, s * 33);
-      circle(tx, s * 33, 5.6, black);
-      circle(tx, s * 11, 4, black);
+      stroke(outlineInk, 3, tx, s * 19, tx, s * 33);
+      circle(tx, s * 33, 5.6, outlineInk);
+      circle(tx, s * 11, 4, outlineInk);
     }
     g.restore();
     for (let i = 0; i < 6; i += 1) {
@@ -507,14 +509,14 @@ export function mountTraco(root, options = {}) {
       const y0 = j * 15.2;
       const y1 = j * 8.18;
       const amp = motion.matches ? 0 : Math.sin(dt * 0.105) * 10 * Math.exp(-dt / 240);
-      const c = dt < 290 ? "#f33479" : black;
+      const c = dt < 290 ? (cobalt ? "#d6fa19" : "#f33479") : outlineInk;
       g.save();
       g.globalAlpha = fade * smooth((t - 1080 - i * 43) / 180);
       g.beginPath();
       g.rect(-270, -80, 620 * smooth((t - 1080 - i * 43) / 240), 160);
       g.clip();
       for (const [color, d] of [
-        ["#fffdf3", 3.3],
+        [cobalt ? "#0728eb" : "#fffdf3", 3.3],
         [c, 2.1 - 0.18 * i],
       ]) {
         g.strokeStyle = color;
@@ -647,7 +649,7 @@ export function mountTraco(root, options = {}) {
       });
     }
 
-    function path(d, color = "#242123", lineWidth = 4) {
+    function path(d, color = ink, lineWidth = 4) {
       const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
       p.setAttribute("d", d);
       p.setAttribute("stroke", color);
@@ -657,7 +659,7 @@ export function mountTraco(root, options = {}) {
     }
 
     function boardBox() {
-      const box = board.getBoundingClientRect();
+      const box = cellsHost.getBoundingClientRect();
       const rect = root.getBoundingClientRect();
       const sx = w / Math.max(rect.width, 1);
       const sy = h / Math.max(rect.height, 1);
@@ -772,6 +774,8 @@ export function mountTraco(root, options = {}) {
       run += 1;
       slots = Array(9).fill("");
       result.hidden = true;
+      copy.hidden = true;
+      leaveBtn.hidden = false;
       cursor.hidden = true;
       art.replaceChildren(...grid.map((line) => line.p));
       at = [354, 10];
@@ -794,10 +798,10 @@ export function mountTraco(root, options = {}) {
       }
       if (!(await glide([x + 17, y - 13], 450))) return;
       if (!(await glide([x - 33, y - 32], 275))) return;
-      const pink = "#eb3174";
-      if (!(await trace(`M${x - 33} ${y - 32}q32 26 65 66`, pink, 6, 265, true))) return;
+      const cross = cobalt ? "#d6fa19" : "#eb3174";
+      if (!(await trace(`M${x - 33} ${y - 32}q32 26 65 66`, cross, 6, 265, true))) return;
       if (!(await glide([x + 32, y - 34], 165))) return;
-      if (!(await trace(`M${x + 32} ${y - 34}q-29 36 -65 68`, pink, 6, 250, true))) return;
+      if (!(await trace(`M${x + 32} ${y - 34}q-29 36 -65 68`, cross, 6, 250, true))) return;
       slots[i] = "X";
       if (!(await glide([355, 22], 340))) return;
       cursor.hidden = true;
@@ -810,7 +814,7 @@ export function mountTraco(root, options = {}) {
       slots[i] = "O";
       state("inking", messages.inking);
       const [x, y] = center(i);
-      if (!(await trace(`M${x + 10} ${y - 34}c-52 -9 -62 62 -15 69c43 6 57 -62 7 -70`, "#335bec", 6, 320))) return;
+      if (!(await trace(`M${x + 10} ${y - 34}c-52 -9 -62 62 -15 69c43 6 57 -62 7 -70`, cobalt ? "#d5c9ff" : "#335bec", 6, 320))) return;
       if (resultOf(slots)) finish();
       else bot();
     }
@@ -825,7 +829,7 @@ export function mountTraco(root, options = {}) {
         const a = Math.sign(u - x) * 43;
         const b = Math.sign(v - y) * 43;
         const d = `M${x - a} ${y - b}L${u + a} ${v + b}`;
-        if (!(await trace(d, "#f8cb23bb", 15, 500))) return;
+        if (!(await trace(d, cobalt ? "#ffffffdb" : "#f8cb23bb", 9, 500))) return;
         wins[winner] += 1;
       }
       paintScore();
@@ -833,6 +837,8 @@ export function mountTraco(root, options = {}) {
         winner === "O" ? messages.copyWin : winner === "X" ? messages.copyLose : messages.copyDraw;
       rematch.textContent = messages.rematch;
       back.textContent = messages.backToBoard;
+      leaveBtn.hidden = true;
+      copy.hidden = false;
       result.hidden = false;
     }
 
@@ -860,6 +866,7 @@ export function mountTraco(root, options = {}) {
         slots = Array(9).fill("");
         first = "X";
         cursor.hidden = true;
+        copy.hidden = true;
         result.hidden = true;
         art.replaceChildren();
         paintScore();
@@ -1002,7 +1009,7 @@ export function mountTraco(root, options = {}) {
         g.save();
         g.translate(cx, cy);
         g.scale(dir, 1);
-        g.strokeStyle = "#615f5a";
+        g.strokeStyle = cobalt ? "#d5c9ff" : "#615f5a";
         g.lineWidth = 1.6;
         for (let i = 0; i < 3; i += 1) {
           const a = clamp((t - 1 - i * 0.1) / 0.82);
@@ -1128,7 +1135,7 @@ export function mountTraco(root, options = {}) {
           angle: i * 2.4,
           s: 5 + Math.random() * 10,
           v: 50 + Math.random() * 95,
-          c: i % 3 === 0 ? "#eb3174" : lineItem.ink,
+          c: i % 3 === 0 ? (cobalt ? "#d5c9ff" : "#eb3174") : lineItem.ink,
         };
       });
       return { x, y, r, start, paths, bits };
@@ -1271,16 +1278,20 @@ export function mountTraco(root, options = {}) {
       else {
         const engine = type === "heart" ? heart : hay;
         effects.push({ engine, b: engine.bundle(saved, now) });
+        notifyBusy();
       }
     }
-    effects = effects.filter(({ engine, b }) => engine.roll(b, now));
+    if (effects.length) {
+      effects = effects.filter(({ engine, b }) => engine.roll(b, now));
+      if (!effects.length) notifyBusy();
+    }
     if (instrument) guitar(now);
     live.forEach((line) => hay.line(line, (a) => [a.x, a.y]));
     if (effects.length || (live.length && !active)) wake();
   }
 
   function onPointerDown(event) {
-    if (playing) return;
+    if (playing || effects.length) return;
     if (active || !event.isPrimary || event.button !== 0) return;
     if (!drawingEnabled && !instrument) return;
     unlock();
@@ -1423,7 +1434,7 @@ export function mountTraco(root, options = {}) {
     },
     leave() {
       if (playing) leaveGame(true);
-      else if (instrument) resetBoard();
+      else if (instrument || effects.length) resetBoard();
     },
     destroy() {
       destroyed = true;

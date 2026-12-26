@@ -44,7 +44,7 @@ type UseTracoLivreArgs = {
   onHistoryChange: () => void;
 };
 
-const TRACO_ASSET = "v=3";
+const TRACO_ASSET = "v=4";
 
 function ensureStylesheet() {
   const id = "ivy-traco-css";
@@ -103,19 +103,24 @@ function buildLayer(host: HTMLElement) {
   const back = document.createElement("button");
   back.type = "button";
   back.dataset.tracoBack = "";
-  result.append(copy, rematch, back);
+  result.append(rematch, back);
+  copy.hidden = true;
+  const field = document.createElement("div");
+  field.className = "v2-traco__field";
+  field.append(art, cells, cursor);
 
   const score = document.createElement("div");
   score.className = "v2-traco__score";
 
-  game.append(who, art, cells, cursor, result, score);
+  game.append(who, field, copy, score, result);
 
   const leave = document.createElement("button");
   leave.type = "button";
   leave.className = "v2-traco__leave";
   leave.hidden = true;
 
-  host.append(canvas, status, game, leave);
+  game.append(leave);
+  host.append(canvas, status, game);
 }
 
 /**

@@ -36,22 +36,51 @@
   clip: rect(0 0 0 0);
 }
 
-.v2-traco__game {
-  --size: min(78%, 54svh, 440px);
-  position: absolute;
-  left: 50%;
-  top: 46%;
-  width: var(--size);
-  height: var(--size);
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  z-index: 2;
-}
 
-.v2-traco.is-match .v2-traco__game {
+.ivy-home__board > :is(.ivy-home__papers,.ivy-home__sub,.ivy-home__down,.ivy-home__playground,.v2-hero-pack) {
+  transition: opacity 240ms ease, visibility 0s;
+}
+[data-traco-active] > :is(.ivy-home__papers,.ivy-home__sub,.ivy-home__down,.ivy-home__rail-slot,.ivy-home__playground,.v2-hero-pack,.preview-v2__stage,.preview-v2__rail-slot,.preview-v2__projects,.preview-v2__lettering) {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition: opacity 180ms ease, visibility 0s 180ms;
+}
+[data-traco-active] > :is(.ivy-home__papers,.ivy-home__down,.ivy-home__rail-slot,.ivy-home__playground,.v2-hero-pack,.preview-v2__rail-slot),
+[data-traco-active] > :is(.ivy-home__papers,.ivy-home__rail-slot,.ivy-home__playground,.v2-hero-pack,.preview-v2__rail-slot) * {
+  pointer-events: none !important;
+}
+.v2-traco.is-busy {
+  z-index: 780;
+  pointer-events: auto;
+  touch-action: none;
+  overflow: hidden;
+}
+.v2-traco.is-match { touch-action: pan-y; }
+.v2-traco__game {
+  --side: min(76vw, 46svh, 420px);
+  position: absolute;
+  inset: max(72px, 11%) 0 0;
+  display: grid;
+  grid-template-rows: 2.3em var(--side) auto auto auto;
+  justify-items: center;
+  align-items: center;
+  align-content: start;
+  gap: clamp(8px, 1.65svh, 20px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding: 0 4vw max(12px, env(safe-area-inset-bottom));
+  color: #fff;
+  font: 600 clamp(14px, 2svh, 18px)/1.25 var(--ivy-font, "DM Sans", sans-serif);
+  text-align: center;
   pointer-events: auto;
 }
-
+.v2-traco__field {
+  grid-row: 2;
+  position: relative;
+  width: var(--side);
+  height: var(--side);
+}
 .v2-traco__art,
 .v2-traco__cells {
   position: absolute;
@@ -72,6 +101,7 @@
 .v2-traco__cells {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
 }
 
 .v2-traco__cells button {
@@ -89,31 +119,19 @@
 }
 
 .v2-traco__cells button:focus-visible {
-  outline: 2px dashed #2768f6;
+  outline: 2px dashed #fff;
   outline-offset: -10px;
 }
 
+
 .v2-traco__who {
-  position: absolute;
-  bottom: calc(100% + 15px);
-  width: 100%;
-  text-align: center;
-  font-weight: 700;
-  color: #21201f;
-  pointer-events: none;
+  grid-row: 1;
+  font-size: clamp(17px, 2.7svh, 26px);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  text-wrap: balance;
 }
-
-.v2-traco__score {
-  position: absolute;
-  top: calc(100% + 52px);
-  left: 50%;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  font: 700 13px/1.2 Arial, sans-serif;
-  color: #21201f;
-  pointer-events: none;
-}
-
+.v2-traco__score { grid-row: 4; font-variant-numeric: tabular-nums; }
 .v2-traco__cursor {
   position: absolute;
   pointer-events: none;
@@ -126,89 +144,74 @@
   top: 21px;
   left: 15px;
   padding: 4px 11px;
-  background: #ff82b7;
+  background: #d6fa19;
   border: 1.6px solid #211d21;
   border-radius: 20px;
   white-space: nowrap;
-  font: 700 13px Arial, sans-serif;
+  font: 700 13px var(--ivy-font, sans-serif);
   color: #211d21;
   box-shadow: 1px 2px #1112;
 }
 
 .v2-traco__cursor svg {
   width: 22px;
-  fill: #ff82b7;
+  fill: #d6fa19;
 }
 
+
+.v2-traco__copy {
+  grid-row: 3;
+  box-sizing: border-box;
+  width: min(85vw, 390px);
+  padding: 12px 16px;
+  background: #d5c9ff;
+  color: #080808;
+  transform: rotate(-1.5deg);
+  box-shadow: 0 5px 10px #0002;
+  text-wrap: balance;
+}
+.v2-traco__result,
+.v2-traco__leave {
+  grid-row: 5;
+}
 .v2-traco__result {
-  position: absolute;
-  top: calc(100% + 12px);
-  left: 50%;
-  width: min(87vw, 360px);
-  padding: 11px 15px;
-  background: #ffec67;
-  box-shadow: 1px 3px 5px #0002;
-  text-align: center;
-  transform: translateX(-50%) rotate(-2deg);
-  font: italic 600 clamp(14px, 2.1vh, 18px) / 1.2 Georgia, serif;
-  color: #21201f;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
 }
-
 .v2-traco__result button,
 .v2-traco__leave {
-  display: inline-block;
-  width: auto;
-  height: auto;
-  color: #222;
-  font: 700 13px Arial, sans-serif;
-  text-decoration: underline;
-  padding: 6px 9px;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
-.v2-traco__leave {
-  position: absolute;
-  right: 4%;
-  bottom: 4%;
-  z-index: 3;
-  text-decoration: none;
-  background: #fff;
-  box-shadow: 0 2px 6px #0001;
-  padding: 8px 14px;
+  font: 700 14px/1.2 var(--ivy-font, sans-serif);
+  color: #080808;
+  background: white;
+  padding: 9px 16px;
+  border: none;
   border-radius: 999px;
-  pointer-events: auto;
+  min-height: 44px;
+  cursor: pointer;
+  touch-action: manipulation;
 }
-
-.v2-traco [hidden] {
-  display: none !important;
+.v2-traco__result button:first-child { background: #d6fa19; }
+.v2-traco [hidden] { display: none !important; }
+@media (max-height: 650px) {
+  .v2-traco__game { --side: min(72vw, 40svh); gap: 7px; }
+  .v2-traco__copy { padding: 8px 12px; }
 }
-
-@media (max-height: 580px) {
+@media (orientation: landscape) and (max-height: 560px) {
   .v2-traco__game {
-    --size: 47svh;
-    top: 42%;
+    --side: min(42vw, 65svh);
+    inset: 62px 0 0;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto auto;
+    align-content: safe center;
   }
-  .v2-traco__who {
-    bottom: calc(100% + 4px);
-  }
-  .v2-traco__result {
-    top: 102%;
-    padding: 5px;
-  }
+  .v2-traco__field { grid-area: 1 / 1 / 5 / 2; }
+  .v2-traco__who { grid-area: 1 / 2; }
+  .v2-traco__copy { grid-area: 2 / 2; width: 96%; }
+  .v2-traco__score { grid-area: 3 / 2; }
+  .v2-traco__leave, .v2-traco__result { grid-area: 4 / 2; }
 }
-
-@media (max-height: 530px) {
-  .v2-traco__leave {
-    bottom: 2%;
-    right: 2%;
-    font-size: 12px;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .v2-traco__result {
-    transform: translateX(-50%);
-  }
+  .v2-traco__copy { transform: none; }
 }
