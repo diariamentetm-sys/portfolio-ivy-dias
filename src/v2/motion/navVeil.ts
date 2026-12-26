@@ -1,3 +1,4 @@
+import { transitionColor } from "../tokens/theme";
 import { v2Motion } from "./timings";
 
 const VEIL_ID = "v2-nav-veil";
@@ -23,7 +24,7 @@ export function ensureNavVeil(color: string, opacity = "1"): HTMLDivElement {
     margin: "0",
     border: "none",
     borderRadius: "0",
-    backgroundColor: color,
+    backgroundColor: transitionColor(color),
     boxShadow: "none",
     filter: "none",
     transform: "none",
@@ -81,7 +82,7 @@ export function zoomVeilFromPaper(
     marginLeft: `${-w / 2}px`,
     marginTop: `${-h / 2}px`,
     inset: "auto",
-    backgroundColor: color,
+    backgroundColor: transitionColor(color),
     boxShadow: "2px 4px 14px rgba(34, 34, 34, 0.22)",
     transform: `rotate(${rotateDeg}deg) scale(1)`,
     transformOrigin: "center center",

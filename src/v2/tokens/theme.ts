@@ -1,3 +1,16 @@
+export const transitionPalette = {
+  lavender: "#d5c9ff",
+  lime: "#d6fa19",
+  cobalt: "#0728eb",
+} as const;
+
+// A pending navigation can outlive a deployment in sessionStorage.
+export function transitionColor(input: string): string {
+  const color = input.trim().toLowerCase();
+  return Object.values(transitionPalette).find(value => value === color)
+    ?? transitionPalette.lavender;
+}
+
 /** Semantic theme for v2 (values mirror tokens.css). */
 export const v2Theme = {
   colors: {
@@ -29,10 +42,10 @@ export const v2Theme = {
     brightnessMax: 0.03,
   },
   nav: {
-    about: "#FFE32B",
-    testimonials: "#FFE32B",
-    journal: "#FF58A4",
-    contact: "#C8E66B",
+    about: transitionPalette.lavender,
+    testimonials: transitionPalette.lime,
+    journal: transitionPalette.lavender,
+    contact: transitionPalette.cobalt,
   },
 } as const;
 

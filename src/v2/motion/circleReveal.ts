@@ -1,3 +1,4 @@
+import { transitionColor } from "../tokens/theme";
 import { ensureNavVeil, releaseNavVeil } from "./navVeil";
 import { v2Motion } from "./timings";
 
@@ -38,7 +39,7 @@ function paintBase(node: HTMLDivElement, color: string) {
     margin: "0",
     border: "none",
     borderRadius: "0",
-    backgroundColor: color,
+    backgroundColor: transitionColor(color),
     boxShadow: "none",
     filter: "none",
     transform: "none",
