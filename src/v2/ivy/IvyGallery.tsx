@@ -255,6 +255,8 @@ export function IvyGallery({
     visibility: opacity === 0 ? "hidden" as const : "visible" as const,
     pointerEvents: progress < 1 ? "none" as const : "auto" as const,
   };
+  // The frame only fades when crossing the home/gallery boundary.
+  const frameStyle = origin.show === 0 || destination === 0 ? copyStyle : undefined;
   const galleryOn = show > 0;
   const current: GalleryProject | undefined =
     show > 0 ? projects[show - 1] : undefined;
@@ -400,7 +402,7 @@ export function IvyGallery({
 
       {galleryOn && current ? (
         <>
-          <div style={copyStyle} className="ivy-home__pager">
+          <div style={frameStyle} className="ivy-home__pager">
             <div>
               <b>{String(show).padStart(2, "0")}</b> /{" "}
               {String(projects.length).padStart(2, "0")}
@@ -414,15 +416,14 @@ export function IvyGallery({
               >
                 ←
               </button>
-              {show < projects.length && (
-                <button
-                  type="button"
-                  aria-label={locale === "en" ? "Next project" : "Próximo projeto"}
-                  onClick={() => jump(show + 1)}
-                >
-                  →
-                </button>
-              )}
+              <button
+                disabled={show === projects.length}
+                type="button"
+                aria-label={locale === "en" ? "Next project" : "Próximo projeto"}
+                onClick={() => jump(show + 1)}
+              >
+                →
+              </button>
               <button
                 type="button"
                 aria-label={locale === "en" ? "Back to ivy.dc" : "Voltar para ivy.dc"}
@@ -432,11 +433,16 @@ export function IvyGallery({
               </button>
             </div>
           </div>
-          <div style={copyStyle} className="ivy-home__details" data-case-stage-title={current.slug}>
-            <div>
-              <h2>{current.displayName}</h2>
-              <p>{current.editorialTitle}</p>
-              <p>{current.description}</p>
+          <div style={frameStyle} className="ivy-home__details" data-case-stage-title={current.slug}>
+            {/* A shared grid cell reserves the tallest copy at each viewport width. */}
+            <div className="ivy-home__copy" style={frameStyle ? undefined : copyStyle}>
+              {projects.map((project, index) => (
+                <div key={project.slug} aria-hidden={show !== index + 1}>
+                  <h2>{project.displayName}</h2>
+                  <p>{project.editorialTitle}</p>
+                  <p>{project.description}</p>
+                </div>
+              ))}
             </div>
             <Link className="ivy-home__open" to={`/${locale}${current.path}`}>
               {locale === "en" ? "Open project ↗" : "Abrir projeto ↗"}
