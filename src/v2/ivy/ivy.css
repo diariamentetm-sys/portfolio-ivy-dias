@@ -178,6 +178,11 @@
   pointer-events: none;
 }
 
+.ivy-home.is-gallery .ivy-home__rail-slot,
+.ivy-home.is-gallery .ivy-home__playground {
+  display: none !important;
+}
+
 .ivy-home.is-gallery .ivy-home__paper {
   pointer-events: none;
 }

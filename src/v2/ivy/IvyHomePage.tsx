@@ -63,20 +63,8 @@ export default function IvyHomePage() {
             boardRef={boardRef}
             onGalleryChange={setGalleryOn}
           />
-          <a
-            className="ivy-home__down"
-            href={`/${locale}#claro`}
-            onClick={(event) => {
-              event.preventDefault();
-              const board = boardRef.current;
-              const step = Math.max(Math.round((board?.clientHeight ?? window.innerHeight) * 0.94), 1);
-              window.scrollTo({ top: step, behavior: "smooth" });
-            }}
-          >
-            ↓ {locale === "en" ? "Projects" : "Projetos"}
-          </a>
           <div className="ivy-home__playground">
-            <HeroPlayground locale={locale === "en" ? "en" : "pt"} variant="ivy" />
+            <HeroPlayground locale={locale === "en" ? "en" : "pt"} variant="ivy" suspended={galleryOn} />
           </div>
           <div id={BOARD_RAIL_SLOT_ID} className="ivy-home__rail-slot" />
         </section>

@@ -90,6 +90,7 @@ function seedFromElement(
 }
 
 type HeroPlaygroundProps = {
+  suspended?: boolean;
   locale: "pt" | "en";
   /** Preview hero uses the lavender lettering instead of the yellow ivy.DC seed. */
   variant?: "home" | "preview" | "ivy";
@@ -184,6 +185,7 @@ function prefersReducedMotion() {
 export function HeroPlayground({
   locale,
   variant = "home",
+  suspended = false,
 }: HeroPlaygroundProps) {
   const preview = variant === "preview" || variant === "ivy";
   const ivyHome = variant === "ivy";
@@ -985,6 +987,17 @@ export function HeroPlayground({
     return () => window.removeEventListener("pointermove", onMove);
   }, [tool]);
 
+  useEffect(() => {
+    if (!suspended) return;
+    figurinhasRef.current?.stop();
+    setStampGhost(null);
+    setShapeGhost(null);
+    setStickyGhost(null);
+    setTool("select");
+    setSelectedId(null);
+    setEditingId(null);
+  }, [suspended]);
+
   const carryingShape = shapeGhost !== null;
   const carryingStamp = stampGhost !== null;
   const carryingBoardItem = carryingShape || carryingStamp;
@@ -1119,7 +1132,7 @@ export function HeroPlayground({
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (focusStickyId) return;
+      if (boardRef.current?.closest(".is-gallery") || focusStickyId) return;
       const target = event.target as HTMLElement | null;
       const typing =
         target?.tagName === "INPUT" ||

@@ -2,6 +2,7 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useLayoutEffect,
   useRef,
   useState,
   type PointerEvent as ReactPointerEvent,
@@ -64,6 +65,10 @@ export function IvyGallery({
   );
   const paperCount = Math.max(...shapes.map((shape) => shape.pts.length));
   const [progress, setProgress] = useState(0);
+  const [destination, setDestination] = useState(0);
+  const target = useRef(0);
+  const position = useRef(0);
+  const animation = useRef(0);
   const [size, setSize] = useState({ w: 1280, h: 760 });
   const [offsets, setOffsets] = useState<Record<string, { x: number; y: number }>>({});
   const dragRef = useRef<{
@@ -96,90 +101,143 @@ export function IvyGallery({
     }
   }, [boardRef, projects.length, stepFor]);
 
-  const readProgress = useCallback(() => {
-    const position = Math.min(
-      projects.length,
-      Math.max(0, window.scrollY / stepFor()),
-    );
-    setProgress(position);
-  }, [projects.length, stepFor]);
+  // Only the animation owns fractional positions. Scroll and gestures select stops.
+  const settle = useCallback((index: number, immediate = false) => {
+    const next = Math.max(0, Math.min(projects.length, Math.round(index)));
+    if (!immediate && target.current === next) return;
+    target.current = next;
+    setDestination(next);
+    dragRef.current = null;
+    setOffsets({});
+    cancelAnimationFrame(animation.current);
+    const start = position.current;
+    const paint = (value: number) => {
+      position.current = value;
+      setProgress(value);
+    };
+    if (reduced || immediate || Math.abs(next - start) > 1.01) {
+      paint(next);
+      return;
+    }
+    const begin = performance.now();
+    const tick = (now: number) => {
+      const t = clamp01((now - begin) / 560);
+      paint(t === 1 ? next : start + (next - start) * t);
+      if (t < 1) animation.current = requestAnimationFrame(tick);
+    };
+    animation.current = requestAnimationFrame(tick);
+  }, [projects.length, reduced]);
 
-  const jump = useCallback(
-    (index: number, instant = false, syncHash = true) => {
-      const next = Math.max(0, Math.min(projects.length, index));
-      window.scrollTo({
-        top: stepFor() * next,
-        behavior: instant || reduced ? "auto" : "smooth",
-      });
-      if (!syncHash) return;
-      const nextHash = next === 0 ? "" : `#${projects[next - 1]?.hash ?? ""}`;
-      if (location.hash === nextHash) return;
-      navigate(
-        {
-          pathname: location.pathname,
-          search: location.search,
-          hash: nextHash,
-        },
-        { replace: true },
-      );
-    },
-    [
-      location.hash,
-      location.pathname,
-      location.search,
-      navigate,
-      projects,
-      reduced,
-      stepFor,
-    ],
-  );
+  const jump = useCallback((index: number, immediate = false, syncHash = true) => {
+    const next = Math.max(0, Math.min(projects.length, index));
+    settle(next, immediate);
+    window.scrollTo({ top: stepFor() * next, behavior: "instant" });
+    if (!syncHash) return;
+    const hash = next === 0 ? "" : "#" + projects[next - 1].hash;
+    if (location.hash !== hash) {
+      navigate({ pathname: location.pathname, search: location.search, hash }, { replace: true });
+    }
+  }, [location, navigate, projects, settle, stepFor]);
+
+  const jumpRef = useRef(jump);
+  jumpRef.current = jump;
 
   useEffect(() => {
     measure();
-    readProgress();
-    const onResize = () => {
-      measure();
-      readProgress();
-    };
-    window.addEventListener("resize", onResize);
-    window.addEventListener("orientationchange", onResize);
-    window.addEventListener("scroll", readProgress, { passive: true });
-    return () => {
-      window.removeEventListener("resize", onResize);
-      window.removeEventListener("orientationchange", onResize);
-      window.removeEventListener("scroll", readProgress);
-    };
-  }, [measure, readProgress]);
+    const hash = location.hash.slice(1);
+    const index = projects.findIndex(p => p.hash === hash || p.slug === hash) + 1;
+    if (index !== target.current || Math.abs(window.scrollY - index * stepFor()) > 1) {
+      jump(index, true, false);
+    }
+  }, [location.hash, jump, measure, projects, stepFor]);
 
   useEffect(() => {
-    const hash = location.hash.replace(/^#/, "");
-    let cancelled = false;
-    const apply = () => {
-      if (cancelled) return;
-      if (!hash || hash === "inicio") {
-        window.scrollTo(0, 0);
+    const board = boardRef.current;
+    if (!board) return;
+    const go = (index: number) => jumpRef.current(index);
+    let timer = 0;
+    let step = stepFor();
+    const resize = () => {
+      const overflow = Math.max(0, window.scrollY - projects.length * step);
+      measure();
+      step = stepFor();
+      window.scrollTo({top: target.current * step + overflow, behavior: "instant"});
+    };
+    const scroll = () => {
+      clearTimeout(timer);
+      // Scrollbar, keyboard scrolling and assistive navigation.
+      const raw = window.scrollY / step;
+      if (raw > projects.length) {
+        settle(projects.length);
         return;
       }
-      const index = projects.findIndex(
-        (project) => project.hash === hash || project.slug === hash,
-      );
-      if (index >= 0) jump(index + 1, true, false);
+      settle(Math.round(raw));
+      if (Math.abs(window.scrollY - target.current * step) > 1) {
+        timer = window.setTimeout(() => go(target.current), 150);
+      }
     };
-    apply();
-    const frame = window.requestAnimationFrame(() => {
-      measure();
-      apply();
-    });
-    const timer = window.setTimeout(() => {
-      measure();
-      apply();
-    }, 80);
+    let touch: {x:number; y:number; index:number} | null = null;
+    const interactive = "input,textarea,[contenteditable=true],.v2-hero-tool-rail,.v2-tool-popover,.ivy-pet,[data-hero-item]";
+    const atFooter = () => window.scrollY > projects.length * step + 1;
+    const start = (e: TouchEvent) => {
+      touch = null;
+      if (e.touches.length !== 1 || atFooter() || (e.target as Element).closest(interactive)) return;
+      const tool = board.querySelector<HTMLElement>(".v2-hero-playground")?.dataset.tool;
+      if (!target.current && tool && tool !== "select") return;
+      touch = {x:e.touches[0].clientX, y:e.touches[0].clientY, index:target.current};
+    };
+    const move = (e: TouchEvent) => {
+      if (!touch || e.touches.length !== 1) { touch = null; return; }
+      const dy = touch.y - e.touches[0].clientY;
+      if (touch.index === projects.length && dy > 0) { touch = null; return; }
+      if (e.cancelable) e.preventDefault();
+    };
+    const cancel = () => { touch = null; dragRef.current = null; };
+    const end = (e: TouchEvent) => {
+      const origin = touch;
+      touch = null;
+      if (!origin || !e.changedTouches.length) return;
+      const dy = origin.y - e.changedTouches[0].clientY;
+      const dx = origin.x - e.changedTouches[0].clientX;
+      if (Math.abs(dy) < 30 || Math.abs(dy) <= Math.abs(dx)) return;
+      if (e.cancelable) e.preventDefault();
+      go(origin.index + Math.sign(dy));
+    };
+    let last = -Infinity, total = 0, consumed = false;
+    const wheel = (e: WheelEvent) => {
+      if (e.ctrlKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY) || atFooter()) return;
+      const now = performance.now();
+      if (now - last > 170) { total = 0; consumed = false; }
+      last = now;
+      if (!consumed && target.current === projects.length && e.deltaY > 0) return;
+      if (!e.cancelable) return;
+      e.preventDefault();
+      if (consumed) return;
+      total += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? step : 1);
+      if (Math.abs(total) < 24) return;
+      consumed = true;
+      go(target.current + Math.sign(total));
+    };
+    board.addEventListener("touchcancel", cancel, true);
+    board.addEventListener("touchstart", start, { passive:true, capture:true });
+    board.addEventListener("touchmove", move, { passive:false, capture:true });
+    board.addEventListener("touchend", end, { passive:false, capture:true });
+    board.addEventListener("wheel", wheel, { passive:false });
+    window.addEventListener("scroll", scroll, { passive:true });
+    window.addEventListener("resize", resize);
     return () => {
-      cancelled = true;
-      window.cancelAnimationFrame(frame);
-      window.clearTimeout(timer);
+      clearTimeout(timer);
+      board.removeEventListener("touchcancel", cancel, true);
+      board.removeEventListener("touchstart", start, true);
+      board.removeEventListener("touchmove", move, true);
+      board.removeEventListener("touchend", end, true);
+      board.removeEventListener("wheel", wheel);
+      window.removeEventListener("scroll", scroll);
+      window.removeEventListener("resize", resize);
     };
-  }, [jump, location.hash, measure, projects]);
+  }, [boardRef, measure, projects.length, settle, stepFor]);
+
+  useEffect(() => () => cancelAnimationFrame(animation.current), []);
 
   const fromIndex = Math.min(projects.length, Math.floor(progress));
   const toIndex = Math.min(fromIndex + 1, projects.length);
@@ -191,9 +249,10 @@ export function IvyGallery({
   const current: GalleryProject | undefined =
     show > 0 ? projects[show - 1] : undefined;
 
-  useEffect(() => {
-    onGalleryChange?.(galleryOn);
-  }, [galleryOn, onGalleryChange]);
+  const hideTools = destination > 0 || progress > 0;
+  useLayoutEffect(() => {
+    onGalleryChange?.(hideTools);
+  }, [hideTools, onGalleryChange]);
 
   const papers = useMemo(() => {
     const from = shapes[fromIndex];
@@ -238,7 +297,7 @@ export function IvyGallery({
         return;
       }
       const tool = document.querySelector<HTMLElement>(".ivy-home .v2-hero-playground")?.dataset.tool;
-      if (tool === "pen" || tool === "text") return;
+      if (!destination && (tool === "pen" || tool === "text")) return;
       if (event.key === "ArrowRight" || event.key === "ArrowDown") {
         event.preventDefault();
         jump(Math.min(projects.length, show + 1));
@@ -255,16 +314,16 @@ export function IvyGallery({
         event.preventDefault();
         jump(projects.length);
       }
-      if (event.key === "Enter" && current) {
+      if (event.key === "Enter" && current && !target?.closest("button,a")) {
         navigate(`/${locale}${current.path}`);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [current, jump, locale, navigate, projects.length, show]);
+  }, [current, destination, jump, locale, navigate, projects.length, show]);
 
   const onPointerDown = (event: ReactPointerEvent<HTMLButtonElement>, id: string) => {
-    if (galleryOn) return;
+    if (hideTools) return;
     const offset = offsets[id] ?? { x: 0, y: 0 };
     dragRef.current = {
       id,
@@ -280,6 +339,7 @@ export function IvyGallery({
   const onPointerMove = (event: ReactPointerEvent<HTMLButtonElement>) => {
     const drag = dragRef.current;
     if (!drag) return;
+    if (event.pointerType === "touch" && !drag.moved && Math.abs(event.clientY - drag.y) >= Math.abs(event.clientX - drag.x)) return;
     const dx = event.clientX - drag.x;
     const dy = event.clientY - drag.y;
     if (Math.hypot(dx, dy) > 4) drag.moved = true;
@@ -292,12 +352,21 @@ export function IvyGallery({
 
   return (
     <>
+      {destination === 0 && progress === 0 && (
+        <a className="ivy-home__down" href={`/${locale}#claro`} onClick={(event) => {
+          event.preventDefault();
+          jump(1);
+        }}>
+          ↓ {locale === "en" ? "Projects" : "Projetos"}
+        </a>
+      )}
       <div className="ivy-home__papers">
         {papers.map((paper, index) => (
           <button
             key={`${paper.id}-${index}`}
             type="button"
             className="ivy-home__paper"
+            tabIndex={-1}
             data-lettering-id={paper.id}
             aria-label={galleryOn ? current?.displayName : "ivy.dc"}
             style={{
@@ -307,6 +376,7 @@ export function IvyGallery({
             }}
             onPointerDown={(event) => onPointerDown(event, paper.id)}
             onPointerMove={onPointerMove}
+            onPointerCancel={() => { dragRef.current = null; }}
             onPointerUp={() => {
               dragRef.current = null;
             }}
