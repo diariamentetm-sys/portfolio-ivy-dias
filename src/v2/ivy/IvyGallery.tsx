@@ -457,7 +457,7 @@ export function IvyGallery({
         </div>
       )}
       {!galleryOn && (
-        <p style={{ ...copyStyle, pointerEvents: "none" }} className="ivy-home__sub">Service Design / Product Discovery / CX</p>
+        <p style={{ ...copyStyle, pointerEvents: "none" }} className="ivy-home__sub">Service Design / Product Design / Product Builder</p>
       )}
 
       <p className="sr-only">

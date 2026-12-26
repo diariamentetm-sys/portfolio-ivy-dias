@@ -18,7 +18,7 @@ const COPY = {
   pt: {
     title: "Preview da nova hero | Ivy DC",
     heading: "Ivy Dias, ivy.dc",
-    subtitle: "Service Design / Product Discovery / CX",
+    subtitle: "Service Design / Product Design / Product Builder",
     about: "Sobre",
     projects: "Projetos",
     navLabel: "Navegação principal",
@@ -30,7 +30,7 @@ const COPY = {
   en: {
     title: "New hero preview | Ivy DC",
     heading: "Ivy Dias, ivy.dc",
-    subtitle: "Service Design / Product Discovery / CX",
+    subtitle: "Service Design / Product Design / Product Builder",
     about: "About",
     projects: "Projects",
     navLabel: "Primary navigation",
