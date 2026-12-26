@@ -24,22 +24,17 @@ function caseCards(
     value: item.v,
     label: item.k,
   }));
-  const preferredMeta = fromMeta.filter((item) =>
-    /per[ií]odo|period|cliente|client|empresa|company|produto|product/i.test(
-      item.label,
-    ),
+  // Keep the relationship visible even when the case has four metrics.
+  const priority = [
+    /^(empresa|company)$/i,
+    /^(cliente final|end client|cliente|client|time|team|produto|product)$/i,
+    /^(período|period)$/i,
+    /^(papel|role)$/i,
+  ];
+  const first = priority.flatMap(pattern =>
+    fromMeta.filter(item => pattern.test(item.label)),
   );
-  const shortMeta = fromMeta.filter(
-    (item) =>
-      item.value.trim().length <= 22 &&
-      !preferredMeta.some((preferred) => preferred.label === item.label),
-  );
-  const longMeta = fromMeta.filter(
-    (item) =>
-      item.value.trim().length > 22 &&
-      !preferredMeta.some((preferred) => preferred.label === item.label),
-  );
-  return [...fromStats, ...preferredMeta, ...shortMeta, ...longMeta].slice(0, 4);
+  return [...first, ...fromMeta.filter(item => !first.includes(item)), ...fromStats].slice(0, 4);
 }
 
 /**
@@ -95,7 +90,7 @@ export function CaseHero({
                 {String(index + 1).padStart(2, "0")} / {card.label}
               </small>
               <div>
-                <strong className={card.value.length > 8 ? "is-long" : undefined}>
+                <strong>
                   {card.value}
                 </strong>
                 <p>{card.label}</p>

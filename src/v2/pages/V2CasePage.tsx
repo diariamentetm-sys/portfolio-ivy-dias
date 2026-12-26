@@ -70,6 +70,12 @@ export function V2CasePage() {
 
   const caseId = slug as CaseStudyId;
   const config = resolveCaseStudyConfig(caseId, locale, content.projects);
+  // Older records may omit the employer or label an in-house team as a client.
+  const organization = /^(empresa|company|cliente|client|cliente final|end client)$/i;
+  const credits = caseStudyConfigs[locale][caseId].meta.filter(item => organization.test(item.k));
+  const heroMeta = credits.length
+    ? [...credits, ...config.meta.filter(item => !organization.test(item.k))]
+    : config.meta;
   const pageSeo = getCasePageSeo(caseId, locale);
   const fullTitle =
     pageSeo?.title ?? `${config.title}${config.titleAccent ?? ""}`.trim();
@@ -116,7 +122,7 @@ export function V2CasePage() {
           name={visual.heroName ?? visual.displayName}
           kicker={config.kicker}
           subtitle={caseStudyConfigs[locale][caseId].subtitle}
-          meta={config.meta}
+          meta={heroMeta}
           stats={config.headerStats}
           color={visual.themeColor}
         />

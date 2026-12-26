@@ -47,7 +47,7 @@ export const caseStudyConfigs: Record<
       meta: [
         { k: "Papel", v: "UX / UI Designer" },
         { k: "Empresa", v: "MJV · Consultoria" },
-        { k: "Cliente", v: "Raízen" },
+        { k: "Cliente final", v: "Raízen" },
         { k: "Período", v: "2018" },
         { k: "Entrevistas", v: "15 profissionais" },
         { k: "Perfis", v: "8 tipos de usuários" },
@@ -71,6 +71,7 @@ export const caseStudyConfigs: Record<
       tags: [],
       meta: [
         { k: "Papel", v: "Service Designer" },
+        { k: "Empresa", v: "Claro Brasil" },
         { k: "Time", v: "DesignOps · Claro" },
         { k: "Período", v: "2023 – 2024" },
         { k: "Sessões", v: "8 reuniões" },
@@ -126,7 +127,7 @@ export const caseStudyConfigs: Record<
       meta: [
         { k: "Papel", v: "Service Designer · Facilitação" },
         { k: "Empresa", v: "Stefanini" },
-        { k: "Cliente", v: "Unilever" },
+        { k: "Cliente final", v: "Unilever" },
         { k: "Período", v: "2018" },
         {
           k: "Entregáveis",
@@ -164,7 +165,7 @@ export const caseStudyConfigs: Record<
       meta: [
         { k: "Papel", v: "CX Lead" },
         { k: "Empresa", v: "Hitss / Claro Brasil" },
-        { k: "Cliente", v: "Tribunal Superior Eleitoral" },
+        { k: "Cliente final", v: "Tribunal Superior Eleitoral" },
         { k: "Período", v: "2026" },
         {
           k: "Entregáveis",
@@ -227,7 +228,7 @@ export const caseStudyConfigs: Record<
       ],
       meta: [
         { k: "Papel", v: "Product Designer" },
-        { k: "Cliente", v: "Banco Pan" },
+        { k: "Empresa", v: "Banco PAN" },
         { k: "Produto", v: "go!PAN Veículos" },
         { k: "Contexto", v: "Tribo de Veículos · Parceiros e cliente final" },
       ],
@@ -250,7 +251,7 @@ export const caseStudyConfigs: Record<
       tags: ["UX", "UI", "Fintech", "Arquitetura da Informação", "Tritone"],
       meta: [
         { k: "Papel", v: "UX/UI Designer" },
-        { k: "Cliente", v: "TrustHub" },
+        { k: "Cliente final", v: "TrustHub" },
         { k: "Empresa", v: "Tritone" },
         { k: "Período", v: "2017 — 2018" },
         {
@@ -286,7 +287,8 @@ export const caseStudyConfigs: Record<
       ],
       meta: [
         { k: "Papel", v: "Roteirização · Facilitação · Design de Serviço" },
-        { k: "Cliente", v: "Polícia Federal" },
+        { k: "Empresa", v: "Stefanini" },
+        { k: "Cliente final", v: "Polícia Federal" },
         { k: "Período", v: "2019" },
         {
           k: "Entregáveis",
@@ -323,7 +325,7 @@ export const caseStudyConfigs: Record<
       meta: [
         { k: "Papel", v: "CX Lead · Service Design" },
         { k: "Empresa", v: "Claro Empresas" },
-        { k: "Cliente", v: "Petrobras" },
+        { k: "Cliente final", v: "Petrobras" },
         { k: "Período", v: "2025" },
       ],
       headerStats: [
@@ -352,7 +354,7 @@ export const caseStudyConfigs: Record<
       meta: [
         { k: "Role", v: "UX / UI Designer" },
         { k: "Company", v: "MJV · Consulting" },
-        { k: "Client", v: "Raízen" },
+        { k: "End client", v: "Raízen" },
         { k: "Period", v: "2018" },
         { k: "Interviews", v: "15 professionals" },
         { k: "Profiles", v: "8 user types" },
@@ -376,6 +378,7 @@ export const caseStudyConfigs: Record<
       tags: [],
       meta: [
         { k: "Role", v: "Service Designer" },
+        { k: "Company", v: "Claro Brasil" },
         { k: "Team", v: "DesignOps · Claro" },
         { k: "Period", v: "2023 – 2024" },
         { k: "Sessions", v: "8 meetings" },
@@ -430,7 +433,7 @@ export const caseStudyConfigs: Record<
       meta: [
         { k: "Role", v: "Service Designer · Facilitation" },
         { k: "Company", v: "Stefanini" },
-        { k: "Client", v: "Unilever" },
+        { k: "End client", v: "Unilever" },
         { k: "Period", v: "2018" },
         {
           k: "Deliverables",
@@ -468,7 +471,7 @@ export const caseStudyConfigs: Record<
       meta: [
         { k: "Role", v: "CX Lead" },
         { k: "Company", v: "Hitss / Claro Brasil" },
-        { k: "Client", v: "Superior Electoral Court (TSE)" },
+        { k: "End client", v: "Superior Electoral Court (TSE)" },
         { k: "Period", v: "2026" },
         {
           k: "Deliverables",
@@ -531,7 +534,7 @@ export const caseStudyConfigs: Record<
       ],
       meta: [
         { k: "Role", v: "Product Designer" },
-        { k: "Client", v: "Banco Pan" },
+        { k: "Company", v: "Banco PAN" },
         { k: "Product", v: "go!PAN Veículos" },
         { k: "Context", v: "Vehicles tribe · Partners and end customers" },
       ],
@@ -554,7 +557,7 @@ export const caseStudyConfigs: Record<
       tags: ["UX", "UI", "Fintech", "Information Architecture", "Tritone"],
       meta: [
         { k: "Role", v: "UX/UI Designer" },
-        { k: "Client", v: "TrustHub" },
+        { k: "End client", v: "TrustHub" },
         { k: "Company", v: "Tritone" },
         { k: "Period", v: "2017 — 2018" },
         {
@@ -590,7 +593,8 @@ export const caseStudyConfigs: Record<
       ],
       meta: [
         { k: "Role", v: "Scripting · Facilitation · Service Design" },
-        { k: "Client", v: "Federal Police" },
+        { k: "Company", v: "Stefanini" },
+        { k: "End client", v: "Federal Police" },
         { k: "Period", v: "2019" },
         {
           k: "Deliverables",
@@ -627,7 +631,7 @@ export const caseStudyConfigs: Record<
       meta: [
         { k: "Role", v: "CX Lead · Service Design" },
         { k: "Company", v: "Claro Empresas" },
-        { k: "Client", v: "Petrobras" },
+        { k: "End client", v: "Petrobras" },
         { k: "Period", v: "2025" },
       ],
       headerStats: [
