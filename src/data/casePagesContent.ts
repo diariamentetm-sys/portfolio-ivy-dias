@@ -92,7 +92,7 @@ export const caseStudyConfigs: Record<
       title: "eskgo.",
       titleAccent: "",
       subtitle:
-        "Direção criativa para definir a identidade visual do eskgo., aplicativo de finanças pessoais idealizado por Lucas Marte.",
+        "Direção criativa para o eskgo., aplicativo de finanças pessoais apresentado no workshop Do Design ao Deploy, da AI Creative Builders.",
       tags: ["Direção criativa","Identidade visual"],
       meta: [
         { k: "Papel", v: "Direção criativa" },
@@ -402,7 +402,7 @@ export const caseStudyConfigs: Record<
       title: "eskgo.",
       titleAccent: "",
       subtitle:
-        "Creative direction for the visual identity of eskgo., a personal finance app conceived by Lucas Marte.",
+        "Creative direction for eskgo., a personal finance app presented at AI Creative Builders’ From Design to Deploy workshop.",
       tags: ["Creative direction","Visual identity"],
       meta: [
         { k: "Role", v: "Creative direction" },
