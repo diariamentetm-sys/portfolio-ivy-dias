@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { IvySiteHeader } from "./IvySiteHeader";
+import { Link } from "react-router-dom";
 import { SeoHead } from "../../components/seo/SeoHead";
 import { useLocale } from "../../i18n/LocaleContext";
 import { HeroPlayground } from "../components/hero-playground/HeroPlayground";
@@ -10,9 +11,7 @@ import "./ivy.css";
 
 export default function IvyHomePage() {
   const { locale } = useLocale();
-  const { hash } = useLocation();
   const boardRef = useRef<HTMLElement | null>(null);
-  const otherLocale = locale === "pt" ? "en" : "pt";
   const [galleryOn, setGalleryOn] = useState(false);
 
   useEffect(() => {
@@ -46,17 +45,7 @@ export default function IvyHomePage() {
           className="ivy-home__board v2-frame--hero"
           aria-label="ivy.dc"
         >
-          <header className="ivy-home__header">
-            <Link className="ivy-home__word" to={`/${locale}`} aria-label="Ivy DC">
-              <img src="/ivy/ivy-dc-white.svg" width="200" height="83" alt="Ivy DC" />
-            </Link>
-            <nav className="ivy-home__nav" aria-label={locale === "en" ? "Main" : "Principal"}>
-              <Link to={`/${locale}/about`}>{locale === "en" ? "About" : "Sobre"}</Link>
-              <Link to={`/${locale}/entre-jornadas`}>Entre Jornadas</Link>
-              <Link to={`/${locale}/contact`}>{locale === "en" ? "Contact" : "Contato"}</Link>
-              <Link to={`/${otherLocale}${hash}`}>{otherLocale.toUpperCase()}</Link>
-            </nav>
-          </header>
+          <IvySiteHeader home />
           <h1 className="sr-only">ivy.dc</h1>
           <IvyGallery
             locale={locale === "en" ? "en" : "pt"}

@@ -7,7 +7,7 @@ import { useCaseEnter } from "../hooks/useCaseEnter";
 import { galleryHashForSlug } from "../ivy/galleryCatalog";
 import { queueCaseReturn, rememberCaseStage } from "../motion/caseReturn";
 import { v2Motion } from "../motion/timings";
-import { IvySiteFooter } from "../ivy/IvySiteHeader";
+import { IvySiteFooter, IvySiteHeader } from "../ivy/IvySiteHeader";
 import { CircleReveal } from "./CircleReveal";
 
 type V2CaseChromeProps = {
@@ -107,7 +107,7 @@ export function V2CaseChrome({
   };
 
   const goHome = () => returnToStageTitle();
-  const goBrandHome = () => returnToStageTitle();
+
 
   const goCase = (targetSlug: string, color: string) => {
     rememberCaseStage(targetSlug);
@@ -130,18 +130,8 @@ export function V2CaseChrome({
         ["--v2-case-stage" as string]: stageColor,
       }}
     >
+      <IvySiteHeader />
       <div className="ivy-case-chrome">
-        <Link
-          to={lp("/")}
-          aria-label="Ivy DC"
-          className="ivy-site-header__word"
-          onClick={(event) => {
-            event.preventDefault();
-            goBrandHome();
-          }}
-        >
-          <img src="/ivy/ivy-dc-black.svg" width="200" height="83" alt="Ivy DC" />
-        </Link>
         <span className="ivy-case-chrome__crumb" hidden>
           {breadcrumb}
         </span>

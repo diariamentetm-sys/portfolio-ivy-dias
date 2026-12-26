@@ -189,7 +189,7 @@ export function V2AboutPage() {
         path="/about"
         locale={locale}
       />
-      <IvySiteHeader aboutAnchors />
+      <IvySiteHeader />
       <AboutHighlighter />
       <AboutScrollObjects />
       <main>

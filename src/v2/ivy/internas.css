@@ -675,12 +675,12 @@ html:has(.ivy-case) {
   align-items: center;
   gap: 2.4vw;
   max-width: min(62vw, 820px);
-  padding: 14px 22px;
+  padding: 0 12px;
   border-radius: 6px;
   background: var(--ivy-mist);
   font: 400 13px / 1.2 var(--ivy-mono);
   text-transform: uppercase;
-  overflow: hidden;
+  overflow-x: auto;
 }
 
 .ivy-case-chrome__nav a {
@@ -1045,12 +1045,11 @@ html:has(.ivy-case) {
   }
 
   .ivy-case-chrome__nav {
-    display: flex;
-    order: 3;
-    width: 100%;
+    flex: 1 1 0;
+    min-width: 0;
     max-width: none;
     gap: 12px;
-    padding: 12px;
+    padding: 0 10px;
   }
 
   .ivy-article .flex-col {
