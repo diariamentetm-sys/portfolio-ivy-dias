@@ -173,7 +173,7 @@
   display: block;
   width: 101%;
   height: 101%;
-  filter: drop-shadow(0 2px 2px #16093622) drop-shadow(1px 7px 5px #1007343d);
+  filter: drop-shadow(0 2px 1px #140b4b55) drop-shadow(2px 9px 7px #10073957);
   pointer-events: none;
 }
 

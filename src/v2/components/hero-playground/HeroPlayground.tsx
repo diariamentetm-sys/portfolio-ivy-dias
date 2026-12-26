@@ -283,8 +283,8 @@ export function HeroPlayground({
   }, []);
 
   useEffect(() => {
-    if (!ivyHome) return;
-    const hero = boardRef.current?.closest<HTMLElement>(".ivy-home__board");
+    if (!preview) return;
+    const hero = boardRef.current?.closest<HTMLElement>(".ivy-home__board, .preview-v2");
     if (!hero) return;
     let cancelled = false;
 
@@ -304,7 +304,7 @@ export function HeroPlayground({
     void loadFigurinhasScript()
       .then(() => {
         if (cancelled) return;
-        figurinhasRef.current = createHomeFigurinhas(hero);
+        figurinhasRef.current ??= createHomeFigurinhas(hero);
       })
       .catch(() => {
         figurinhasRef.current = null;
@@ -317,7 +317,7 @@ export function HeroPlayground({
       figurinhasRef.current?.stop();
       figurinhasRef.current = null;
     };
-  }, [ivyHome]);
+  }, [preview]);
 
   useEffect(() => {
     if (!packHost) return;
@@ -532,42 +532,43 @@ export function HeroPlayground({
 
   const placeStamp = useCallback(
     (point: HeroPoint, emoji: HeroStampEmoji) => {
-      const item: HeroItem = {
-        id: createId("stamp"),
-        kind: "stamp",
-        x: point.x,
-        y: point.y,
-        emoji,
-        rotate: Math.random() * 16 - 8,
-      };
-      commit((prev) => [...prev, item]);
-      setSelectedId(item.id);
+      const board = boardRef.current;
+      if (!board) return;
+      stampGhostRef.current = null;
+      carryDropArmedRef.current = false;
+      setSelectedId(null);
       setTool("select");
       setStampGhost(null);
-      triggerSettle(item.id);
-      const effectId = ivyHome ? FIGURINHA_BY_EMOJI[emoji] : undefined;
-      if (effectId) {
-        const playPlaced = () => {
-          const trigger = document.querySelector(`[data-hero-item="${item.id}"]`);
-          const hero = boardRef.current?.closest<HTMLElement>(".ivy-home__board");
-          if (!figurinhasRef.current && hero) {
-            figurinhasRef.current = createHomeFigurinhas(hero);
-          }
-          figurinhaPlayedAtRef.current = performance.now();
-          figurinhasRef.current?.play(effectId, trigger);
+      // A stamp is a transient reaction. Undo/redo must never resurrect it.
+      const marker = document.createElement("span");
+      marker.textContent = emoji;
+      marker.setAttribute("aria-hidden", "true");
+      marker.style.cssText = `position:absolute;left:${point.x}%;top:${point.y}%;transform:translate(-50%,-50%);pointer-events:none;z-index:50;font-size:32px`;
+      board.querySelector("[data-reaction-marker]")?.remove();
+      marker.dataset.reactionMarker = "";
+      board.append(marker);
+      marker.animate([{opacity:1},{opacity:1,offset:.55},{opacity:0}], { duration:2200, fill:"forwards" }).onfinish = () => marker.remove();
+      const effectId = preview ? FIGURINHA_BY_EMOJI[emoji] : undefined;
+      const hero = board.closest<HTMLElement>(".ivy-home__board, .preview-v2");
+      if (effectId && hero) {
+        const play = () => {
+          if (!marker.isConnected) return;
+          figurinhasRef.current ??= createHomeFigurinhas(hero);
+          const fx = figurinhasRef.current;
+          if (!fx) return;
+          fx.stop();
+          fx.play(effectId, marker);
         };
-        const startPlaced = () => {
-          requestAnimationFrame(() => requestAnimationFrame(playPlaced));
-        };
-        if (window.criarFigurinhas) startPlaced();
-        else void loadFigurinhasScript().then(startPlaced).catch(() => {});
+        if (window.criarFigurinhas) play();
+        else void loadFigurinhasScript().then(play).catch(() => marker.remove());
       } else {
         spawnReaction(toysLayerRef.current, point, emoji);
       }
       noteStampMilestone(toysLayerRef.current, point);
     },
-    [commit, ivyHome, noteStampMilestone, triggerSettle],
+    [preview, noteStampMilestone],
   );
+
 
   const placeMatilhaShape = useCallback(
     (
@@ -1017,13 +1018,13 @@ export function HeroPlayground({
 
     window.addEventListener("pointermove", onMove);
     window.addEventListener("pointerdown", onPress);
-    window.addEventListener("pointerup", onRelease);
+    window.addEventListener("pointerup", onRelease, true);
     window.addEventListener("pointercancel", onRelease);
     return () => {
       document.body.style.cursor = previousCursor;
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onPress);
-      window.removeEventListener("pointerup", onRelease);
+      window.removeEventListener("pointerup", onRelease, true);
       window.removeEventListener("pointercancel", onRelease);
     };
   }, [carryingBoardItem, dropCarriedShape, dropCarriedStamp]);

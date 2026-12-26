@@ -24,7 +24,7 @@ export const FIGURINHA_BY_EMOJI: Partial<Record<string, IvyFigurinhaId>> = {
   "🎯": "alvo",
 };
 
-const SCRIPT_SRC = "/figurinhas/v3/efeitos.js?v=tiro-2";
+const SCRIPT_SRC = "/figurinhas/v3/efeitos.js?v=rasgo-4";
 const MEDIA_ROOT = "/figurinhas/v3/media/";
 const WARM_FILES = ["bracos.png", "fx.png", "extintor.png", "pista.jpg"] as const;
 let scriptPromise: Promise<void> | null = null;
@@ -72,6 +72,7 @@ export function loadFigurinhasScript() {
     script.onload = () => resolve();
     script.onerror = () => {
       scriptPromise = null;
+      script.remove();
       reject(new Error("figurinhas"));
     };
     document.head.append(script);
@@ -85,7 +86,7 @@ export function createHomeFigurinhas(hero: HTMLElement) {
   return window.criarFigurinhas({
     hero,
     notas: () =>
-      [...hero.querySelectorAll<HTMLImageElement>(".ivy-home__paper img")].filter(
+      [...hero.querySelectorAll<HTMLImageElement>(".ivy-home__paper img, img.preview-v2__paper")].filter(
         (image) => Boolean(image.currentSrc || image.src),
       ),
   });
