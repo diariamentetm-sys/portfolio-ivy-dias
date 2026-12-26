@@ -1,48 +1,18 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { releaseNavVeil } from "../motion/navVeil";
 import { consumeCameFromZoom, v2Motion } from "../motion/timings";
 
-/**
- * Case content enter: drop the circle-wipe handoff veil, then fade content in.
- * Re-runs on `slug` — case→case keeps the same route element mounted, so an
- * empty-deps effect would leave the next-case veil stuck over blank content.
- */
+/** Keep the destination painted throughout the handoff. Only the veil fades. */
 export function useCaseEnter(slug: string) {
-  const [visible, setVisible] = useState(false);
-  const [fromZoom, setFromZoom] = useState(false);
-
   useEffect(() => {
-    const color = consumeCameFromZoom();
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setFromZoom(Boolean(color));
-
-    /* Page already paints stageColor — unveil immediately so content isn't blank. */
-    const unveil = window.requestAnimationFrame(() => {
-      releaseNavVeil(0);
+    // Defer consumption too, so StrictMode cleanup cannot lose the handoff.
+    const frame = window.requestAnimationFrame(() => {
+      consumeCameFromZoom();
+      // releaseNavVeil respects reduced motion and is a no-op on direct visits.
+      releaseNavVeil(v2Motion.contentEnterMs);
     });
-
-    if (!color || reduced) {
-      setVisible(true);
-      return () => window.cancelAnimationFrame(unveil);
-    }
-
-    setVisible(false);
-    const show = window.setTimeout(
-      () => setVisible(true),
-      v2Motion.contentEnterDelayMs,
-    );
-    return () => {
-      window.cancelAnimationFrame(unveil);
-      window.clearTimeout(show);
-    };
+    return () => window.cancelAnimationFrame(frame);
   }, [slug]);
 
-  return {
-    fromZoom,
-    style: {
-      opacity: visible ? 1 : 0,
-      transform: visible ? "none" : "translateY(8px)",
-      transition: `opacity ${v2Motion.contentEnterMs}ms ${v2Motion.easeSoft}, transform ${v2Motion.contentEnterMs}ms ${v2Motion.easeSoft}`,
-    } as const,
-  };
+  return { style: { opacity: 1 } as const };
 }
