@@ -1076,7 +1076,14 @@ html:has(.ivy-case) {
   .ivy-about-cards {
     display: flex;
     overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
+  }
+
+  /* Keep the fade without adding vertical overflow to the horizontal rail. */
+  .ivy-about-cards .ivy-about-card.ivy-reveal {
+    transform: none;
   }
 
   .ivy-about-card {
