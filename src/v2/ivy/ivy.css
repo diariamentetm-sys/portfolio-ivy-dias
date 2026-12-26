@@ -178,7 +178,28 @@
   pointer-events: none;
 }
 
+.ivy-home__rail-slot {
+  transition:
+    transform 620ms cubic-bezier(.36, 0, .18, 1.16),
+    opacity 350ms ease-in-out,
+    visibility 0s;
+}
+
+.ivy-home.is-gallery .ivy-home__rail-slot {
+  transform: translate(-50%, calc(100% + 6vh));
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform 390ms cubic-bezier(.55, -.08, .68, 1),
+    opacity 310ms ease-in-out 60ms,
+    visibility 0s 390ms;
+}
+
 .ivy-home.is-gallery .ivy-home__rail-slot,
+.ivy-home.is-gallery .ivy-home__rail-slot * {
+  pointer-events: none !important;
+}
+
 .ivy-home.is-gallery .ivy-home__playground {
   display: none !important;
 }
@@ -212,6 +233,11 @@
   z-index: 760;
   font: 400 clamp(12px, 0.97vw, 17px) / 1.3 var(--ivy-mono);
   text-transform: uppercase;
+}
+
+.ivy-home__pager > div:last-child {
+  display: flex;
+  flex-shrink: 0;
 }
 
 .ivy-home__pager button {

@@ -64,10 +64,14 @@ export function IvyGallery({
     [projects],
   );
   const paperCount = Math.max(...shapes.map((shape) => shape.pts.length));
-  const [progress, setProgress] = useState(0);
+  const [progress, setProgress] = useState(1);
   const [destination, setDestination] = useState(0);
   const target = useRef(0);
-  const position = useRef(0);
+  // Capture what was last painted, including interrupted swipes and dragged notes.
+  const visible = useRef<{ papers: (Pose | null)[]; show: number; opacity: number }>({
+    papers: [], show: 0, opacity: 1,
+  });
+  const [origin, setOrigin] = useState(visible.current);
   const animation = useRef(0);
   const [size, setSize] = useState({ w: 1280, h: 760 });
   const [offsets, setOffsets] = useState<Record<string, { x: number; y: number }>>({});
@@ -110,19 +114,17 @@ export function IvyGallery({
     dragRef.current = null;
     setOffsets({});
     cancelAnimationFrame(animation.current);
-    const start = position.current;
-    const paint = (value: number) => {
-      position.current = value;
-      setProgress(value);
-    };
-    if (reduced || immediate || Math.abs(next - start) > 1.01) {
-      paint(next);
+    setOrigin(visible.current);
+    if (reduced || immediate) {
+      setProgress(1);
       return;
     }
+    setProgress(0);
+    const duration = next === 0 ? 820 : 680;
     const begin = performance.now();
     const tick = (now: number) => {
-      const t = clamp01((now - begin) / 560);
-      paint(t === 1 ? next : start + (next - start) * t);
+      const t = clamp01((now - begin) / duration);
+      setProgress(t);
       if (t < 1) animation.current = requestAnimationFrame(tick);
     };
     animation.current = requestAnimationFrame(tick);
@@ -139,6 +141,7 @@ export function IvyGallery({
     }
   }, [location, navigate, projects, settle, stepFor]);
 
+  const initialized = useRef(false);
   const jumpRef = useRef(jump);
   jumpRef.current = jump;
 
@@ -147,8 +150,9 @@ export function IvyGallery({
     const hash = location.hash.slice(1);
     const index = projects.findIndex(p => p.hash === hash || p.slug === hash) + 1;
     if (index !== target.current || Math.abs(window.scrollY - index * stepFor()) > 1) {
-      jump(index, true, false);
+      jump(index, !initialized.current, false);
     }
+    initialized.current = true;
   }, [location.hash, jump, measure, projects, stepFor]);
 
   useEffect(() => {
@@ -239,40 +243,44 @@ export function IvyGallery({
 
   useEffect(() => () => cancelAnimationFrame(animation.current), []);
 
-  const fromIndex = Math.min(projects.length, Math.floor(progress));
-  const toIndex = Math.min(fromIndex + 1, projects.length);
-  const t = reduced
-    ? Math.round(ease((progress - fromIndex - 0.06) / 0.88))
-    : ease((progress - fromIndex - 0.06) / 0.88);
-  const show = t < 0.5 ? fromIndex : toIndex;
+  const t = ease((progress - 0.035) / 0.90);
+  const show = progress < 0.46 ? origin.show : destination;
+  // Change the copy only while fully transparent.
+  const opacity = progress < 0.46
+    ? origin.opacity * (1 - ease(progress / 0.39))
+    : ease((progress - 0.53) / 0.47);
+  const copyStyle = {
+    opacity,
+    transform: `translateY(${(progress < 0.46 ? -5 : 7) * (1 - opacity)}px)`,
+    visibility: opacity === 0 ? "hidden" as const : "visible" as const,
+    pointerEvents: progress < 1 ? "none" as const : "auto" as const,
+  };
   const galleryOn = show > 0;
   const current: GalleryProject | undefined =
     show > 0 ? projects[show - 1] : undefined;
 
-  const hideTools = destination > 0 || progress > 0;
+  const hideTools = destination > 0 || progress < 1;
   useLayoutEffect(() => {
     onGalleryChange?.(hideTools);
   }, [hideTools, onGalleryChange]);
 
   const papers = useMemo(() => {
-    const from = shapes[fromIndex];
-    const to = shapes[toIndex] ?? from;
+    const to = shapes[destination];
     const spread = Math.sin(Math.PI * t);
     return Array.from({ length: paperCount }, (_, index) => {
-      const start = from.pts[index]
-        ? poseFor(from.pts[index], from, fromIndex, size.w, size.h, index)
-        : null;
+      const start = origin.papers[index];
       const end = to.pts[index]
-        ? poseFor(to.pts[index], to, toIndex, size.w, size.h, index)
+        ? poseFor(to.pts[index], to, destination, size.w, size.h, index)
         : null;
       const a = start ?? end;
       const b = end ?? start;
       if (!a || !b) return null;
-      const opacity = start && end ? 1 : start ? 1 - t : t;
+      const opacity = (start?.opacity ?? 0) * (1 - t) + (end ? t : 0);
       if (opacity < 0.005) return null;
       const src = (t < 0.5 ? a : b).src;
       const offset = offsets[(t < 0.5 ? a : b).id] ?? { x: 0, y: 0 };
       return {
+        ...a,
         id: (t < 0.5 ? a : b).id,
         x: a.x + (b.x - a.x) * t + spread * Math.sin(index * 57) * size.w * 0.19 + offset.x,
         y: a.y + (b.y - a.y) * t + spread * Math.cos(index * 13) * size.h * 0.23 + offset.y,
@@ -282,8 +290,12 @@ export function IvyGallery({
         src,
         opacity,
       };
-    }).filter((paper): paper is NonNullable<typeof paper> => paper != null);
-  }, [fromIndex, offsets, paperCount, shapes, size.h, size.w, t, toIndex]);
+    });
+  }, [origin, offsets, paperCount, shapes, size.h, size.w, t, destination]);
+
+  useLayoutEffect(() => {
+    visible.current = { papers, show, opacity };
+  }, [papers, show, opacity]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -352,8 +364,8 @@ export function IvyGallery({
 
   return (
     <>
-      {destination === 0 && progress === 0 && (
-        <a className="ivy-home__down" href={`/${locale}#claro`} onClick={(event) => {
+      {!galleryOn && (
+        <a style={copyStyle} className="ivy-home__down" href={`/${locale}#claro`} onClick={(event) => {
           event.preventDefault();
           jump(1);
         }}>
@@ -361,9 +373,9 @@ export function IvyGallery({
         </a>
       )}
       <div className="ivy-home__papers">
-        {papers.map((paper, index) => (
+        {papers.map((paper, index) => paper && (
           <button
-            key={`${paper.id}-${index}`}
+            key={index}
             type="button"
             className="ivy-home__paper"
             tabIndex={-1}
@@ -388,7 +400,7 @@ export function IvyGallery({
 
       {galleryOn && current ? (
         <>
-          <div className="ivy-home__pager">
+          <div style={copyStyle} className="ivy-home__pager">
             <div>
               <b>{String(show).padStart(2, "0")}</b> /{" "}
               {String(projects.length).padStart(2, "0")}
@@ -402,16 +414,25 @@ export function IvyGallery({
               >
                 ←
               </button>
+              {show < projects.length && (
+                <button
+                  type="button"
+                  aria-label={locale === "en" ? "Next project" : "Próximo projeto"}
+                  onClick={() => jump(show + 1)}
+                >
+                  →
+                </button>
+              )}
               <button
                 type="button"
-                aria-label={locale === "en" ? "Next project" : "Próximo projeto"}
-                onClick={() => jump(show === projects.length ? 0 : show + 1)}
+                aria-label={locale === "en" ? "Back to ivy.dc" : "Voltar para ivy.dc"}
+                onClick={() => jump(0)}
               >
-                {show === projects.length ? "↑" : "→"}
+                ↑
               </button>
             </div>
           </div>
-          <div className="ivy-home__details" data-case-stage-title={current.slug}>
+          <div style={copyStyle} className="ivy-home__details" data-case-stage-title={current.slug}>
             <div>
               <h2>{current.displayName}</h2>
               <p>{current.editorialTitle}</p>
@@ -423,7 +444,7 @@ export function IvyGallery({
           </div>
         </>
       ) : (
-        <p className="ivy-home__sub">Service Design / Product Discovery / CX</p>
+        <p style={{ ...copyStyle, pointerEvents: "none" }} className="ivy-home__sub">Service Design / Product Discovery / CX</p>
       )}
 
       <p className="sr-only">
