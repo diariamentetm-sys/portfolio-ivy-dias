@@ -109,7 +109,7 @@ export function V2CaseChrome({
   const goHome = () => returnToStageTitle();
   const goBrandHome = () => returnToStageTitle();
 
-  const goCase = (targetSlug: string, color: string) => {
+  const goCase = (targetSlug: string, targetIndex: number) => {
     rememberCaseStage(targetSlug);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const to = lp(`/cases/${targetSlug}`);
@@ -117,6 +117,9 @@ export function V2CaseChrome({
       navigate(to);
       return;
     }
+    // Keep the same reveal color for each destination in both directions.
+    const palette = ["#d5c9ff", "#d6fa19", "#0728eb"];
+    const color = palette[targetIndex % palette.length];
     setCrossfade({ color, to });
   };
 
@@ -196,7 +199,7 @@ export function V2CaseChrome({
                 return;
               }
               event.preventDefault();
-              goCase(prev.slug, prev.themeColor);
+              goCase(prev.slug, index - 1);
             }}
           >
             ←{" "}
@@ -211,7 +214,7 @@ export function V2CaseChrome({
               to={lp(`/cases/${next.slug}`)}
               onClick={(event) => {
                 event.preventDefault();
-                goCase(next.slug, next.themeColor);
+                goCase(next.slug, index + 1);
               }}
             >
               {next.heroName ?? next.displayName} →
