@@ -4,7 +4,7 @@ window.criarFigurinhas=({hero,notas})=>{
 let current,video
 function prepare(){
  if(video)return
- video=document.createElement('video');video.muted=video.playsInline=true;video.preload='auto';video.poster=src('/ensaio-alvo/media/tiro.jpg')
+ video=document.createElement('video');video.defaultMuted=video.muted=video.playsInline=true;video.setAttribute('muted','');video.setAttribute('playsinline','');video.preload='auto';video.poster=src('/ensaio-alvo/media/tiro.jpg')
  for(const ext of ['mp4','webm']){const s=document.createElement('source');s.src=src('/ensaio-alvo/media/tiro.'+ext);s.type='video/'+ext;video.append(s)}
 }
 function stop(){current?.()}
@@ -71,13 +71,16 @@ function play(id,trigger){
    hero.style.zIndex=String(level)
    hero.before(root)
    root.style.cssText='position:fixed;overflow:hidden;pointer-events:none;left:'+box.left+'px;top:'+box.top+'px;width:'+w+'px;height:'+h+'px;z-index:'+(level-1)
+   const portrait=h>w
+   if(portrait){root.style.height='auto';root.style.bottom='0'}
    const scene=node('inset:0;overflow:hidden;background:#d6bfae')
+   if(portrait)scene.style.transformOrigin='50% 100%'
    const back=document.createElement('div')
    back.style.cssText='position:absolute;inset:-10%;background:url("'+video.poster+'") right top/730% 125%;filter:blur(30px)'
    const width=Math.min(Math.max(w,h*16/9),w*2.02)
-   video.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:'+width+'px;height:auto;max-width:none;display:block'
+   video.style.cssText='position:absolute;left:50%;'+(portrait?'bottom:0;transform:translateX(-50%);':'top:50%;transform:translate(-50%,-50%);')+'width:'+width+'px;height:auto;max-width:none;display:block'
    if(width*9/16<h-1){
-     const mask='linear-gradient(transparent,black 4%,black 98%,transparent)'
+     const mask='linear-gradient(transparent,black 7%)'
      video.style.maskImage=mask;video.style.webkitMaskImage=mask
    }
    scene.append(back,video)
@@ -99,13 +102,14 @@ function play(id,trigger){
      return {v,jag:Math.sin(i*37)*5+Math.cos(i*13.9)*3+Math.sin(i*.48)*7,dy:v-y}
    })
    const previousClip=hero.style.clipPath
+   const resize=()=>{if(Math.abs(hero.clientWidth-w)>2)stop()}
    const clean=()=>{
      hero.style.clipPath=previousClip;hero.style.zIndex=oldZ;front.remove()
-     window.removeEventListener('resize',stop)
+     window.removeEventListener('resize',resize)
      video.onplaying=null
    }
    extra=clean
-   window.addEventListener('resize',stop)
+   window.addEventListener('resize',resize)
    video.disablePictureInPicture=true
    video.setAttribute('playsinline','')
    video.setAttribute('webkit-playsinline','')
@@ -157,8 +161,12 @@ function play(id,trigger){
      }
      animateTear(false)
    },low?0:105)
-   later(()=>{video.play().catch(()=>{if(current===session)stop()})},low?0:300)
-   later(stop,6500) }else if(id==='luz'){
+   // Start inside the placement gesture so iOS retains user activation.
+   video.playbackRate=low?1:0.5
+   video.play().catch(()=>{if(current===session)stop()})
+   later(()=>{video.playbackRate=1},410)
+   later(stop,6500)
+ }else if(id==='luz'){
  const session=current
  audio=new Audio(src('disco.mp3'));audio.play().catch(()=>{if(session===current)msg('Som indisponível')})
  const stage=node('inset:0;background:#03031b;overflow:hidden')

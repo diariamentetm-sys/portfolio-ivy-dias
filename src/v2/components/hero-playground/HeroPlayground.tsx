@@ -547,7 +547,13 @@ export function HeroPlayground({
       board.querySelector("[data-reaction-marker]")?.remove();
       marker.dataset.reactionMarker = "";
       board.append(marker);
-      marker.animate([{opacity:1},{opacity:1,offset:.55},{opacity:0}], { duration:2200, fill:"forwards" }).onfinish = () => marker.remove();
+      const expire = () => {
+        if (!marker.animate) {
+          window.setTimeout(() => marker.remove(), 2200);
+          return;
+        }
+        marker.animate([{opacity:1},{opacity:1,offset:.55},{opacity:0}], { duration:2200, fill:"forwards" }).onfinish = () => marker.remove();
+      };
       const effectId = preview ? FIGURINHA_BY_EMOJI[emoji] : undefined;
       const hero = board.closest<HTMLElement>(".ivy-home__board, .preview-v2");
       if (effectId && hero) {
@@ -558,11 +564,13 @@ export function HeroPlayground({
           if (!fx) return;
           fx.stop();
           fx.play(effectId, marker);
+          expire();
         };
         if (window.criarFigurinhas) play();
         else void loadFigurinhasScript().then(play).catch(() => marker.remove());
       } else {
         spawnReaction(toysLayerRef.current, point, emoji);
+        expire();
       }
       noteStampMilestone(toysLayerRef.current, point);
     },
@@ -998,16 +1006,24 @@ export function HeroPlayground({
 
     const onPress = (event: PointerEvent) => {
       if (!event.isPrimary || event.button !== 0) return;
+      // Capture before the post-its and draggable board items consume pointerdown.
       carryDropArmedRef.current = true;
+      if (stampGhostRef.current && event.target instanceof Element &&
+          !event.target.closest(".v2-hero-tool-rail, .v2-tool-popover") &&
+          boardRef.current?.contains(event.target)) {
+        event.stopPropagation();
+      }
     };
 
     const onRelease = (event: PointerEvent) => {
       if (!event.isPrimary || !carryDropArmedRef.current) return;
+      const stamping = Boolean(stampGhostRef.current);
       if (
         event.type !== "pointercancel" &&
         (dropCarriedShape(event.clientX, event.clientY) ||
           dropCarriedStamp(event.clientX, event.clientY))
       ) {
+        if (stamping) event.stopPropagation();
         return;
       }
       carryDropArmedRef.current = false;
@@ -1017,15 +1033,15 @@ export function HeroPlayground({
     };
 
     window.addEventListener("pointermove", onMove);
-    window.addEventListener("pointerdown", onPress);
+    window.addEventListener("pointerdown", onPress, true);
     window.addEventListener("pointerup", onRelease, true);
-    window.addEventListener("pointercancel", onRelease);
+    window.addEventListener("pointercancel", onRelease, true);
     return () => {
       document.body.style.cursor = previousCursor;
       window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerdown", onPress);
+      window.removeEventListener("pointerdown", onPress, true);
       window.removeEventListener("pointerup", onRelease, true);
-      window.removeEventListener("pointercancel", onRelease);
+      window.removeEventListener("pointercancel", onRelease, true);
     };
   }, [carryingBoardItem, dropCarriedShape, dropCarriedStamp]);
 
