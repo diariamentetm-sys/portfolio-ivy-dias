@@ -358,17 +358,17 @@ function buildEskgoLocale(locale: Locale): ProjectLocaleContent {
           {
             number: "01",
             kicker: "01 / 04 · Contexto",
-            title: "Do Design ao Deploy em dois dias",
+            title: "Direção criativa no eskgo.",
             body: joinParagraphs([
               "Em novembro de 2026, participei do workshop prático Do Design ao Deploy (Black Builders Workshop), ministrado por Lucas Marte na AI Creative Builders.",
-              "A proposta: tirar um produto digital real do zero até a publicação, combinando design e IA.",
+              "Lucas Marte definiu a ideia e os requisitos de negócio. Minha atuação foi a direção criativa.",
             ]),
           },
           {
             number: "02",
             kicker: "02 / 04 · Metodologia",
             title: "Ferramentas e ritmo da imersão",
-            body: "Figma, Cursor, Claude Code e Supabase — do desenho ao deploy em dois dias.",
+            body: "Usei referências para definir a identidade visual do aplicativo.",
           },
           {
             number: "03",
@@ -387,17 +387,17 @@ function buildEskgoLocale(locale: Locale): ProjectLocaleContent {
           {
             number: "01",
             kicker: "01 / 04 · Context",
-            title: "From Design to Deploy in two days",
+            title: "Creative direction for eskgo.",
             body: joinParagraphs([
               "In November 2026, I joined the From Design to Deploy workshop (Black Builders Workshop), taught by Lucas Marte at AI Creative Builders.",
-              "The brief: take a real digital product from zero to publish, combining design and AI.",
+              "Lucas Marte provided the idea and business requirements. My role was creative direction.",
             ]),
           },
           {
             number: "02",
             kicker: "02 / 04 · Method",
             title: "Tools and immersion pace",
-            body: "Figma, Cursor, Claude Code, and Supabase — from design to deploy in two days.",
+            body: "I used references to define the visual identity of the app.",
           },
           {
             number: "03",
@@ -1104,19 +1104,26 @@ export function managedProjectToCaseStudyConfig(
 ): CaseStudyConfig {
   const copy = project[locale];
   const fallback = caseStudyConfigs[locale][id];
+  // Replace stale workshop and onboarding credits in older project records.
+  const legacyWorkshop = id === "eskgo" && !/direção criativa|creative direction/i.test(
+    [copy.caseKicker, copy.description, JSON.stringify(copy.meta), JSON.stringify(copy.about)].join(" ")
+  );
+  const legacyTse = id === "etitulo" && !/cronograma|schedule/i.test(
+    [copy.description, JSON.stringify(copy.about)].join(" ")
+  );
 
   return {
     id: project.slug,
     path: `/cases/${project.slug}`,
     accent: fallback.accent,
     breadcrumb: copy.breadcrumb,
-    kicker: copy.caseKicker,
+    kicker: legacyWorkshop ? fallback.kicker : copy.caseKicker,
     title: copy.title,
     titleAccent: copy.titleAccent,
-    subtitle: copy.description,
-    tags: copy.tags,
-    meta: copy.meta,
-    about: copy.about,
+    subtitle: legacyWorkshop || legacyTse ? fallback.subtitle : copy.description,
+    tags: legacyWorkshop ? fallback.tags : copy.tags,
+    meta: legacyWorkshop ? fallback.meta : copy.meta,
+    about: legacyWorkshop || legacyTse ? fallback.about : copy.about,
     headerStats: fallback.headerStats,
     next: fallback.next,
   };

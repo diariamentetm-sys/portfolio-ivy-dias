@@ -203,7 +203,7 @@ export const pt: Dictionary = {
         subtitle: "Do Design ao Deploy · Lucas Marte · nov 2026",
         title: "eskgo.",
         description:
-          "Assistente financeiro pessoal publicado em dois dias no Black Builders Workshop — Figma, Cursor, Claude Code e Supabase, do zero ao deploy.",
+          "Direção criativa do eskgo. a partir da ideia e dos requisitos de negócio de Lucas Marte.",
         path: "/cases/eskgo",
       },
       {
@@ -223,7 +223,7 @@ export const pt: Dictionary = {
         subtitle: "CX aplicado a cidadania e acessibilidade",
         title: "Onboarding do e-Título",
         description:
-          "Redesenho do onboarding do serviço de identificação digital do eleitor — tratado como ecossistema, não apenas como interface.",
+          "Coordenação do cronograma de Product Discovery e liderança da squad de UX Research e UX/UI do e-Título.",
         path: "/cases/etitulo",
       },
       {

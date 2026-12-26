@@ -17,33 +17,33 @@ const HERO_SRC = "/images/v2/eskgo-hero.jpg";
 const pageCopy = {
   pt: {
     contextLabel: "01 / 04 · Contexto",
-    contextTitle: "dois dias para publicar meu primeiro protótipo do eskgo.",
+    contextTitle: "um briefing, uma identidade própria.",
     contextBody: [
-      "Escolhi um problema do dia a dia. Ao abrir a conta, vejo o saldo. Mas como entender quais lançamentos me trouxeram até ali?",
-      "Em novembro de 2026, levei essa ideia ao workshop Do Design ao Deploy, da AI Creative Builders, com Lucas Marte. Saí de lá com o eskgo., um assistente financeiro que eu mesma desenhei e publiquei.",
+      "Lucas Marte chegou ao workshop Do Design ao Deploy, da AI Creative Builders, com a ideia do aplicativo e todos os requisitos de negócio definidos.",
+      "Meu exercício foi de direção criativa. Reuni referências visuais para dar ao eskgo. uma identidade forte e reconhecível.",
     ],
     methodLabel: "02 / 04 · Metodologia",
-    methodTitle: "do primeiro fluxo à publicação.",
+    methodTitle: "das referências à linguagem visual.",
     methodBody:
-      "No Figma, defini o caminho entre a visão geral e os detalhes da conta. Com Cursor e Claude Code, implementei as telas e pude conferir no navegador se esse caminho funcionava como eu imaginava.",
+      "Para perceber como a identidade se manifesta nas telas, vale observar três aspectos.",
     methodItems: [
       {
-        t: "Interface",
-        d: "Figma para estruturar fluxos, telas e a linguagem visual do assistente.",
+        t: "Cor",
+        d: "O contraste entre as informações e as ações em destaque.",
       },
       {
-        t: "Código assistido",
-        d: "Cursor e Claude Code para implementar a experiência com velocidade e revisão contínua.",
+        t: "Tipografia",
+        d: "A diferença de peso e escala entre valores, títulos e descrições.",
       },
       {
-        t: "Backend e publish",
-        d: "Supabase para dados e autenticação, com deploy para deixar o app navegável de verdade.",
+        t: "Composição",
+        d: "O ritmo criado pelos espaços, alinhamentos e agrupamentos de informações.",
       },
     ],
     productLabel: "03 / 04 · Produto",
-    productTitle: "os lançamentos por trás do saldo.",
+    productTitle: "a identidade em uso.",
     productBody:
-      "O saldo foi o ponto de partida. Para investigar o que mudou, a pessoa pode consultar os lançamentos e recorrer ao assistente. Esse percurso orientou a organização das telas.",
+      "O saldo, os lançamentos e o assistente fazem parte da proposta de Lucas. Ao navegar entre essas áreas, observe como a linguagem visual mantém a unidade do aplicativo.",
     productItems: [
       {
         t: "Gestão do dia a dia",
@@ -54,44 +54,44 @@ const pageCopy = {
         d: "Modos de documentos, análise, especialidade e simulação a partir dos dados do app.",
       },
       {
-        t: "Deploy real",
-        d: "App publicado — o mesmo que você pode navegar abaixo.",
+        t: "Protótipo",
+        d: "O aplicativo do workshop está disponível para navegação abaixo.",
       },
     ],
     protoLabel: "04 / 04 · Protótipo navegável",
     protoTitle: "experimente o eskgo.",
     protoBody:
-      "Abra o protótipo e escolha um lançamento. Use esse lançamento como ponto de partida para uma conversa com o assistente.",
+      "Compare a tela de saldo com a de lançamentos. Repare em como os valores se destacam em cada contexto.",
   },
   en: {
     contextLabel: "01 / 04 · Context",
-    contextTitle: "two days to publish my first eskgo. prototype.",
+    contextTitle: "a brief and a visual identity.",
     contextBody: [
-      "I started with an everyday question. I can see my balance, but which transactions got me there?",
-      "In November 2026, I took that idea to Lucas Marte’s Do Design ao Deploy workshop at AI Creative Builders. I left with eskgo., a personal finance assistant I designed and published myself.",
+      "Lucas Marte brought the app concept and all the business requirements to the Do Design ao Deploy workshop at AI Creative Builders.",
+      "My role was creative direction. I gathered visual references to give eskgo. a distinctive, recognizable identity.",
     ],
     methodLabel: "02 / 04 · Method",
-    methodTitle: "from the first flow to a live product.",
+    methodTitle: "from references to visual language.",
     methodBody:
-      "In Figma, I mapped the path from the account overview to the details. I used Cursor and Claude Code to implement the screens and check that path in the browser.",
+      "Three details help illustrate how the visual identity comes through across the screens.",
     methodItems: [
       {
-        t: "Interface",
-        d: "Figma to structure flows, screens, and the assistant’s visual language.",
+        t: "Color",
+        d: "The contrast between information and highlighted actions.",
       },
       {
-        t: "Assisted code",
-        d: "Cursor and Claude Code to implement the experience with speed and continuous review.",
+        t: "Typography",
+        d: "Changes in weight and scale between amounts, headings and descriptions.",
       },
       {
-        t: "Backend & publish",
-        d: "Supabase for data and auth, with deploy so the app is truly navigable.",
+        t: "Composition",
+        d: "The rhythm of spacing, alignment and grouping.",
       },
     ],
     productLabel: "03 / 04 · Product",
-    productTitle: "the transactions behind the balance.",
+    productTitle: "the identity in use.",
     productBody:
-      "The balance was my starting point. To investigate a change, people can review transactions and ask the assistant. I organized the screens around that sequence.",
+      "The balance, transactions and assistant were part of Lucas’s brief. As you move between them, notice how the visual language connects the screens.",
     productItems: [
       {
         t: "Day-to-day management",
@@ -102,14 +102,14 @@ const pageCopy = {
         d: "Document, analyst, specialist, and simulation modes grounded in app data.",
       },
       {
-        t: "Real deploy",
-        d: "A published app — the same one you can navigate below.",
+        t: "Prototype",
+        d: "Explore the workshop app below.",
       },
     ],
     protoLabel: "04 / 04 · Navigable prototype",
     protoTitle: "try eskgo.",
     protoBody:
-      "Open the prototype and pick a transaction. Use that transaction to start a conversation with the assistant.",
+      "Compare the balance and transaction screens. Notice how amounts stand out in each context.",
   },
 } as const;
 

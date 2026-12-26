@@ -88,26 +88,26 @@ export const caseStudyConfigs: Record<
       path: "/cases/eskgo",
       accent: "#EC2A86",
       breadcrumb: "eskgo. · AI Creative Builders · 2026",
-      kicker: "Estudo de caso · Product / AI Build",
+      kicker: "Estudo de caso · Direção criativa",
       title: "eskgo.",
       titleAccent: "",
       subtitle:
-        "Um assistente financeiro que desenhei e publiquei em dois dias.",
-      tags: ["Product Design", "AI", "Cursor", "Supabase", "Deploy"],
+        "Direção criativa para um assistente financeiro concebido por Lucas Marte.",
+      tags: ["Direção criativa","Identidade visual"],
       meta: [
-        { k: "Papel", v: "Product Designer / Builder" },
+        { k: "Papel", v: "Direção criativa" },
         { k: "Workshop", v: "Do Design ao Deploy · Lucas Marte" },
         { k: "Escola", v: "AI Creative Builders" },
         { k: "Período", v: "Novembro 2026" },
-        { k: "Duração", v: "2 dias · zero → deploy" },
+        { k: "Duração", v: "2 dias" },
         {
-          k: "Stack",
-          v: "Figma · Cursor · Claude Code · Supabase",
+          k: "Briefing",
+          v: "Lucas Marte",
         },
       ],
       about: [
-        "Participei do workshop prático Do Design ao Deploy (Black Builders Workshop), ministrado por Lucas Marte na AI Creative Builders, e publiquei o eskgo. — um assistente financeiro pessoal.",
-        "Em dois dias, saí do zero até um produto navegável, combinando design de interface e IA generativa sem depender de um background prévio de programação.",
+        "No workshop Do Design ao Deploy, da AI Creative Builders, Lucas Marte apresentou a ideia do eskgo. e todos os requisitos de negócio do aplicativo.",
+        "Minha participação se concentrou na direção criativa. Usei referências visuais para construir uma identidade própria para o assistente financeiro.",
       ],
       next: { label: "Próximo: e-Título (TSE) →", path: "/cases/etitulo" },
     },
@@ -158,7 +158,7 @@ export const caseStudyConfigs: Record<
       title: "e-Título",
       titleAccent: "",
       subtitle:
-        "Do cadastro à ativação, um novo percurso para o eleitor acessar o e-Título.",
+        "Liderança da squad de design e coordenação do cronograma de Product Discovery do e-Título.",
       tags: [
         "Service Design",
         "Discovery",
@@ -177,8 +177,8 @@ export const caseStudyConfigs: Record<
         },
       ],
       about: [
-        "Service Design aplicado ao aplicativo e-Título do TSE, repensando o acesso à cidadania digital com acessibilidade no centro da experiência.",
-        "Atuei como Service Designer responsável pela condução estratégica do projeto, liderando a frente de experiência e articulando um time multidisciplinar, com apoio das disciplinas de UX, Consumer Insights e Comunicação para garantir uma leitura sistêmica da jornada.",
+        "Coordenei o cronograma das atividades de Product Discovery e liderei a squad de design, formada por profissionais de UX Research e UX/UI.",
+        "Outros profissionais da equipe ficaram responsáveis pela experiência visual e pelo design system do aplicativo.",
       ],
       headerStats: [
         { value: "11", label: "Problemas heurísticos" },
@@ -398,26 +398,26 @@ export const caseStudyConfigs: Record<
       path: "/cases/eskgo",
       accent: "#EC2A86",
       breadcrumb: "eskgo. · AI Creative Builders · 2026",
-      kicker: "Case study · Product / AI Build",
+      kicker: "Case study · Creative direction",
       title: "eskgo.",
       titleAccent: "",
       subtitle:
-        "A personal finance assistant I designed and published in two days.",
-      tags: ["Product Design", "AI", "Cursor", "Supabase", "Deploy"],
+        "Creative direction for a personal finance assistant conceived by Lucas Marte.",
+      tags: ["Creative direction","Visual identity"],
       meta: [
-        { k: "Role", v: "Product Designer / Builder" },
+        { k: "Role", v: "Creative direction" },
         { k: "Workshop", v: "From Design to Deploy · Lucas Marte" },
         { k: "School", v: "AI Creative Builders" },
         { k: "Period", v: "November 2026" },
-        { k: "Duration", v: "2 days · zero → deploy" },
+        { k: "Duration", v: "2 days" },
         {
-          k: "Stack",
-          v: "Figma · Cursor · Claude Code · Supabase",
+          k: "Brief",
+          v: "Lucas Marte",
         },
       ],
       about: [
-        "I joined the hands-on From Design to Deploy workshop (Black Builders Workshop), taught by Lucas Marte at AI Creative Builders, and published eskgo. — a personal finance assistant.",
-        "In two days I went from zero to a navigable product, combining interface design and generative AI without relying on a prior coding background.",
+        "At the Do Design ao Deploy workshop at AI Creative Builders, Lucas Marte presented the concept for eskgo. and all the business requirements.",
+        "My role was creative direction. I used visual references to develop a distinctive identity for the personal finance assistant.",
       ],
       next: { label: "Next: e-Título (TSE) →", path: "/cases/etitulo" },
     },
@@ -467,7 +467,7 @@ export const caseStudyConfigs: Record<
       title: "e-Título",
       titleAccent: "",
       subtitle:
-        "A more accessible path from registration to activation in Brazil’s digital voter ID app.",
+        "Leading the design squad and coordinating the product discovery schedule for e-Título.",
       tags: [
         "Service Design",
         "Discovery",
@@ -486,8 +486,8 @@ export const caseStudyConfigs: Record<
         },
       ],
       about: [
-        "Service Design applied to the TSE e-Título app, rethinking access to digital citizenship with accessibility at the center of the experience.",
-        "I served as Lead Service Designer, steering the project's strategic direction, leading the experience workstream, and coordinating a multidisciplinary team — with support from UX, Consumer Insights, and Communications to ensure a systemic reading of the journey.",
+        "I coordinated the product discovery schedule and led a design squad of UX researchers and UX/UI designers.",
+        "Other team members were responsible for the app’s visual experience and design system.",
       ],
       headerStats: [
         { value: "11", label: "Heuristic problems" },
@@ -2634,7 +2634,7 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
         toolLabel: "Ferramenta",
         body: "Para usar o e-Título, o eleitor precisava passar pelo cadastro e confirmar a identidade. Uma instrução difícil de entender nessa etapa podia impedir o acesso a todo o restante do aplicativo.",
         invite:
-          "Conduzi a frente de experiência para repensar o primeiro acesso, a tela inicial e o menu com a equipe do TSE.",
+          "Coordenei o cronograma do Product Discovery e liderei a squad de UX Research e UX/UI. A experiência visual e o design system do aplicativo ficaram a cargo de outros profissionais da equipe.",
       },
       motivators: {
         label: "Motivadores",
@@ -2655,8 +2655,8 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
       },
       s01: {
         label: "01 / 08 · Visão geral",
-        title: "o acesso dependia de mais de uma tela.",
-        body: "Acompanhei o percurso do cadastro ao suporte para entender em que ponto a pessoa conseguia avançar sozinha e quando precisava de ajuda.",
+        title: "a organização do trabalho da squad.",
+        body: "Minha responsabilidade era coordenar o calendário das atividades de pesquisa, síntese e validação e acompanhar o trabalho da squad.",
         metaLabels: [
           { k: "Papel", v: "Lead Service Designer" },
           { k: "Empresa", v: "Hitss / Claro Brasil" },
@@ -2726,7 +2726,7 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
             right: {
               label: "Prototipação",
               detail:
-                "Construção de style guide, reformulação de textos, mensagerias e criação de protótipos interativos para testes iniciais.",
+                "A equipe trabalhou no guia de estilos, nos textos, nas mensagens e nos protótipos interativos para os testes iniciais.",
             },
           },
           {
@@ -2790,7 +2790,7 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
       closing: {
         kicker: "Novo onboarding e-Título · TSE",
         titleBefore:
-          "Este trabalho é um bom exemplo de como atuar em contextos institucionais complexos, assimilar rápido um novo ecossistema e conduzir Discovery sob prazo desafiador — transformando o que aprendi em insumos estratégicos para a experiência digital do ",
+          "Liderar a squad foi conectar as etapas do discovery e manter a atenção do time nas dificuldades de acesso enfrentadas pelo ",
         titleAccent: "cidadão.",
       },
     },
@@ -2804,7 +2804,7 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
         toolLabel: "Tool",
         body: "Before using e-Título, voters had to register and confirm their identity. A confusing instruction at this point could keep them out of the entire app.",
         invite:
-          "I led the experience work with Brazil’s electoral court to rethink onboarding, the home screen and the menu.",
+          "I coordinated the product discovery schedule and led the UX research and UX/UI squad. Other team members were responsible for the app’s visual experience and design system.",
       },
       motivators: {
         label: "Drivers",
@@ -2825,8 +2825,8 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
       },
       s01: {
         label: "01 / 08 · Overview",
-        title: "access depended on more than one screen.",
-        body: "I followed the journey from registration to support to see when voters could proceed on their own and when they needed help.",
+        title: "coordinating the design squad.",
+        body: "I managed the schedule for research, synthesis and validation and followed the squad’s progress.",
         metaLabels: [
           { k: "Role", v: "Lead Service Designer" },
           { k: "Company", v: "Hitss / Claro Brasil" },
@@ -2896,7 +2896,7 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
             right: {
               label: "Prototyping",
               detail:
-                "Style-guide construction, copy redesign, messaging, and interactive prototypes for early testing.",
+                "The team worked on the style guide, copy, messages and interactive prototypes for early testing.",
             },
           },
           {
@@ -2960,7 +2960,7 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
       closing: {
         kicker: "New e-Título onboarding · TSE",
         titleBefore:
-          "This work is a good example of operating in complex institutional contexts, quickly assimilating a new business ecosystem, and leading Discovery under a challenging deadline — turning what I learned into strategic inputs for the citizen’s digital ",
+          "Leading the squad meant connecting each stage of discovery and keeping the team focused on barriers in the voter’s digital ",
         titleAccent: "experience.",
       },
     },

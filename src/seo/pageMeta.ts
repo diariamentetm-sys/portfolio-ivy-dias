@@ -66,7 +66,7 @@ export const casePageSeo: Record<
     eskgo: {
       title: "eskgo. | Assistente financeiro | Ivy DC",
       description:
-        "Case eskgo.: assistente financeiro do workshop Do Design ao Deploy (Black Builders) — Figma, Cursor, Claude Code e Supabase, do zero ao deploy em dois dias.",
+        "Direção criativa do eskgo. a partir da ideia e dos requisitos de negócio de Lucas Marte.",
       ogImage: "/images/v2/eskgo-hero.jpg",
       related: [
         { label: "Cards Claro AMX", path: "/cases/claro" },
@@ -86,7 +86,7 @@ export const casePageSeo: Record<
     etitulo: {
       title: "e-Título TSE | Service Design & A11y | Ivy DC",
       description:
-        "Redesenho do onboarding do e-Título (TSE): Service Design com acessibilidade, inclusão digital e jornada completa do eleitor desde o primeiro acesso ao app.",
+        "Coordenação do cronograma de Product Discovery e liderança da squad de UX Research e UX/UI do e-Título.",
       related: [
         { label: "Polícia Federal — workshop", path: "/cases/policia-federal" },
         { label: "Cards Claro AMX", path: "/cases/claro" },
@@ -172,7 +172,7 @@ export const casePageSeo: Record<
     eskgo: {
       title: "eskgo. | Financial assistant | Ivy DC",
       description:
-        "eskgo. case: financial assistant from the From Design to Deploy (Black Builders) workshop — Figma, Cursor, Claude Code and Supabase, zero to deploy in two days.",
+        "Creative direction for eskgo. based on Lucas Marte’s concept and business requirements.",
       ogImage: "/images/v2/eskgo-hero.jpg",
       related: [
         { label: "Claro AMX Cards", path: "/cases/claro" },
@@ -195,7 +195,7 @@ export const casePageSeo: Record<
     etitulo: {
       title: "e-Título TSE | Service Design & A11y | Ivy DC",
       description:
-        "e-Título (TSE) onboarding redesign: Service Design focused on accessibility, digital inclusion and the voter journey from the very first app touch.",
+        "Coordinating the product discovery schedule and leading the UX research and UX/UI squad for e-Título.",
       related: [
         {
           label: "Federal Police — workshop",
