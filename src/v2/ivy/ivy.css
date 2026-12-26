@@ -594,6 +594,7 @@
 .journal-page:not(.ivy-article) .grid > *:nth-child(6n + 3) {
   --tile: var(--ivy-blue);
   --fg: #fff;
+  --visited-title: var(--ivy-lime);
 }
 
 .journal-page:not(.ivy-article) .journal-postit {
@@ -622,7 +623,12 @@
   max-width: 82%;
 }
 
+.journal-page:not(.ivy-article) a:visited .journal-postit h2 {
+  color: var(--visited-title, var(--fg, #000));
+}
+
 .journal-page:not(.ivy-article) .journal-postit h2 {
+  color: var(--fg, #000);
   font-size: clamp(27px, 2.8vw, 52px);
   margin-top: 24px;
 }
