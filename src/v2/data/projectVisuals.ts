@@ -47,7 +47,7 @@ export const projectVisuals: ProjectVisual[] = [
     themeColor: v2Theme.colors.lime,
     postitColor: v2Theme.colors.lime,
     summary:
-      "Direção criativa e desenvolvimento com IA de um app de finanças pessoais no workshop da AI Creative Builders, da identidade visual ao deploy na Vercel.",
+      "Assistente financeiro criado no workshop Do Design ao Deploy (Black Builders): de zero ao publish em dois dias com IA.",
     order: 3,
   },
   {

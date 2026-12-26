@@ -19,13 +19,13 @@ const pageCopy = {
     contextLabel: "01 / 04 · Contexto",
     contextTitle: "do briefing ao aplicativo em dois dias.",
     contextBody: [
-      "Lucas Marte chegou ao workshop Do Design ao Deploy, da AI Creative Builders, com a ideia do aplicativo e todos os requisitos de negócio definidos.",
-      "Como Product Builder, assumi a direção criativa e o desenvolvimento do eskgo. Usei ferramentas de IA ao longo de todo o processo, das primeiras referências visuais à publicação na Vercel.",
+      "No workshop Do Design ao Deploy, da AI Creative Builders, tive dois dias para transformar um briefing em um aplicativo de finanças pessoais.",
+      "Comecei pela análise dos requisitos. Parte das regras de negócio estava implícita no briefing, então precisei interpretar o que a proposta pedia e decidir como isso se traduziria no uso do aplicativo.",
     ],
     methodLabel: "02 / 04 · Metodologia",
     methodTitle: "como construí o eskgo.",
     methodBody:
-      "Usei o saldo e o histórico de lançamentos como ponto de partida. Para que uma despesa aparecesse na tela, precisei definir como exibi-la, desenvolver o fluxo de registro e conectar a interface ao banco de dados.",
+      "Na pesquisa e no benchmarking, reuni referências e comparei diferentes formas de organizar as informações financeiras. Essas referências orientaram a definição da solução e a direção criativa do eskgo. Usei ferramentas de IA ao longo de todo o processo.",
     methodItems: [
       {
         t: "Direção criativa",
@@ -67,13 +67,13 @@ const pageCopy = {
     contextLabel: "01 / 04 · Context",
     contextTitle: "from brief to working app in two days.",
     contextBody: [
-      "Lucas Marte brought the app concept and all the business requirements to the Do Design ao Deploy workshop at AI Creative Builders.",
-      "As Product Builder, I led creative direction and built eskgo. I used AI tools throughout the process, from gathering visual references to deploying the app to Vercel.",
+      "At AI Creative Builders’ Do Design ao Deploy workshop, I had two days to turn a brief into a personal finance app.",
+      "I started by analyzing the requirements. Some business rules were implicit in the brief, so I had to interpret them and decide how they would shape the way people used the app.",
     ],
     methodLabel: "02 / 04 · Method",
     methodTitle: "how I built eskgo.",
     methodBody:
-      "I started with the balance and transaction history. Showing an expense meant deciding how to display it, building the entry flow and connecting the interface to a database.",
+      "Through research and benchmarking, I compared different ways of organizing financial information. Those findings shaped the product and its visual identity. I used AI tools throughout the process.",
     methodItems: [
       {
         t: "Creative direction",

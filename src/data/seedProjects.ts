@@ -360,15 +360,15 @@ function buildEskgoLocale(locale: Locale): ProjectLocaleContent {
             kicker: "01 / 04 · Contexto",
             title: "Do briefing ao aplicativo em dois dias",
             body: joinParagraphs([
-              "Em novembro de 2026, participei do workshop prático Do Design ao Deploy (Black Builders Workshop), ministrado por Lucas Marte na AI Creative Builders.",
-              "Lucas Marte definiu a ideia e os requisitos de negócio. Como Product Builder, assumi a direção criativa e o desenvolvimento com IA.",
+              "No workshop Do Design ao Deploy, da AI Creative Builders, tive dois dias para transformar um briefing em um aplicativo de finanças pessoais.",
+              "Comecei pela análise dos requisitos. Parte das regras de negócio estava implícita no briefing, então precisei interpretar o que a proposta pedia e decidir como isso se traduziria no uso do aplicativo.",
             ]),
           },
           {
             number: "02",
             kicker: "02 / 04 · Metodologia",
-            title: "Ferramentas e ritmo da imersão",
-            body: "Defini a identidade visual, desenvolvi o app com IA, integrei o banco de dados e publiquei na Vercel.",
+            title: "Como construí o eskgo.",
+            body: "Na pesquisa e no benchmarking, reuni referências e comparei diferentes formas de organizar as informações financeiras. Essas referências orientaram a definição da solução e a direção criativa do eskgo. Usei ferramentas de IA ao longo de todo o processo. Defini a identidade visual, desenvolvi o app com IA, integrei o banco de dados e publiquei na Vercel.",
           },
           {
             number: "03",
@@ -389,15 +389,15 @@ function buildEskgoLocale(locale: Locale): ProjectLocaleContent {
             kicker: "01 / 04 · Context",
             title: "From brief to working app in two days",
             body: joinParagraphs([
-              "In November 2026, I joined the From Design to Deploy workshop (Black Builders Workshop), taught by Lucas Marte at AI Creative Builders.",
-              "Lucas Marte provided the idea and business requirements. As Product Builder, I led creative direction and built the app with AI tools.",
+              "At AI Creative Builders’ Do Design ao Deploy workshop, I had two days to turn a brief into a personal finance app.",
+              "I started by analyzing the requirements. Some business rules were implicit in the brief, so I had to interpret them and decide how they would shape the way people used the app.",
             ]),
           },
           {
             number: "02",
             kicker: "02 / 04 · Method",
-            title: "Tools and immersion pace",
-            body: "I defined the visual identity, built the app with AI tools, integrated the database and deployed to Vercel.",
+            title: "How I built eskgo.",
+            body: "Through research and benchmarking, I compared different ways of organizing financial information. Those findings shaped the product and its visual identity. I used AI tools throughout the process. I defined the visual identity, built the app with AI tools, integrated the database and deployed to Vercel.",
           },
           {
             number: "03",
@@ -1105,8 +1105,10 @@ export function managedProjectToCaseStudyConfig(
   const copy = project[locale];
   const fallback = caseStudyConfigs[locale][id];
   // Replace stale workshop and onboarding credits in older project records.
-  const legacyWorkshop = id === "eskgo" && !copy.meta.some(
-    item => /^(Papel|Role)$/i.test(item.k) && /^Product Builder$/i.test(item.v)
+  const legacyWorkshop = id === "eskgo" && (
+    !copy.meta.some(item => /^(Papel|Role)$/i.test(item.k) && /^Product Builder$/i.test(item.v)) ||
+    copy.meta.some(item => /^(Briefing|Brief)$/i.test(item.k) || /Lucas Marte/i.test(item.v) && item.k === "Workshop") ||
+    /Lucas Marte/i.test(JSON.stringify(copy.about))
   );
   const legacyTse = id === "etitulo" && !/squad de CX|CX squad/i.test(
     [copy.description, JSON.stringify(copy.about)].join(" ")
