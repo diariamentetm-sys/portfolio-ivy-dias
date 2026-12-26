@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 
 type Line = {
   start: number;
@@ -31,7 +31,7 @@ function highlightTokens(paragraph: HTMLElement) {
  * @description Scroll-linked highlighter copied from the approved Sobre reference.
  */
 export function AboutHighlighter() {
-  useEffect(() => {
+  useLayoutEffect(() => {
     const hero = document.querySelector<HTMLElement>("#sobre");
     const stage = hero?.querySelector<HTMLElement>(".ivy-about-stage");
     const paragraph = stage?.querySelector<HTMLElement>(".ivy-about-intro");
@@ -64,6 +64,8 @@ export function AboutHighlighter() {
     let previousTime = 0;
     const icons = currentIcons();
     const words = currentWords();
+    // Keep the greeting readable even when the name wraps on narrow screens.
+    const greetingEnd = words.findIndex(word => word.textContent?.trim() === "DC");
     const shifts = new Map<HTMLElement, Animation>();
     const thresholds = new Map<HTMLElement, number>();
     let size = 0;
@@ -93,13 +95,13 @@ export function AboutHighlighter() {
       );
       for (const row of lines) {
         for (const word of row.words) {
-          word.el.style.opacity = String(
-            0.6 +
-              0.4 *
-                clamp(
-                  (drawn - word.at + size * 0.7) / (word.width + 0.45 * size),
-                ),
-          );
+          const end = word.at + word.width;
+          const fade = Math.min(end - startAt, word.width + size * 2.4);
+          const t = end <= startAt || progress === 1
+            ? 1
+            : clamp((drawn - end + fade) / Math.max(1, fade));
+          const opacity = String(t * t * (3 - 2 * t));
+          if (word.el.style.opacity !== opacity) word.el.style.opacity = opacity;
         }
         for (const mark of row.ink) {
           if (mark.el) {
@@ -175,9 +177,8 @@ export function AboutHighlighter() {
         }
       }
       total = lines[lines.length - 1].end;
-      startAt = lines[0].ink.length
-        ? lines[0].ink[0].at + lines[0].ink[0].width * 0.5
-        : lines[0].end * 0.67;
+      const greeting = lines.flatMap(row => row.words)[greetingEnd];
+      startAt = greeting ? greeting.at + greeting.width : lines[0].end * 0.67;
       for (const row of lines) {
         for (const mark of row.ink) {
           const ink = document.createElement("div");
@@ -208,7 +209,7 @@ export function AboutHighlighter() {
       measure();
       const after = words.map(word => word.getBoundingClientRect());
       words.forEach((word, i) => {
-        if (!word.animate) return;
+        if (!word.animate || word.style.opacity === "0") return;
         const dx = before[i].left - after[i].left;
         const dy = before[i].top - after[i].top;
         if (Math.abs(dx) + Math.abs(dy) < 1) return;
