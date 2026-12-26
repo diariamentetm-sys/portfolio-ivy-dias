@@ -358,17 +358,17 @@ function buildEskgoLocale(locale: Locale): ProjectLocaleContent {
           {
             number: "01",
             kicker: "01 / 04 · Contexto",
-            title: "Direção criativa no eskgo.",
+            title: "Do briefing ao aplicativo em dois dias",
             body: joinParagraphs([
               "Em novembro de 2026, participei do workshop prático Do Design ao Deploy (Black Builders Workshop), ministrado por Lucas Marte na AI Creative Builders.",
-              "Lucas Marte definiu a ideia e os requisitos de negócio. Minha atuação foi a direção criativa.",
+              "Lucas Marte definiu a ideia e os requisitos de negócio. Como Product Builder, assumi a direção criativa e o desenvolvimento com IA.",
             ]),
           },
           {
             number: "02",
             kicker: "02 / 04 · Metodologia",
             title: "Ferramentas e ritmo da imersão",
-            body: "Usei referências para definir a identidade visual do aplicativo.",
+            body: "Defini a identidade visual, desenvolvi o app com IA, integrei o banco de dados e publiquei na Vercel.",
           },
           {
             number: "03",
@@ -378,26 +378,26 @@ function buildEskgoLocale(locale: Locale): ProjectLocaleContent {
           },
           {
             number: "04",
-            kicker: "04 / 04 · Protótipo navegável",
+            kicker: "04 / 04 · Demonstração",
             title: "Explore o eskgo.",
-            body: "Interaja com o protótipo publicado do assistente financeiro.",
+            body: "Explore o aplicativo com dados de exemplo.",
           },
         ]
       : [
           {
             number: "01",
             kicker: "01 / 04 · Context",
-            title: "Creative direction for eskgo.",
+            title: "From brief to working app in two days",
             body: joinParagraphs([
               "In November 2026, I joined the From Design to Deploy workshop (Black Builders Workshop), taught by Lucas Marte at AI Creative Builders.",
-              "Lucas Marte provided the idea and business requirements. My role was creative direction.",
+              "Lucas Marte provided the idea and business requirements. As Product Builder, I led creative direction and built the app with AI tools.",
             ]),
           },
           {
             number: "02",
             kicker: "02 / 04 · Method",
             title: "Tools and immersion pace",
-            body: "I used references to define the visual identity of the app.",
+            body: "I defined the visual identity, built the app with AI tools, integrated the database and deployed to Vercel.",
           },
           {
             number: "03",
@@ -407,18 +407,18 @@ function buildEskgoLocale(locale: Locale): ProjectLocaleContent {
           },
           {
             number: "04",
-            kicker: "04 / 04 · Navigable prototype",
+            kicker: "04 / 04 · Interactive demo",
             title: "Explore eskgo.",
-            body: "Interact with the published financial-assistant prototype.",
+            body: "Explore the app with sample data.",
           },
         ];
 
   return {
     kicker: preview.kicker,
-    subtitle: preview.subtitle,
+    subtitle: config.subtitle,
     title: config.title,
     titleAccent: config.titleAccent,
-    description: preview.description,
+    description: config.subtitle,
     breadcrumb: config.breadcrumb,
     caseKicker: config.kicker,
     tags: config.tags,
@@ -1105,8 +1105,8 @@ export function managedProjectToCaseStudyConfig(
   const copy = project[locale];
   const fallback = caseStudyConfigs[locale][id];
   // Replace stale workshop and onboarding credits in older project records.
-  const legacyWorkshop = id === "eskgo" && !/direção criativa|creative direction/i.test(
-    [copy.caseKicker, copy.description, JSON.stringify(copy.meta), JSON.stringify(copy.about)].join(" ")
+  const legacyWorkshop = id === "eskgo" && !copy.meta.some(
+    item => /^(Papel|Role)$/i.test(item.k) && /^Product Builder$/i.test(item.v)
   );
   const legacyTse = id === "etitulo" && !/squad de CX|CX squad/i.test(
     [copy.description, JSON.stringify(copy.about)].join(" ")

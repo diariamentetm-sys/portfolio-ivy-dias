@@ -17,99 +17,99 @@ const HERO_SRC = "/images/v2/eskgo-hero.jpg";
 const pageCopy = {
   pt: {
     contextLabel: "01 / 04 · Contexto",
-    contextTitle: "um briefing, uma identidade própria.",
+    contextTitle: "do briefing ao aplicativo em dois dias.",
     contextBody: [
       "Lucas Marte chegou ao workshop Do Design ao Deploy, da AI Creative Builders, com a ideia do aplicativo e todos os requisitos de negócio definidos.",
-      "Meu exercício foi de direção criativa. Reuni referências visuais para dar ao eskgo. uma identidade forte e reconhecível.",
+      "Como Product Builder, assumi a direção criativa e o desenvolvimento do eskgo. Usei ferramentas de IA ao longo de todo o processo, das primeiras referências visuais à publicação na Vercel.",
     ],
     methodLabel: "02 / 04 · Metodologia",
-    methodTitle: "das referências à linguagem visual.",
+    methodTitle: "como construí o eskgo.",
     methodBody:
-      "Para perceber como a identidade se manifesta nas telas, vale observar três aspectos.",
+      "Usei o saldo e o histórico de lançamentos como ponto de partida. Para que uma despesa aparecesse na tela, precisei definir como exibi-la, desenvolver o fluxo de registro e conectar a interface ao banco de dados.",
     methodItems: [
       {
-        t: "Cor",
-        d: "O contraste entre as informações e as ações em destaque.",
+        t: "Direção criativa",
+        d: "Reuni referências e defini cores, tipografia e hierarquia visual para destacar saldos, valores e ações.",
       },
       {
-        t: "Tipografia",
-        d: "A diferença de peso e escala entre valores, títulos e descrições.",
+        t: "Desenvolvimento com IA",
+        d: "Com apoio de IA, desenvolvi as telas e a lógica de interação entre os lançamentos e o resumo financeiro.",
       },
       {
-        t: "Composição",
-        d: "O ritmo criado pelos espaços, alinhamentos e agrupamentos de informações.",
+        t: "Integração e deploy",
+        d: "Conectei o aplicativo ao banco de dados para gravar e consultar os lançamentos. Depois, fiz o deploy em produção na Vercel.",
       },
     ],
     productLabel: "03 / 04 · Produto",
-    productTitle: "a identidade em uso.",
+    productTitle: "do saldo às metas de economia.",
     productBody:
-      "O saldo, os lançamentos e o assistente fazem parte da proposta de Lucas. Ao navegar entre essas áreas, observe como a linguagem visual mantém a unidade do aplicativo.",
+      "No eskgo., quem registra uma despesa pode acompanhar quanto gastou, consultar o limite do orçamento e usar o assistente para analisar as próprias finanças.",
     productItems: [
       {
         t: "Gestão do dia a dia",
-        d: "Lançamentos, cartões, limites de orçamento e metas com depósitos.",
+        d: "Lançamentos, cartões e limites de orçamento.",
       },
       {
         t: "Assistente",
         d: "Modos de documentos, análise, especialidade e simulação a partir dos dados do app.",
       },
       {
-        t: "Protótipo",
-        d: "O aplicativo do workshop está disponível para navegação abaixo.",
+        t: "Metas de economia",
+        d: "Depósitos associados a cada meta permitem acompanhar o progresso.",
       },
     ],
-    protoLabel: "04 / 04 · Protótipo navegável",
+    protoLabel: "04 / 04 · Demonstração",
     protoTitle: "experimente o eskgo.",
     protoBody:
-      "Compare a tela de saldo com a de lançamentos. Repare em como os valores se destacam em cada contexto.",
+      "A demonstração usa dados de exemplo. Abra o histórico de lançamentos e veja como as despesas aparecem no resumo financeiro.",
   },
   en: {
     contextLabel: "01 / 04 · Context",
-    contextTitle: "a brief and a visual identity.",
+    contextTitle: "from brief to working app in two days.",
     contextBody: [
       "Lucas Marte brought the app concept and all the business requirements to the Do Design ao Deploy workshop at AI Creative Builders.",
-      "My role was creative direction. I gathered visual references to give eskgo. a distinctive, recognizable identity.",
+      "As Product Builder, I led creative direction and built eskgo. I used AI tools throughout the process, from gathering visual references to deploying the app to Vercel.",
     ],
     methodLabel: "02 / 04 · Method",
-    methodTitle: "from references to visual language.",
+    methodTitle: "how I built eskgo.",
     methodBody:
-      "Three details help illustrate how the visual identity comes through across the screens.",
+      "I started with the balance and transaction history. Showing an expense meant deciding how to display it, building the entry flow and connecting the interface to a database.",
     methodItems: [
       {
-        t: "Color",
-        d: "The contrast between information and highlighted actions.",
+        t: "Creative direction",
+        d: "I drew on visual references to define colors, typography and visual hierarchy for balances, amounts and actions.",
       },
       {
-        t: "Typography",
-        d: "Changes in weight and scale between amounts, headings and descriptions.",
+        t: "AI-assisted development",
+        d: "I used AI tools to build the screens and the logic connecting transactions to the financial overview.",
       },
       {
-        t: "Composition",
-        d: "The rhythm of spacing, alignment and grouping.",
+        t: "Integration and deployment",
+        d: "I connected the app to a database to store and retrieve transactions, then deployed it to production on Vercel.",
       },
     ],
     productLabel: "03 / 04 · Product",
-    productTitle: "the identity in use.",
+    productTitle: "from account balance to savings goals.",
     productBody:
-      "The balance, transactions and assistant were part of Lucas’s brief. As you move between them, notice how the visual language connects the screens.",
+      "People can log expenses, track spending against their budget and ask the assistant to analyze their finances.",
     productItems: [
       {
         t: "Day-to-day management",
-        d: "Transactions, cards, budget caps, and goals with deposits.",
+        d: "Transactions, cards and budget limits.",
       },
       {
         t: "Assistant",
         d: "Document, analyst, specialist, and simulation modes grounded in app data.",
       },
       {
-        t: "Prototype",
-        d: "Explore the workshop app below.",
+        t: "Savings goals",
+        d: "Deposits linked to individual goals help people track their progress.",
       },
     ],
-    protoLabel: "04 / 04 · Navigable prototype",
+    protoLabel: "04 / 04 · Interactive demo",
     protoTitle: "try eskgo.",
     protoBody:
-      "Compare the balance and transaction screens. Notice how amounts stand out in each context.",
+      "This demo uses sample data. Open the transaction history and see how expenses appear in the financial overview.",
   },
 } as const;
 
@@ -156,8 +156,8 @@ export function EskgoPage() {
           src={EMBED_SRC}
           title={
             locale === "pt"
-              ? "eskgo. — protótipo navegável"
-              : "eskgo. — navigable prototype"
+              ? "eskgo. — demonstração interativa"
+              : "eskgo. — interactive demo"
           }
           designWidth={1280}
           designHeight={800}
