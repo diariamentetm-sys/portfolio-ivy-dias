@@ -47,8 +47,8 @@ export default function IvyHomePage() {
           aria-label="ivy.dc"
         >
           <header className="ivy-home__header">
-            <Link className="ivy-home__word" to={`/${locale}`} aria-label="Ivy Dias">
-              Ivy Dias
+            <Link className="ivy-home__word" to={`/${locale}`} aria-label="Ivy DC">
+              <img src="/ivy/ivy-dc-white.svg" width="200" height="83" alt="Ivy DC" />
             </Link>
             <nav className="ivy-home__nav" aria-label={locale === "en" ? "Main" : "Principal"}>
               <Link to={`/${locale}/about`}>{locale === "en" ? "About" : "Sobre"}</Link>
