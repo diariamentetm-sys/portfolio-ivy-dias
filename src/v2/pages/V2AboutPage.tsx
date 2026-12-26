@@ -9,52 +9,6 @@ import { IvySiteFooter, IvySiteHeader } from "../ivy/IvySiteHeader";
 import { ensureHomeOriginReturn } from "../motion/homeOriginReturn";
 import "../tokens/tokens.css";
 
-const TIMELINE_STICKERS: Record<string, { src: string; alt: string }> = {
-  "DC Creative": {
-    src: "/images/v2/timeline/dc-creative.png",
-    alt: "Figurinha: Ivy criança com paleta e pincel",
-  },
-  "MJV Technology & Innovation": {
-    src: "/images/v2/timeline/mjv.png",
-    alt: "Figurinha: equipe MJV",
-  },
-  "Banco BV": {
-    src: "/images/v2/timeline/feirao-bv.png",
-    alt: "Figurinha: Ivy no Feirão BV com carro coberto de post-its",
-  },
-  "Genial & Banco Pan": {
-    src: "/images/v2/timeline/banco-pan.png",
-    alt: "Figurinha: go!PAN — conversível azul",
-  },
-  "Banco Pan": {
-    src: "/images/v2/timeline/banco-pan.png",
-    alt: "Figurinha: go!PAN — conversível azul",
-  },
-  "Claro Brasil": {
-    src: "/images/v2/timeline/claro.png",
-    alt: "Figurinha: Claro Talk Show",
-  },
-  Stix: {
-    src: "/images/v2/timeline/stix.png?v=3",
-    alt: "Figurinha: Ivy na Stix — workshop com quadro de soluções e post-its",
-  },
-  Vaibes: {
-    src: "/images/v2/timeline/vaibes-sticker.png",
-    alt: "Figurinha: Ivy com senha A287 na espera",
-  },
-};
-
-function timelineStickerFor(company: string) {
-  return (
-    TIMELINE_STICKERS[company] ??
-    Object.entries(TIMELINE_STICKERS).find(
-      ([name]) =>
-        company.toLowerCase().includes(name.toLowerCase()) ||
-        name.toLowerCase().includes(company.toLowerCase()),
-    )?.[1]
-  );
-}
-
 function Words({ text }: { text: string }) {
   return text.split(/(\s+)/).map((part, index) =>
     part.trim() ? (
@@ -232,25 +186,19 @@ export function V2AboutPage() {
               </a>
             ))}
           </nav>
-          {timelineItems.map((item, index) => {
-            const sticker = timelineStickerFor(item.company);
-            return (
-              <article key={`${item.company}-${item.period}`} id={`etapa${index}`}>
-                <div className="ivy-about-num">{String(index + 1).padStart(2, "0")}</div>
-                <div className="ivy-about-story">
-                  <div>
-                    <small>{item.period}</small>
-                    <h3>{item.company}</h3>
-                    <p className="ivy-about-role">{item.role}</p>
-                    {sticker ? (
-                      <img src={sticker.src} alt={sticker.alt} loading="lazy" decoding="async" />
-                    ) : null}
-                  </div>
-                  <p>{item.scope}</p>
+          {timelineItems.map((item, index) => (
+            <article key={`${item.company}-${item.period}`} id={`etapa${index}`}>
+              <div className="ivy-about-num">{String(index + 1).padStart(2, "0")}</div>
+              <div className="ivy-about-story">
+                <div>
+                  <small>{item.period}</small>
+                  <h3>{item.company}</h3>
+                  <p className="ivy-about-role">{item.role}</p>
                 </div>
-              </article>
-            );
-          })}
+                <p>{item.scope}</p>
+              </div>
+            </article>
+          ))}
         </section>
 
         <section className="ivy-about-fronts" id="frentes">

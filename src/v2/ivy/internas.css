@@ -193,7 +193,6 @@ html:has(.ivy-case) {
   display: grid;
   grid-template-columns: 26% 74%;
   align-items: start;
-  min-height: 66vh;
   scroll-margin-top: 96px;
 }
 
@@ -208,18 +207,8 @@ html:has(.ivy-case) {
   display: grid;
   grid-template-columns: 40% 1fr;
   gap: 2vw;
-  padding: 1.7vw 0 7vw;
-  border-top: 5px solid #000;
-}
-
-.ivy-about-path article:nth-of-type(odd) .ivy-about-story img {
-  filter: drop-shadow(3px 0 var(--ivy-lav)) drop-shadow(-3px 0 var(--ivy-lav))
-    drop-shadow(0 -3px var(--ivy-lav)) drop-shadow(0 4px var(--ivy-lav));
-}
-
-.ivy-about-path article:nth-of-type(even) .ivy-about-story img {
-  filter: drop-shadow(3px 0 var(--ivy-lime)) drop-shadow(-3px 0 var(--ivy-lime))
-    drop-shadow(0 -3px var(--ivy-lime)) drop-shadow(0 4px var(--ivy-lime));
+  padding: clamp(16px, 1.7vw, 36px) 0 clamp(44px, 6vw, 100px);
+  border-top: 1px solid #0008;
 }
 
 .ivy-about-story small,
@@ -237,15 +226,6 @@ html:has(.ivy-case) {
 
 .ivy-about-role {
   margin: 0;
-}
-
-.ivy-about-story img {
-  display: block;
-  width: min(78%, 285px);
-  max-height: 20vw;
-  object-fit: contain;
-  transform: rotate(-5deg);
-  margin: 2vw auto 0;
 }
 
 .ivy-about-story > p {
@@ -1089,6 +1069,7 @@ html:has(.ivy-case) {
 
   .ivy-about-num {
     position: static;
+    margin-bottom: 16px;
     font-size: 14vw;
   }
 
