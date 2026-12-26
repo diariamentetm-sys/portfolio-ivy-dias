@@ -1248,3 +1248,43 @@ html:has(.ivy-case) {
     rotate: 4deg;
   }
 }
+
+/* Mobile reading stage. Only the visible lines are centered. */
+@media screen and (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .ivy-about-hero.is-ready .ivy-about-stage {
+    box-sizing: border-box;
+    height: calc(100vh - var(--ivy-about-offset));
+    height: calc(100dvh - var(--ivy-about-offset));
+    padding: 0;
+    background: white;
+  }
+  .ivy-about-hero.is-ready .ivy-about-copy {
+    position: absolute;
+    left: 6vw;
+    width: 88vw;
+  }
+  .ivy-about-hero.is-ready .ivy-about-intro {
+    font-size: clamp(23px, 7.3vw, 38px);
+    line-height: 1.17;
+    font-weight: 600;
+  }
+  .ivy-about-hero.is-ready .ivy-greeting {
+    display: block;
+    font-size: clamp(34px, min(12vw, 7.8svh), 68px);
+    line-height: 1.06;
+    font-weight: 600;
+    letter-spacing: -.05em;
+  }
+  .ivy-about-hero.is-ready .ivy-greeting--name {
+    font-size: clamp(56px, min(21vw, 13svh), 110px);
+    font-weight: 800;
+    margin-bottom: .2em;
+  }
+  .ivy-about-hero.is-ready .ivy-about-meta {
+    bottom: max(14px, env(safe-area-inset-bottom));
+    align-items: center;
+    font: 600 12px/1.2 var(--ivy-font);
+  }
+  .ivy-about-meta a { display: inline-flex; align-items: center; min-height: 44px; }
+  .ivy-about-hero.is-ready .ivy-about-pen { width: clamp(72px, 22vw, 116px); }
+}

@@ -101,6 +101,7 @@ function AboutIntro({
       : "fazer a experiência funcionar de ponta a ponta.";
 
   const typeSplit = splitAround(after, typeBreak);
+  const greeting = typeSplit && splitAround(typeSplit.before, "Ivy DC");
   const roleSplit = typeSplit ? splitAround(typeSplit.after, roleStart) : null;
   const roleTail = roleSplit ? splitAround(roleSplit.after, roleEnd) : null;
   const visionSplit = splitAround(close, vision);
@@ -118,10 +119,16 @@ function AboutIntro({
 
   return (
     <p className="ivy-about-intro" data-locale={locale}>
-      <Words text={`${before} `} />
+      <span className="ivy-greeting"><Words text={before} /></span>{" "}
       {typeSplit && roleSplit && roleTail ? (
         <>
-          <Words text={typeSplit.before + typeSplit.token} />
+          {greeting ? (
+            <>
+              <span className="ivy-greeting"><Words text={greeting.before} /></span>
+              <span className="ivy-greeting ivy-greeting--name"><Words text={greeting.token} /></span>
+              <Words text={greeting.after + typeSplit.token} />
+            </>
+          ) : <Words text={typeSplit.before + typeSplit.token} />}
           <i className="ivy-about-icon ivy-about-icon--type" aria-hidden="true" />
           <Words text={roleSplit.before} />
           {role}

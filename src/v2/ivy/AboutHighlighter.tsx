@@ -6,6 +6,7 @@ type Line = {
   left: number;
   right: number;
   y: number;
+  lineSize: number;
   words: { el: HTMLElement; at: number; width: number }[];
   ink: {
     at: number;
@@ -56,7 +57,9 @@ export function AboutHighlighter() {
     }
 
     let lines: Line[] = [];
-    let distance = Math.round(window.innerHeight * 1.66);
+    const mobile = window.matchMedia("(max-width: 760px)");
+    const scrollLength = () => Math.round(window.innerHeight * (mobile.matches ? 2.25 : 1.66));
+    let distance = scrollLength();
     let viewportWidth = window.innerWidth;
     let travel = 0;
     let padding = 0;
@@ -103,7 +106,7 @@ export function AboutHighlighter() {
         const first = row.words[0];
         const lead = Math.max(startAt, first.at - size * 2.4);
         const shown = first.at <= startAt ? 1 : clamp((drawn - lead) / (first.at - lead));
-        const bottom = row.y + size * .58;
+        const bottom = row.y + row.lineSize * .58;
         height += Math.max(0, bottom - height) * shown;
         for (const word of row.words) {
           const end = word.at + word.width;
@@ -121,9 +124,16 @@ export function AboutHighlighter() {
         }
       }
       copy.style.height = `${Math.ceil(height)}px`;
-      const top = Math.min(header.offsetHeight, window.innerHeight - padding - height);
+      // Keep the mobile reading area pinned until the final line has settled.
+      const top = mobile.matches ? header.offsetHeight :
+        Math.min(header.offsetHeight, window.innerHeight - padding - height);
+      if (mobile.matches) {
+        copy.style.bottom = `max(68px, calc(50% - ${Math.ceil(height / 2)}px))`;
+      } else {
+        copy.style.removeProperty("bottom");
+      }
       hero.style.setProperty("--ivy-about-offset", `${top}px`);
-      hero.style.setProperty("--ivy-travel", `${travel}px`);
+      hero.style.setProperty("--ivy-travel", `${mobile.matches ? distance + 64 : travel}px`);
     };
 
     const measure = () => {
@@ -131,7 +141,7 @@ export function AboutHighlighter() {
       hero.classList.add("is-ready");
       if (viewportWidth !== window.innerWidth) {
         viewportWidth = window.innerWidth;
-        distance = Math.round(window.innerHeight * 1.66);
+        distance = scrollLength();
       }
       const style = getComputedStyle(stage);
       padding = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
@@ -156,6 +166,7 @@ export function AboutHighlighter() {
             left,
             right,
             y,
+            lineSize: Math.max(size, el.offsetHeight / 1.13),
             words: [],
             ink: [],
           };
@@ -198,7 +209,7 @@ export function AboutHighlighter() {
         for (const mark of row.ink) {
           const ink = document.createElement("div");
           ink.className = "ivy-ink";
-          ink.style.cssText = `left:${mark.left}px;top:${row.y - size * 0.32}px;width:${mark.width}px;height:${size * 0.66}px`;
+          ink.style.cssText = `left:${mark.left}px;top:${row.y - row.lineSize * 0.32}px;width:${mark.width}px;height:${row.lineSize * 0.66}px`;
           copy.append(ink);
           mark.el = ink;
         }
@@ -298,6 +309,7 @@ export function AboutHighlighter() {
       disposed = true;
       document.removeEventListener("click", expandForLink, true);
       copy.style.removeProperty("height");
+      copy.style.removeProperty("bottom");
       hero.style.removeProperty("--ivy-travel");
       hero.style.removeProperty("--ivy-about-offset");
       observer?.disconnect();
