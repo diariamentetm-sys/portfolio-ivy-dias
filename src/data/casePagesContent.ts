@@ -199,7 +199,8 @@ export const caseStudyConfigs: Record<
       tags: ["UX", "UI", "Inovação", "Fintech", "BaaS"],
       meta: [
         { k: "Papel", v: "Consultora de inovação, UX, UI" },
-        { k: "Cliente", v: "BBNK" },
+        { k: "Empresa", v: "MJV · Consultoria" },
+        { k: "Cliente final", v: "BBNK" },
         { k: "Período", v: "2018 — 2019" },
         { k: "Entregável", v: "Produto digital / white label" },
       ],
@@ -505,7 +506,8 @@ export const caseStudyConfigs: Record<
       tags: ["UX", "UI", "Innovation", "Fintech", "BaaS"],
       meta: [
         { k: "Role", v: "Innovation, UX & UI consultant" },
-        { k: "Client", v: "BBNK" },
+        { k: "Company", v: "MJV · Consulting" },
+        { k: "End client", v: "BBNK" },
         { k: "Period", v: "2018 — 2019" },
         { k: "Deliverable", v: "Digital product / white label" },
       ],
