@@ -1108,7 +1108,7 @@ export function managedProjectToCaseStudyConfig(
   const legacyWorkshop = id === "eskgo" && !/direção criativa|creative direction/i.test(
     [copy.caseKicker, copy.description, JSON.stringify(copy.meta), JSON.stringify(copy.about)].join(" ")
   );
-  const legacyTse = id === "etitulo" && !/cronograma|schedule/i.test(
+  const legacyTse = id === "etitulo" && !/squad de CX|CX squad/i.test(
     [copy.description, JSON.stringify(copy.about)].join(" ")
   );
 
@@ -1117,12 +1117,14 @@ export function managedProjectToCaseStudyConfig(
     path: `/cases/${project.slug}`,
     accent: fallback.accent,
     breadcrumb: copy.breadcrumb,
-    kicker: legacyWorkshop ? fallback.kicker : copy.caseKicker,
+    kicker: legacyWorkshop || legacyTse ? fallback.kicker : copy.caseKicker,
     title: copy.title,
     titleAccent: copy.titleAccent,
     subtitle: legacyWorkshop || legacyTse ? fallback.subtitle : copy.description,
     tags: legacyWorkshop ? fallback.tags : copy.tags,
-    meta: legacyWorkshop ? fallback.meta : copy.meta,
+    meta: legacyWorkshop ? fallback.meta : id === "etitulo"
+      ? copy.meta.map(item => /^(Papel|Role)$/i.test(item.k) ? { ...item, v: "CX Lead" } : item)
+      : copy.meta,
     about: legacyWorkshop || legacyTse ? fallback.about : copy.about,
     headerStats: fallback.headerStats,
     next: fallback.next,

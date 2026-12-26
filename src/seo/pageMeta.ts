@@ -86,7 +86,7 @@ export const casePageSeo: Record<
     etitulo: {
       title: "e-Título TSE | Service Design & A11y | Ivy DC",
       description:
-        "Coordenação do cronograma de Product Discovery e liderança da squad de UX Research e UX/UI do e-Título.",
+        "Coordenação do cronograma de Product Discovery e liderança da squad de CX do e-Título.",
       related: [
         { label: "Polícia Federal — workshop", path: "/cases/policia-federal" },
         { label: "Cards Claro AMX", path: "/cases/claro" },
@@ -195,7 +195,7 @@ export const casePageSeo: Record<
     etitulo: {
       title: "e-Título TSE | Service Design & A11y | Ivy DC",
       description:
-        "Coordinating the product discovery schedule and leading the UX research and UX/UI squad for e-Título.",
+        "Coordinating the product discovery schedule and leading the CX squad for e-Título.",
       related: [
         {
           label: "Federal Police — workshop",

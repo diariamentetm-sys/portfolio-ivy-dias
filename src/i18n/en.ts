@@ -126,8 +126,8 @@ export const en: Dictionary = {
       },
       {
         num: "06",
-        title: "Technical leadership & design squads",
-        desc: "I lead design squads with direction, consistency and care for the people on the team.",
+        title: "Technical leadership of CX squads",
+        desc: "I lead CX squads with direction, consistency and care for the people on the team.",
       },
     ],
   },
@@ -223,7 +223,7 @@ export const en: Dictionary = {
         subtitle: "CX applied to citizenship and accessibility",
         title: "e-Título onboarding",
         description:
-          "Coordinating the product discovery schedule and leading the UX research and UX/UI squad for e-Título.",
+          "Coordinating the product discovery schedule and leading the CX squad for e-Título.",
         path: "/cases/etitulo",
       },
       {

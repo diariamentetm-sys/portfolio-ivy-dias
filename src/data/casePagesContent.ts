@@ -154,11 +154,11 @@ export const caseStudyConfigs: Record<
       path: "/cases/etitulo",
       accent: "#EC2A86",
       breadcrumb: "Tribunal Superior Eleitoral · 2026",
-      kicker: "Estudo de caso · Service Design",
+      kicker: "Estudo de caso · CX",
       title: "e-Título",
       titleAccent: "",
       subtitle:
-        "Liderança da squad de design e coordenação do cronograma de Product Discovery do e-Título.",
+        "Liderança da squad de CX e coordenação do cronograma de Product Discovery do e-Título.",
       tags: [
         "Service Design",
         "Discovery",
@@ -167,7 +167,7 @@ export const caseStudyConfigs: Record<
         "UX Research",
       ],
       meta: [
-        { k: "Papel", v: "Lead Service Designer" },
+        { k: "Papel", v: "CX Lead" },
         { k: "Empresa", v: "Hitss / Claro Brasil" },
         { k: "Cliente", v: "Tribunal Superior Eleitoral" },
         { k: "Período", v: "2026" },
@@ -177,7 +177,7 @@ export const caseStudyConfigs: Record<
         },
       ],
       about: [
-        "Coordenei o cronograma das atividades de Product Discovery e liderei a squad de design, formada por profissionais de UX Research e UX/UI.",
+        "Coordenei o cronograma das atividades de Product Discovery e liderei a squad de CX, formada por profissionais de UX Research e UX/UI.",
         "Outros profissionais da equipe ficaram responsáveis pela experiência visual e pelo design system do aplicativo.",
       ],
       headerStats: [
@@ -463,11 +463,11 @@ export const caseStudyConfigs: Record<
       path: "/cases/etitulo",
       accent: "#EC2A86",
       breadcrumb: "Superior Electoral Court · 2026",
-      kicker: "Case study · Service Design",
+      kicker: "Case study · CX",
       title: "e-Título",
       titleAccent: "",
       subtitle:
-        "Leading the design squad and coordinating the product discovery schedule for e-Título.",
+        "Leading the CX squad and coordinating the product discovery schedule for e-Título.",
       tags: [
         "Service Design",
         "Discovery",
@@ -476,7 +476,7 @@ export const caseStudyConfigs: Record<
         "UX Research",
       ],
       meta: [
-        { k: "Role", v: "Lead Service Designer" },
+        { k: "Role", v: "CX Lead" },
         { k: "Company", v: "Hitss / Claro Brasil" },
         { k: "Client", v: "Superior Electoral Court (TSE)" },
         { k: "Period", v: "2026" },
@@ -486,7 +486,7 @@ export const caseStudyConfigs: Record<
         },
       ],
       about: [
-        "I coordinated the product discovery schedule and led a design squad of UX researchers and UX/UI designers.",
+        "I coordinated the product discovery schedule and led a CX squad of UX researchers and UX/UI designers.",
         "Other team members were responsible for the app’s visual experience and design system.",
       ],
       headerStats: [
@@ -2634,7 +2634,7 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
         toolLabel: "Ferramenta",
         body: "Para usar o e-Título, o eleitor precisava passar pelo cadastro e confirmar a identidade. Uma instrução difícil de entender nessa etapa podia impedir o acesso a todo o restante do aplicativo.",
         invite:
-          "Coordenei o cronograma do Product Discovery e liderei a squad de UX Research e UX/UI. A experiência visual e o design system do aplicativo ficaram a cargo de outros profissionais da equipe.",
+          "Coordenei o cronograma do Product Discovery e liderei a squad de CX, formada por profissionais de UX Research e UX/UI. A experiência visual e o design system do aplicativo ficaram a cargo de outros profissionais da equipe.",
       },
       motivators: {
         label: "Motivadores",
@@ -2655,10 +2655,10 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
       },
       s01: {
         label: "01 / 08 · Visão geral",
-        title: "a organização do trabalho da squad.",
+        title: "a organização do trabalho da squad de CX.",
         body: "Minha responsabilidade era coordenar o calendário das atividades de pesquisa, síntese e validação e acompanhar o trabalho da squad.",
         metaLabels: [
-          { k: "Papel", v: "Lead Service Designer" },
+          { k: "Papel", v: "CX Lead" },
           { k: "Empresa", v: "Hitss / Claro Brasil" },
           { k: "Cliente", v: "Tribunal Superior Eleitoral" },
           { k: "Período", v: "2026" },
@@ -2790,7 +2790,7 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
       closing: {
         kicker: "Novo onboarding e-Título · TSE",
         titleBefore:
-          "Liderar a squad foi conectar as etapas do discovery e manter a atenção do time nas dificuldades de acesso enfrentadas pelo ",
+          "Liderar a squad de CX foi conectar as etapas do discovery e manter a atenção do time nas dificuldades de acesso enfrentadas pelo ",
         titleAccent: "cidadão.",
       },
     },
@@ -2804,7 +2804,7 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
         toolLabel: "Tool",
         body: "Before using e-Título, voters had to register and confirm their identity. A confusing instruction at this point could keep them out of the entire app.",
         invite:
-          "I coordinated the product discovery schedule and led the UX research and UX/UI squad. Other team members were responsible for the app’s visual experience and design system.",
+          "I coordinated the product discovery schedule and led the CX squad of UX researchers and UX/UI designers. Other team members were responsible for the app’s visual experience and design system.",
       },
       motivators: {
         label: "Drivers",
@@ -2825,10 +2825,10 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
       },
       s01: {
         label: "01 / 08 · Overview",
-        title: "coordinating the design squad.",
+        title: "coordinating the CX squad.",
         body: "I managed the schedule for research, synthesis and validation and followed the squad’s progress.",
         metaLabels: [
-          { k: "Role", v: "Lead Service Designer" },
+          { k: "Role", v: "CX Lead" },
           { k: "Company", v: "Hitss / Claro Brasil" },
           { k: "Client", v: "Superior Electoral Court (TSE)" },
           { k: "Period", v: "2026" },
@@ -2960,7 +2960,7 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
       closing: {
         kicker: "New e-Título onboarding · TSE",
         titleBefore:
-          "Leading the squad meant connecting each stage of discovery and keeping the team focused on barriers in the voter’s digital ",
+          "Leading the CX squad meant connecting each stage of discovery and keeping the team focused on barriers in the voter’s digital ",
         titleAccent: "experience.",
       },
     },
