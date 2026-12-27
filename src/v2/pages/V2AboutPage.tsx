@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState, useEffect, useMemo, type ReactNode }
 import { Link } from "react-router-dom";
 import { SeoHead } from "../../components/seo/SeoHead";
 import { useLocale } from "../../i18n/LocaleContext";
+import { useApprovedTestimonials, loadApprovedTestimonials } from "../data/approvedTestimonialsStore";
 import { BrandMarquee } from "../components/BrandMarquee";
 import { AboutHighlighter } from "../ivy/AboutHighlighter";
 import { AboutScrollObjects } from "../ivy/AboutScrollObjects";
@@ -41,94 +42,90 @@ function NextSection({ id, label }: { id: string; label: string }) {
   );
 }
 
-function Speaker({ styleId }: { styleId: number }) {
-  const glasses = styleId === 0 || styleId === 1;
-  return (
-    <svg className="ivy-speaker" viewBox="0 0 360 140" aria-hidden="true">
-      <path d="M5 141Q8 38 180 38Q346 38 355 141" fill="var(--skin)" stroke="#101010" strokeWidth="2"/>
-      <g fill="#101010" stroke="#101010" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-        {styleId === 0 && <>
-          <path d="M5 139Q-1 35 96 34Q146 3 216 27Q266 43 314 12Q325 42 289 53Q348 46 350 22Q367 76 331 82L355 139Q292 57 218 67Q124 90 72 64Q31 75 5 139Z"/>
-          <path d="M80 48Q94 11 158 15M109 43Q128 6 202 20" fill="none"/>
-        </>}
-        {styleId === 1 && <>
-          <path d="M2 142Q-9 22 161 33Q353 13 358 142L327 95Q289 84 272 59Q270 74 280 83Q211 77 176 52Q134 78 71 75L83 57Q45 89 32 111Z"/>
-          <ellipse cx="176" cy="27" rx="33" ry="24"/>
-          <path d="M112 9L236 36M120 43L225 6M165 29Q176 -11 203 30Q164 41 158 14" fill="none"/>
-          <path d="M161 13Q190 3 194 24M159 30Q172 41 189 31" fill="none" stroke="#fafafa" strokeWidth="1.3"/>
-        </>}
-        {styleId === 2 && <>
-          <path d="M5 137Q-16 103 14 84Q-1 38 58 45Q68 8 108 26Q144 -4 172 23Q208 -7 232 26Q282 9 296 48Q340 31 341 78Q375 90 355 137L324 96Q291 96 280 65Q263 85 233 62Q205 88 177 59Q137 86 119 60Q91 87 70 68Q60 97 36 94Z"/>
-          <path d="M48 62q0 -12 15 -9M89 47q10 -16 23 0M180 44q6 -15 20 -6M272 53q12 -10 15 7" stroke="white" fill="none"/>
-        </>}
-        {styleId === 3 && <>
-          <path d="M9 123Q26 23 171 23Q292 1 349 114L297 67Q181 79 90 56Z" fill="var(--ivy-blue)"/>
-          <path d="M80 58Q222 34 351 64Q366 75 307 77Q193 63 80 58Z"/>
-          <path d="M164 23Q103 20 81 53M163 24Q232 21 265 52" fill="none"/>
-          <circle cx="163" cy="21" r="6"/>
-        </>}
-        <g fill="none" strokeWidth={glasses ? 2 : 1.1}>
-          {glasses && <path d="M172 111Q180 104 188 111M98 106L50 90M262 106L310 90"/>}
-          {[135,225].map(x => <g key={x} transform={`translate(${x} 111)`}>
-            {styleId === 0 ? <rect x="-37" y="-25" width="74" height="51" rx="16"/> :
-              <ellipse rx={glasses ? 37 : 29} ry="29"/>}
-            <g className="ivy-blink">
-              <ellipse cx={styleId === 2 ? 7 : -2} cy="0" rx="5" ry="7" fill="#101010"/>
-              <circle cx={styleId === 2 ? 8 : -1} cy="-2" r="1.6" stroke="none" fill="white"/>
-            </g>
-            <path className="ivy-squint" d="M-13 2Q0 -7 13 2" strokeWidth="3"/>
-          </g>)}
-        </g>
-      </g>
-    </svg>
-  );
-}
-
 function Testimonials() {
   const { t, locale } = useLocale();
-  const { items, prevLabel, nextLabel, carouselLabel } = t.testimonials;
-  const [index, setIndex] = useState(0);
-  const start = useRef<[number, number] | null>(null);
-  const step = (by: number) => setIndex(i => (i + by + items.length) % items.length);
-  const person = items[index];
-  if (!person) return null;
+  const en = locale === "en";
+  const approved = useApprovedTestimonials();
+  const items = useMemo(() => {
+    const originals = t.testimonials.items.map((row, i) => ({ ...row, id: "original-" + i }));
+    const seen = new Set<string>();
+    return [...originals, ...approved].filter(row => {
+      const key = (row.name.trim() + "|" + row.quote.trim()).replace(/\s+/g, " ").toLowerCase();
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }, [approved, t.testimonials.items]);
+  const [selected, select] = useState<string | null>(null);
+  const panel = useRef<HTMLDialogElement>(null);
+  const index = items.findIndex(row => row.id === selected);
+  const current = items[index];
+  const move = (step: number) => select(items[(index + step + items.length) % items.length]!.id);
+  const opened = Boolean(current);
+
+  useEffect(() => {
+    const refresh = () => {
+      if (!document.hidden) void loadApprovedTestimonials().catch(() => undefined);
+    };
+    const timer = window.setInterval(refresh, 60000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, []);
+  useLayoutEffect(() => {
+    const dialog = panel.current;
+    if (!opened || !dialog) return;
+    dialog.showModal();
+    return () => dialog.close();
+  }, [opened]);
+  useLayoutEffect(() => {
+    if (panel.current) panel.current.scrollTop = 0;
+  }, [selected]);
+
   return (
-    <section className="ivy-voices" id="depoimentos" aria-label={carouselLabel}
-      onKeyDown={e => {
-        if (e.key === "ArrowRight") step(1);
-        if (e.key === "ArrowLeft") step(-1);
-      }}>
+    <section className="ivy-voices" id="depoimentos" aria-labelledby="ivy-voices-heading">
       <div className="ivy-voices-title">
-        <h2>{locale === "en" ? "testimonials" : "depoimentos"}</h2>
-        <div className="ivy-voices-controls">
-          <button type="button" aria-label={prevLabel} onClick={() => step(-1)}>←</button>
-          <span>{index + 1} / {items.length}</span>
-          <button type="button" aria-label={nextLabel} onClick={() => step(1)}>→</button>
-        </div>
+        <h2 id="ivy-voices-heading">{en ? "testimonials" : "depoimentos"}</h2>
+        <p>{en ? "Pick a bubble to read a message." : "Toque em um balão para ler."}</p>
       </div>
-      <div className="ivy-voices-stack" aria-live="polite" aria-atomic="true"
-        onTouchStart={e => {
-          const point = e.touches[0];
-          start.current = e.touches.length === 1 ? [point.clientX, point.clientY] : null;
-        }}
-        onTouchEnd={e => {
-          if (!start.current) return;
-          const point = e.changedTouches[0];
-          const dx = point.clientX - start.current[0];
-          const dy = point.clientY - start.current[1];
-          start.current = null;
-          if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) step(dx < 0 ? 1 : -1);
+      <div className="ivy-voices-stack">
+        {items.map((item, i) => (
+          <button key={item.id} type="button" className="ivy-bubble" aria-haspopup="dialog"
+            aria-label={(en ? "Read testimonial by " : "Ler depoimento de ") + item.name}
+            style={{ animationDelay: Math.min(i, 6) * 65 + "ms" }}
+            onClick={() => select(item.id)}>
+            <span className="ivy-bubble-ink">
+              <span className="ivy-dots" aria-hidden="true"><i/><i/><i/></span>
+              <span className="ivy-bubble-name">{item.name.trim().split(/\s+/)[0]}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+      <dialog ref={panel} className="ivy-career-panel ivy-voice-panel" aria-labelledby="ivy-author"
+        onCancel={e => { e.preventDefault(); select(null); }}
+        onClick={e => { if (e.target === e.currentTarget) select(null); }}
+        onKeyDown={e => {
+          if (e.key === "ArrowRight") move(1);
+          if (e.key === "ArrowLeft") move(-1);
         }}>
-        <figure key={person.name} data-face={index}>
-          <div className="ivy-face">
-            <Speaker styleId={index} />
-            <div className="ivy-mouth">
-              {items.map((item, i) => <blockquote key={item.name} aria-hidden={i !== index}>{item.quote}</blockquote>)}
-            </div>
+        {current && <div className="ivy-career-body">
+          <div className="ivy-career-bar">
+            <small>{index + 1} / {items.length}</small>
+            <button type="button" aria-label={en ? "Close" : "Fechar"} onClick={() => select(null)}>×</button>
           </div>
-          <figcaption><strong>{person.name}</strong>{person.role}</figcaption>
-        </figure>
-      </div>
+          <div aria-live="polite" aria-atomic="true">
+            <h3 id="ivy-author">{current.name}</h3>
+            {current.role && <strong>{current.role}</strong>}
+            <p>{current.quote}</p>
+          </div>
+          <nav aria-label={t.testimonials.carouselLabel}>
+            <button type="button" onClick={() => move(-1)}>← {en ? "Previous" : "Anterior"}</button>
+            <button type="button" onClick={() => move(1)}>{en ? "Next" : "Próximo"} →</button>
+          </nav>
+        </div>}
+      </dialog>
     </section>
   );
 }
