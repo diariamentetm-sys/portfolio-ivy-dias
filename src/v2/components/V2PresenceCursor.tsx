@@ -41,12 +41,20 @@ export function V2PresenceCursor(_props: V2PresenceCursorProps) {
   useLayoutEffect(() => {
     host.id = "ivy-cursor-host";
     const place = () => {
-      const parent = document.querySelector("dialog.ivy-career-panel[open]") ?? document.body;
+      const dialogs = document.querySelectorAll(
+        CSS.supports("selector(dialog:modal)") ? "dialog:modal" : "dialog[open]",
+      );
+      const parent = dialogs[dialogs.length - 1] ?? document.body;
       if (host.parentElement !== parent) parent.appendChild(host);
     };
     place();
+    const observer = new MutationObserver(records => {
+      if (records.some(record => record.target instanceof HTMLDialogElement || !host.isConnected || Array.from(record.addedNodes).some(node => node instanceof HTMLDialogElement && node.open))) place();
+    });
+    observer.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"], childList: true });
     document.addEventListener("ivy-cursor-layer", place);
     return () => {
+      observer.disconnect();
       document.removeEventListener("ivy-cursor-layer", place);
       host.remove();
     };
@@ -127,7 +135,7 @@ export function V2PresenceCursor(_props: V2PresenceCursorProps) {
       style={{
         position: "fixed",
         inset: 0,
-        zIndex: 2147483646,
+        zIndex: 2147483647,
         pointerEvents: "none",
         overflow: "hidden",
       }}

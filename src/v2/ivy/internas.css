@@ -1622,3 +1622,18 @@ body:has(.ivy-career-panel[open]) { overflow: hidden; }
 .ivy-site:is(.ivy-case, .journal-page) :is(.font-mono, [class*="font-mono"], [style*="DM Mono" i], code, pre, kbd, samp) {
   font-family: var(--ivy-font) !important;
 }
+
+/* Same dot size and pitch as the home board, lighter on reading surfaces. */
+.ivy-site:is(.ivy-case, .ivy-about, .ivy-contact-page, .journal-page) {
+  --ivy-page-dots: radial-gradient(rgba(0,0,0,.16) 1.1px, transparent 1.45px);
+}
+.ivy-site:is(.ivy-case, .ivy-about, .ivy-contact-page, .journal-page),
+.ivy-about .ivy-about-hero.is-ready .ivy-about-stage,
+.ivy-case .v2-legacy-case-body > .ivy-case-quote:not(:last-child) {
+  background-image: var(--ivy-page-dots);
+  background-size: 26px 26px;
+  background-position: center top;
+}
+.ivy-site.ivy-contact-page > .v2-contact {
+  background: transparent;
+}

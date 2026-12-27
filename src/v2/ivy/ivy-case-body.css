@@ -546,12 +546,8 @@
 .ivy-case .target-vote__presence,
 .ivy-case .claro-funil-board__presence,
 .ivy-case .v2-case-quote__sticker,
-.ivy-case .v2-presence-layer,
 .ivy-case .v2-board-presence,
-.ivy-case .v2-board-presence__self,
-html:has(.ivy-case) .v2-presence-layer,
-html:has(.ivy-case) .v2-board-presence,
-html:has(.ivy-case) .v2-board-presence__self {
+html:has(.ivy-case) .v2-board-presence {
   display: none !important;
 }
 
@@ -977,3 +973,34 @@ html:has(.ivy-case) .v2-postit-focus__quote {
   color: var(--ivy-blue);
 }
 .ivy-case .case-finding dt { font: 600 18px/1.3 var(--ivy-font); }
+
+/* Only workshop notes and quoted voices get folded paper. Keep chart geometry intact. */
+.ivy-case #case-content :is(.v2-case-scratch-grid--stickies .v2-case-scratch-sticky,
+  .v2-case-persona:has(.v2-case-persona__quote),
+  .validation-persona:has(.validation-persona__quote),
+  .post-it:not(.post-it-tag)) {
+  --fold: clamp(20px, 2.5vw, 36px);
+  --paper-angle: -1.4deg;
+  border-radius: 0 !important;
+  padding-bottom: max(var(--case-inset), var(--fold)) !important;
+  background-image: linear-gradient(135deg,#0003,#fff3),
+    linear-gradient(170deg,#fff1,transparent 55%,#0000000a) !important;
+  background-size: var(--fold) var(--fold), 100% 100% !important;
+  background-repeat: no-repeat !important;
+  background-position: right bottom, center !important;
+  clip-path: polygon(0 0,100% 0,100% calc(100% - var(--fold)),calc(100% - var(--fold)) 100%,0 100%);
+  rotate: var(--paper-angle) !important;
+  transform-origin: center;
+}
+.ivy-case #case-content :is(.v2-case-scratch-grid__item:nth-child(even) .v2-case-scratch-sticky,
+  .v2-case-persona:nth-child(even):has(.v2-case-persona__quote),
+  .validation-persona:nth-child(even):has(.validation-persona__quote),
+  .post-it:nth-child(even):not(.post-it-tag)) { --paper-angle: 1.25deg; }
+.ivy-case #case-content :is(.v2-case-scratch-grid--stickies, .v2-case-scratch-grid--personas) {
+  gap: clamp(16px, 1.6vw, 28px) !important;
+  padding: 8px;
+}
+.ivy-case #case-content .v2-case-scratch-grid--stickies .v2-case-scratch-grid__item {
+  overflow: visible;
+  filter: drop-shadow(0 5px 4px #1711261a);
+}
