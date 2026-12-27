@@ -343,6 +343,20 @@ export function GopanPage() {
         </div>
         <p className="eyebrow mt-10 mb-2">{copy.beyondMethodsLabel}</p>
         <p className="max-w-3xl body-md">{copy.beyondMethods}</p>
+        <figure className="mx-auto mt-10 max-w-[1024px]">
+          <CaseImage
+            src="/images/v2/gopan/fidelidade-5.webp"
+            width={2048}
+            height={1365}
+            alt={locale === "pt" ? "Painel do vendedor com posição no ranking regional, metas, saldo e extrato de recompensas" : "Sales dashboard with regional ranking, goals, balance and rewards history"}
+            zoomable
+          />
+          <figcaption className="mt-4 body-md">
+            {locale === "pt"
+              ? "No protótipo do programa de incentivo, o vendedor acompanha as metas do mês e consulta o saldo disponível para resgate."
+              : "In the incentive program prototype, salespeople can track their monthly goals and check the balance available to redeem."}
+          </figcaption>
+        </figure>
       </CaseBlockSection>
 
       <CaseQuote quote={copy.closingQuote} maxWidth="max-w-3xl" showSticker />
