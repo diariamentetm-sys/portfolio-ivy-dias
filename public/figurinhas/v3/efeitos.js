@@ -179,37 +179,66 @@ function play(id,trigger){
  rays.style.cssText='position:absolute;inset:0;background:linear-gradient(#03003299,transparent 70%),repeating-conic-gradient(from 25deg at 50% 20%,transparent 0deg 9deg,#6855ff42 10deg,transparent 12deg)'
  const sphere=node('top:0;left:50%;translate:-50% 0;width:min(55vw,37vh);aspect-ratio:1;filter:drop-shadow(0 0 18px #8274fe)','canvas')
  sphere.width=sphere.height=400
- const ctx=sphere.getContext('2d'),texture=new Image();texture.src=src('fx.png')
- const start=performance.now()
- // Project rotating mirrored facets on a sphere with stationary lighting.
+ const ctx=sphere.getContext('2d')
+ const start=performance.now(),step=Math.PI/24
+ const sheen=ctx.createRadialGradient(-55,-65,8,-20,-20,215)
+ sheen.addColorStop(0,'#e2eeff')
+ sheen.addColorStop(.55,'#575bb1')
+ sheen.addColorStop(1,'#111331')
+ // Follow each mirror tile as it travels across the visible hemisphere.
  function spin(now){
- const t=low?0:(now-start)/1000
+ const angle=low?0:(now-start)*Math.PI/2600
+ const shift=angle/step,first=Math.floor(shift)
  ctx.clearRect(0,0,400,400);ctx.fillStyle='#ccc';ctx.fillRect(198,0,4,50)
  ctx.save();ctx.translate(200,206);ctx.beginPath();ctx.arc(0,0,168,0,Math.PI*2);ctx.clip()
- if(texture.naturalWidth)ctx.drawImage(texture,55,40,526,524,-168,-168,336,336)
- for(let row=0;row<28;row++){
- const a=(row/28-.5)*Math.PI,b=a+Math.PI/28
- for(let k=0;k<32;k++){
- const u=(k+(t*11%1))*Math.PI/32-Math.PI/2,v=u+Math.PI/32
- const x=Math.sin(u)*Math.cos(a),y=Math.sin(a)
- const gleam=Math.max(0,Math.cos(8*x-5*t+2*y))**12 * Math.max(0,1-Math.abs(y+.2))
+ ctx.fillStyle=sheen;ctx.fillRect(-168,-168,336,336)
+ for(let row=0;row<20;row++){
+ const a=(row/20-.5)*Math.PI,b=a+Math.PI/20
+ for(let k=-1;k<24;k++){
+ const u=(k+shift-first)*step-Math.PI/2,v=u+step
+ const tile=(k-first+480)%48
+ const glint=(1+Math.cos(tile*Math.PI/6+row*2.7))/2
+ const light=.15+.72*glint**3
  ctx.beginPath()
- for(const [lat,lon] of [[a,u],[a,v],[b,v],[b,u]])ctx.lineTo(168*Math.cos(lat)*Math.sin(Math.min(Math.PI/2,lon)),168*Math.sin(lat))
- ctx.closePath();ctx.fillStyle='rgba(185,224,255,'+(.03+gleam*.9+.13*Math.cos(k-Math.floor(t*11)+row*7))+')'
+ for(const [lat,lon] of [[a,u],[a,v],[b,v],[b,u]]){
+ const visibleLon=Math.max(-Math.PI/2,Math.min(Math.PI/2,lon))
+ ctx.lineTo(168*Math.cos(lat)*Math.sin(visibleLon),168*Math.sin(lat))
+ }
+ ctx.closePath();ctx.fillStyle='rgba(195,225,255,'+light+')'
  ctx.fill();ctx.strokeStyle='#00063299';ctx.lineWidth=1;ctx.stroke()
  }}
  ctx.restore()
  if(!low)frame=requestAnimationFrame(spin)
  }
- texture.onload=()=>{if(current===session)spin(performance.now())}
+ spin(start)
  run(sphere,low?[{opacity:0},{opacity:1},{opacity:0}]:[{transform:'translateY(-110%)'},{transform:'none',offset:.08},{transform:'none',offset:.91},{transform:'translateY(-120%)'}],10000,0,'linear')
  if(!low){
  for(let i=0;i<42;i++){let p=node('width:4px;height:4px;border-radius:50%;background:white;box-shadow:0 0 12px 4px hsl('+i*43+' 100% 65%);left:'+Math.random()*100+'%;top:'+Math.random()*100+'%');run(p,[{opacity:0},{opacity:1,translate:'62px 35px'},{opacity:0,translate:'-80px 75px'}],1900,i*5);anim.at(-1).effect.updateTiming({iterations:5})}
- items.forEach((n,i)=>{const copy=copyNote(n),kf=[{translate:'0px 0px',rotate:'0deg',filter:'none'}]
- copy.style.zIndex='0';sphere.style.zIndex='2';const a=copy.getBoundingClientRect(),b=root.getBoundingClientRect()
- for(let j=0;j<4;j++)kf.push({translate:(Math.random()*(w-a.width)+b.left-a.left)+'px '+(Math.random()*(h-a.height)+b.top-a.top)+'px',rotate:(j+1)*180+'deg',filter:'brightness(1.35) saturate(3)',offset:[.09,.36,.63,.87][j]})
- run(copy,[...kf,{translate:'0px 0px',rotate:'1080deg',filter:'none'}],9950)})
- }later(stop,10000)
+ }
+ sphere.style.zIndex='2'
+ items.forEach((note,i)=>{
+ const copy=copyNote(note)
+ copy.style.opacity='.5'
+ copy.style.zIndex='1'
+ if(low)return
+ const bounds=copy.getBoundingClientRect(),board=root.getBoundingClientRect()
+ const x=bounds.left-board.left,y=bounds.top-board.top
+ const maxX=Math.max(0,w-bounds.width),maxY=Math.max(0,h-bounds.height)
+ const phase=i*2.39996,direction=i%2===0?1:-1
+ const keyframes=Array.from({length:61},(_,index)=>{
+ const progress=index/60
+ const drift=Math.sin(Math.PI*progress)**2
+ const angle=progress*2*Math.PI
+ const targetX=maxX*(.5+.43*Math.cos(angle+phase))
+ const targetY=maxY*(.5+.43*Math.sin(angle*2+phase))
+ return {
+   translate:drift*(targetX-x)+'px '+drift*(targetY-y)+'px',
+   rotate:direction*(360*progress-180/Math.PI*Math.sin(angle))+'deg',
+ }
+ })
+ run(copy,keyframes,9950,0,'linear')
+ })
+ later(stop,10000)
  }else{
    // All coordinates are in hero pixels, including transformed gallery tiles.
    const box=root.getBoundingClientRect()
