@@ -43,68 +43,57 @@ function NextSection({ id, label }: { id: string; label: string }) {
 
 function Testimonials() {
   const { t, locale } = useLocale();
-  const { items, prevLabel, nextLabel, carouselLabel } = t.testimonials;
-  const [index, setIndex] = useState(0);
-  const start = useRef<[number, number] | null>(null);
-  const [paused, setPaused] = useState(false);
-  const step = (by: number) => setIndex(i => (i + by + items.length) % items.length);
-  if (!items.length) return null;
+  const origin = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+  useLayoutEffect(() => {
+    const node = origin.current;
+    if (!node || !window.IntersectionObserver) {
+      setOpen(true);
+      return;
+    }
+    const align = () => {
+      node.parentElement?.querySelectorAll("figure").forEach(card => {
+        card.style.setProperty("--dx", (node.offsetLeft - card.offsetLeft - card.offsetWidth / 2) + "px");
+        card.style.setProperty("--dy", (node.offsetTop - card.offsetTop - card.offsetHeight / 2) + "px");
+      });
+    };
+    align();
+    const resize = window.ResizeObserver ? new ResizeObserver(align) : null;
+    if (node.parentElement) resize?.observe(node.parentElement);
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry) return;
+      // Preserve the open conversation above the viewport on the return trip.
+      setOpen(entry.isIntersecting || entry.boundingClientRect.top < 0);
+    }, { rootMargin: "0px 0px -48px 0px" });
+    observer.observe(node);
+    return () => { observer.disconnect(); resize?.disconnect(); };
+  }, []);
   return (
-    <section className="ivy-voices" id="depoimentos" aria-label={carouselLabel}
-      onKeyDown={e => {
-        if (e.key === "ArrowRight") step(1);
-        if (e.key === "ArrowLeft") step(-1);
-      }}>
+    <section className="ivy-voices" id="depoimentos" aria-labelledby="ivy-voices-heading">
       <div className="ivy-voices-title">
-        <h2>{locale === "en" ? "testimonials" : "depoimentos"}</h2>
-
+        <h2 id="ivy-voices-heading">{locale === "en" ? "testimonials" : "depoimentos"}</h2>
       </div>
-      <div className="ivy-voices-stack" data-paused={paused}
-        onTouchStart={e => {
-          if ((e.target as Element).closest("button")) { start.current = null; return; }
-          const point = e.touches[0];
-          start.current = e.touches.length === 1 ? [point.clientX, point.clientY] : null;
-        }}
-        onTouchEnd={e => {
-          if (!start.current) return;
-          const point = e.changedTouches[0];
-          const dx = point.clientX - start.current[0];
-          const dy = point.clientY - start.current[1];
-          start.current = null;
-          if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) step(dx < 0 ? 1 : -1);
-        }}>
-        <div className="ivy-voice-lane" aria-hidden="true">
-            {[0, 1].map(copy => (
-              <div key={copy} aria-hidden={copy === 1}>
-                {items.map((_, i) => {
-                  const n = i;
-                  const person = items[n];
-                  return (
-                    <button type="button" tabIndex={-1} aria-pressed={index === n} key={person.name}
-                      onClick={() => setIndex(n)} className={"voice-paper paper-" + n}>
-                      {person.name}
-                    </button>
-                  );
-                })}
-              </div>
-            ))}
+      <div className="ivy-voices-stack" data-open={open}>
+        <div className="ivy-ball-origin" ref={origin} aria-hidden="true">
+          <svg viewBox="0 0 100 100" className="ivy-paper-ball">
+            <defs>
+              <radialGradient id="ivy-fold" cx=".28" cy=".2" r=".83">
+                <stop stopColor="#fff"/><stop offset=".55" stopColor="#dbd6ff"/>
+                <stop offset="1" stopColor="#7368b5"/>
+              </radialGradient>
+            </defs>
+            <path fill="url(#ivy-fold)" d="M7 39 15 21 29 16 35 8 57 5 66 11 80 13 92 32 90 44 97 55 89 73 79 78 71 90 48 96 37 90 25 89 10 72 12 61 4 52Z"/>
+            <path fill="#fff" opacity=".8" d="M7 39 29 16 21 36 40 42 13 55ZM35 8 57 5 43 29 21 36ZM40 42 61 33 55 52 34 66ZM66 11 80 13 78 39 72 23ZM55 52 74 61 64 72 41 80Z"/>
+            <path fill="#5749a0" opacity=".48" d="M15 21 21 36 29 16ZM21 36 43 29 40 42ZM40 42 34 66 27 52ZM57 5 61 33 43 29ZM61 33 78 39 55 52ZM74 61 90 44 79 78ZM25 89 34 66 41 80ZM41 80 64 72 48 96ZM7 39 13 55 4 52Z"/>
+            <path fill="#332374" opacity=".33" d="M10 72 34 66 25 89ZM48 96 71 90 79 78 64 72ZM78 39 92 32 90 44 74 61ZM13 55 27 52 34 66Z"/>
+          </svg>
         </div>
-        <div className="ivy-voice-reading" aria-live="polite" aria-atomic="true">
-        {items.map((item, i) => (
-          <figure key={item.name} aria-hidden={i !== index}>
+        {t.testimonials.items.map(item => (
+          <figure key={item.name}>
             <blockquote>{item.quote}</blockquote>
             <figcaption><strong>{item.name}</strong>{item.role}</figcaption>
           </figure>
         ))}
-        </div>
-        <div className="ivy-voices-controls">
-          <button type="button" aria-label={prevLabel} onClick={() => step(-1)}>← {locale === "en" ? "Previous" : "Anterior"}</button>
-          <span>{String(index + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}</span>
-          <button type="button" aria-label={nextLabel} onClick={() => step(1)}>{locale === "en" ? "Next" : "Próximo"} →</button>
-          <button type="button" className="ivy-voice-pause" aria-pressed={paused}
-            aria-label={locale === "en" ? "Pause card motion" : "Pausar movimento dos cartões"}
-            onClick={() => setPaused(p => !p)}>{paused ? "▶" : "Ⅱ"}</button>
-        </div>
       </div>
     </section>
   );
