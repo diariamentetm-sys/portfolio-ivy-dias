@@ -20,28 +20,32 @@ export function AboutScrollObjects() {
       node.style.setProperty("--about-delay", delay + "ms");
       node.classList.add("is-inview");
       observer.unobserve(node);
+      endObserver.unobserve(node);
     };
-    const observer = new IntersectionObserver(entries => {
+    const reveal: IntersectionObserverCallback = entries => {
       let index = 0;
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         const node = entry.target as HTMLElement;
         show(node, Math.min(index++, 4) * 70);
       }
-    }, { threshold: 0, rootMargin: "0px 0px -24px 0px" });
+    };
+    const inset = Math.min(140, Math.round(window.innerHeight * .16));
+    const observer = new IntersectionObserver(reveal, {
+      rootMargin: `0px 0px -${inset}px 0px`,
+    });
+    // The last link may never reach the reading band on tall screens.
+    const endObserver = new IntersectionObserver(reveal);
 
     nodes.forEach(node => {
       node.classList.add(node.matches(".ivy-career-note") ? "ivy-wait" : "ivy-stage");
     });
 
-    // Keep the introduction alone until the first scroll or direct anchor visit.
-    const start = () => {
-      if (window.scrollY <= 0 && !location.hash) return;
-      window.removeEventListener("scroll", start);
-      nodes.forEach(node => {
-        if (!node.classList.contains("is-inview")) observer.observe(node);
-      });
-    };
+    // The intro reserves its complete reading distance before observation.
+    nodes.forEach(node => {
+      const watcher = node.matches(".ivy-about-home, .ivy-site-footer") ? endObserver : observer;
+      watcher.observe(node);
+    });
     const focus = (event: FocusEvent) => {
       const target = event.target;
       if (target instanceof Element) {
@@ -51,11 +55,10 @@ export function AboutScrollObjects() {
       }
     };
     document.addEventListener("focusin", focus);
-    window.addEventListener("scroll", start, { passive: true });
-    start();
+
     return () => {
       observer.disconnect();
-      window.removeEventListener("scroll", start);
+      endObserver.disconnect();
       document.removeEventListener("focusin", focus);
       nodes.forEach(node => {
         node.classList.remove("ivy-wait", "ivy-stage", "is-inview");

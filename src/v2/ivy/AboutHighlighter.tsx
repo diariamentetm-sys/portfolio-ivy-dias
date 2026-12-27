@@ -124,7 +124,7 @@ export function AboutHighlighter() {
         }
       }
       copy.style.height = `${Math.ceil(height)}px`;
-      // Keep the mobile reading area pinned until the final line has settled.
+      // Keep the reading area pinned until the final line has settled.
       const top = mobile.matches ? header.offsetHeight :
         Math.min(header.offsetHeight, window.innerHeight - padding - height);
       if (mobile.matches) {
@@ -133,7 +133,7 @@ export function AboutHighlighter() {
         copy.style.removeProperty("bottom");
       }
       hero.style.setProperty("--ivy-about-offset", `${top}px`);
-      hero.style.setProperty("--ivy-travel", `${mobile.matches ? distance + 64 : travel}px`);
+      hero.style.setProperty("--ivy-travel", `${distance + 64}px`);
     };
 
     const measure = () => {
