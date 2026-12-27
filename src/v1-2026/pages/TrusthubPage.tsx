@@ -5,14 +5,14 @@ import { resolveCaseStudyConfig } from "../../data/seedProjects";
 import { useLocale } from "../../i18n/LocaleContext";
 const PLATFORM_SCREENS = [
   {
-    src: "/images/trusthub-transferencias.webp",
-    height: 1618,
+    src: "/images/trusthub-transferencias-2880.png",
+    height: 2276,
     altPt: "TrustHub — Minhas Transferências",
     altEn: "TrustHub — My Transfers",
   },
   {
-    src: "/images/trusthub-favorecidos.webp",
-    height: 2038,
+    src: "/images/trusthub-favorecidos-2880.png",
+    height: 2866,
     altPt: "TrustHub — Favorecidos",
     altEn: "TrustHub — Recipients",
   },
@@ -71,13 +71,13 @@ export function TrusthubPage() {
 
       <CaseBlockSection number="02" label={copy.uiLabel} title={copy.uiTitle}>
         <p className="max-w-3xl body-md">{copy.uiBody}</p>
-        <div className="mx-auto mt-8 flex w-full max-w-[1024px] flex-col gap-6">
+        <div className="mt-8 flex flex-col gap-6" style={{ width: "min(100%, 1024px)", marginInline: "auto" }}>
           {PLATFORM_SCREENS.map((screen) => (
             <CaseImage
               key={screen.src}
               src={screen.src}
               alt={locale === "pt" ? screen.altPt : screen.altEn}
-              width={2048}
+              width={2880}
               height={screen.height}
               zoomable
             />
