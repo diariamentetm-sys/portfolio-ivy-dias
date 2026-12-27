@@ -984,6 +984,13 @@ body:has(.ivy-career-panel[open]) { overflow: hidden; }
   max-width: 54ch;
 }
 
+/* Card grids use list markup but span the entire case content area. */
+.ivy-case :is(.v2-case-section__body, .v2-editorial__body) > ul:is(.v2-case-scratch-grid, .grid) {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+
 .ivy-case .v2-case-section--inverted,
 .ivy-case .section-inverted {
   background: var(--ivy-blue);
