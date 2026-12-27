@@ -1,4 +1,4 @@
-import { useEffect, useMemo, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, useEffect, useMemo, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { SeoHead } from "../../components/seo/SeoHead";
 import { useLocale } from "../../i18n/LocaleContext";
@@ -147,6 +147,28 @@ export function V2AboutPage() {
     () => [...t.timeline.items].reverse(),
     [t.timeline.items],
   );
+  const [selected, setSelected] = useState<number | null>(null);
+  const panelRef = useRef<HTMLDialogElement>(null);
+  const experience = selected === null ? null : timelineItems[selected];
+  const move = (delta: number) => setSelected(current =>
+    current === null ? null : (current + delta + timelineItems.length) % timelineItems.length
+  );
+
+  const opened = selected !== null;
+  useLayoutEffect(() => {
+    const panel = panelRef.current;
+    if (!opened || !panel) return;
+    panel.showModal();
+    document.dispatchEvent(new Event("ivy-cursor-layer"));
+    return () => {
+      panel.close();
+      document.dispatchEvent(new Event("ivy-cursor-layer"));
+    };
+  }, [opened]);
+  useLayoutEffect(() => {
+    if (panelRef.current) panelRef.current.scrollTop = 0;
+  }, [selected]);
+
   const education = useMemo(
     () => [...t.about.education].reverse(),
     [t.about.education],
@@ -202,14 +224,10 @@ export function V2AboutPage() {
                 id={`etapa${index}`}
                 className="ivy-career-note"
                 aria-haspopup="dialog"
-                aria-controls={`career-${index}`}
+                aria-controls="career-detail"
                 onClick={(event) => {
-                  const panel = document.getElementById(`career-${index}`);
-                  if (panel instanceof HTMLDialogElement) {
-                    event.currentTarget.focus({ preventScroll: true });
-                    panel.showModal();
-                    panel.scrollTop = 0;
-                  }
+                  event.currentTarget.focus({ preventScroll: true });
+                  setSelected(index);
                 }}
               >
                 <span>
@@ -220,27 +238,41 @@ export function V2AboutPage() {
               </button>
             ))}
           </div>
-          {timelineItems.map((item, index) => (
-            <dialog
-              key={item.period}
-              id={`career-${index}`}
-              className="ivy-career-panel"
-              aria-labelledby={`career-title-${index}`}
-              onClick={(event) => {
-                if (event.target === event.currentTarget) event.currentTarget.close();
-              }}
-            >
-              <div>
-                <form method="dialog">
-                  <small>{String(index + 1).padStart(2, "0")} / {item.period}</small>
-                  <button type="submit" aria-label={locale === "en" ? "Close" : "Fechar"}>×</button>
-                </form>
-                <h3 id={`career-title-${index}`}>{item.company}</h3>
-                <strong>{item.role}</strong>
-                <p>{item.scope}</p>
+          <dialog
+            ref={panelRef}
+            id="career-detail"
+            className="ivy-career-panel"
+            aria-labelledby="career-title"
+            onCancel={event => { event.preventDefault(); setSelected(null); }}
+            onClick={event => { if (event.target === event.currentTarget) setSelected(null); }}
+            onKeyDown={event => {
+              if (event.altKey || event.ctrlKey || event.metaKey) return;
+              if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+                event.preventDefault();
+                move(event.key === "ArrowRight" ? 1 : -1);
+              }
+            }}
+          >
+            {experience && selected !== null && (
+              <div className="ivy-career-body">
+                <div className="ivy-career-bar">
+                  <small>{String(selected + 1).padStart(2, "0")} / {experience.period}</small>
+                  <button type="button" onClick={() => setSelected(null)}
+                    aria-label={locale === "en" ? "Close" : "Fechar"}>×</button>
+                </div>
+                <div aria-live="polite" aria-atomic="true">
+                  <h3 id="career-title">{experience.company}</h3>
+                  <strong>{experience.role}</strong>
+                  <p>{experience.scope}</p>
+                </div>
+                <nav aria-label={locale === "en" ? "Career history" : "Trajetória"}>
+                  <button type="button" onClick={() => move(-1)}>← {locale === "en" ? "Previous" : "Anterior"}</button>
+                  <small>{selected + 1} / {timelineItems.length}</small>
+                  <button type="button" onClick={() => move(1)}>{locale === "en" ? "Next" : "Próxima"} →</button>
+                </nav>
               </div>
-            </dialog>
-          ))}
+            )}
+          </dialog>
         </section>
 
         <section className="ivy-about-fronts" id="frentes">

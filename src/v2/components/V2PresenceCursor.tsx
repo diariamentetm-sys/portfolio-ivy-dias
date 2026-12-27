@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { useLayoutEffect, useEffect, useRef, useState } from "react";
 import "../tokens/tokens.css";
 
 const SELF_COLOR = "#d6fa19";
@@ -35,6 +36,21 @@ type V2PresenceCursorProps = {
  * @description Site-wide Miro/FigJam “euzinho” cursor — follows the pointer on every v2 screen.
  */
 export function V2PresenceCursor(_props: V2PresenceCursorProps) {
+  // Move the portal host with the native dialog, preserving the pointer position.
+  const [host] = useState(() => document.createElement("div"));
+  useLayoutEffect(() => {
+    host.id = "ivy-cursor-host";
+    const place = () => {
+      const parent = document.querySelector("dialog.ivy-career-panel[open]") ?? document.body;
+      if (host.parentElement !== parent) parent.appendChild(host);
+    };
+    place();
+    document.addEventListener("ivy-cursor-layer", place);
+    return () => {
+      document.removeEventListener("ivy-cursor-layer", place);
+      host.remove();
+    };
+  }, [host]);
   const selfRef = useRef<HTMLDivElement>(null);
   const [enabled, setEnabled] = useState(false);
   const selfLabel = "euzinho";
@@ -104,7 +120,7 @@ export function V2PresenceCursor(_props: V2PresenceCursorProps) {
 
   if (!enabled) return null;
 
-  return (
+  return createPortal(
     <div
       className="v2-presence-layer"
       aria-hidden
@@ -138,6 +154,7 @@ export function V2PresenceCursor(_props: V2PresenceCursorProps) {
           </span>
         </div>
       </div>
-    </div>
+    </div>,
+    host,
   );
 }
