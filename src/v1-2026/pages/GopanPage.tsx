@@ -313,14 +313,14 @@ export function GopanPage() {
 
         <HandwritingTitle>{copy.loginTitle}</HandwritingTitle>
         <p className="max-w-3xl body-md mt-3 mb-6">{copy.loginBody}</p>
-        <CaseImage src={LOGIN_SRC} alt={copy.loginTitle} width={2048} height={1365} priority />
+        <CaseImage src={LOGIN_SRC} alt={copy.loginTitle} className="mx-auto max-w-[1024px]" width={2048} height={1365} priority zoomable />
 
         <div className="mt-12">
           <HandwritingTitle>{copy.propostasTitle}</HandwritingTitle>
           <p className="max-w-3xl body-md mt-3 mb-6">{copy.propostasBody}</p>
-          <CaseImage src={PROPOSTAS_SRC} alt={copy.propostasTitle} width={2048} height={1541} zoomable />
+          <CaseImage src={PROPOSTAS_SRC} alt={copy.propostasTitle} className="mx-auto max-w-[1024px]" width={2048} height={1541} zoomable />
           <div className="mt-6">
-            <CaseImage src="/images/v2/gopan/mobile.webp" width={2048} height={1365}
+            <CaseImage src="/images/v2/gopan/mobile.webp" className="mx-auto max-w-[1024px]" width={2048} height={1365}
               alt={locale === "pt" ? "Simulação e consulta de propostas no celular" : "Mobile simulation and proposal list"} zoomable />
           </div>
         </div>
@@ -328,9 +328,9 @@ export function GopanPage() {
         <div className="mt-12">
           <HandwritingTitle>{copy.simulacaoTitle}</HandwritingTitle>
           <p className="max-w-3xl body-md mt-3 mb-6">{copy.simulacaoBody}</p>
-          <CaseImage src={SIMULACAO_SRC} alt={copy.simulacaoTitle} width={2048} height={1365} zoomable />
+          <CaseImage src={SIMULACAO_SRC} alt={copy.simulacaoTitle} className="mx-auto max-w-[1024px]" width={2048} height={1365} zoomable />
           <div className="mt-6">
-            <CaseImage src="/images/v2/gopan/dados-proposta.webp" width={2048} height={1365}
+            <CaseImage src="/images/v2/gopan/dados-proposta.webp" className="mx-auto max-w-[1024px]" width={2048} height={1365}
               alt={locale === "pt" ? "Dados pessoais e endereço de cobrança da proposta" : "Personal details and billing address for the proposal"} zoomable />
           </div>
         </div>
