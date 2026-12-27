@@ -171,8 +171,8 @@ function play(id,trigger){
  audio=new Audio(src('disco.mp3'));audio.play().catch(()=>{if(session===current)msg('Som indisponível')})
  const stage=node('inset:0;background:#03031b;overflow:hidden')
  run(stage,[{opacity:0},{opacity:1,offset:.06},{opacity:1,offset:.89},{opacity:0}],10000,0,'linear')
- const crowd=document.createElement('video');crowd.playsInline=crowd.muted=crowd.loop=true;crowd.poster=src('pista.jpg');crowd.src=src('pista.mp4')
- crowd.style.cssText='width:100%;height:100%;object-fit:cover;opacity:.78'
+ const crowd=document.createElement('video');crowd.playsInline=crowd.muted=crowd.loop=true;crowd.poster=src('gatos-na-pista.jpg');crowd.src=src('gatos-na-pista.mp4')
+ crowd.style.cssText='width:100%;height:100%;object-fit:contain;opacity:.78'
  stage.append(crowd);extra=()=>crowd.pause()
  if(!low)crowd.play().catch(()=>{crowd.removeAttribute('src');crowd.load()})
  const rays=document.createElement('div');stage.append(rays)
