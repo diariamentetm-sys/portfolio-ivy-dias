@@ -78,7 +78,11 @@ function Testimonials() {
     const dialog = panel.current;
     if (!opened || !dialog) return;
     dialog.showModal();
-    return () => dialog.close();
+    document.dispatchEvent(new Event("ivy-cursor-layer"));
+    return () => {
+      dialog.close();
+      document.dispatchEvent(new Event("ivy-cursor-layer"));
+    };
   }, [opened]);
   useLayoutEffect(() => {
     if (panel.current) panel.current.scrollTop = 0;
