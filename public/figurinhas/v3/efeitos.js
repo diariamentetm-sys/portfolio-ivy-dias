@@ -20,16 +20,9 @@ function play(id,trigger){
  const w=root.clientWidth,h=root.clientHeight,low=matchMedia('(prefers-reduced-motion:reduce)').matches
  let extra=()=>{}
  const saved=[]
- for(const stamp of hero.querySelectorAll('.v2-board-stamp,.v2-stamp-ghost')){
+ if(id!=='luz')for(const stamp of hero.querySelectorAll('.v2-board-stamp,.v2-stamp-ghost')){
    saved.push([stamp,stamp.style.visibility])
    stamp.style.visibility='hidden'
- }
- function copyNote(n){
- const rect=n.getBoundingClientRect(),b=root.getBoundingClientRect(),cs=getComputedStyle(n)
- const img=node('left:'+(rect.x-b.x)+'px;top:'+(rect.y-b.y)+'px;width:'+rect.width+'px;height:'+rect.height+'px;','img')
- img.src=n.currentSrc||n.src;img.style.filter=cs.filter
- saved.push([n,n.style.visibility]);n.style.visibility='hidden'
- return img
  }
  let audio,frame
  function later(fn,t){timers.push(setTimeout(fn,t))}
@@ -173,7 +166,7 @@ function play(id,trigger){
  run(stage,[{opacity:0},{opacity:1,offset:.06},{opacity:1,offset:.8},{opacity:0}],10000,0,'ease-in-out')
  const crowd=document.createElement('video');crowd.playsInline=crowd.muted=crowd.loop=true;crowd.poster=src('gatos-na-pista.jpg');crowd.src=src('gatos-na-pista.mp4')
  crowd.style.cssText='width:100%;height:100%;object-fit:contain;opacity:.78'
- stage.append(crowd);extra=()=>crowd.pause()
+ stage.append(crowd)
  if(!low)crowd.play().catch(()=>{crowd.removeAttribute('src');crowd.load()})
  const rays=document.createElement('div');stage.append(rays)
  rays.style.cssText='position:absolute;inset:0;background:linear-gradient(#03003299,transparent 70%),repeating-conic-gradient(from 25deg at 50% 20%,transparent 0deg 9deg,#6855ff42 10deg,transparent 12deg)'
@@ -217,41 +210,46 @@ function play(id,trigger){
  if(!low){
  for(let i=0;i<42;i++){let p=node('width:4px;height:4px;border-radius:50%;background:white;box-shadow:0 0 12px 4px hsl('+i*43+' 100% 65%);left:'+Math.random()*100+'%;top:'+Math.random()*100+'%');run(p,[{opacity:0},{opacity:1,translate:'62px 35px'},{opacity:0,translate:'-80px 75px'}],1900,i*5);anim.at(-1).effect.updateTiming({iterations:5})}
  }
- sphere.style.zIndex='2'
+ const noteLayers=new Map()
+ const board=root.getBoundingClientRect()
  items.forEach((note,i)=>{
- const copy=copyNote(note)
- copy.style.zIndex='1'
- const originalOpacity=getComputedStyle(note).opacity
- run(copy,[
-   {opacity:originalOpacity},
-   {opacity:.5,offset:.12},
-   {opacity:.5,offset:.76,easing:'ease-in-out'},
-   {opacity:0},
- ],9700,0,'linear')
- // Reveal the real note under the overlay before removing the animated copy.
+ const paper=note.closest('.ivy-home__paper')||note
+ let layer=paper
+ while(layer.parentElement&&layer.parentElement!==hero)layer=layer.parentElement
+ if(layer.parentElement===hero&&!noteLayers.has(layer)){
+   noteLayers.set(layer,{zIndex:layer.style.zIndex,inert:layer.inert})
+   layer.style.zIndex='10000'
+   layer.inert=true
+ }
+ const normalOpacity=Number(getComputedStyle(note).opacity)
  run(note,[
-   {visibility:'hidden',opacity:0},
-   {visibility:'visible',opacity:0,offset:.76,easing:'ease-in-out'},
-   {visibility:'visible',opacity:originalOpacity},
+   {opacity:normalOpacity},
+   {opacity:normalOpacity*.5,offset:.12},
+   {opacity:normalOpacity*.5,offset:.76,easing:'ease-in-out'},
+   {opacity:normalOpacity},
  ],9700,0,'linear')
  if(low)return
- const bounds=copy.getBoundingClientRect(),board=root.getBoundingClientRect()
+ const bounds=paper.getBoundingClientRect()
  const x=bounds.left-board.left,y=bounds.top-board.top
  const maxX=Math.max(0,w-bounds.width),maxY=Math.max(0,h-bounds.height)
- const phase=i*2.39996,direction=i%2===0?1:-1
+ const phase=i*2.39996
  const keyframes=Array.from({length:61},(_,index)=>{
  const progress=index/60
  const drift=Math.sin(Math.PI*progress)**2
  const angle=progress*2*Math.PI
  const targetX=maxX*(.5+.43*Math.cos(angle+phase))
  const targetY=maxY*(.5+.43*Math.sin(angle*2+phase))
- return {
-   translate:drift*(targetX-x)+'px '+drift*(targetY-y)+'px',
-   rotate:direction*(360*progress-180/Math.PI*Math.sin(angle))+'deg',
+ return {translate:drift*(targetX-x)+'px '+drift*(targetY-y)+'px'}
+ })
+ run(paper,keyframes,7372,0,'linear')
+ })
+ extra=()=>{
+ crowd.pause()
+ for(const [layer,state] of noteLayers){
+   layer.style.zIndex=state.zIndex
+   layer.inert=state.inert
  }
- })
- run(copy,keyframes,7372,0,'linear')
- })
+ }
  later(stop,10000)
  }else{
    // All coordinates are in hero pixels, including transformed gallery tiles.
