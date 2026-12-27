@@ -28,19 +28,49 @@ const words = [
   { pt: "bora!", en: "let’s go!", x: 116, y: 60, width: 121, angle: -8, size: 27, bg: "var(--ivy-lime)", ink: "#101010" },
 ];
 
+// Immediate neighbours in the pile, in the same order as words.
+const neighbours = [[1, 2], [0, 3], [0, 4, 5], [1, 4], [2, 3, 6], [2], [4]];
+
+function bounceWord(svg: SVGSVGElement | null, index: number) {
+  if (!svg || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const layers = svg.querySelectorAll<SVGGElement>(".ivy-word-hop");
+  layers.forEach((layer, i) => {
+    const direct = i === index;
+    if (!direct && !neighbours[index]?.includes(i)) return;
+    if (!layer.animate || layer.getAnimations().length) return;
+    const lift = direct ? 5 : 2;
+    layer.animate([
+      { transform: "translateY(0)", easing: "ease-out" },
+      { transform: `translateY(-${lift}px)`, offset: .32, easing: "ease-in" },
+      { transform: "translateY(0)", offset: .64, easing: "ease-out" },
+      { transform: `translateY(-${lift * .23}px)`, offset: .8, easing: "ease-in" },
+      { transform: "translateY(0)" },
+    ], { duration: direct ? 370 : 295, delay: direct ? 0 : 65 });
+  });
+}
+
 function ContactWords({ english }: { english: boolean }) {
   return (
     <svg className="ivy-contact-words" viewBox="0 0 320 244" aria-hidden="true" focusable="false">
       {words.map((word, i) => (
         <g key={word.pt} transform={`translate(${word.x} ${word.y})`}>
           <g className="ivy-word-drop" style={{ animationDelay: i * 0.39 + "s" }}>
-            <g transform={`rotate(${word.angle})`}>
-              <rect x={-word.width / 2} y="-19" width={word.width} height="38" rx="19" fill={word.bg} />
-              <text textAnchor="middle" y={word.size * .33} fontSize={word.size}
-                fontWeight={i % 3 === 2 ? 600 : 800} fill={word.ink}>
-                {english ? word.en : word.pt}
-              </text>
+            <g className="ivy-word-hop">
+              <g transform={`rotate(${word.angle})`}>
+                <rect x={-word.width / 2} y="-19" width={word.width} height="38" rx="19" fill={word.bg} />
+                <text textAnchor="middle" y={word.size * .33} fontSize={word.size}
+                  fontWeight={i % 3 === 2 ? 600 : 800} fill={word.ink}>
+                  {english ? word.en : word.pt}
+                </text>
+              </g>
             </g>
+            {/* Follow the glide, but keep the hit area steady during the hop. */}
+            <rect transform={`rotate(${word.angle})`} x={-word.width / 2} y="-19"
+              width={word.width} height="38" rx="19" fill="transparent" pointerEvents="all"
+              onPointerEnter={event => {
+                if (event.pointerType === "mouse") bounceWord(event.currentTarget.ownerSVGElement, i);
+              }}
+            />
           </g>
         </g>
       ))}
