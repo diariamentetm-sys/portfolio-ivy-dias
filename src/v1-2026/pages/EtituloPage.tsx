@@ -192,7 +192,7 @@ export function EtituloPage() {
         title={page.sections.s06.title}
       >
         <ScratchColumns
-          columns={2}
+          columns={3}
           items={caseData.pains.map((pain) => ({
             t: `${pain.n} · ${pain.t}`,
             d: pain.d,
