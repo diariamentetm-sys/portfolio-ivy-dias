@@ -46,6 +46,7 @@ function Testimonials() {
   const { items, prevLabel, nextLabel, carouselLabel } = t.testimonials;
   const [index, setIndex] = useState(0);
   const start = useRef<[number, number] | null>(null);
+  const [paused, setPaused] = useState(false);
   const step = (by: number) => setIndex(i => (i + by + items.length) % items.length);
   if (!items.length) return null;
   return (
@@ -60,9 +61,12 @@ function Testimonials() {
           <button type="button" aria-label={prevLabel} onClick={() => step(-1)}>←</button>
           <span>{String(index + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}</span>
           <button type="button" aria-label={nextLabel} onClick={() => step(1)}>→</button>
+          <button type="button" className="ivy-voice-pause" aria-pressed={paused}
+            aria-label={locale === "en" ? "Pause card motion" : "Pausar movimento dos cartões"}
+            onClick={() => setPaused(p => !p)}>{paused ? "▶" : "Ⅱ"}</button>
         </div>
       </div>
-      <div className="ivy-voices-stack" aria-live="polite" aria-atomic="true"
+      <div className="ivy-voices-stack" data-paused={paused}
         onTouchStart={e => {
           const point = e.touches[0];
           start.current = e.touches.length === 1 ? [point.clientX, point.clientY] : null;
@@ -75,12 +79,33 @@ function Testimonials() {
           start.current = null;
           if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) step(dx < 0 ? 1 : -1);
         }}>
+        {[0, 1].map(side => (
+          <div className="ivy-voice-lane" key={side} aria-hidden="true">
+            {[0, 1].map(copy => (
+              <div key={copy}>
+                {items.map((_, i) => {
+                  const n = (i + side * 2) % items.length;
+                  const person = items[n];
+                  return (
+                    <button type="button" tabIndex={-1} key={person.name}
+                      onClick={() => setIndex(n)} className={"voice-paper paper-" + n}>
+                      <small>ivy.dc / 0{n + 1}</small>
+                      {person.name}
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+        ))}
+        <div className="ivy-voice-reading" aria-live="polite" aria-atomic="true">
         {items.map((item, i) => (
           <figure key={item.name} aria-hidden={i !== index}>
             <blockquote>{item.quote}</blockquote>
             <figcaption><strong>{item.name}</strong>{item.role}</figcaption>
           </figure>
         ))}
+        </div>
       </div>
     </section>
   );
