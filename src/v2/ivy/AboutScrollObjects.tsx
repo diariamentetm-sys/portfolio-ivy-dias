@@ -2,7 +2,7 @@ import { useLayoutEffect } from "react";
 import { useLocale } from "../../i18n/LocaleContext";
 
 const stages = [
-  ".ivy-section-next", ".ivy-career-heading", ".ivy-career-note",
+  ".ivy-voices-title", ".ivy-voices-stack", ".ivy-section-next", ".ivy-career-heading", ".ivy-career-note",
   ".ivy-about-fronts", ".ivy-about-fronts h2", ".ivy-about-fronts > div:first-child p",
   ".ivy-about-fronts details", ".ivy-about-study > h2", ".ivy-about-card",
   ".ivy-brand-logos__track", ".ivy-site-footer", ".ivy-about-home",

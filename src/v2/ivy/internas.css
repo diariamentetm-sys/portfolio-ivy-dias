@@ -1505,3 +1505,42 @@ body:has(.ivy-career-panel[open]) { overflow: hidden; }
   .ivy-about .intro-start .ivy-about-meta .ivy-scroll-next { left: calc(50% - 70px); right: auto; transform: translateX(-50%); }
   .ivy-about .intro-start .ivy-scroll-tip { max-width: 46vw; }
 }
+
+.ivy-voices {
+  display: grid;
+  grid-template-columns: 39% minmax(0,1fr);
+  gap: 5vw;
+  align-items: center;
+  padding: clamp(50px,7vw,124px) 4vw clamp(60px,8vw,140px) 0;
+  scroll-margin-top: 84px;
+}
+.ivy-about-study .ivy-voices h2 { font: 800 5.3vw/1 var(--ivy-font); letter-spacing: -.065em; }
+.ivy-voices-controls { display: flex; align-items: center; gap: 18px; margin-top: 32px; font: 600 15px/1 var(--ivy-font); font-variant-numeric: tabular-nums; }
+.ivy-voices-controls button { border: 0; border-radius: 50%; width: 44px; height: 44px; background: #efefef; color: black; font: 600 24px/1 var(--ivy-font); cursor: pointer; }
+.ivy-voices-controls button:is(:hover,:focus-visible) { background: var(--ivy-blue); color: white; }
+.ivy-voices-stack { display:grid; position: relative; isolation:isolate; min-width:0; }
+.ivy-voices-stack::before,.ivy-voices-stack::after {
+  content:""; position:absolute; inset:0; background:var(--ivy-lav); transform:rotate(-6deg); z-index:-1;
+}
+.ivy-voices-stack::after { background:var(--ivy-lime); transform:rotate(5deg); }
+.ivy-voices-stack figure {
+  grid-area:1/1; margin:0; background:var(--ivy-blue); color:white; padding:clamp(24px,3vw,54px);
+  display:flex; flex-direction:column; justify-content:space-between; gap:32px;
+}
+.ivy-voices-stack figure[aria-hidden="true"] { visibility:hidden; }
+.ivy-voices-stack blockquote { margin:0; font:600 clamp(18px,1.65vw,32px)/1.24 var(--ivy-font); letter-spacing:-.03em; }
+.ivy-voices-stack blockquote::before { content:"“"; display:block; font:800 72px/.72 var(--ivy-font); color:var(--ivy-lime); }
+.ivy-voices-stack figcaption { font:400 14px/1.35 var(--ivy-font); }
+.ivy-voices-stack strong { display:block; font:800 18px/1.3 var(--ivy-font); }
+@media (prefers-reduced-motion:no-preference) {
+  .ivy-voices-stack figure[aria-hidden="false"] { animation:ivy-voice .35s ease-out; }
+  @keyframes ivy-voice { from { opacity:.4; transform:rotate(-2deg) translateY(6px); } }
+}
+@media (max-width: 860px) {
+  .ivy-voices { grid-template-columns:100%; gap:40px; padding:32px 0; }
+  .ivy-about-study .ivy-voices h2 { font-size:clamp(36px,11vw,72px); }
+  .ivy-voices-stack { margin:0 3vw; }
+  .ivy-voices-stack::before { transform:rotate(-3deg); }
+  .ivy-voices-stack::after { transform:rotate(3deg); }
+  .ivy-voices-controls { margin-top:18px; }
+}

@@ -41,6 +41,51 @@ function NextSection({ id, label }: { id: string; label: string }) {
   );
 }
 
+function Testimonials() {
+  const { t, locale } = useLocale();
+  const { items, prevLabel, nextLabel, carouselLabel } = t.testimonials;
+  const [index, setIndex] = useState(0);
+  const start = useRef<[number, number] | null>(null);
+  const step = (by: number) => setIndex(i => (i + by + items.length) % items.length);
+  if (!items.length) return null;
+  return (
+    <section className="ivy-voices" id="depoimentos" aria-label={carouselLabel}
+      onKeyDown={e => {
+        if (e.key === "ArrowRight") step(1);
+        if (e.key === "ArrowLeft") step(-1);
+      }}>
+      <div className="ivy-voices-title">
+        <h2>{locale === "en" ? "testimonials" : "depoimentos"}</h2>
+        <div className="ivy-voices-controls">
+          <button type="button" aria-label={prevLabel} onClick={() => step(-1)}>←</button>
+          <span>{String(index + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}</span>
+          <button type="button" aria-label={nextLabel} onClick={() => step(1)}>→</button>
+        </div>
+      </div>
+      <div className="ivy-voices-stack" aria-live="polite" aria-atomic="true"
+        onTouchStart={e => {
+          const point = e.touches[0];
+          start.current = e.touches.length === 1 ? [point.clientX, point.clientY] : null;
+        }}
+        onTouchEnd={e => {
+          if (!start.current) return;
+          const point = e.changedTouches[0];
+          const dx = point.clientX - start.current[0];
+          const dy = point.clientY - start.current[1];
+          start.current = null;
+          if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) step(dx < 0 ? 1 : -1);
+        }}>
+        {items.map((item, i) => (
+          <figure key={item.name} aria-hidden={i !== index}>
+            <blockquote>{item.quote}</blockquote>
+            <figcaption><strong>{item.name}</strong>{item.role}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Words({ text }: { text: string }) {
   return text.split(/(\s+)/).map((part, index) =>
     part.trim() ? (
@@ -361,6 +406,8 @@ export function V2AboutPage() {
           <NextSection id="marcas" label={locale === "en" ? "Brands" : "Marcas"} />
           <h2 id="marcas">{t.about.brandsLabel}</h2>
           <BrandMarquee label={t.about.brandsLabel} />
+          <NextSection id="depoimentos" label={locale === "en" ? "Testimonials" : "Depoimentos"} />
+          <Testimonials />
           <NextSection id="rodape" label={locale === "en" ? "Contact" : "Contato"} />
         </section>
       </main>
