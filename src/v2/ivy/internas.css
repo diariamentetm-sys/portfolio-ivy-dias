@@ -193,12 +193,38 @@ html:has(.ivy-case) {
   display: grid;
   grid-template-columns: 26% 74%;
   align-items: start;
-  scroll-margin-top: 96px;
+  scroll-margin-top: 0;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .ivy-about-stack {
+    isolation: isolate;
+    overflow: clip;
+  }
+
+  .ivy-about-stack > article {
+    position: sticky;
+    top: min(var(--pin, 96px), calc(100svh - var(--plate, 0px)));
+    background: var(--ivy-paper, #fff);
+    padding-top: 12px;
+  }
+
+  .ivy-about-stack > article + article {
+    margin-top: clamp(72px, 18svh, 180px);
+  }
+
+  /* Cover the preceding text even when the next milestone is shorter. */
+  .ivy-about-stack > article::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 100vh;
+    background: inherit;
+    pointer-events: none;
+  }
 }
 
 .ivy-about-num {
-  position: sticky;
-  top: 106px;
   font: 800 13vw / 0.8 var(--ivy-font);
   letter-spacing: -0.045em;
 }

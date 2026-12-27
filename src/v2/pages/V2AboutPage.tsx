@@ -186,19 +186,21 @@ export function V2AboutPage() {
               </a>
             ))}
           </nav>
-          {timelineItems.map((item, index) => (
-            <article key={`${item.company}-${item.period}`} id={`etapa${index}`}>
-              <div className="ivy-about-num">{String(index + 1).padStart(2, "0")}</div>
-              <div className="ivy-about-story">
-                <div>
-                  <small>{item.period}</small>
-                  <h3>{item.company}</h3>
-                  <p className="ivy-about-role">{item.role}</p>
+          <div className="ivy-about-stack">
+            {timelineItems.map((item, index) => (
+              <article key={`${item.company}-${item.period}`} id={`etapa${index}`}>
+                <div className="ivy-about-num">{String(index + 1).padStart(2, "0")}</div>
+                <div className="ivy-about-story">
+                  <div>
+                    <small>{item.period}</small>
+                    <h3>{item.company}</h3>
+                    <p className="ivy-about-role">{item.role}</p>
+                  </div>
+                  <p>{item.scope}</p>
                 </div>
-                <p>{item.scope}</p>
-              </div>
-            </article>
-          ))}
+              </article>
+            ))}
+          </div>
         </section>
 
         <section className="ivy-about-fronts" id="frentes">
