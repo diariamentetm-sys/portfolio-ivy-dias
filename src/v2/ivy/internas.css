@@ -1639,8 +1639,3 @@ body:has(.ivy-career-panel[open]) { overflow: hidden; }
 .ivy-site.ivy-contact-page > .v2-contact {
   background: transparent;
 }
-
-/* Tint the anchor strip without restarting the dot grid inside it. */
-.ivy-case .ivy-case-chrome__nav {
-  background-color: rgb(0 0 0 / 6.3%);
-}
