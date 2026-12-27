@@ -1628,6 +1628,8 @@ body:has(.ivy-career-panel[open]) { overflow: hidden; }
   --ivy-page-dots: radial-gradient(circle, rgba(0,0,0,.30) 1.1px, transparent 1.45px);
 }
 .ivy-site:is(.ivy-case, .ivy-about, .ivy-contact-page, .journal-page),
+.ivy-site > .ivy-site-header,
+.ivy-case > .ivy-case-chrome,
 .ivy-about .ivy-about-hero.is-ready .ivy-about-stage,
 .ivy-case .v2-legacy-case-body > .ivy-case-quote:not(:last-child) {
   background-image: var(--ivy-page-dots);
@@ -1636,4 +1638,9 @@ body:has(.ivy-career-panel[open]) { overflow: hidden; }
 }
 .ivy-site.ivy-contact-page > .v2-contact {
   background: transparent;
+}
+
+/* Tint the anchor strip without restarting the dot grid inside it. */
+.ivy-case .ivy-case-chrome__nav {
+  background-color: rgb(0 0 0 / 6.3%);
 }
