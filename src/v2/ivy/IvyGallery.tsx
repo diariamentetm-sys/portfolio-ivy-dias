@@ -451,7 +451,7 @@ export function IvyGallery({
               {projects.map((project, index) => (
                 <div key={project.slug} aria-hidden={frameIndex !== index + 1}>
                   <h2 className="sr-only">{project.displayName}</h2>
-                  <p style={{ marginTop: 0 }}>{project.editorialTitle}</p>
+                  <p style={{ marginTop: 0, fontWeight: 600 }}>{project.editorialTitle}</p>
                   <p>{project.description}</p>
                 </div>
               ))}
