@@ -381,6 +381,31 @@
   box-shadow: none !important;
 }
 
+/* Lane keys remain stable across locales and optional blueprint rows. */
+.ivy-case .service-blueprint__notes-row[data-lane="journey"] {
+  --lane-paper: var(--ivy-ink);
+  --lane-text: #fff;
+}
+.ivy-case .service-blueprint__notes-row[data-lane="actions"] {
+  --lane-paper: var(--ivy-lime);
+  --lane-text: var(--ivy-ink);
+}
+.ivy-case .service-blueprint__notes-row[data-lane="frontstage"] {
+  --lane-paper: var(--ivy-blue);
+  --lane-text: #fff;
+}
+.ivy-case .service-blueprint__notes-row[data-lane="backstage"] {
+  --lane-paper: var(--ivy-lav);
+  --lane-text: var(--ivy-ink);
+}
+.ivy-case .service-blueprint__notes-row[data-lane] .service-blueprint__sticky {
+  background: var(--lane-paper) !important;
+  color: var(--lane-text) !important;
+}
+.ivy-case .service-blueprint__notes-row[data-lane] .service-blueprint__sticky p {
+  color: var(--lane-text) !important;
+}
+
 .ivy-case .service-blueprint__sticky,
 .ivy-case .product-canvas__sticky,
 .ivy-case .feature-sequencer__sticky,
@@ -426,7 +451,6 @@
   color: #000 !important;
 }
 
-.ivy-case .service-blueprint__notes-row > :nth-child(5n + 2) .service-blueprint__sticky,
 .ivy-case .product-canvas__cell:nth-child(5n + 2) .product-canvas__sticky,
 .ivy-case .feature-sequencer__sticky:nth-child(5n + 2),
 .ivy-case .phase-roadmap__sticky:nth-child(5n + 2),
@@ -435,7 +459,6 @@
   background-color: var(--ivy-lime) !important;
 }
 
-.ivy-case .service-blueprint__notes-row > :nth-child(5n + 3) .service-blueprint__sticky,
 .ivy-case .product-canvas__cell:nth-child(5n + 3) .product-canvas__sticky,
 .ivy-case .feature-sequencer__sticky:nth-child(5n + 3),
 .ivy-case .phase-roadmap__sticky:nth-child(5n + 3),
@@ -445,7 +468,6 @@
   color: #fff !important;
 }
 
-.ivy-case .service-blueprint__notes-row > :nth-child(5n + 3) .service-blueprint__sticky p,
 .ivy-case .product-canvas__cell:nth-child(5n + 3) .product-canvas__sticky p,
 .ivy-case .feature-sequencer__sticky:nth-child(5n + 3) p,
 .ivy-case .phase-roadmap__sticky:nth-child(5n + 3) p {
