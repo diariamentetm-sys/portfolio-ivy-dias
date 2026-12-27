@@ -12,9 +12,9 @@ import { useContent } from "../../content/ContentContext";
 import { resolveCaseStudyConfig } from "../../data/seedProjects";
 import { useLocale } from "../../i18n/LocaleContext";
 
-const LOGIN_SRC = "/images/v2/gopan/login.png";
-const PROPOSTAS_SRC = "/images/v2/gopan/propostas.png";
-const SIMULACAO_SRC = "/images/v2/gopan/simulacao.png";
+const LOGIN_SRC = "/images/v2/gopan/login.webp";
+const PROPOSTAS_SRC = "/images/v2/gopan/propostas.webp";
+const SIMULACAO_SRC = "/images/v2/gopan/simulacao.webp";
 const FLUXO_SRC = "/images/v2/gopan/fluxo-simulacao-leves.png?v=2";
 const JORNADA_OPERADOR_SRC = "/images/v2/gopan/jornada-operador.jpg";
 
@@ -313,18 +313,26 @@ export function GopanPage() {
 
         <HandwritingTitle>{copy.loginTitle}</HandwritingTitle>
         <p className="max-w-3xl body-md mt-3 mb-6">{copy.loginBody}</p>
-        <CaseImage src={LOGIN_SRC} alt={copy.loginTitle} priority />
+        <CaseImage src={LOGIN_SRC} alt={copy.loginTitle} width={2048} height={1365} priority />
 
         <div className="mt-12">
           <HandwritingTitle>{copy.propostasTitle}</HandwritingTitle>
           <p className="max-w-3xl body-md mt-3 mb-6">{copy.propostasBody}</p>
-          <CaseImage src={PROPOSTAS_SRC} alt={copy.propostasTitle} />
+          <CaseImage src={PROPOSTAS_SRC} alt={copy.propostasTitle} width={2048} height={1541} zoomable />
+          <div className="mt-6">
+            <CaseImage src="/images/v2/gopan/mobile.webp" width={2048} height={1365}
+              alt={locale === "pt" ? "Simulação e consulta de propostas no celular" : "Mobile simulation and proposal list"} zoomable />
+          </div>
         </div>
 
         <div className="mt-12">
           <HandwritingTitle>{copy.simulacaoTitle}</HandwritingTitle>
           <p className="max-w-3xl body-md mt-3 mb-6">{copy.simulacaoBody}</p>
-          <CaseImage src={SIMULACAO_SRC} alt={copy.simulacaoTitle} />
+          <CaseImage src={SIMULACAO_SRC} alt={copy.simulacaoTitle} width={2048} height={1365} zoomable />
+          <div className="mt-6">
+            <CaseImage src="/images/v2/gopan/dados-proposta.webp" width={2048} height={1365}
+              alt={locale === "pt" ? "Dados pessoais e endereço de cobrança da proposta" : "Personal details and billing address for the proposal"} zoomable />
+          </div>
         </div>
       </CaseBlockSection>
 
