@@ -1,3 +1,4 @@
+import { BlueprintCarouselScroll } from "../../components/cases/BlueprintCarouselScroll";
 import { CaseBlockSection, CaseImage, CaseQuote } from "../../components/cases/CaseBlocks";
 import { FeatureSequencer } from "../../components/cases/FeatureSequencer";
 import { ProductCanvas } from "../../components/cases/ProductCanvas";
@@ -1555,6 +1556,15 @@ function ToolCaption({ label, tool }: { label: string; tool: string }) {
   );
 }
 
+// Group the AS-IS findings by activity across both translations.
+const riskMoments = [
+  {pt: "Busca e acesso",en: "Search and access",pains: [0,4],opportunities: [0,5,7]},
+  {pt: "Interpretação",en: "Interpretation",pains: [2],opportunities: [1,6]},
+  {pt: "Comparação",en: "Comparison",pains: [5,6],opportunities: [2,8]},
+  {pt: "Integração",en: "Integration",pains: [7],opportunities: [3]},
+  {pt: "Decisão",en: "Decision",pains: [1,3],opportunities: [4,9]},
+] as const;
+
 export function RiskaiPage() {
   const { locale } = useLocale();
   const { content } = useContent();
@@ -1678,16 +1688,28 @@ export function RiskaiPage() {
         title={copy.definitionTitle}
         toolLabel={copy.toolLabel}
       >
-        <div>
-          <h3 className="v2-case-hand-title">{copy.painsLabel}</h3>
-          <ToolCaption label={copy.toolLabel} tool={copy.painsTool} />
-          <ScratchColumns items={copy.pains} />
-        </div>
-        <div className="mt-12">
-          <h3 className="v2-case-hand-title">{copy.opportunitiesLabel}</h3>
-          <ToolCaption label={copy.toolLabel} tool={copy.opportunitiesTool} />
-          <ScratchColumns items={copy.opportunities} />
-        </div>
+        <BlueprintCarouselScroll className="risk-timeline">
+          <div className="risk-track">
+            {riskMoments.map((stage, i) => (
+              <div className="risk-stage" key={stage.pt}>
+                <div className="risk-pains">
+                  <strong>{copy.painsLabel}</strong>
+                  {stage.pains.map(k => (
+                    <p key={k}><b>{copy.pains[k].t}</b>{copy.pains[k].d}</p>
+                  ))}
+                </div>
+                <h3 className="risk-axis"><span>0{i + 1}</span>{stage[locale]}</h3>
+                <div className="risk-gains">
+                  <strong>{copy.opportunitiesLabel}</strong>
+                  {stage.opportunities.map(k => (
+                    <p key={k}><b>{copy.opportunities[k].t}</b>{copy.opportunities[k].d}</p>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </BlueprintCarouselScroll>
+        <ToolCaption label={copy.toolLabel} tool={copy.painsTool + " / " + copy.opportunitiesTool} />
       </CaseBlockSection>
 
       <CaseBlockSection
