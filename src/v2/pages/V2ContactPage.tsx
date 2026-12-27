@@ -17,6 +17,37 @@ type ContactChannel = {
   external?: boolean;
 };
 
+// Resting positions in the illustration's own coordinate system.
+const words = [
+  { pt: "UX", en: "UX", x: 189, y: 218, width: 78, angle: 4, size: 28, bg: "#101010", ink: "var(--ivy-lime)" },
+  { pt: "que ideia!", en: "great idea!", x: 85, y: 204, width: 154, angle: -15, size: 26, bg: "var(--ivy-lime)", ink: "#101010" },
+  { pt: "pesquisa", en: "research", x: 234, y: 182, width: 168, angle: 16, size: 28, bg: "var(--ivy-lav)", ink: "#101010" },
+  { pt: "escuta", en: "listen", x: 81, y: 163, width: 135, angle: -14, size: 28, bg: "var(--ivy-blue)", ink: "#fff" },
+  { pt: "produto", en: "product", x: 147, y: 114, width: 160, angle: 9, size: 29, bg: "#efefef", ink: "#101010" },
+  { pt: "CX", en: "CX", x: 292, y: 137, width: 82, angle: 82, size: 28, bg: "#101010", ink: "var(--ivy-lime)" },
+  { pt: "bora!", en: "let’s go!", x: 116, y: 60, width: 121, angle: -8, size: 27, bg: "var(--ivy-lime)", ink: "#101010" },
+];
+
+function ContactWords({ english }: { english: boolean }) {
+  return (
+    <svg className="ivy-contact-words" viewBox="0 0 320 244" aria-hidden="true" focusable="false">
+      {words.map((word, i) => (
+        <g key={word.pt} transform={`translate(${word.x} ${word.y})`}>
+          <g className="ivy-word-drop" style={{ animationDelay: i * 0.39 + "s" }}>
+            <g transform={`rotate(${word.angle})`}>
+              <rect x={-word.width / 2} y="-19" width={word.width} height="38" rx="19" fill={word.bg} />
+              <text textAnchor="middle" y={word.size * .33} fontSize={word.size}
+                fontWeight={i % 3 === 2 ? 600 : 800} fill={word.ink}>
+                {english ? word.en : word.pt}
+              </text>
+            </g>
+          </g>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 /**
  * @description v2 Contact — channels only (no form), lime post-it stage.
  */
@@ -67,18 +98,13 @@ export function V2ContactPage() {
         locale={locale}
       />
       <IvySiteHeader />
-      <img
-        className="v2-contact__sticker"
-        src="/images/v2/stickers/boa-noiti-contact.png"
-        alt=""
-        aria-hidden
-        width={242}
-        height={242}
-        decoding="async"
-      />
+
       <main className="v2-contact">
         <p className="v2-contact__eyebrow">{t.nav.contact}</p>
-        <h1 className="v2-contact__title">{t.contact.title}</h1>
+        <div className="ivy-contact-heading">
+          <h1 className="v2-contact__title">{t.contact.title}</h1>
+          <ContactWords english={locale === "en"} />
+        </div>
 
         <div className="v2-contact__grid">
           <p className="v2-contact__lede">{t.contact.subtitle}</p>
