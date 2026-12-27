@@ -124,7 +124,7 @@ export function V2CaseChrome({
       className="v2-root ivy-site ivy-case"
       id="topo"
       style={{
-        background: "#fff",
+        backgroundColor: "#fff",
         color: "#000",
         ["--v2-case-stage" as string]: stageColor,
       }}

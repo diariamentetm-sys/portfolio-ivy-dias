@@ -149,7 +149,7 @@ export function BlogPostPage() {
             </div>
           ) : null}
 
-          <div className="section-narrative bg-white pt-10 md:pt-14">
+          <div className="section-narrative pt-10 md:pt-14">
             <div className="max-w-3xl">
               <BlogBody body={postCopy.body} />
               <div className="mt-8 pt-8 border-t border-neutral-200">

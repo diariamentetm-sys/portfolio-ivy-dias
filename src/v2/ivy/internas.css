@@ -1625,7 +1625,7 @@ body:has(.ivy-career-panel[open]) { overflow: hidden; }
 
 /* Same dot size and pitch as the home board, lighter on reading surfaces. */
 .ivy-site:is(.ivy-case, .ivy-about, .ivy-contact-page, .journal-page) {
-  --ivy-page-dots: radial-gradient(rgba(0,0,0,.16) 1.1px, transparent 1.45px);
+  --ivy-page-dots: radial-gradient(circle, rgba(0,0,0,.30) 1.1px, transparent 1.45px);
 }
 .ivy-site:is(.ivy-case, .ivy-about, .ivy-contact-page, .journal-page),
 .ivy-about .ivy-about-hero.is-ready .ivy-about-stage,
