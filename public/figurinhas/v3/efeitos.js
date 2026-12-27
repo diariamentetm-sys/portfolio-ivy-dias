@@ -224,10 +224,16 @@ function play(id,trigger){
  const originalOpacity=getComputedStyle(note).opacity
  run(copy,[
    {opacity:originalOpacity},
-   {opacity:.5,offset:.12,easing:'linear'},
-   {opacity:.5,offset:.8,easing:'ease-in-out'},
-   {opacity:originalOpacity},
- ],10000,0,'linear')
+   {opacity:.5,offset:.12},
+   {opacity:.5,offset:.76,easing:'ease-in-out'},
+   {opacity:0},
+ ],9700,0,'linear')
+ // Reveal the real note under the overlay before removing the animated copy.
+ run(note,[
+   {visibility:'hidden',opacity:0},
+   {visibility:'visible',opacity:0,offset:.76,easing:'ease-in-out'},
+   {visibility:'visible',opacity:originalOpacity},
+ ],9700,0,'linear')
  if(low)return
  const bounds=copy.getBoundingClientRect(),board=root.getBoundingClientRect()
  const x=bounds.left-board.left,y=bounds.top-board.top
@@ -244,7 +250,7 @@ function play(id,trigger){
    rotate:direction*(360*progress-180/Math.PI*Math.sin(angle))+'deg',
  }
  })
- run(copy,keyframes,9950,0,'linear')
+ run(copy,keyframes,7372,0,'linear')
  })
  later(stop,10000)
  }else{
