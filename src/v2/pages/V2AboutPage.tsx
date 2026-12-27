@@ -201,8 +201,11 @@ export function V2AboutPage() {
             </div>
             <div className="ivy-about-meta">
               <span>Porto / Portugal</span>
-              <a href="#trajetoria">
-                {locale === "en" ? "My path ↓" : "Minha trajetória ↓"}
+              <a className="ivy-scroll-next" href="#trajetoria"
+                aria-label={locale === "en" ? "Continue to my path" : "Continuar para minha trajetória"}>
+                <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3v17m-7-7 7 7 7-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
               </a>
             </div>
           </div>

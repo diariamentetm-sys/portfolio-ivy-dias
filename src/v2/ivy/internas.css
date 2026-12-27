@@ -1433,3 +1433,39 @@ body:has(.ivy-career-panel[open]) { overflow: hidden; }
     min-height: calc(100dvh - var(--ivy-about-offset));
   }
 }
+
+.ivy-about .ivy-about-meta {
+  min-height: 44px;
+  align-items: center;
+  bottom: max(14px, env(safe-area-inset-bottom));
+}
+.ivy-about .ivy-about-meta .ivy-scroll-next {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: white;
+  background: var(--ivy-blue);
+}
+.ivy-scroll-next:focus-visible { outline: 2px solid black; outline-offset: 3px; }
+@media (max-width: 370px) {
+  .ivy-about .ivy-about-meta .ivy-scroll-next { left: auto; right: 0; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ivy-about-hero.is-ready:not(.intro-complete) .ivy-scroll-next {
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 -6px;
+  }
+  .ivy-about-hero.intro-complete .ivy-scroll-next {
+    transition: opacity .32s ease, translate .32s ease-out;
+  }
+  .ivy-about-hero.intro-complete .ivy-scroll-next svg {
+    animation: ivy-next-hint 1.2s ease-in-out .32s 2;
+  }
+  @keyframes ivy-next-hint { 50% { transform: translateY(3px); } }
+}
