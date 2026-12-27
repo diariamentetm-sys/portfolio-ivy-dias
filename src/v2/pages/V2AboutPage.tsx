@@ -19,6 +19,28 @@ const careerNotes: Record<string, [string, string]> = {
   Vaibes: ["Aguardando a AIMA, abri um estúdio.", "While waiting for AIMA, I started a studio."],
 };
 
+function goToSection(id: string) {
+  const section = document.getElementById(id);
+  if (!section) return;
+  section.tabIndex = -1;
+  section.focus({ preventScroll: true });
+  section.scrollIntoView({
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    block: "start",
+  });
+}
+
+function NextSection({ id, label }: { id: string; label: string }) {
+  return (
+    <button className="ivy-section-next" type="button" aria-label={label}
+      onClick={() => goToSection(id)}>
+      <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3v17m-7-7 7 7 7-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+    </button>
+  );
+}
+
 function Words({ text }: { text: string }) {
   return text.split(/(\s+)/).map((part, index) =>
     part.trim() ? (
@@ -201,12 +223,21 @@ export function V2AboutPage() {
             </div>
             <div className="ivy-about-meta">
               <span>Porto / Portugal</span>
-              <a className="ivy-scroll-next" href="#trajetoria"
-                aria-label={locale === "en" ? "Continue to my path" : "Continuar para minha trajetória"}>
+              <button type="button" className="ivy-scroll-next"
+                aria-label={locale === "en" ? "Continue reading" : "Continuar a leitura"}
+                onClick={event => {
+                  const hero = event.currentTarget.closest("#sobre");
+                  if (hero?.classList.contains("is-ready") && !hero.classList.contains("intro-complete")) {
+                    window.scrollBy({ top: window.innerHeight * .42, behavior: "smooth" });
+                  } else {
+                    goToSection("trajetoria");
+                  }
+                }}>
                 <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none">
                   <path d="M12 3v17m-7-7 7 7 7-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
-              </a>
+                <span className="ivy-scroll-tip">{locale === "en" ? "Scroll to discover" : "Role para descobrir"}</span>
+              </button>
             </div>
           </div>
         </section>
@@ -276,6 +307,7 @@ export function V2AboutPage() {
               </div>
             )}
           </dialog>
+          <NextSection id="frentes" label={locale === "en" ? "Expertise" : "Áreas de atuação"} />
         </section>
 
         <section className="ivy-about-fronts" id="frentes">
@@ -297,6 +329,7 @@ export function V2AboutPage() {
               </details>
             ))}
           </div>
+          <NextSection id="formacao" label={locale === "en" ? "Education" : "Formação"} />
         </section>
 
         <section className="ivy-about-study" id="formacao">
@@ -312,7 +345,8 @@ export function V2AboutPage() {
               </article>
             ))}
           </div>
-          <h2>{t.about.languagesLabel}</h2>
+          <NextSection id="idiomas" label={locale === "en" ? "Languages" : "Idiomas"} />
+          <h2 id="idiomas">{t.about.languagesLabel}</h2>
           <div className="ivy-about-cards ivy-about-cards--lang">
             {t.about.languages.map((lang) => (
               <article className="ivy-about-card" key={lang.id}>
@@ -324,8 +358,10 @@ export function V2AboutPage() {
               </article>
             ))}
           </div>
-          <h2>{t.about.brandsLabel}</h2>
+          <NextSection id="marcas" label={locale === "en" ? "Brands" : "Marcas"} />
+          <h2 id="marcas">{t.about.brandsLabel}</h2>
           <BrandMarquee label={t.about.brandsLabel} />
+          <NextSection id="rodape" label={locale === "en" ? "Contact" : "Contato"} />
         </section>
       </main>
       <IvySiteFooter contactLead />

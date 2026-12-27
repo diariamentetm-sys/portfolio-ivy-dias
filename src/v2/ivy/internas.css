@@ -1456,16 +1456,52 @@ body:has(.ivy-career-panel[open]) { overflow: hidden; }
   .ivy-about .ivy-about-meta .ivy-scroll-next { left: auto; right: 0; transform: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .ivy-about-hero.is-ready:not(.intro-complete) .ivy-scroll-next {
-    visibility: hidden;
-    opacity: 0;
-    translate: 0 -6px;
-  }
-  .ivy-about-hero.intro-complete .ivy-scroll-next {
-    transition: opacity .32s ease, translate .32s ease-out;
-  }
-  .ivy-about-hero.intro-complete .ivy-scroll-next svg {
+  .ivy-about-hero:is(.intro-start, .intro-complete) .ivy-scroll-next svg,
+  .ivy-section-next.is-inview svg {
     animation: ivy-next-hint 1.2s ease-in-out .32s 2;
   }
   @keyframes ivy-next-hint { 50% { transform: translateY(3px); } }
+  .ivy-about .ivy-stage.has-entered:not(.is-inview) {
+    transition: opacity .25s ease, translate .3s ease;
+  }
+  .ivy-about .ivy-career-note.ivy-wait:not(.is-inview) span {
+    transition: opacity .24s ease, transform .32s ease;
+  }
+}
+.ivy-about .ivy-scroll-next, .ivy-about .ivy-section-next {
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.ivy-about .ivy-section-next {
+  display: grid;
+  place-items: center;
+  grid-column: 1 / -1;
+  margin: clamp(24px, 3vw, 48px) auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: white;
+  background: var(--ivy-blue);
+}
+.ivy-about-fronts .ivy-section-next { background: white; color: var(--ivy-blue); }
+.ivy-section-next:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
+.ivy-about .ivy-scroll-tip {
+  display: none;
+  position: absolute;
+  left: calc(100% + 10px);
+  width: max-content;
+  max-width: 29vw;
+  color: #111;
+  text-align: left;
+  font: 600 14px/1.1 var(--ivy-font);
+}
+.ivy-about .intro-start .ivy-scroll-tip { display: block; }
+.ivy-about :is(#idiomas, #marcas, #frentes, #formacao, #trajetoria, #rodape) {
+  scroll-margin-top: var(--ivy-about-offset, 84px);
+}
+@media (max-width: 410px) {
+  .ivy-about .intro-start .ivy-about-meta > span { visibility: hidden; }
+  .ivy-about .intro-start .ivy-about-meta .ivy-scroll-next { left: calc(50% - 70px); right: auto; transform: translateX(-50%); }
+  .ivy-about .intro-start .ivy-scroll-tip { max-width: 46vw; }
 }

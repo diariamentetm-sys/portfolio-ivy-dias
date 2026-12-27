@@ -81,6 +81,7 @@ export function AboutHighlighter() {
 
     const draw = () => {
       if (!lines.length) return;
+      hero.classList.toggle("intro-start", progress < .025);
       hero.classList.toggle("intro-complete", progress === 1);
       const drawn = startAt + (total - startAt) * progress;
       const line =
@@ -323,7 +324,7 @@ export function AboutHighlighter() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pageshow", measure);
       copy.querySelectorAll(".ivy-ink").forEach((node) => node.remove());
-      hero.classList.remove("is-ready", "intro-complete");
+      hero.classList.remove("is-ready", "intro-complete", "intro-start");
     };
   }, []);
 

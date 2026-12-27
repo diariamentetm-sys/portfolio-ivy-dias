@@ -2,7 +2,7 @@ import { useLayoutEffect } from "react";
 import { useLocale } from "../../i18n/LocaleContext";
 
 const stages = [
-  ".ivy-career-heading", ".ivy-career-note",
+  ".ivy-section-next", ".ivy-career-heading", ".ivy-career-note",
   ".ivy-about-fronts", ".ivy-about-fronts h2", ".ivy-about-fronts > div:first-child p",
   ".ivy-about-fronts details", ".ivy-about-study > h2", ".ivy-about-card",
   ".ivy-brand-logos__track", ".ivy-site-footer", ".ivy-about-home",
@@ -18,15 +18,21 @@ export function AboutScrollObjects() {
     const nodes = Array.from(page.querySelectorAll<HTMLElement>(stages));
     const show = (node: HTMLElement, delay = 0) => {
       node.style.setProperty("--about-delay", delay + "ms");
-      node.classList.add("is-inview");
-      observer.unobserve(node);
-      endObserver.unobserve(node);
+      node.classList.add("is-inview", "has-entered");
+
     };
     const reveal: IntersectionObserverCallback = entries => {
       let index = 0;
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
         const node = entry.target as HTMLElement;
+        if (!entry.isIntersecting) {
+          // Rewind only at the lower edge. Keep earlier content ready above.
+          if (entry.rootBounds && entry.boundingClientRect.top >= entry.rootBounds.bottom &&
+              !node.matches(":focus-visible") && !node.querySelector(":focus-visible")) {
+            node.classList.remove("is-inview");
+          }
+          continue;
+        }
         show(node, Math.min(index++, 4) * 70);
       }
     };
@@ -61,7 +67,7 @@ export function AboutScrollObjects() {
       endObserver.disconnect();
       document.removeEventListener("focusin", focus);
       nodes.forEach(node => {
-        node.classList.remove("ivy-wait", "ivy-stage", "is-inview");
+        node.classList.remove("ivy-wait", "ivy-stage", "is-inview", "has-entered");
         node.style.removeProperty("--about-delay");
       });
     };
