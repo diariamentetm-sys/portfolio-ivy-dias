@@ -170,7 +170,7 @@ function play(id,trigger){
  const session=current
  audio=new Audio(src('disco.mp3'));audio.play().catch(()=>{if(session===current)msg('Som indisponível')})
  const stage=node('inset:0;background:#03031b;overflow:hidden')
- run(stage,[{opacity:0},{opacity:1,offset:.06},{opacity:1,offset:.89},{opacity:0}],10000,0,'linear')
+ run(stage,[{opacity:0},{opacity:1,offset:.06},{opacity:1,offset:.8},{opacity:0}],10000,0,'ease-in-out')
  const crowd=document.createElement('video');crowd.playsInline=crowd.muted=crowd.loop=true;crowd.poster=src('gatos-na-pista.jpg');crowd.src=src('gatos-na-pista.mp4')
  crowd.style.cssText='width:100%;height:100%;object-fit:contain;opacity:.78'
  stage.append(crowd);extra=()=>crowd.pause()
@@ -180,46 +180,54 @@ function play(id,trigger){
  const sphere=node('top:0;left:50%;translate:-50% 0;width:min(55vw,37vh);aspect-ratio:1;filter:drop-shadow(0 0 18px #8274fe)','canvas')
  sphere.width=sphere.height=400
  const ctx=sphere.getContext('2d')
- const start=performance.now(),step=Math.PI/24
- const sheen=ctx.createRadialGradient(-55,-65,8,-20,-20,215)
- sheen.addColorStop(0,'#e2eeff')
- sheen.addColorStop(.55,'#575bb1')
- sheen.addColorStop(1,'#111331')
- // Follow each mirror tile as it travels across the visible hemisphere.
+ const texture=new Image()
+ const radius=168
+ const columns=Array.from({length:radius},(_,i)=>{
+ const x=(i+.5)*2/radius-1
+ return {longitude:Math.asin(x),height:2*radius*Math.sqrt(1-x*x)}
+ })
+ texture.onload=()=>{
+ if(current!==session)return
+ const start=performance.now()
+ const scale=texture.naturalWidth/400
+ const imageX=17*scale,imageY=11*scale,imageSize=168*scale
  function spin(now){
- const angle=low?0:(now-start)*Math.PI/2600
- const shift=angle/step,first=Math.floor(shift)
- ctx.clearRect(0,0,400,400);ctx.fillStyle='#ccc';ctx.fillRect(198,0,4,50)
- ctx.save();ctx.translate(200,206);ctx.beginPath();ctx.arc(0,0,168,0,Math.PI*2);ctx.clip()
- ctx.fillStyle=sheen;ctx.fillRect(-168,-168,336,336)
- for(let row=0;row<20;row++){
- const a=(row/20-.5)*Math.PI,b=a+Math.PI/20
- for(let k=-1;k<24;k++){
- const u=(k+shift-first)*step-Math.PI/2,v=u+step
- const tile=(k-first+480)%48
- const glint=(1+Math.cos(tile*Math.PI/6+row*2.7))/2
- const light=.15+.72*glint**3
- ctx.beginPath()
- for(const [lat,lon] of [[a,u],[a,v],[b,v],[b,u]]){
- const visibleLon=Math.max(-Math.PI/2,Math.min(Math.PI/2,lon))
- ctx.lineTo(168*Math.cos(lat)*Math.sin(visibleLon),168*Math.sin(lat))
+ const angle=low?0:(now-start)*Math.PI/3200
+ ctx.clearRect(0,0,400,400)
+ ctx.fillStyle='#a5a4b5';ctx.fillRect(199,0,2,43)
+ ctx.save();ctx.translate(200,206)
+ ctx.beginPath();ctx.arc(0,0,radius,0,Math.PI*2);ctx.clip()
+ for(let i=0;i<columns.length;i++){
+ const {longitude,height}=columns[i]
+ const sourceX=(1+Math.sin(longitude-angle))/2
+ const sourceHeight=imageSize*Math.sqrt(1-(2*sourceX-1)**2)
+ ctx.drawImage(texture,imageX+sourceX*(imageSize-1),imageY+(imageSize-sourceHeight)/2,1,sourceHeight,i*2-radius,-height/2,2,height)
  }
- ctx.closePath();ctx.fillStyle='rgba(195,225,255,'+light+')'
- ctx.fill();ctx.strokeStyle='#00063299';ctx.lineWidth=1;ctx.stroke()
- }}
+ const shade=ctx.createRadialGradient(-45,-60,55,0,0,radius)
+ shade.addColorStop(0,'transparent')
+ shade.addColorStop(1,'#08061680')
+ ctx.fillStyle=shade;ctx.fillRect(-radius,-radius,2*radius,2*radius)
  ctx.restore()
  if(!low)frame=requestAnimationFrame(spin)
  }
  spin(start)
- run(sphere,low?[{opacity:0},{opacity:1},{opacity:0}]:[{transform:'translateY(-110%)'},{transform:'none',offset:.08},{transform:'none',offset:.91},{transform:'translateY(-120%)'}],10000,0,'linear')
+ }
+ texture.src=src('fx.png')
+ run(sphere,low?[{opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.82},{opacity:0}]:[{transform:'translateY(-110%)',opacity:0},{transform:'none',opacity:1,offset:.1},{transform:'none',opacity:1,offset:.84},{transform:'translateY(-110%)',opacity:0}],10000,0,'ease-in-out')
  if(!low){
  for(let i=0;i<42;i++){let p=node('width:4px;height:4px;border-radius:50%;background:white;box-shadow:0 0 12px 4px hsl('+i*43+' 100% 65%);left:'+Math.random()*100+'%;top:'+Math.random()*100+'%');run(p,[{opacity:0},{opacity:1,translate:'62px 35px'},{opacity:0,translate:'-80px 75px'}],1900,i*5);anim.at(-1).effect.updateTiming({iterations:5})}
  }
  sphere.style.zIndex='2'
  items.forEach((note,i)=>{
  const copy=copyNote(note)
- copy.style.opacity='.5'
  copy.style.zIndex='1'
+ const originalOpacity=getComputedStyle(note).opacity
+ run(copy,[
+   {opacity:originalOpacity},
+   {opacity:.5,offset:.12,easing:'linear'},
+   {opacity:.5,offset:.8,easing:'ease-in-out'},
+   {opacity:originalOpacity},
+ ],10000,0,'linear')
  if(low)return
  const bounds=copy.getBoundingClientRect(),board=root.getBoundingClientRect()
  const x=bounds.left-board.left,y=bounds.top-board.top
