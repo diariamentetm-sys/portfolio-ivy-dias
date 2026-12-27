@@ -914,7 +914,6 @@ html:has(.ivy-case) .v2-postit-focus__quote {
 .ivy-case .case-mvp > div:nth-child(2) { background: var(--ivy-lav); }
 .ivy-case .case-criteria__column:nth-child(3) {
   background: var(--ivy-blue);
-  color: #fff;
 }
 .ivy-case .case-criteria__column:nth-child(3) :is(h2,h3,h4,.v2-case-hand-title) {
   color: #fff !important;
@@ -926,7 +925,7 @@ html:has(.ivy-case) .v2-postit-focus__quote {
   padding: 0;
   margin: 0;
 }
-.ivy-case .case-criteria li {
+.ivy-case .case-criteria .case-criteria__column > ul > li {
   margin: 0;
   padding: 14px 16px;
   border-radius: 8px;
