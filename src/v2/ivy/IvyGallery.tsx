@@ -450,8 +450,8 @@ export function IvyGallery({
             <div className="ivy-home__copy" data-case-stage-title={frameProject.slug}>
               {projects.map((project, index) => (
                 <div key={project.slug} aria-hidden={frameIndex !== index + 1}>
-                  <h2>{project.displayName}</h2>
-                  <p>{project.editorialTitle}</p>
+                  <h2 className="sr-only">{project.displayName}</h2>
+                  <p style={{ marginTop: 0 }}>{project.editorialTitle}</p>
                   <p>{project.description}</p>
                 </div>
               ))}
