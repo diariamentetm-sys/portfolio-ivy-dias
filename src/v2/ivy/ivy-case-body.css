@@ -1094,5 +1094,12 @@ html:has(.ivy-case) .v2-postit-focus__quote {
 }
 
 .ivy-case #case-content .etitulo-onboarding .tobe-journey__card > p.tobe-journey__step-title {
-  font-weight: 600 !important;
+  font-weight: 700 !important;
+  font-size: 16px !important;
+  line-height: 1.2 !important;
+  padding-bottom: 4px;
+}
+
+.ivy-case #case-content .etitulo-onboarding .tobe-journey__card > p.tobe-journey__step-body {
+  font-weight: 400 !important;
 }
