@@ -57,12 +57,12 @@ export function TrusthubPage() {
     <CaseStudyLayout config={config}>
       <CaseBlockSection number="01" label={copy.overviewLabel} title={copy.overviewTitle}>
         <p className="max-w-3xl body-md">{copy.overviewBody}</p>
-        <div className="mx-auto mt-8 w-full max-w-[415px]">
+        <div className="mt-8" style={{ width: "min(100%, 1280px)", marginInline: "auto" }}>
           <CaseImage
-            src="/images/trusthub-overview.webp"
+            src="/images/trusthub-overview.jpg?v=7706c2a3"
             alt={locale === "pt" ? "Visão geral da Conta Pag Digital da TrustHub" : "TrustHub digital payment account overview"}
-            width={415}
-            height={2048}
+            width={2560}
+            height={12626}
             priority
             zoomable
           />
