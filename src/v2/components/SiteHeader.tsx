@@ -22,7 +22,6 @@ import {
   type NavZoomKey,
 } from "../motion/navPostitZoom";
 import { releaseNavVeil } from "../motion/navVeil";
-import { openTestimonials } from "../motion/openTestimonials";
 import { queueHomeCollapse } from "../motion/homeCollapse";
 import {
   ensureHomeOriginReturn,
@@ -33,15 +32,10 @@ import { samePath } from "../motion/samePath";
 import { v2Theme } from "../tokens/theme";
 import { CircleReveal } from "./CircleReveal";
 
-function isOfficialHomePath(pathname: string): boolean {
-  return /^\/(pt|en)\/?$/.test(pathname);
-}
-
 /** Stage color of the current internal page — used to collapse back to the hero. */
 function stageColorFromPath(pathname: string): string | null {
   /* About / contact / journal share the dotted board — collapse with board gray. */
   if (/\/about\/?$/.test(pathname)) return v2Theme.colors.board;
-  if (/\/testimonials\/?$/.test(pathname)) return NAV_POSTIT_COLOR.testimonials;
   if (/\/contact\/?$/.test(pathname)) return v2Theme.colors.board;
   if (/\/entre-jornadas(\/|$)/.test(pathname)) return v2Theme.colors.board;
   if (pathname.includes("/cases/")) return null;
@@ -75,7 +69,7 @@ type NavItem = {
 
 /**
  * @description Header: hamburger drawer + centered logo + lang switch (all breakpoints).
- * Most nav items use a circle wipe; Depoimentos opens Post-it Focus on the hero.
+ * Most nav items use a circle wipe.
  */
 export function SiteHeader({ brandHref = "/" }: SiteHeaderProps) {
   const { locale, setLocale, t } = useLocale();
@@ -102,11 +96,6 @@ export function SiteHeader({ brandHref = "/" }: SiteHeaderProps) {
 
   const leftItems: NavItem[] = [
     { key: "about", href: "/about", label: t.nav.about },
-    {
-      key: "testimonials",
-      href: "/testimonials",
-      label: t.nav.testimonials,
-    },
   ];
 
   const rightItems: NavItem[] = [
@@ -178,16 +167,6 @@ export function SiteHeader({ brandHref = "/" }: SiteHeaderProps) {
     closeMenu();
     if (zoom) {
       event.preventDefault();
-      return;
-    }
-
-    /* Depoimentos: same Post-it Focus as the hero mural — never a separate page. */
-    if (key === "testimonials") {
-      event.preventDefault();
-      openTestimonials(0, {
-        isHome: isOfficialHomePath(pathname),
-        navigateHome: () => navigate(lp("/")),
-      });
       return;
     }
 

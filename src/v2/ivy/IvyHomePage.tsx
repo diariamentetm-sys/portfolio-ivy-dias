@@ -62,7 +62,6 @@ export default function IvyHomePage() {
         <Link to={`/${locale}`}>{locale === "en" ? "Home" : "Início"}</Link>
         <Link to={`/${locale}/about`}>{locale === "en" ? "About" : "Sobre"}</Link>
         <Link to={`/${locale}/entre-jornadas`}>Entre Jornadas</Link>
-        <Link to={`/${locale}/testimonials`}>{locale === "en" ? "Testimonials" : "Depoimentos"}</Link>
         <Link to={`/${locale}/contact`}>{locale === "en" ? "Contact" : "Contato"}</Link>
       </footer>
     </div>

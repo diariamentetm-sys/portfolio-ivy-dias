@@ -34,7 +34,6 @@ export function IvySiteFooter({ contactLead = false }: { contactLead?: boolean }
         <Link to={`/${locale}`}>{locale === "en" ? "← Home" : "← Início"}</Link>
         <Link to={`/${locale}/about`}>{t.nav.about}</Link>
         <Link to={`/${locale}/entre-jornadas`}>{t.nav.blog}</Link>
-        <Link to={`/${locale}/testimonials`}>{t.nav.testimonials}</Link>
         <Link to={`/${locale}/contact`}>{t.nav.contact}</Link>
         <a href="#topo">{locale === "en" ? "Top ↑" : "Topo ↑"}</a>
       </div>
