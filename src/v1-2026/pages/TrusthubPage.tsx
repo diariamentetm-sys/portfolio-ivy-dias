@@ -1,46 +1,22 @@
-import { CaseBlockSection, CaseQuote } from "../../components/cases/CaseBlocks";
+import { CaseBlockSection, CaseImage, CaseQuote } from "../../components/cases/CaseBlocks";
 import { CaseStudyLayout } from "../../components/layout/CaseStudyLayout";
 import { useContent } from "../../content/ContentContext";
 import { resolveCaseStudyConfig } from "../../data/seedProjects";
 import { useLocale } from "../../i18n/LocaleContext";
-import {
-  getManagedProject,
-  getSectionImages,
-  resolveOverviewSrc,
-} from "../../utils/projectMedia";
-
-const OVERVIEW_FALLBACK = "/images/trusthub-overview.jpg";
-const OVERVIEW_CACHE_BUST = "v=20260722hq2";
-
 const PLATFORM_SCREENS = [
   {
-    src: "/images/trusthub-transferencias.png",
+    src: "/images/trusthub-transferencias.webp",
+    height: 1618,
     altPt: "TrustHub — Minhas Transferências",
     altEn: "TrustHub — My Transfers",
   },
   {
-    src: "/images/trusthub-favorecidos.png",
+    src: "/images/trusthub-favorecidos.webp",
+    height: 2038,
     altPt: "TrustHub — Favorecidos",
     altEn: "TrustHub — Recipients",
   },
 ] as const;
-
-/** Prefer the high-res local asset; CMS may still point at the old low-res PNG. */
-function resolveTrusthubOverviewSrc(src: string) {
-  const trimmed = src.trim();
-  if (
-    !trimmed ||
-    trimmed.includes("trusthub-overview.png") ||
-    /\/images\/trusthub-overview(\?|$)/.test(trimmed)
-  ) {
-    return `${OVERVIEW_FALLBACK}?${OVERVIEW_CACHE_BUST}`;
-  }
-  if (trimmed.includes("trusthub-overview.jpg")) {
-    const [path] = trimmed.split("?");
-    return `${path}?${OVERVIEW_CACHE_BUST}`;
-  }
-  return trimmed;
-}
 
 const pageCopy = {
   pt: {
@@ -76,42 +52,34 @@ export function TrusthubPage() {
   const { content } = useContent();
   const copy = pageCopy[locale];
   const config = resolveCaseStudyConfig("trusthub", locale, content.projects);
-  const project = getManagedProject(content.projects, "trusthub");
-  const overviewSrc = resolveOverviewSrc(project, OVERVIEW_FALLBACK);
-  const overviewImages = getSectionImages(project, locale, 0);
-
-  const heroSrc = resolveTrusthubOverviewSrc(
-    overviewSrc || overviewImages[0]?.src?.trim() || OVERVIEW_FALLBACK,
-  );
 
   return (
     <CaseStudyLayout config={config}>
       <CaseBlockSection number="01" label={copy.overviewLabel} title={copy.overviewTitle}>
         <p className="max-w-3xl body-md">{copy.overviewBody}</p>
-        {heroSrc ? (
-          <div className="mt-8">
-            <img
-              src={heroSrc}
-              alt={`${config.title}${config.titleAccent ?? ""}`}
-              className="block h-auto w-full rounded-2xl shadow-card bg-white"
-              loading="eager"
-              decoding="async"
-            />
-          </div>
-        ) : null}
+        <div className="mx-auto mt-8 w-full max-w-[415px]">
+          <CaseImage
+            src="/images/trusthub-overview.webp"
+            alt={locale === "pt" ? "Visão geral da Conta Pag Digital da TrustHub" : "TrustHub digital payment account overview"}
+            width={415}
+            height={2048}
+            priority
+            zoomable
+          />
+        </div>
       </CaseBlockSection>
 
       <CaseBlockSection number="02" label={copy.uiLabel} title={copy.uiTitle}>
         <p className="max-w-3xl body-md">{copy.uiBody}</p>
-        <div className="mt-8 flex flex-col gap-6">
+        <div className="mx-auto mt-8 flex w-full max-w-[1024px] flex-col gap-6">
           {PLATFORM_SCREENS.map((screen) => (
-            <img
+            <CaseImage
               key={screen.src}
               src={screen.src}
               alt={locale === "pt" ? screen.altPt : screen.altEn}
-              className="block h-auto w-full rounded-2xl shadow-card bg-white"
-              loading="lazy"
-              decoding="async"
+              width={2048}
+              height={screen.height}
+              zoomable
             />
           ))}
         </div>
