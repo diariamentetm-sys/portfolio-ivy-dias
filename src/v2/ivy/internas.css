@@ -1398,3 +1398,22 @@ body:has(.ivy-career-panel[open]) { overflow: hidden; }
   .ivy-about-meta a { display: inline-flex; align-items: center; min-height: 44px; }
   .ivy-about-hero.is-ready .ivy-about-pen { width: clamp(72px, 22vw, 116px); }
 }
+
+/* About: preserve the original transforms of notes and scrolling logo tracks. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .ivy-about .ivy-stage:not(.is-inview) {
+    opacity: 0;
+    transition: none;
+  }
+  .ivy-about .ivy-stage:is(h2, p, details, .ivy-career-heading):not(.is-inview) {
+    translate: 0 14px;
+  }
+  .ivy-about .ivy-stage.is-inview {
+    transition: opacity .48s ease-out var(--about-delay, 0ms),
+                translate .56s cubic-bezier(.2,.7,.25,1) var(--about-delay, 0ms);
+  }
+  .ivy-about .ivy-career-note.ivy-wait.is-inview span {
+    animation-delay: calc(70ms + var(--about-delay, 0ms));
+  }
+  .ivy-about .ivy-stage:focus-within { transition: none; }
+}
