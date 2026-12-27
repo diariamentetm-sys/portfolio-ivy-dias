@@ -339,11 +339,13 @@ export function EtituloPage() {
         title={page.sections.s07.title}
       >
         <p className="max-w-2xl body-md mb-8">{page.sections.s07.intro}</p>
-        <ToBeJourneyMap
-          title={page.sections.s07.mapTitle}
-          steps={caseData.steps}
-          phases={page.sections.s07.phases}
-        />
+        <div className="etitulo-onboarding">
+          <ToBeJourneyMap
+            title={page.sections.s07.mapTitle}
+            steps={caseData.steps}
+            phases={page.sections.s07.phases}
+          />
+        </div>
       </CaseBlockSection>
 
       <CaseBlockSection
