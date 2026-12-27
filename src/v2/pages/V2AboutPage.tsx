@@ -187,7 +187,7 @@ export function V2AboutPage() {
         </section>
 
         <section className="ivy-about-path" id="trajetoria">
-          <nav className="ivy-career" aria-label={t.nav.timeline}>
+          <div className="ivy-career" role="group" aria-label={t.nav.timeline}>
             <div className="ivy-career-heading">
               <h2>{t.nav.timeline}</h2>
               <p>{locale === "en" ? "Pick a note" : "Escolha um post-it"}</p>
@@ -196,34 +196,51 @@ export function V2AboutPage() {
               </svg>
             </div>
             {timelineItems.map((item, index) => (
-              <a key={item.period} href={`#etapa${index}`} className="ivy-career-note">
+              <button
+                key={item.period}
+                type="button"
+                id={`etapa${index}`}
+                className="ivy-career-note"
+                aria-haspopup="dialog"
+                aria-controls={`career-${index}`}
+                onClick={(event) => {
+                  const panel = document.getElementById(`career-${index}`);
+                  if (panel instanceof HTMLDialogElement) {
+                    event.currentTarget.focus({ preventScroll: true });
+                    panel.showModal();
+                    panel.scrollTop = 0;
+                  }
+                }}
+              >
                 <span>
                   <small>{String(index + 1).padStart(2, "0")} / {item.period}</small>
                   <strong>{careerNotes[item.company]?.[locale === "en" ? 1 : 0] ?? item.role}</strong>
                   <b>{item.company.startsWith("MJV") ? "MJV" : item.company}</b>
                 </span>
-              </a>
-            ))}
-          </nav>
-          <p>{t.timeline.title}</p>
-          <div className="ivy-about-stack">
-            {timelineItems.map((item, index) => (
-              <article key={`${item.company}-${item.period}`} id={`etapa${index}`}>
-                <div className="ivy-about-num">{String(index + 1).padStart(2, "0")}</div>
-                <div className="ivy-about-story">
-                  <div>
-                    <small>{item.period}</small>
-                    <h3>{item.company}</h3>
-                    <p className="ivy-about-role">{item.role}</p>
-                  </div>
-                  <div className="ivy-career-scope">
-                    <p>{item.scope}</p>
-                    <a href="#trajetoria">{locale === "en" ? "Back to notes ↑" : "Voltar ao mural ↑"}</a>
-                  </div>
-                </div>
-              </article>
+              </button>
             ))}
           </div>
+          {timelineItems.map((item, index) => (
+            <dialog
+              key={item.period}
+              id={`career-${index}`}
+              className="ivy-career-panel"
+              aria-labelledby={`career-title-${index}`}
+              onClick={(event) => {
+                if (event.target === event.currentTarget) event.currentTarget.close();
+              }}
+            >
+              <div>
+                <form method="dialog">
+                  <small>{String(index + 1).padStart(2, "0")} / {item.period}</small>
+                  <button type="submit" aria-label={locale === "en" ? "Close" : "Fechar"}>×</button>
+                </form>
+                <h3 id={`career-title-${index}`}>{item.company}</h3>
+                <strong>{item.role}</strong>
+                <p>{item.scope}</p>
+              </div>
+            </dialog>
+          ))}
         </section>
 
         <section className="ivy-about-fronts" id="frentes">

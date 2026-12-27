@@ -187,6 +187,13 @@ html:has(.ivy-case) {
 .ivy-career-heading p { margin: .65em 0; font: 600 clamp(13px,1.15vw,19px)/1.2 var(--ivy-font); }
 .ivy-career-heading svg { width: 35%; margin-left: 35%; color: var(--ivy-blue); }
 .ivy-career-note {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
   --paper: var(--ivy-lav);
   --angle: -5deg;
   --shift: 2%;
@@ -233,8 +240,6 @@ html:has(.ivy-case) {
 }
 .ivy-career-note b { padding-right: 14%; font-weight: 700; }
 .ivy-career-note:focus-visible { outline: 3px solid #000; outline-offset: 4px; z-index: 4; }
-.ivy-about-stack { margin-top: clamp(32px,4vw,82px); }
-.ivy-career-scope a { display:inline-block; padding-block: 14px; color: var(--ivy-blue); font: 600 14px/1.2 var(--ivy-font); }
 @media (max-width: 860px) {
   .ivy-career { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 3vw 1vw; margin-block: 6vw 13vw; }
   .ivy-about-path .ivy-career-heading h2 { font-size: 8.7vw; }
@@ -258,75 +263,83 @@ html:has(.ivy-case) {
   to { opacity:1; transform:none; }
 }
 
-.ivy-about-path article {
-  display: grid;
-  grid-template-columns: 26% 74%;
-  align-items: start;
-  scroll-margin-top: 0;
-}
-
-@media screen and (prefers-reduced-motion: no-preference) {
-  .ivy-about-stack {
-    isolation: isolate;
-    overflow: clip;
-  }
-
-  .ivy-about-stack > article {
-    position: sticky;
-    top: min(var(--pin, 96px), calc(100svh - var(--plate, 0px)));
-    background: var(--ivy-paper, #fff);
-    padding-top: 12px;
-  }
-
-  .ivy-about-stack > article + article {
-    margin-top: clamp(72px, 18svh, 180px);
-  }
-
-  /* Cover the preceding text even when the next milestone is shorter. */
-  .ivy-about-stack > article::after {
-    content: "";
-    position: absolute;
-    inset: 100% 0 auto;
-    height: 100vh;
-    background: inherit;
-    pointer-events: none;
-  }
-}
-
-.ivy-about-num {
-  font: 800 13vw / 0.8 var(--ivy-font);
-  letter-spacing: -0.045em;
-}
-
-.ivy-about-story {
-  display: grid;
-  grid-template-columns: 40% 1fr;
-  gap: 2vw;
-  padding: clamp(16px, 1.7vw, 36px) 0 clamp(44px, 6vw, 100px);
-  border-top: 1px solid #0008;
-}
-
-.ivy-about-story small,
 .ivy-about-card small,
 .ivy-about-fronts summary small {
   font: 400 clamp(12px, 0.97vw, 17px) / 1.3 var(--ivy-mono);
   text-transform: uppercase;
 }
 
-.ivy-about-story h3,
 .ivy-about-card h3 {
   margin: 12px 0 0.6em;
   font-size: clamp(21px, 2.15vw, 52px);
 }
 
-.ivy-about-role {
-  margin: 0;
-}
+html:has(.ivy-career-panel[open]),
+body:has(.ivy-career-panel[open]) { overflow: hidden; }
 
-.ivy-career-scope > p {
-  margin: 0;
-  max-width: 40ch;
-  font-size: clamp(18px, 1.7vw, 32px);
+.ivy-career-panel {
+  position: fixed;
+  inset: 0;
+  width: min(580px, 92vw);
+  max-width: none;
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #080808;
+  background: white;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  margin: auto;
+  font-family: var(--ivy-font);
+}
+.ivy-career-panel::backdrop { background: rgb(7 9 30 / .45); }
+.ivy-career-panel > div { padding: clamp(22px, 4vw, 40px); }
+.ivy-career-panel form {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.ivy-career-panel small { font-size: 15px; font-weight: 600; }
+.ivy-career-panel button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--ivy-blue);
+  font: 400 28px/1 var(--ivy-font);
+  cursor: pointer;
+}
+.ivy-site .ivy-career-panel h3 {
+  margin: 0 0 10px;
+  font: 800 clamp(32px, 7vw, 50px)/1.04 var(--ivy-font);
+  letter-spacing: -.05em;
+  overflow-wrap: anywhere;
+}
+.ivy-career-panel strong { color: var(--ivy-blue); font: 700 17px/1.3 var(--ivy-font); }
+.ivy-career-panel p {
+  margin: 22px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid #0006;
+  font: 400 clamp(16px, 2vw, 19px)/1.45 var(--ivy-font);
+}
+@media (max-width: 760px) {
+  .ivy-career-panel {
+    width: 100%;
+    margin: auto 0 0;
+    border-radius: 22px 22px 0 0;
+    --enter-y: 100%;
+  }
+  .ivy-career-panel > div { padding-bottom: calc(26px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ivy-career-panel[open] { animation: ivy-sheet-in .32s cubic-bezier(.2,.8,.2,1); }
+}
+@keyframes ivy-sheet-in {
+  from { transform: translateY(var(--enter-y, 18px)); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
 }
 
 .ivy-about-fronts {
@@ -1154,19 +1167,13 @@ html:has(.ivy-case) {
     padding: 42px 0 76px;
   }
 
-  .ivy-about-path article,
-  .ivy-about-story,
   .ivy-about-fronts,
   .v2-contact__grid,
   .ivy-case-hero__grid {
     display: block;
   }
 
-  .ivy-about-num {
-    position: static;
-    margin-bottom: 16px;
-    font-size: 14vw;
-  }
+
 
   .ivy-about-cards {
     display: flex;
