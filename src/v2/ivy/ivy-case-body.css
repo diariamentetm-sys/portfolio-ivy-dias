@@ -1093,6 +1093,6 @@ html:has(.ivy-case) .v2-postit-focus__quote {
   .ivy-case #case-content .risk-stage {grid-template-rows:1fr auto 1fr}
 }
 
-.ivy-case #case-content .etitulo-onboarding .tobe-journey__phase span {
+.ivy-case #case-content .etitulo-onboarding .tobe-journey__card > p.tobe-journey__step-title {
   font-weight: 600 !important;
 }
