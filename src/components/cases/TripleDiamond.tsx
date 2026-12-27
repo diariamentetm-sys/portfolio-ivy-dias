@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 export type DiamondPoint = {
   label: string;
   detail: string;
@@ -25,40 +27,77 @@ type TripleDiamondProps = {
   ariaLabel?: string;
 };
 
-function CycleArrows() {
+const ink = "var(--ivy-ink, #000)";
+const blue = "var(--ivy-blue, #0728eb)";
+const lilac = "var(--ivy-lav, #d5c9ff)";
+const lime = "var(--ivy-lime, #d6fa19)";
+const colors = [[lilac, blue], [lime, lilac], [blue, lime]] as const;
+const span = 320;
+const inset = 46;
+
+function ProcessMap({ phases, milestones, ariaLabel }: TripleDiamondProps) {
+  const marker = "diamond-" + useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const width = phases.length * span + inset * 2;
+  const title = ariaLabel ?? (phases.length === 2 ? "Double Diamond" : "Triple Diamond");
+  const description = phases.map((phase, i) =>
+    [milestones?.[i]?.label, phase.title, phase.left.label, phase.right.label].filter(Boolean).join(" · ")
+  ).concat(milestones?.[phases.length]?.label ?? "").filter(Boolean).join(" → ");
+
   return (
-    <svg viewBox="0 0 48 48" className="triple-diamond__cycle" aria-hidden>
-      <path
-        d="M14 24c0-6.6 5.4-12 12-12 3.8 0 7.2 1.8 9.3 4.5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-      <path
-        d="M36.5 12.5v7h-7"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M34 24c0 6.6-5.4 12-12 12-3.8 0-7.2-1.8-9.3-4.5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-      <path
-        d="M11.5 35.5v-7h7"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    <div role="region" aria-label={title} tabIndex={0}
+      style={{ overflowX: "auto", overflowY: "hidden", maxWidth: "100%", overscrollBehaviorX: "contain" }}>
+      <div style={{ minWidth: width * .9 }}>
+        <svg viewBox={`0 0 ${width} 292`} role="img" aria-label={description}
+          style={{ display: "block", width: "100%", height: "auto",
+            maxWidth: "none", fontFamily: "var(--ivy-font, 'DM Sans', sans-serif)" }}>
+          <defs>
+            <marker id={marker} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M0 0 8 4 0 8 2 4Z" fill={ink} />
+            </marker>
+          </defs>
+          <g transform={`translate(${inset} 160)`} textAnchor="middle">
+            {phases.map((phase, i) => {
+              const pair = colors[i] ?? colors[0];
+              return (
+                <g key={i} transform={`translate(${i * span} 0)`}>
+                  {phase.title && <text x="160" y="-130" fill={ink} fontWeight="800" fontSize="22" letterSpacing="-.7">{phase.title}</text>}
+                  <path d="M0 0 C48 -34 108 -108 160 -108 V108 C108 108 48 34 0 0Z" fill={pair[0]} />
+                  <path d="M160 -108 C212 -108 272 -34 320 0 C272 34 212 108 160 108Z" fill={pair[1]} />
+                  {[phase.left, phase.right].map((point, side) => {
+                    const label = point.diagramLabel ?? point.label;
+                    const lines = label.length > 13 ? label.split(" ") : [label];
+                    const x = side === 0 ? 93 : 227;
+                    return (
+                      <text key={side} fill={pair[side] === blue ? "#fff" : ink} fontWeight="700"
+                        fontSize="16" letterSpacing="-.35">
+                        {lines.map((line, j) => <tspan key={j} x={x} y={5 + 18 * (j - (lines.length - 1) / 2)}>{line}</tspan>)}
+                      </text>
+                    );
+                  })}
+                </g>
+              );
+            })}
+            {phases.map((_, i) => (
+              <g key={i} transform={`translate(${i * span} 0)`} fill="none" stroke={ink}
+                strokeWidth="1.65" strokeLinecap="round" markerEnd={`url(#${marker})`}>
+                <path d="M12 -6 Q94 -67 218 -26" />
+                <path opacity=".6" d="M227 27 Q168 94 96 23" />
+                {i < phases.length - 1 ? <>
+                  <path d="M99 -23 C170 -108 290 -59 400 -28" />
+                  <path opacity=".55" d="M413 33 C320 116 242 80 192 53" />
+                </> : <path d="M235 -26 Q272 -47 309 -7" />}
+              </g>
+            ))}
+            {Array.from({ length: phases.length + 1 }, (_, i) => (
+              <g key={i} transform={`translate(${i * span} 0)`}>
+                <circle r="17" fill={ink} />
+                {milestones?.[i] && <text y="-103" fill={ink} fontWeight="600" fontSize="15">{milestones[i]?.label}</text>}
+              </g>
+            ))}
+          </g>
+        </svg>
+      </div>
+    </div>
   );
 }
 
@@ -102,7 +141,6 @@ export function TripleDiamond({
 }: TripleDiamondProps) {
   const isDouble = phases.length === 2;
   const hasMilestones = Boolean(milestones);
-  const hasTitles = phases.some((phase) => Boolean(phase.title));
   const columns = buildColumns(phases, milestones);
 
   const rootClass = [
@@ -115,90 +153,7 @@ export function TripleDiamond({
 
   return (
     <div className={rootClass}>
-      <div
-        className="triple-diamond__diagram"
-        role="img"
-        aria-label={
-          ariaLabel ?? (isDouble ? "Double Diamond" : "Triplo diamante")
-        }
-      >
-        {hasTitles ? (
-          <div className="triple-diamond__phase-titles">
-            {phases.map((phase, index) =>
-              phase.title ? (
-                <h3
-                  key={phase.title}
-                  className="triple-diamond__phase-title"
-                  style={{ ["--title-i" as string]: String(index) }}
-                >
-                  {phase.title}
-                </h3>
-              ) : null,
-            )}
-          </div>
-        ) : null}
-
-        <div className="triple-diamond__stage">
-          <svg
-            className="triple-diamond__outlines"
-            viewBox={isDouble ? "0 0 600 260" : "0 0 840 260"}
-            preserveAspectRatio="xMidYMid meet"
-            aria-hidden
-          >
-            <g
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.25"
-              strokeLinejoin="round"
-            >
-              {isDouble ? (
-                <>
-                  <path d="M60 130 L180 28 L300 130 L180 232 Z" />
-                  <path d="M300 130 L420 28 L540 130 L420 232 Z" />
-                </>
-              ) : (
-                <>
-                  <path d="M90 130 L210 28 L330 130 L210 232 Z" />
-                  <path d="M330 130 L450 28 L570 130 L450 232 Z" />
-                  <path d="M570 130 L690 28 L810 130 L690 232 Z" />
-                </>
-              )}
-            </g>
-          </svg>
-
-          <div className="triple-diamond__nodes">
-            {phases.map((phase, index) => (
-              <div
-                key={`${phase.left.label}-${phase.right.label}`}
-                className="triple-diamond__node"
-                style={{ ["--diamond-i" as string]: String(index) }}
-              >
-                <span className="triple-diamond__in-label triple-diamond__in-label--left">
-                  {phase.left.diagramLabel ?? phase.left.label}
-                </span>
-                <CycleArrows />
-                <span className="triple-diamond__in-label triple-diamond__in-label--right">
-                  {phase.right.diagramLabel ?? phase.right.label}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          {hasMilestones && milestones ? (
-            <div className="triple-diamond__gates">
-              {milestones.map((gate, index) => (
-                <div
-                  key={gate.label}
-                  className="triple-diamond__gate"
-                  style={{ ["--gate-i" as string]: String(index) }}
-                >
-                  <span className="triple-diamond__gate-label">{gate.label}</span>
-                </div>
-              ))}
-            </div>
-          ) : null}
-        </div>
-      </div>
+      <ProcessMap phases={phases} milestones={milestones} ariaLabel={ariaLabel} />
 
       <div className="triple-diamond__columns">
         {columns.map((column) => (
