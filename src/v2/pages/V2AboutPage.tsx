@@ -9,6 +9,16 @@ import { IvySiteFooter, IvySiteHeader } from "../ivy/IvySiteHeader";
 import { ensureHomeOriginReturn } from "../motion/homeOriginReturn";
 import "../tokens/tokens.css";
 
+const careerNotes: Record<string, [string, string]> = {
+  "DC Creative": ["Eu até formatava formulário em PHP.", "I even styled forms in PHP."],
+  "MJV Technology & Innovation": ["Três projetos. Um favorito, o Cashlog.", "Three projects. One favorite, Cashlog."],
+  "Banco BV": ["Foi aqui que me apaixonei por Service Design.", "Where I fell for service design."],
+  "Genial & Banco Pan": ["Do Cascágil ao go!PAN.", "From Wagile to go!PAN."],
+  Stix: ["De 0 a 10, como foi coordenar CX?", "On a scale of 0 to 10, how was leading CX?"],
+  "Claro Brasil": ["45 pessoas no workshop. Todo mundo me ouve?", "45 people in a workshop. Can everyone hear me?"],
+  Vaibes: ["Aguardando a AIMA, abri um estúdio.", "While waiting for AIMA, I started a studio."],
+};
+
 function Words({ text }: { text: string }) {
   return text.split(/(\s+)/).map((part, index) =>
     part.trim() ? (
@@ -177,15 +187,25 @@ export function V2AboutPage() {
         </section>
 
         <section className="ivy-about-path" id="trajetoria">
-          <h2>{t.nav.timeline}</h2>
-          <p>{t.timeline.title}</p>
-          <nav className="ivy-about-years" aria-label={t.nav.timeline}>
+          <nav className="ivy-career" aria-label={t.nav.timeline}>
+            <div className="ivy-career-heading">
+              <h2>{t.nav.timeline}</h2>
+              <p>{locale === "en" ? "Pick a note" : "Escolha um post-it"}</p>
+              <svg viewBox="0 0 98 44" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 5C11 37 52 46 90 12M69 14L93 9L86 32" />
+              </svg>
+            </div>
             {timelineItems.map((item, index) => (
-              <a key={item.period} href={`#etapa${index}`}>
-                {item.period}
+              <a key={item.period} href={`#etapa${index}`} className="ivy-career-note">
+                <span>
+                  <small>{String(index + 1).padStart(2, "0")} / {item.period}</small>
+                  <strong>{careerNotes[item.company]?.[locale === "en" ? 1 : 0] ?? item.role}</strong>
+                  <b>{item.company.startsWith("MJV") ? "MJV" : item.company}</b>
+                </span>
               </a>
             ))}
           </nav>
+          <p>{t.timeline.title}</p>
           <div className="ivy-about-stack">
             {timelineItems.map((item, index) => (
               <article key={`${item.company}-${item.period}`} id={`etapa${index}`}>
@@ -196,7 +216,10 @@ export function V2AboutPage() {
                     <h3>{item.company}</h3>
                     <p className="ivy-about-role">{item.role}</p>
                   </div>
-                  <p>{item.scope}</p>
+                  <div className="ivy-career-scope">
+                    <p>{item.scope}</p>
+                    <a href="#trajetoria">{locale === "en" ? "Back to notes ↑" : "Voltar ao mural ↑"}</a>
+                  </div>
                 </div>
               </article>
             ))}

@@ -7,7 +7,7 @@ export function AboutScrollObjects() {
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const nodes = document.querySelectorAll<HTMLElement>(
-      ".ivy-about-card, .ivy-about-fronts details",
+      ".ivy-about-card, .ivy-about-fronts details, .ivy-career-note",
     );
     if (reduced) {
       nodes.forEach((node) => node.classList.add("is-inview"));
@@ -38,7 +38,7 @@ export function AboutScrollObjects() {
       { threshold: 0.18, rootMargin: "0px 0px -8% 0px" },
     );
     nodes.forEach((node) => {
-      node.classList.add("ivy-reveal");
+      node.classList.add(node.matches(".ivy-career-note") ? "ivy-wait" : "ivy-reveal");
       observer.observe(node);
     });
     return () => {
