@@ -41,59 +41,93 @@ function NextSection({ id, label }: { id: string; label: string }) {
   );
 }
 
+function Speaker({ styleId }: { styleId: number }) {
+  const glasses = styleId === 0 || styleId === 1;
+  return (
+    <svg className="ivy-speaker" viewBox="0 0 360 140" aria-hidden="true">
+      <path d="M5 141Q8 38 180 38Q346 38 355 141" fill="var(--skin)" stroke="#101010" strokeWidth="2"/>
+      <g fill="#101010" stroke="#101010" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+        {styleId === 0 && <>
+          <path d="M5 139Q-1 35 96 34Q146 3 216 27Q266 43 314 12Q325 42 289 53Q348 46 350 22Q367 76 331 82L355 139Q292 57 218 67Q124 90 72 64Q31 75 5 139Z"/>
+          <path d="M80 48Q94 11 158 15M109 43Q128 6 202 20" fill="none"/>
+        </>}
+        {styleId === 1 && <>
+          <path d="M2 142Q-9 22 161 33Q353 13 358 142L327 95Q289 84 272 59Q270 74 280 83Q211 77 176 52Q134 78 71 75L83 57Q45 89 32 111Z"/>
+          <ellipse cx="176" cy="27" rx="33" ry="24"/>
+          <path d="M112 9L236 36M120 43L225 6M165 29Q176 -11 203 30Q164 41 158 14" fill="none"/>
+          <path d="M161 13Q190 3 194 24M159 30Q172 41 189 31" fill="none" stroke="#fafafa" strokeWidth="1.3"/>
+        </>}
+        {styleId === 2 && <>
+          <path d="M5 137Q-16 103 14 84Q-1 38 58 45Q68 8 108 26Q144 -4 172 23Q208 -7 232 26Q282 9 296 48Q340 31 341 78Q375 90 355 137L324 96Q291 96 280 65Q263 85 233 62Q205 88 177 59Q137 86 119 60Q91 87 70 68Q60 97 36 94Z"/>
+          <path d="M48 62q0 -12 15 -9M89 47q10 -16 23 0M180 44q6 -15 20 -6M272 53q12 -10 15 7" stroke="white" fill="none"/>
+        </>}
+        {styleId === 3 && <>
+          <path d="M9 123Q26 23 171 23Q292 1 349 114L297 67Q181 79 90 56Z" fill="var(--ivy-blue)"/>
+          <path d="M80 58Q222 34 351 64Q366 75 307 77Q193 63 80 58Z"/>
+          <path d="M164 23Q103 20 81 53M163 24Q232 21 265 52" fill="none"/>
+          <circle cx="163" cy="21" r="6"/>
+        </>}
+        <g fill="none" strokeWidth={glasses ? 2 : 1.1}>
+          {glasses && <path d="M172 111Q180 104 188 111M98 106L50 90M262 106L310 90"/>}
+          {[135,225].map(x => <g key={x} transform={`translate(${x} 111)`}>
+            {styleId === 0 ? <rect x="-37" y="-25" width="74" height="51" rx="16"/> :
+              <ellipse rx={glasses ? 37 : 29} ry="29"/>}
+            <g className="ivy-blink">
+              <ellipse cx={styleId === 2 ? 7 : -2} cy="0" rx="5" ry="7" fill="#101010"/>
+              <circle cx={styleId === 2 ? 8 : -1} cy="-2" r="1.6" stroke="none" fill="white"/>
+            </g>
+            <path className="ivy-squint" d="M-13 2Q0 -7 13 2" strokeWidth="3"/>
+          </g>)}
+        </g>
+      </g>
+    </svg>
+  );
+}
+
 function Testimonials() {
   const { t, locale } = useLocale();
-  const origin = useRef<HTMLDivElement>(null);
-  const [open, setOpen] = useState(false);
-  useLayoutEffect(() => {
-    const node = origin.current;
-    if (!node || !window.IntersectionObserver) {
-      setOpen(true);
-      return;
-    }
-    const align = () => {
-      node.parentElement?.querySelectorAll("figure").forEach(card => {
-        card.style.setProperty("--dx", (node.offsetLeft - card.offsetLeft - card.offsetWidth / 2) + "px");
-        card.style.setProperty("--dy", (node.offsetTop - card.offsetTop - card.offsetHeight / 2) + "px");
-      });
-    };
-    align();
-    const resize = window.ResizeObserver ? new ResizeObserver(align) : null;
-    if (node.parentElement) resize?.observe(node.parentElement);
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry) return;
-      // Preserve the open conversation above the viewport on the return trip.
-      setOpen(entry.isIntersecting || entry.boundingClientRect.top < 0);
-    }, { rootMargin: "0px 0px -48px 0px" });
-    observer.observe(node);
-    return () => { observer.disconnect(); resize?.disconnect(); };
-  }, []);
+  const { items, prevLabel, nextLabel, carouselLabel } = t.testimonials;
+  const [index, setIndex] = useState(0);
+  const start = useRef<[number, number] | null>(null);
+  const step = (by: number) => setIndex(i => (i + by + items.length) % items.length);
+  const person = items[index];
+  if (!person) return null;
   return (
-    <section className="ivy-voices" id="depoimentos" aria-labelledby="ivy-voices-heading">
+    <section className="ivy-voices" id="depoimentos" aria-label={carouselLabel}
+      onKeyDown={e => {
+        if (e.key === "ArrowRight") step(1);
+        if (e.key === "ArrowLeft") step(-1);
+      }}>
       <div className="ivy-voices-title">
-        <h2 id="ivy-voices-heading">{locale === "en" ? "testimonials" : "depoimentos"}</h2>
-      </div>
-      <div className="ivy-voices-stack" data-open={open}>
-        <div className="ivy-ball-origin" ref={origin} aria-hidden="true">
-          <svg viewBox="0 0 100 100" className="ivy-paper-ball">
-            <defs>
-              <radialGradient id="ivy-fold" cx=".28" cy=".2" r=".83">
-                <stop stopColor="#fff"/><stop offset=".55" stopColor="#dbd6ff"/>
-                <stop offset="1" stopColor="#7368b5"/>
-              </radialGradient>
-            </defs>
-            <path fill="url(#ivy-fold)" d="M7 39 15 21 29 16 35 8 57 5 66 11 80 13 92 32 90 44 97 55 89 73 79 78 71 90 48 96 37 90 25 89 10 72 12 61 4 52Z"/>
-            <path fill="#fff" opacity=".8" d="M7 39 29 16 21 36 40 42 13 55ZM35 8 57 5 43 29 21 36ZM40 42 61 33 55 52 34 66ZM66 11 80 13 78 39 72 23ZM55 52 74 61 64 72 41 80Z"/>
-            <path fill="#5749a0" opacity=".48" d="M15 21 21 36 29 16ZM21 36 43 29 40 42ZM40 42 34 66 27 52ZM57 5 61 33 43 29ZM61 33 78 39 55 52ZM74 61 90 44 79 78ZM25 89 34 66 41 80ZM41 80 64 72 48 96ZM7 39 13 55 4 52Z"/>
-            <path fill="#332374" opacity=".33" d="M10 72 34 66 25 89ZM48 96 71 90 79 78 64 72ZM78 39 92 32 90 44 74 61ZM13 55 27 52 34 66Z"/>
-          </svg>
+        <h2>{locale === "en" ? "testimonials" : "depoimentos"}</h2>
+        <div className="ivy-voices-controls">
+          <button type="button" aria-label={prevLabel} onClick={() => step(-1)}>←</button>
+          <span>{index + 1} / {items.length}</span>
+          <button type="button" aria-label={nextLabel} onClick={() => step(1)}>→</button>
         </div>
-        {t.testimonials.items.map(item => (
-          <figure key={item.name}>
-            <blockquote>{item.quote}</blockquote>
-            <figcaption><strong>{item.name}</strong>{item.role}</figcaption>
-          </figure>
-        ))}
+      </div>
+      <div className="ivy-voices-stack" aria-live="polite" aria-atomic="true"
+        onTouchStart={e => {
+          const point = e.touches[0];
+          start.current = e.touches.length === 1 ? [point.clientX, point.clientY] : null;
+        }}
+        onTouchEnd={e => {
+          if (!start.current) return;
+          const point = e.changedTouches[0];
+          const dx = point.clientX - start.current[0];
+          const dy = point.clientY - start.current[1];
+          start.current = null;
+          if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) step(dx < 0 ? 1 : -1);
+        }}>
+        <figure key={person.name} data-face={index}>
+          <div className="ivy-face">
+            <Speaker styleId={index} />
+            <div className="ivy-mouth">
+              {items.map((item, i) => <blockquote key={item.name} aria-hidden={i !== index}>{item.quote}</blockquote>)}
+            </div>
+          </div>
+          <figcaption><strong>{person.name}</strong>{person.role}</figcaption>
+        </figure>
       </div>
     </section>
   );
