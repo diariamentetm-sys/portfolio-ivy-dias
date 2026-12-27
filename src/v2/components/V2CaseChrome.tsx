@@ -84,10 +84,9 @@ export function V2CaseChrome({
     );
   }, [locale, slug]);
 
-  const ordered = [...projectVisuals].sort((a, b) => a.order - b.order);
-  const index = ordered.findIndex((item) => item.slug === slug);
-  const prev = index > 0 ? ordered[index - 1] : null;
-  const next = index >= 0 && index < ordered.length - 1 ? ordered[index + 1] : null;
+  const index = projectVisuals.findIndex((item) => item.slug === slug);
+  const prev = index > 0 ? projectVisuals[index - 1] : null;
+  const next = index >= 0 && index < projectVisuals.length - 1 ? projectVisuals[index + 1] : null;
 
   /**
    * Leave case → zoom out into this project's title on the home stage.

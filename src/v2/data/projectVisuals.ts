@@ -19,8 +19,18 @@ export type ProjectVisual = {
   order: number;
 };
 
-/** Morph/stage order — each title has its own Post-it ink. */
+/** Array position drives gallery scroll and case navigation in both languages.
+ * Keep the derived order field for consumers of the original catalog API.
+ */
 export const projectVisuals: ProjectVisual[] = [
+  {
+    slug: "claro",
+    displayName: "claro",
+    themeColor: transitionPalette.lime,
+    postitColor: transitionPalette.lime,
+    summary:
+      "Service Design nos cards de vendas Claro AMX: discovery de regras de negócio, arquitetura de informação e hierarquia visual no e-commerce.",
+  },
   {
     slug: "gerenciador-de-riscos-com-ai",
     displayName: "petrobras",
@@ -29,16 +39,6 @@ export const projectVisuals: ProjectVisual[] = [
     postitColor: transitionPalette.lavender,
     summary:
       "Service Design e IA generativa na Petrobras: RiskAI para gestão de riscos com discovery em cinco torres.",
-    order: 1,
-  },
-  {
-    slug: "claro",
-    displayName: "claro",
-    themeColor: transitionPalette.lime,
-    postitColor: transitionPalette.lime,
-    summary:
-      "Service Design nos cards de vendas Claro AMX: discovery de regras de negócio, arquitetura de informação e hierarquia visual no e-commerce.",
-    order: 2,
   },
   {
     slug: "eskgo",
@@ -48,7 +48,6 @@ export const projectVisuals: ProjectVisual[] = [
     postitColor: transitionPalette.cobalt,
     summary:
       "Design e desenvolvimento com IA de um aplicativo de finanças pessoais, publicado na Vercel em dois dias.",
-    order: 3,
   },
   {
     slug: "etitulo",
@@ -58,25 +57,6 @@ export const projectVisuals: ProjectVisual[] = [
     postitColor: transitionPalette.lavender,
     summary:
       "Service Design no onboarding do e-Título (TSE): cidadania digital com acessibilidade e jornada As-Is / To-Be.",
-    order: 4,
-  },
-  {
-    slug: "cashlog",
-    displayName: "cashlog",
-    themeColor: transitionPalette.lime,
-    postitColor: transitionPalette.lime,
-    summary:
-      "UX/UI na Raízen: plataforma Cashlog com machine learning para aprovar demandas de investimento em Varejo, Aviação, LD&T e B2B.",
-    order: 5,
-  },
-  {
-    slug: "bbnk",
-    displayName: "bbnk",
-    themeColor: transitionPalette.cobalt,
-    postitColor: transitionPalette.cobalt,
-    summary:
-      "UX/UI para banking as a service: plataforma white label BBNK com experiência bancária digital ágil e segura.",
-    order: 6,
   },
   {
     slug: "gopan",
@@ -86,7 +66,22 @@ export const projectVisuals: ProjectVisual[] = [
     postitColor: transitionPalette.lavender,
     summary:
       "Design no ecossistema de financiamento de veículos do Banco PAN: go!PAN, novos produtos e visão transversal do Discovery ao Delivery.",
-    order: 7,
+  },
+  {
+    slug: "cashlog",
+    displayName: "cashlog",
+    themeColor: transitionPalette.lime,
+    postitColor: transitionPalette.lime,
+    summary:
+      "UX/UI na Raízen: plataforma Cashlog com machine learning para aprovar demandas de investimento em Varejo, Aviação, LD&T e B2B.",
+  },
+  {
+    slug: "bbnk",
+    displayName: "bbnk",
+    themeColor: transitionPalette.cobalt,
+    postitColor: transitionPalette.cobalt,
+    summary:
+      "UX/UI para banking as a service: plataforma white label BBNK com experiência bancária digital ágil e segura.",
   },
   {
     slug: "trusthub",
@@ -95,7 +90,6 @@ export const projectVisuals: ProjectVisual[] = [
     postitColor: transitionPalette.lime,
     summary:
       "UX/UI para PME: conta digital TrustHub com arquitetura de informação e fluxos de gestão financeira.",
-    order: 8,
   },
   {
     slug: "policia-federal",
@@ -104,7 +98,6 @@ export const projectVisuals: ProjectVisual[] = [
     postitColor: transitionPalette.cobalt,
     summary:
       "Design de serviço na Polícia Federal: workshop nacional de padronização de computadores (AS IS → TO BE).",
-    order: 9,
   },
   {
     slug: "unilever",
@@ -114,6 +107,5 @@ export const projectVisuals: ProjectVisual[] = [
     postitColor: transitionPalette.lavender,
     summary:
       "O RH na palma da mão de quem está no chão de fábrica — Service Design e Product Discovery para autosserviço de pagamento.",
-    order: 10,
   },
-];
+].map((project, index) => ({ ...project, order: index + 1 }));

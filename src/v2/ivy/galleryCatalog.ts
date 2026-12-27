@@ -3,21 +3,7 @@ import {
   type CaseStudyId,
 } from "../../data/casePagesContent";
 import type { Locale } from "../../i18n/types";
-import { projectVisuals, type ProjectVisual } from "../data/projectVisuals";
-
-/** Package order: Claro, then Petrobras/RiskAI, then the remaining live catalog. */
-const GALLERY_ORDER = [
-  "claro",
-  "gerenciador-de-riscos-com-ai",
-  "cashlog",
-  "eskgo",
-  "unilever",
-  "etitulo",
-  "bbnk",
-  "gopan",
-  "trusthub",
-  "policia-federal",
-] as const;
+import { projectVisuals } from "../data/projectVisuals";
 
 export type GalleryProject = {
   slug: string;
@@ -28,26 +14,8 @@ export type GalleryProject = {
   path: string;
 };
 
-function visualFor(slug: string): ProjectVisual | undefined {
-  return projectVisuals.find((item) => item.slug === slug);
-}
-
-function hashFor(project: ProjectVisual): string {
-  if (project.slug === "gerenciador-de-riscos-com-ai") return "petrobras";
-  return project.slug;
-}
-
 export function galleryProjects(locale: Locale): GalleryProject[] {
-  const ordered = [
-    ...GALLERY_ORDER.map((slug) => visualFor(slug)).filter(
-      (item): item is ProjectVisual => Boolean(item),
-    ),
-    ...projectVisuals
-      .filter((item) => !GALLERY_ORDER.includes(item.slug as (typeof GALLERY_ORDER)[number]))
-      .sort((a, b) => a.order - b.order),
-  ];
-
-  return ordered.map((project) => {
+  return projectVisuals.map((project) => {
     const caseId = project.slug as CaseStudyId;
     const config = caseStudyConfigs[locale]?.[caseId];
     const editorialTitle = config
@@ -55,7 +23,7 @@ export function galleryProjects(locale: Locale): GalleryProject[] {
       : project.heroName ?? project.displayName;
     return {
       slug: project.slug,
-      hash: hashFor(project),
+      hash: galleryHashForSlug(project.slug),
       displayName: project.displayName,
       editorialTitle,
       description: config?.subtitle ?? project.summary,

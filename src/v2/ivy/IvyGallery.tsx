@@ -379,7 +379,7 @@ export function IvyGallery({
   return (
     <>
       {!galleryOn && (
-        <a style={copyStyle} className="ivy-home__down" href={`/${locale}#claro`} onClick={(event) => {
+        <a style={copyStyle} className="ivy-home__down" href={`/${locale}#${projects[0]?.hash ?? ""}`} onClick={(event) => {
           event.preventDefault();
           jump(1);
         }}>

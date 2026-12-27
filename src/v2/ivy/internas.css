@@ -1613,3 +1613,12 @@ body:has(.ivy-career-panel[open]) { overflow: hidden; }
   @keyframes ivy-puff { from { opacity:0; transform:translateY(20px) scale(.5); } }
   @keyframes ivy-typing { 0%,32%,100% { transform:none; } 16% { transform:translateY(-42%); } }
 }
+
+/* Scope the type override to both case and journal layouts, including their footers. */
+.ivy-site:is(.ivy-case, .journal-page) {
+  --ivy-mono: var(--ivy-font);
+  --font-mono: var(--ivy-font);
+}
+.ivy-site:is(.ivy-case, .journal-page) :is(.font-mono, [class*="font-mono"], [style*="DM Mono" i], code, pre, kbd, samp) {
+  font-family: var(--ivy-font) !important;
+}

@@ -35,7 +35,7 @@
 
 .ivy-case .v2-legacy-case-body .font-mono,
 .ivy-case .v2-legacy-case-body [class*="font-mono"] {
-  font-family: var(--ivy-mono) !important;
+  font-family: var(--ivy-font) !important;
 }
 
 .ivy-case .v2-legacy-case-body .font-hand,
@@ -71,7 +71,7 @@
 .ivy-case .v2-legacy-case-body .prototype-results__label,
 .ivy-case .v2-legacy-case-body .chip,
 .ivy-case .v2-legacy-case-body .chip-filled {
-  font-family: var(--ivy-mono) !important;
+  font-family: var(--ivy-font) !important;
   font-size: clamp(12px, 0.97vw, 17px) !important;
   font-weight: 400 !important;
   letter-spacing: 0 !important;
@@ -247,7 +247,7 @@
 }
 
 .ivy-case .v2-case-persona__tower {
-  font-family: var(--ivy-mono) !important;
+  font-family: var(--ivy-font) !important;
   font-size: 12px !important;
   font-weight: 400 !important;
   letter-spacing: 0 !important;
@@ -516,7 +516,7 @@
   border-color: #000 !important;
   background: var(--ivy-lime) !important;
   color: #000 !important;
-  font-family: var(--ivy-mono) !important;
+  font-family: var(--ivy-font) !important;
 }
 
 .ivy-case .target-vote__ring--tertiary {
@@ -532,7 +532,7 @@
 }
 
 .ivy-case .target-vote__ring-label {
-  font-family: var(--ivy-mono) !important;
+  font-family: var(--ivy-font) !important;
   font-weight: 400 !important;
   text-transform: uppercase;
   letter-spacing: 0;
@@ -617,7 +617,7 @@ html:has(.ivy-case) .v2-board-presence__self {
 .ivy-case .v2-legacy-case-body summary::after {
   content: "+";
   float: right;
-  font-family: var(--ivy-mono);
+  font-family: var(--ivy-font);
 }
 
 .ivy-case .v2-legacy-case-body details[open] summary::after {
@@ -639,7 +639,7 @@ html:has(.ivy-case) .v2-board-presence__self {
 }
 
 .ivy-case .v2-legacy-case-body th {
-  font-family: var(--ivy-mono);
+  font-family: var(--ivy-font);
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0;
@@ -657,7 +657,7 @@ html:has(.ivy-case) .v2-board-presence__self {
 .ivy-case .v2-legacy-case-body .btn-secondary,
 .ivy-case .v2-legacy-case-body .btn-ghost {
   border-radius: 6px !important;
-  font-family: var(--ivy-mono) !important;
+  font-family: var(--ivy-font) !important;
   text-transform: uppercase;
 }
 
@@ -695,7 +695,7 @@ html:has(.ivy-case) .v2-board-presence__self {
   background: var(--ivy-blue) !important;
   background-color: var(--ivy-blue) !important;
   color: #fff !important;
-  font-family: var(--ivy-mono) !important;
+  font-family: var(--ivy-font) !important;
   text-transform: uppercase;
 }
 
@@ -757,7 +757,7 @@ html:has(.ivy-case) .v2-postit-focus__peer {
 
 html:has(.ivy-case) .v2-postit-focus__role,
 html:has(.ivy-case) .v2-postit-focus__counter {
-  font-family: var(--ivy-mono) !important;
+  font-family: var(--ivy-font) !important;
   font-weight: 400 !important;
   letter-spacing: 0;
   text-transform: uppercase;
@@ -970,7 +970,7 @@ html:has(.ivy-case) .v2-postit-focus__quote {
   padding-top: 16px;
   gap: 8px;
 }
-.ivy-case .case-finding dd { margin: 0; font: 400 14px var(--ivy-mono); }
+.ivy-case .case-finding dd { margin: 0; font: 400 14px var(--ivy-font); }
 .ivy-case .case-finding dd strong {
   font: 800 clamp(48px, 5vw, 72px)/1 var(--ivy-font);
   letter-spacing: -.05em;
