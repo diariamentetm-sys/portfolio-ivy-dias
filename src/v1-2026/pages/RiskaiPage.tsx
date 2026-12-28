@@ -552,7 +552,7 @@ const pageCopy = {
     lean: [
       {
         k: "Para",
-        v: "as equipes de gestão de riscos da Petrobras — GIR, Projetos, Estocásticos, Operacional e Crédito",
+        v: "as equipes de gestão de riscos da Petrobras",
       },
       {
         k: "Que",
@@ -578,7 +578,7 @@ const pageCopy = {
     canvas: [
       {
         label: "Segmento de usuário",
-        body: "Cinco torres de risco: GIR, Projetos, Estocásticos, Operacional e Crédito.",
+        body: "Analistas de diferentes áreas de risco da Petrobras.",
       },
       {
         label: "Proposta de valor",
@@ -697,7 +697,7 @@ const pageCopy = {
         frontstage:
           "O sistema consulta relatórios técnicos, planos de ação e histórico de tratativas.",
         backstage:
-          "Pipelines de ingestão acessam um repositório unificado. O motor RAG faz busca semântica e ranqueia por relevância.",
+          "A busca organiza as referências pela relevância para a pergunta do analista.",
         tone: "lavender" as const,
       },
       {
@@ -707,7 +707,7 @@ const pageCopy = {
         frontstage:
           "O sistema consolida as fontes e apresenta um resumo técnico da recomendação.",
         backstage:
-          "NLP extrai e sumariza o conteúdo. Metadados são validados na base de governança.",
+          "O assistente resume o conteúdo e verifica as informações sobre as fontes.",
         tone: "lavender" as const,
       },
     ],
@@ -1169,7 +1169,7 @@ const pageCopy = {
     lean: [
       {
         k: "For",
-        v: "Petrobras risk-management teams — GIR, Projects, Stochastic, Operational and Credit",
+        v: "Petrobras risk management teams",
       },
       {
         k: "Who",
@@ -1195,7 +1195,7 @@ const pageCopy = {
     canvas: [
       {
         label: "User segment",
-        body: "Five risk towers: GIR, Projects, Stochastic, Operational and Credit.",
+        body: "Analysts from different risk teams at Petrobras.",
       },
       {
         label: "Value proposition",
@@ -1314,7 +1314,7 @@ const pageCopy = {
         frontstage:
           "The system consults technical reports, action plans and treatment history.",
         backstage:
-          "Ingestion pipelines access a unified repository. The RAG engine runs semantic search and ranks by relevance.",
+          "The search ranks references by relevance to the analyst’s question.",
         tone: "lavender" as const,
       },
       {
@@ -1324,7 +1324,7 @@ const pageCopy = {
         frontstage:
           "The system consolidates sources and presents a technical summary of the recommendation.",
         backstage:
-          "NLP extracts and summarizes content. Metadata is validated in the governance base.",
+          "The assistant summarizes the content and checks source information.",
         tone: "lavender" as const,
       },
     ],

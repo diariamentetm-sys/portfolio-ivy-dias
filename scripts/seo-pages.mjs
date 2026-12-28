@@ -42,23 +42,23 @@ const pagesByLocale = {
     },
     {
       barePath: "/cases/claro",
-      title: "Claro Empresas | Customer Experience | Ivy DC",
+      title: "Claro | Service Design para cards de venda | Ivy DC",
       description:
-        "Discovery e Service Design dos cards de vendas no portal Claro.com.br: regras de negócio, arquitetura de informação e DesignOps para o e-commerce.",
+        "Na Claro, facilitei workshops com produto, design e tecnologia para definir o que destacar nos cards de venda do claro.com.br.",
       type: "article",
     },
     {
       barePath: "/cases/gerenciador-de-riscos-com-ai",
-      title: "RiskAI — Petrobras | Service Design | Ivy DC",
+      title: "RiskAI | Petrobras | Service Design | Ivy DC",
       description:
-        "Service Design e IA generativa na Petrobras: RiskAI para gestão de riscos com discovery em cinco torres.",
+        "Na Claro Empresas, mapeei com as equipes da Petrobras como os analistas consultavam fontes e testei a proposta de um assistente de IA para análise de riscos.",
       type: "article",
     },
     {
       barePath: "/cases/eskgo",
-      title: "eskgo. | Product / AI Build | Ivy DC",
+      title: "eskgo. | Product Builder | Ivy DC",
       description:
-        "Assistente financeiro criado no workshop Do Design ao Deploy (Black Builders), de zero ao publish em dois dias.",
+        "No workshop da AI Creative Builders, desenhei e desenvolvi o eskgo. com IA, integrei o banco de dados e publiquei o app na Vercel em dois dias.",
       type: "article",
     },
     {
@@ -197,23 +197,23 @@ const pagesByLocale = {
     },
     {
       barePath: "/cases/claro",
-      title: "Claro Empresas | Customer Experience | Ivy DC",
+      title: "Claro | Service Design for sales cards | Ivy DC",
       description:
-        "Discovery and Service Design for sales cards on Claro.com.br: business rules, information architecture and DesignOps for e-commerce.",
+        "At Claro, I led workshops with product, design and engineering teams to decide what to highlight on sales cards at claro.com.br.",
       type: "article",
     },
     {
       barePath: "/cases/gerenciador-de-riscos-com-ai",
-      title: "RiskAI — Petrobras | Service Design | Ivy DC",
+      title: "RiskAI | Petrobras | Service Design | Ivy DC",
       description:
-        "Service Design and generative AI at Petrobras: RiskAI for risk management with discovery across five towers.",
+        "At Claro Empresas, I mapped how Petrobras analysts consulted sources and tested a proposed AI assistant for risk analysis.",
       type: "article",
     },
     {
       barePath: "/cases/eskgo",
-      title: "eskgo. | Product / AI Build | Ivy DC",
+      title: "eskgo. | Product Builder | Ivy DC",
       description:
-        "Personal finance assistant built in the From Design to Deploy workshop (Black Builders), from zero to publish in two days.",
+        "At an AI Creative Builders workshop, I designed and built eskgo. with AI, connected its database and deployed it to Vercel in two days.",
       type: "article",
     },
     {

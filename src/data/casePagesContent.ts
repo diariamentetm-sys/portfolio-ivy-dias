@@ -335,7 +335,7 @@ export const caseStudyConfigs: Record<
         { value: "6,2", label: "CES médio" },
       ],
       about: [
-        "O RiskAI nasceu para unificar a gestão de riscos da Petrobras: discovery com as cinco torres, Product Canvas, blueprint TO-BE conversacional e validação com CES 6,2 — seguido de um roadmap evolutivo de 60+ épicos.",
+        "Na Claro Empresas, conduzi o discovery do RiskAI para a Petrobras. Mapeei como os analistas consultavam e conferiam informações e usei o blueprint para orientar os testes do assistente.",
       ],
       next: { label: "Ver: Cashlog (Raízen) →", path: "/cases/cashlog" },
     },
@@ -642,7 +642,7 @@ export const caseStudyConfigs: Record<
         { value: "6.2", label: "Avg. CES" },
       ],
       about: [
-        "RiskAI was built to unify Petrobras risk management: discovery across five towers, Product Canvas, conversational TO-BE blueprint and CES 6.2 validation — followed by an evolutionary roadmap of 60+ epics.",
+        "At Claro Empresas, I led discovery for Petrobras’s RiskAI project. I mapped how analysts found and verified information and used the blueprint to guide testing of the assistant.",
       ],
       next: { label: "View: Cashlog (Raízen) →", path: "/cases/cashlog" },
     },
@@ -859,11 +859,11 @@ export const claroCaseDataContent: Record<Locale, ClaroCaseDataContent> = {
     restricoes: [
       "Abordagem mobile first",
       "Máximo de um CTA primário por card",
-      "Safe área vertical — card não ultrapassa um scroll",
+      "Card inteiro visível na primeira tela do celular",
     ],
     riscos: [
       "Falta de padronização na taxonomia de nomes de planos",
-      "Limitação dos sistemas SAP e MIND para contemplar todas as informações",
+      "Dados da oferta nem sempre disponíveis para exibição no card",
       "Processo ainda manual; ideal seria automatizado para todos os canais",
       "Necessidade de manter engajamento dos times do discovery até o handoff",
     ],
@@ -899,7 +899,7 @@ export const claroCaseDataContent: Record<Locale, ClaroCaseDataContent> = {
       "Produtividade das equipes",
     ],
     quote:
-      "Esse projeto ilustra bem o tipo de trabalho que faço como service designer dentro de um time multidisciplinar: conduzir dinâmicas com grupos numerosos e transformar conhecimento disperso sobre regras de negócio em artefatos de decisão que orientam com clareza as etapas seguintes do processo de design.",
+      "Na Claro, reuni até 45 pessoas para discutir o que caberia em uma tela de celular. Meu trabalho foi ajudar o grupo a decidir o que o cliente precisava comparar de imediato e o que poderia ficar nos detalhes da oferta.",
     reqImgAlt:
       "Diagrama de requisitos do card por ordem de disposição, com prioridades primárias, secundárias e terciárias",
     cardAlts: [
@@ -953,7 +953,7 @@ export const claroCaseDataContent: Record<Locale, ClaroCaseDataContent> = {
     ],
     riscos: [
       "Lack of standardization in plan naming taxonomy",
-      "SAP and MIND system limitations for displaying all information",
+      "Some offer details might be unavailable for display on the card",
       "Process still manual; ideally automated across all channels",
       "Need to maintain discovery team engagement through handoff",
     ],
@@ -989,7 +989,7 @@ export const claroCaseDataContent: Record<Locale, ClaroCaseDataContent> = {
       "Team productivity",
     ],
     quote:
-      "This project illustrates the kind of work I do as a service designer within a multidisciplinary team: facilitating sessions with large groups and turning scattered business rule knowledge into decision artifacts that clearly guide the next stages of the design process.",
+      "At Claro, I brought together up to 45 people to discuss what would fit on a phone screen. I helped the group decide what customers needed to compare at a glance and what could stay in the offer details.",
     reqImgAlt:
       "Card requirements diagram by display order, with primary, secondary, and tertiary priorities",
     cardAlts: [
@@ -2357,7 +2357,7 @@ export const claroPageContent: Record<Locale, ClaroPageContent> = {
         kicker: "Restrições · 29 participantes",
         title: "o que precisávamos respeitar.",
         body:
-          "No celular, o card precisava caber em uma tela e ter uma única ação principal. A equipe também identificou o risco de os sistemas da Claro não fornecerem todos os dados da oferta.",
+          "No celular, o card precisava caber em uma tela e ter uma única ação principal. Com a equipe, avaliei quais informações poderiam aparecer de forma consistente em todas as ofertas.",
         groupTitles: {
           premissas: "Premissas",
           restricoes: "Restrições",
@@ -2366,7 +2366,7 @@ export const claroPageContent: Record<Locale, ClaroPageContent> = {
       },
       s04: {
         kicker: "Priorização · 29 participantes",
-        title: "se tudo é prioridade, o que vem primeiro?",
+        title: "a escolha da ação principal.",
         body: "Contratar e ver detalhes disputavam o mesmo espaço. Para decidir qual ação destacar, combinei duas ferramentas.",
         voteLegend:
           "Cada participante votou nas regras que considerava mais importantes. O número em cada post-it mostra quantos votos aquela regra recebeu.",
@@ -2434,7 +2434,7 @@ export const claroPageContent: Record<Locale, ClaroPageContent> = {
         kicker: "Constraints · 29 participants",
         title: "what shaped our decisions.",
         body:
-          "On mobile, each card had to fit on one screen with a single primary action. The team also flagged a risk that Claro’s systems might not supply every offer detail.",
+          "On mobile, each card had to fit on one screen with a single primary action. I worked with the team to identify which details we could display consistently across offers.",
         groupTitles: {
           premissas: "Assumptions",
           restricoes: "Constraints",
@@ -2443,7 +2443,7 @@ export const claroPageContent: Record<Locale, ClaroPageContent> = {
       },
       s04: {
         kicker: "Prioritization · 29 participants",
-        title: "if everything is a priority, what comes first?",
+        title: "choosing the primary action.",
         body: "Signing up and viewing details competed for the same space. I combined two tools to help the team decide which action to emphasize.",
         voteLegend:
           "Participants voted for the rules they considered most important. Each note shows how many votes that rule received.",

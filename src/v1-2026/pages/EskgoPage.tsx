@@ -60,7 +60,7 @@ const pageCopy = {
     protoLabel: "04 / 04 · Demonstração",
     protoTitle: "experimente o eskgo.",
     protoBody:
-      "A demonstração usa dados de exemplo. Abra o histórico de lançamentos e veja como as despesas aparecem no resumo financeiro.",
+      "Abra o histórico de lançamentos e veja como cada despesa aparece no resumo financeiro. Use apenas os dados de exemplo da demonstração.",
   },
   en: {
     contextLabel: "01 / 04 · Context",
@@ -107,7 +107,7 @@ const pageCopy = {
     protoLabel: "04 / 04 · Interactive demo",
     protoTitle: "try eskgo.",
     protoBody:
-      "This demo uses sample data. Open the transaction history and see how expenses appear in the financial overview.",
+      "Open the transaction history to see how each expense appears in the financial overview. Please use only the sample data provided.",
   },
 } as const;
 
