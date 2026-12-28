@@ -107,7 +107,7 @@ const pageCopy = {
     "simulacaoBody": "Separei as opções para comparação e mantive o resumo à vista durante a escolha.",
     "beyondLabel": "06 · Além do go!PAN",
     "beyondTitle": "novos produtos para a área de veículos.",
-    "beyondBody": "Em paralelo ao go!PAN, participei da concepção de novos produtos. Usei o benchmarking para comparar alternativas e os canvases de negócio e de MVP para delimitar o que valia prototipar primeiro.",
+    "beyondBody": "Em paralelo ao go!PAN, participei da concepção de novos produtos. Usei o benchmarking para comparar alternativas e os canvas de negócio e de MVP para delimitar o que valia prototipar primeiro.",
     "beyondItems": [
       {
         "t": "Simulador institucional",
