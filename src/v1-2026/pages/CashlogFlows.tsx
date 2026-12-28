@@ -121,7 +121,7 @@ export function CashlogFlows({ pt }: { pt: boolean }) {
 
   return (
     <section className="cash-flow" aria-labelledby="cf-heading">
-      <div className="cf-label">{t("Nova solução · fluxos de uso", "New solution · user flows")}</div>
+      <p className="eyebrow mb-4">{t("Nova solução · fluxos de uso", "New solution · user flows")}</p>
       <h3 id="cf-heading">{t("uma demanda, três caminhos.", "one request, three paths.")}</h3>
       <p>{t("Na plataforma MI, era preciso recorrer ao e-mail para saber com quem estava a aprovação. No Cashlog, desenhamos os fluxos por perfil para definir quem recebe cada aviso e em que momento a demanda avança.", "On the MI platform, people relied on email to find out who was reviewing a request. For Cashlog, we mapped each role’s path to define when a request moves forward and who gets notified.")}</p>
       <div className="cf-roles" role="group" aria-label={t("Escolha um perfil", "Choose a role")}>

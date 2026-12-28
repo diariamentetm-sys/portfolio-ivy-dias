@@ -4,9 +4,8 @@
   color:#000;
   container-type:inline-size;
 }
-.cash-flow .cf-label { font-weight:700; margin-bottom:12px; color:var(--ivy-blue) }
 #case-content .cash-flow h3 { margin:0; font:800 clamp(30px,3vw,54px)/1.04 var(--ivy-font); letter-spacing:-.045em }
-#case-content .cash-flow p {max-width:65ch; margin:18px 0; font:inherit}
+#case-content .cash-flow p:not(.eyebrow) {max-width:65ch; margin:18px 0; font:inherit}
 .cash-flow .cf-roles {display:flex; gap:6px; margin-top:28px}
 .cash-flow .cf-roles button {
   flex:1; padding:14px 6px; min-height:48px; background:var(--ivy-mist); color:black;
