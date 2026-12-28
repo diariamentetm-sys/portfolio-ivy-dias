@@ -1231,3 +1231,32 @@ html:has(.ivy-case) .v2-postit-focus__quote {
   }
   .ivy-case .una-screens figure { flex: 0 0 min(78%, 250px); scroll-snap-align: start; }
 }
+
+@media (max-width: 800px) {
+  .ivy-case #case-content :is(.service-blueprint__board, .emotional-curve__board):has(> .blueprint-carousel:is([data-can-next], [data-can-prev])) {
+    padding-top: 64px;
+  }
+
+  .ivy-case #case-content :is(.service-blueprint__board, .emotional-curve__board) > .blueprint-carousel > .blueprint-carousel__btn {
+    top: -56px;
+    left: auto;
+    right: 6px;
+    width: 44px;
+    height: 44px;
+    transform: none;
+  }
+
+  .ivy-case #case-content .blueprint-carousel:not([data-can-next], [data-can-prev]) > .blueprint-carousel__btn {
+    display: none;
+  }
+
+  .ivy-case #case-content :is(.service-blueprint__board, .emotional-curve__board) > .blueprint-carousel > .blueprint-carousel__btn--prev {
+    right: 58px;
+  }
+
+  .ivy-case #case-content :is(.service-blueprint__board, .emotional-curve__board) > .blueprint-carousel > .blueprint-carousel__viewport {
+    overflow-y: hidden;
+    padding-inline: 4px;
+    scroll-padding-inline: 4px;
+  }
+}

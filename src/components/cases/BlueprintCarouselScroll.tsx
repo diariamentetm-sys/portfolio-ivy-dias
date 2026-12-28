@@ -70,8 +70,9 @@ export function BlueprintCarouselScroll({
   function scrollByPage(direction: -1 | 1) {
     const node = viewportRef.current;
     if (!node) return;
-    const amount = Math.max(node.clientWidth * 0.72, 240);
-    node.scrollBy({ left: direction * amount, behavior: "smooth" });
+    const amount = Math.min(node.clientWidth * 0.9, Math.max(node.clientWidth * 0.72, 240));
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    node.scrollBy({ left: direction * amount, behavior: reduced ? "instant" : "smooth" });
   }
 
   return (
