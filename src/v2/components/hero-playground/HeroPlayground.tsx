@@ -6,7 +6,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { createPortal } from "react-dom";
-import { v2Theme } from "../../tokens/theme";
+import { transitionPalette, v2Theme } from "../../tokens/theme";
 import { BoardPresence } from "./BoardPresence";
 import {
   BoardToys,
@@ -63,12 +63,7 @@ const CONNECTOR_FLING_MS = 2300;
 const MATILHA_MIN_PX = 125;
 const MATILHA_DEFAULT_PX = 210;
 
-const STICKY_COLORS = [
-  v2Theme.colors.yellow,
-  v2Theme.colors.pink,
-  v2Theme.colors.cyan,
-  v2Theme.colors.lime,
-] as const;
+const STICKY_COLOR = transitionPalette.lime;
 
 const PLACEHOLDER = {
   sticky: { pt: "ideia…", en: "idea…" },
@@ -212,7 +207,6 @@ export function HeroPlayground({
   const toolBeforeTextScene = useRef<HeroTool>("select");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [colorIndex, setColorIndex] = useState(0);
   const [connectStart, setConnectStart] = useState<HeroPoint | null>(null);
   const [draftStroke, setDraftStroke] = useState<HeroPoint[] | null>(null);
   const [draftConnect, setDraftConnect] = useState<HeroPoint | null>(null);
@@ -504,10 +498,10 @@ export function HeroPlayground({
 
   const newStickyPaper = useCallback(
     (): StickyPaper => ({
-      color: STICKY_COLORS[colorIndex % STICKY_COLORS.length],
+      color: STICKY_COLOR,
       rotate: Math.random() * 6 - 3,
     }),
-    [colorIndex],
+    [],
   );
 
   const placeSticky = useCallback(
@@ -522,7 +516,6 @@ export function HeroPlayground({
         rotate: paper.rotate,
       };
       commit((prev) => [...prev, item]);
-      setColorIndex((value) => value + 1);
       setSelectedId(item.id);
       setEditingId(null);
       setTool("select");
@@ -1681,7 +1674,7 @@ export function HeroPlayground({
                   item.shape === "circle"
                     ? `2.5px solid ${item.color}`
                     : "none",
-                outline: selected ? `2px solid ${ACTIVE_INK}` : "none",
+                outline: selected ? `2px solid var(--ivy-blue)` : "none",
                 outlineOffset: 3,
                 boxShadow: "0 4px 14px rgba(34,34,34,0.12)",
                 cursor: tool === "select" ? "grab" : "inherit",
@@ -1958,7 +1951,7 @@ export function HeroPlayground({
               minHeight: pendingNote ? 148 : 108,
               ["--toy-rot" as string]: `${item.rotate}deg`,
               transform: `translate(-50%, -50%) rotate(${item.rotate}deg)`,
-              background: item.color,
+              background: STICKY_COLOR,
               padding: 10,
               outline: selected ? `2px solid ${ACTIVE_INK}` : "none",
               outlineOffset: 3,
@@ -1972,7 +1965,7 @@ export function HeroPlayground({
               style={{
                 fontSize: 13,
                 lineHeight: 1.35,
-                fontWeight: 500,
+                fontWeight: 600,
                 wordBreak: "break-word",
               }}
             >
@@ -2052,7 +2045,7 @@ export function HeroPlayground({
           <VisitorStickyFocus
             key={focused.id}
             seed={seed}
-            color={focused.color}
+            color={STICKY_COLOR}
             readOnly={Boolean(pendingNote)}
             initialDraft={{
               name: pendingNote?.name ?? draft?.name ?? "",
@@ -2067,7 +2060,7 @@ export function HeroPlayground({
                 const nextMessage = message.trim();
                 commit((prev) => prev.map((item) => item.id === focused.id ? { ...focused, text: nextMessage } : item));
                 setPendingTestimonials((notes) => [
-                  { id: focused.id, name: name.trim(), message: nextMessage, color: focused.color },
+                  { id: focused.id, name: name.trim(), message: nextMessage, color: STICKY_COLOR },
                   ...notes,
                 ]);
               } else if (!pendingNote) {
