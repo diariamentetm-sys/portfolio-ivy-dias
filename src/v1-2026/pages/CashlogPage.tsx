@@ -72,7 +72,6 @@ export function CashlogPage() {
   const uiScreens = [
     screen("dashboard-raizen", 2400, 1700, caseData.uiScreenAlts[0]),
     screen("priorizador", 2395, 1704, caseData.uiScreenAlts[1]),
-    screen("linha-investimento", 2410, 3678, locale === "pt" ? "Nova demanda: seleção da linha de investimento" : "New request: investment category selection"),
   ];
 
   return (
