@@ -1,3 +1,4 @@
+import { CashlogJourney } from "./CashlogJourney";
 import {
   CaseImage,
   CaseQuote,
@@ -121,6 +122,7 @@ export function CashlogPage() {
             d: perfil.d,
           }))}
         />
+        <CashlogJourney pt={pt} />
       </CaseSection>
 
       <CaseSection
