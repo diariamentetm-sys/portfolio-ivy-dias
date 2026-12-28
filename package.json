@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node scripts/generate-seo-html.mjs",
+    "build": "tsc -b && vite build && node scripts/generate-seo-html.mjs && node scripts/omit-gopan-docs.mjs",
     "seo:html": "node scripts/generate-seo-html.mjs",
     "preview": "vite preview",
     "cashlog:dev": "vite --config vite.cashlog.config.ts",
