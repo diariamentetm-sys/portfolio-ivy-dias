@@ -307,7 +307,9 @@ export function GopanPage() {
 
       <CaseBlockSection label={copy.flowsLabel} title={copy.flowsTitle}>
         <p className="max-w-3xl body-md mb-8">{copy.flowsBody}</p>
-        <CaseImage src={FLUXO_SRC} width={4200} height={2400} alt={copy.flowsImageAlt} zoomable />
+        <div style={{ backgroundColor: "#efefef", borderRadius: 20, padding: "clamp(12px, 4vw, 56px)" }}>
+          <CaseImage src={FLUXO_SRC} width={4200} height={2400} alt={copy.flowsImageAlt} zoomable />
+        </div>
         <a className="mt-3 inline-block underline" href="/images/v2/gopan/originais/wireflow.png" target="_blank" rel="noopener noreferrer">
           {locale === "pt" ? "Abrir fluxo em resolução original" : "Open full-resolution flow"} ↗
         </a>
@@ -324,7 +326,7 @@ export function GopanPage() {
           <HandwritingTitle>{copy.propostasTitle}</HandwritingTitle>
           <p className="max-w-3xl body-md mt-3 mb-6">{copy.propostasBody}</p>
           <CaseMacbook src={PROPOSTAS_SRC} alt={copy.propostasTitle} width={2880} height={2092} />
-          <div className="mt-6">
+          <div className="mt-6" style={{ backgroundColor: "#efefef", borderRadius: 20, padding: "clamp(12px, 4vw, 56px)" }}>
             <CaseImage src="/images/v2/gopan/originais/mobile.png" className="mx-auto max-w-[1024px]" width={2840} height={2304}
               alt={locale === "pt" ? "Simulação e consulta de propostas no celular" : "Mobile simulation and proposal list"} zoomable />
           </div>
@@ -348,13 +350,12 @@ export function GopanPage() {
         </div>
         <p className="eyebrow mt-10 mb-2">{copy.beyondMethodsLabel}</p>
         <p className="max-w-3xl body-md">{copy.beyondMethods}</p>
-        <figure className="mx-auto mt-10 max-w-[1024px]">
-          <CaseImage
-            src="/images/v2/gopan/fidelidade-5.png"
-            width={3600}
-            height={2400}
+        <figure className="mt-10">
+          <CaseMacbook
+            src="/images/v2/gopan/originais/fidelidade.webp"
+            width={2048}
+            height={1780}
             alt={locale === "pt" ? "Painel do vendedor com posição no ranking regional, metas, saldo e extrato de recompensas" : "Sales dashboard with regional ranking, goals, balance and rewards history"}
-            zoomable
           />
           <figcaption className="mt-4 body-md">
             {locale === "pt"
