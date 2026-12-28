@@ -677,8 +677,7 @@
 .journal-page .font-hand,
 .ivy-article .font-hand,
 .journal-page .post-it-tag,
-.ivy-article .post-it-tag,
-.journal-postit__cta {
+.ivy-article .post-it-tag {
   font-family: var(--ivy-mono) !important;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -969,3 +968,22 @@
 .v2-hero-tool-rail--dock button:hover,
 .v2-hero-tool-rail--dock button:focus-visible { background: #e7e4f2 !important; }
 .v2-hero-tool-rail--dock button:first-child[aria-pressed=true] { background: transparent !important; }
+
+/* Shared by the journal index and related posts. */
+.ivy-site.journal-page .journal-postit .journal-postit__cta {
+  align-self: flex-start;
+  width: fit-content;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: inherit;
+  font-family: var(--ivy-font) !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.ivy-site.journal-page a:is(:hover, :focus-visible) .journal-postit__cta {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
