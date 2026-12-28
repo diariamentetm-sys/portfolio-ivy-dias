@@ -303,7 +303,8 @@ export function GopanPage() {
           <p className="max-w-3xl body-md mt-3 mb-6">{copy.propostasBody}</p>
           <CaseMacbook src={PROPOSTAS_SRC} alt={copy.propostasTitle} width={2880} height={2092} />
           <div className="mt-6" style={{ backgroundColor: "#efefef", borderRadius: 20, padding: "clamp(12px, 4vw, 56px) clamp(12px, 4vw, 56px) 0", display: "flex", justifyContent: "center", alignItems: "flex-end", overflow: "hidden" }}>
-            <CaseImage src="/images/v2/gopan/originais/mobile.png" className="mx-auto max-w-[1024px] !h-auto !rounded-none [&>img]:!rounded-none [&>img]:!shadow-none [&>img]:!bg-transparent" width={2840} height={2304}
+            {/* Phone frames span x=140..2264 on a 2840px canvas. Offset the asymmetric shadow. */}
+            <CaseImage src="/images/v2/gopan/originais/mobile.png" className="mx-auto translate-x-[7.676%] max-w-[1024px] !h-auto !rounded-none [&>img]:!rounded-none [&>img]:!shadow-none [&>img]:!bg-transparent" width={2840} height={2304}
               alt={locale === "pt" ? "Simulação e consulta de propostas no celular" : "Mobile simulation and proposal list"} zoomable />
           </div>
         </div>
