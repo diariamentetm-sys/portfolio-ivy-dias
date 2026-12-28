@@ -1673,5 +1673,6 @@ body:has(.ivy-career-panel[open]) { overflow: hidden; }
   .ivy-article main > article > .max-w-3xl,
   .ivy-article main > article > .section-narrative > .max-w-3xl {
     width: 70%;
+    margin-inline: auto;
   }
 }
