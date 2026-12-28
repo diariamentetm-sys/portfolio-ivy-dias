@@ -17,11 +17,6 @@ import {
 import { cashlogData } from "../../data/caseStudies";
 import { resolveCaseStudyConfig } from "../../data/seedProjects";
 import { useLocale } from "../../i18n/LocaleContext";
-import {
-  getManagedProject,
-  getSectionImages,
-  resolveOverviewSrc,
-} from "../../utils/projectMedia";
 
 function ImageGrid({
   label,
@@ -35,14 +30,18 @@ function ImageGrid({
       <p className="eyebrow mb-4">{label}</p>
       <div className="flex flex-col gap-5">
         {images.map((image) => (
-          <CaseImage
-            key={image.src}
-            src={image.src}
-            alt={image.alt}
-            width={image.width}
-            height={image.height}
-            zoomable
-          />
+          <figure key={image.src} style={{ margin: "0 auto", width: "min(100%, 1200px)" }}>
+            <figcaption className="mb-3 font-semibold">{image.alt}</figcaption>
+            <div>
+              <CaseImage
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                zoomable
+              />
+            </div>
+          </figure>
         ))}
       </div>
     </div>
@@ -55,44 +54,23 @@ export function CashlogPage() {
   const config = resolveCaseStudyConfig("cashlog", locale, content.projects);
   const page = cashlogPageContent[locale];
   const caseData = cashlogCaseDataContent[locale];
-  const project = getManagedProject(content.projects, "cashlog");
-  const overviewSrc = resolveOverviewSrc(project);
-  const researchImages = getSectionImages(project, locale, 1);
-
-  const researchSrc = researchImages[0]?.src?.trim() || cashlogData.researchImg;
-  const showOverview = Boolean(overviewSrc && overviewSrc !== researchSrc);
-
   const screen = (file: string, width: number, height: number, alt: string) => ({
     src: `/images/v2/cashlog/originais/${file}.png`, width, height, alt,
   });
+  const pt = locale === "pt";
   const wireframes = [
-    screen("dashboard", 2732, 2016, caseData.wireframeAlts[0]),
-    screen("tancagem", 2732, 1282, caseData.wireframeAlts[1]),
+    screen("dashboard", 2732, 2016, pt ? "Visão geral" : "Overview"),
+    screen("tancagem", 2732, 1282, pt ? "Nova demanda · Tancagem" : "New request · Tank storage"),
+    screen("priorizacao", 2732, 3584, pt ? "Priorização" : "Prioritization"),
   ];
   const uiScreens = [
-    screen("dashboard-raizen", 2400, 1700, caseData.uiScreenAlts[0]),
-    screen("priorizador", 2395, 1704, caseData.uiScreenAlts[1]),
+    screen("dashboard-raizen", 2400, 1700, pt ? "Dashboard da Raízen" : "Raízen dashboard"),
+    screen("linha-investimento", 2410, 3678, pt ? "Linha de investimento" : "Investment category"),
+    screen("priorizador", 2395, 1704, pt ? "Priorizador" : "Prioritization tool"),
   ];
 
   return (
     <CaseStudyLayout config={config}>
-      {showOverview ? (
-        <CaseSection
-          number="00"
-          kicker={locale === "pt" ? "Visão geral" : "Overview"}
-          title={
-            locale === "pt" ? "Cashlog na Raízen" : "Cashlog at Raízen"
-          }
-        >
-          <CaseImage
-            src={overviewSrc}
-            alt={`${config.title}${config.titleAccent ?? ""}`}
-            fill
-            priority
-          />
-        </CaseSection>
-      ) : null}
-
       <CaseSection
         number="01"
         kicker={page.sections.s01.kicker}
@@ -143,9 +121,6 @@ export function CashlogPage() {
             d: perfil.d,
           }))}
         />
-        <div className="mt-10">
-          <CaseImage src={researchSrc} alt={caseData.researchImgAlt} />
-        </div>
       </CaseSection>
 
       <CaseSection
