@@ -307,7 +307,7 @@ export function GopanPage() {
 
       <CaseBlockSection label={copy.flowsLabel} title={copy.flowsTitle}>
         <p className="max-w-3xl body-md mb-8">{copy.flowsBody}</p>
-        <div style={{ backgroundColor: "#efefef", borderRadius: 20, padding: "clamp(12px, 4vw, 56px)" }}>
+        <div style={{ backgroundColor: "var(--ivy-black, var(--ivy-ink, #000))", borderRadius: 20, padding: "clamp(12px, 4vw, 56px)" }}>
           <CaseImage src={FLUXO_SRC} width={4200} height={2400} alt={copy.flowsImageAlt} zoomable />
         </div>
         <a className="mt-3 inline-block underline" href="/images/v2/gopan/originais/wireflow.png" target="_blank" rel="noopener noreferrer">
@@ -326,8 +326,8 @@ export function GopanPage() {
           <HandwritingTitle>{copy.propostasTitle}</HandwritingTitle>
           <p className="max-w-3xl body-md mt-3 mb-6">{copy.propostasBody}</p>
           <CaseMacbook src={PROPOSTAS_SRC} alt={copy.propostasTitle} width={2880} height={2092} />
-          <div className="mt-6" style={{ backgroundColor: "#efefef", borderRadius: 20, padding: "clamp(12px, 4vw, 56px)" }}>
-            <CaseImage src="/images/v2/gopan/originais/mobile.png" className="mx-auto max-w-[1024px]" width={2840} height={2304}
+          <div className="mt-6" style={{ backgroundColor: "#efefef", borderRadius: 20, padding: "clamp(12px, 4vw, 56px) clamp(12px, 4vw, 56px) 0", display: "flex", justifyContent: "center", alignItems: "flex-end", overflow: "hidden" }}>
+            <CaseImage src="/images/v2/gopan/originais/mobile.png" className="mx-auto max-w-[1024px] !h-auto !rounded-none [&>img]:!rounded-none [&>img]:!shadow-none [&>img]:!bg-transparent" width={2840} height={2304}
               alt={locale === "pt" ? "Simulação e consulta de propostas no celular" : "Mobile simulation and proposal list"} zoomable />
           </div>
         </div>
@@ -337,7 +337,7 @@ export function GopanPage() {
           <p className="max-w-3xl body-md mt-3 mb-6">{copy.simulacaoBody}</p>
           <CaseMacbook src={SIMULACAO_SRC} alt={copy.simulacaoTitle} width={1440} height={890} />
           <div className="mt-6">
-            <CaseMacbook src="/images/v2/gopan/originais/proposta-desktop.png" width={2054} height={1288}
+            <CaseMacbook src="/images/v2/gopan/originais/proposta-desktop.webp" width={2048} height={1302} fitHeight
               alt={locale === "pt" ? "Dados pessoais e endereço de cobrança da proposta" : "Personal details and billing address for the proposal"} />
           </div>
         </div>
