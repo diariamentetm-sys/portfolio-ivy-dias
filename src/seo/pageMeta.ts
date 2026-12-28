@@ -74,9 +74,9 @@ export const casePageSeo: Record<
       ],
     },
     unilever: {
-      title: "Unilever | Service Design e Product Discovery | ivy.dc",
+      title: "Unilever | Product Discovery para um app de RH | Ivy DC",
       description:
-        "Case de Service Design e Product Discovery para a Unilever, com foco em arquitetura metodológica, facilitação de Design Sprint, Employee Experience e validação de uma plataforma digital de autosserviço.",
+        "Na Stefanini, facilitei o discovery de um aplicativo de RH da Unilever e acompanhei testes com nove pessoas para avaliar a consulta ao holerite.",
       ogImage: "/images/v2/unilever/cocriacao.jpg",
       related: [
         { label: "Polícia Federal — workshop", path: "/cases/policia-federal" },
@@ -93,9 +93,9 @@ export const casePageSeo: Record<
       ],
     },
     bbnk: {
-      title: "BBNK | UX Case Study | Ivy DC",
+      title: "BBNK | UX e UI para serviços bancários | Ivy DC",
       description:
-        "Estudo de caso BBNK: plataforma white-label de banking as a service com UX/UI minimalista, protótipo navegável e entrega ágil de produtos bancários digitais.",
+        "Na MJV, desenhei interfaces para o BBNK, uma plataforma bancária que permite a empresas oferecer serviços financeiros com a própria marca.",
       ogImage: "/uploads/bbnk/bbnk-intro.png",
       related: [
         { label: "go!PAN — crédito veicular", path: "/cases/gopan" },
@@ -113,9 +113,9 @@ export const casePageSeo: Record<
       ],
     },
     trusthub: {
-      title: "TrustHub | UX Case Study | Ivy DC",
+      title: "TrustHub | Conta digital para pequenas empresas | Ivy DC",
       description:
-        "TrustHub Conta Pag Digital: arquitetura da informação e interface web para PME — landing, transferências, favorecidos e navegação clara e consistente.",
+        "Na Tritone, organizei o histórico de transferências e a lista de favorecidos da conta digital da TrustHub para pequenas empresas.",
       ogImage: "/images/trusthub-overview.jpg",
       related: [
         { label: "go!PAN — crédito veicular", path: "/cases/gopan" },
@@ -123,9 +123,9 @@ export const casePageSeo: Record<
       ],
     },
     "policia-federal": {
-      title: "Polícia Federal | Service Design Workshop | Ivy DC",
+      title: "Polícia Federal | Workshop de Service Design | Ivy DC",
       description:
-        "Workshop de padronização de computadores da Polícia Federal: facilitação, jornadas AS IS/TO BE, How Might We e backlog priorizado de melhorias de serviço.",
+        "Na Stefanini, facilitei um workshop com mais de 30 policiais federais para mapear a distribuição e a renovação de computadores em diferentes regiões.",
       ogImage: "/images/policia-federal-overview.png",
       related: [
         {
@@ -180,9 +180,9 @@ export const casePageSeo: Record<
       ],
     },
     unilever: {
-      title: "Unilever | Service Design & Product Discovery | ivy.dc",
+      title: "Unilever | Product discovery for an HR app | Ivy DC",
       description:
-        "Service Design and Product Discovery case for Unilever, focused on methodological architecture, Design Sprint facilitation, Employee Experience and validation of a digital self-service platform.",
+        "At Stefanini, I facilitated discovery for a Unilever HR app and observed nine participants testing how to access their payslips.",
       ogImage: "/images/v2/unilever/cocriacao.jpg",
       related: [
         {
@@ -205,9 +205,9 @@ export const casePageSeo: Record<
       ],
     },
     bbnk: {
-      title: "BBNK | UX Case Study | Ivy DC",
+      title: "BBNK | Banking UX and UI | Ivy DC",
       description:
-        "BBNK UX case study: white-label banking-as-a-service platform with minimalist UX/UI, a navigable prototype and fast delivery of digital banking products.",
+        "At MJV, I designed interfaces for BBNK, a banking platform that lets companies offer financial services under their own brand.",
       ogImage: "/uploads/bbnk/bbnk-intro.png",
       related: [
         { label: "go!PAN — vehicle credit", path: "/cases/gopan" },
@@ -225,9 +225,9 @@ export const casePageSeo: Record<
       ],
     },
     trusthub: {
-      title: "TrustHub | UX Case Study | Ivy DC",
+      title: "TrustHub | Small business banking | Ivy DC",
       description:
-        "TrustHub Conta Pag Digital: information architecture and web UI for SMEs — landing, transfers, recipients and clear, consistent product navigation.",
+        "At Tritone, I designed the transfer history and recipient list for TrustHub’s small business account.",
       ogImage: "/images/trusthub-overview.jpg",
       related: [
         { label: "go!PAN — vehicle credit", path: "/cases/gopan" },
@@ -235,9 +235,9 @@ export const casePageSeo: Record<
       ],
     },
     "policia-federal": {
-      title: "Federal Police | Service Design Workshop | Ivy DC",
+      title: "Brazilian Federal Police | Service design workshop | Ivy DC",
       description:
-        "Federal Police computer-standardization workshop: facilitation, AS-IS/TO-BE journeys, How Might We prompts and a prioritized Service Design backlog.",
+        "At Stefanini, I facilitated a workshop with over 30 Brazilian federal police officers to map how teams distribute and replace computers across regions.",
       ogImage: "/images/policia-federal-overview.png",
       related: [
         {

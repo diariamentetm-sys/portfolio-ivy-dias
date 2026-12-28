@@ -23,11 +23,11 @@ const pageCopy = {
     overviewLabel: "Visão geral",
     overviewTitle: "a rotina de pagamentos de uma pequena empresa.",
     overviewBody:
-      "Para quem administra uma pequena empresa, conferir um pagamento e repetir uma transferência são tarefas próximas. Na TrustHub, trabalhei na página de apresentação da Conta Pag Digital e na interface que reunia pagamentos, depósitos, transferências, extratos e suporte.",
+      "Na Tritone, desenhei a página de apresentação e a interface da Conta Pag Digital da TrustHub. Organizei a área de transferências a partir de duas tarefas comuns na rotina de uma pequena empresa. O cliente pode conferir um pagamento anterior ou pagar o mesmo fornecedor outra vez.",
     uiLabel: "Interface",
     uiTitle: "o caminho entre o histórico e os favorecidos.",
     uiBody:
-      "Imagine que você precisa pagar novamente um fornecedor. No histórico, a referência é uma transação que já aconteceu. Na lista de favorecidos, é a pessoa ou empresa que vai receber. As telas mostram como organizei a informação para cada uma dessas buscas.",
+      "No histórico, incluí um filtro por período e destaquei os valores. Em Favorecidos, dei prioridade à busca por nome e aos contatos favoritos.",
     challengeLabel: "Desafio",
     challenge:
       "O nome de um fornecedor pode ser a pista para encontrar um comprovante ou o ponto de partida para um novo pagamento. Desenhei a área de transferências pensando nessas duas intenções.",
@@ -36,11 +36,11 @@ const pageCopy = {
     overviewLabel: "Overview",
     overviewTitle: "everyday payments for a small business.",
     overviewBody:
-      "For a small business owner, checking a payment and repeating a transfer are closely related tasks. I worked on the Conta Pag Digital landing page and the interface that brought payments, deposits, transfers, statements and support together.",
+      "At Tritone, I designed the landing page and interface for TrustHub’s Conta Pag Digital. I organized transfers around two everyday tasks for small business owners, checking a past payment and paying the same supplier again.",
     uiLabel: "Interface",
     uiTitle: "from past transfers to saved recipients.",
     uiBody:
-      "Imagine paying a supplier again. In the transaction history, you look for a past payment. In the recipient list, you look for a person or company. The screens show how I organized information around those two searches.",
+      "In the history view, I included a date filter and highlighted amounts. In the recipients view, I prioritized name search and favorites.",
     challengeLabel: "Challenge",
     challenge:
       "A supplier’s name can help someone find a past payment or start a new one. I designed the transfers area around those two intentions.",

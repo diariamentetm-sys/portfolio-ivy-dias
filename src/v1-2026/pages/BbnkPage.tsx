@@ -24,11 +24,11 @@ const pageCopy = {
     overviewLabel: "01 / 03 · Visão geral",
     overviewTitle: "uma plataforma bancária para várias marcas.",
     overviewBody:
-      "O BBNK oferecia uma plataforma bancária que outras empresas podiam apresentar com a própria marca. Como consultora de UX e UI, trabalhei na parte que precisava continuar familiar para o cliente a cada troca de identidade visual. Isso incluía a posição das informações e o destaque dado à próxima ação.",
+      "Na MJV, trabalhei na plataforma bancária do BBNK. Cada empresa podia aplicar sua própria marca. Ao desenhar a interface, mantive as informações e as ações principais em posições consistentes, mesmo quando mudavam as cores e o logotipo.",
     visualLabel: "02 / 03 · Conceito visual",
     visualTitle: "a cor orienta a navegação.",
     visualBody:
-      "Usei a cor para chamar atenção para as ações e deixei espaço entre os grupos de informação. Compare as telas abaixo e repare no que chama seu olhar primeiro em cada uma.",
+      "Usei a cor para destacar a próxima ação e o espaço entre os blocos para agrupar informações relacionadas.",
     protoLabel: "03 / 03 · Protótipo navegável",
     protoTitle: "da tela à próxima ação.",
     protoBody: "No protótipo, escolha uma ação e siga o caminho até a tela seguinte. Experimente o mesmo percurso no celular e no computador.",
@@ -37,12 +37,12 @@ const pageCopy = {
     overviewLabel: "01 / 03 · Overview",
     overviewTitle: "one banking platform for multiple brands.",
     overviewBody:
-      "BBNK offered a banking platform that businesses could put their own brand on. As a UX and UI consultant, I focused on what customers should still recognize when the branding changes. That included where information appears and how the next action stands out.",
+      "At MJV, I worked on BBNK’s banking platform. Each company could apply its own branding. I kept key information and actions in consistent positions as colors and logos changed.",
     visualLabel: "02 / 03 · Visual concept",
     visualTitle: "color guides navigation.",
     visualBody:
-      "I used color to draw attention to actions and spacing to separate groups of information. Compare what catches your eye first on each screen.",
-    protoLabel: "03 / 03 · Navigable prototype",
+      "I used color to draw attention to the next action and spacing to group related information.",
+    protoLabel: "03 / 03 · Interactive prototype",
     protoTitle: "from one screen to the next.",
     protoBody: "Pick an action in the prototype and follow it to the next screen. Try the same path on mobile and desktop.",
   },

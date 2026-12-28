@@ -32,7 +32,7 @@ const pageCopy = {
     overviewLabel: "Visão geral",
     overviewTitle: "duas horas para mapear um processo nacional.",
     overviewBody:
-      "Reuni mais de 30 policiais de diferentes regiões para discutir como a Polícia Federal recebe, distribui e renova computadores. Meu trabalho como service designer era tornar as diferenças locais visíveis e ajudar o grupo a construir uma referência comum.",
+      "Pela Stefanini, facilitei um workshop com mais de 30 policiais de diferentes regiões para discutir como a Polícia Federal recebe, distribui e renova computadores. Meu trabalho como service designer era tornar as diferenças locais visíveis e ajudar o grupo a construir uma referência comum.",
     agendaLabel: "Agenda",
     agendaTitle: "o roteiro de um encontro com mais de 30 pessoas.",
     agendaBody:
@@ -80,7 +80,7 @@ const pageCopy = {
       "Usei a dinâmica Como Podemos? para transformar os problemas do mapa em perguntas que o grupo pudesse explorar. Abaixo, cada proposta de discussão aparece junto da situação que a motivou.",
     hmw: [
       "Como podemos justificar equipamentos de maior custo quando a necessidade for real?",
-      "Como podemos flexibilizar a MOC sem perder controle institucional?",
+      "Como adaptar os critérios de distribuição às necessidades de cada região?",
       "Como podemos definir critérios claros de distribuição?",
       "Como podemos identificar a real necessidade do usuário (função, competências e TI)?",
       "Como podemos definir cenários de uso com mais clareza?",
@@ -97,13 +97,13 @@ const pageCopy = {
         t: "Recebimento e distribuição de computadores",
         stages: [
           {
-            journey: "MOC obrigatório por determinação TOP/BOTTOM",
-            frontstage: "E-mail e papel de parede por superintendência",
+            journey: "Definição de critérios comuns de distribuição",
+            frontstage: "Comunicação interna",
             tone: "blue" as const,
           },
           {
             journey: "Entrega dos kits",
-            frontstage: "NTIS",
+            frontstage: "Equipe de tecnologia",
             tone: "blue" as const,
           },
           {
@@ -117,8 +117,8 @@ const pageCopy = {
             tone: "mint" as const,
           },
           {
-            journey: "Equipamentos distribuídos de acordo com a MOC",
-            frontstage: "NTIS",
+            journey: "Distribuição conforme os critérios acordados",
+            frontstage: "Equipe de tecnologia",
             tone: "mint" as const,
           },
         ],
@@ -133,8 +133,8 @@ const pageCopy = {
           },
           {
             journey:
-              "Assim que for solicitado novo equipamento, equipe DTI notifica usuário",
-            frontstage: "TEAM",
+              "A equipe avisa quem solicitou o novo equipamento",
+            frontstage: "Canal de atendimento",
             tone: "lavender" as const,
           },
           {
@@ -145,12 +145,12 @@ const pageCopy = {
           },
           {
             journey: "Recolhimento do equipamento antigo",
-            frontstage: "NTIS",
+            frontstage: "Equipe de tecnologia",
             tone: "mint" as const,
           },
           {
-            journey: "Equipamentos distribuídos de acordo com a MOC",
-            frontstage: "NTIS",
+            journey: "Distribuição conforme os critérios acordados",
+            frontstage: "Equipe de tecnologia",
             tone: "mint" as const,
           },
         ],
@@ -190,8 +190,8 @@ const pageCopy = {
       "Como podemos aumentar a vida útil dos desktops que estão fora da garantia?",
       "Como podemos estender a vida útil dos equipamentos Ultrabook?",
       "Como podemos definir o tempo para substituição? Quais critérios?",
-      "Como podemos gerar procedimentos que possam separar os equipamentos insensíveis, a reparar, a doar, a utilizar?",
-      "Como podemos ter um sistema eficiente de gestão de patrimônio que atenda as especificidades de equipamento de TIC?",
+      "Como decidir quais equipamentos podem ser reparados, doados ou reutilizados?",
+      "Como acompanhar a vida útil dos equipamentos de tecnologia?",
       "Como podemos impedir que as localidades adquiram outros desktops / ultrabooks via T.A.C.?",
       "Como podemos evitar que equipamentos ainda úteis sejam enviados ao depósito com a chegada de novos?",
     ],
@@ -202,7 +202,7 @@ const pageCopy = {
     overviewLabel: "Overview",
     overviewTitle: "two hours to map a national process.",
     overviewBody:
-      "More than 30 federal police officers from across Brazil joined the workshop to discuss how they receive, distribute and replace computers. As the service designer, I helped the group compare local practices and agree on a common approach.",
+      "At Stefanini, I facilitated a workshop with more than 30 Brazilian federal police officers from different regions to discuss how they receive, distribute and replace computers. As the service designer, I helped the group compare local practices and agree on a common approach.",
     agendaLabel: "Agenda",
     agendaTitle: "a workshop plan for more than 30 people.",
     agendaBody:
@@ -250,7 +250,7 @@ const pageCopy = {
       "I used How Might We prompts to turn the issues on our map into topics the group could explore. Each prompt sits alongside the situation that inspired it.",
     hmw: [
       "How might we justify higher-cost equipment when the need is real?",
-      "How might we make the MOC more flexible without losing institutional control?",
+      "How can distribution criteria reflect regional needs?",
       "How might we define clear distribution criteria?",
       "How might we identify the user’s real needs (role, skills, and IT)?",
       "How might we define usage scenarios more clearly?",
@@ -267,13 +267,13 @@ const pageCopy = {
         t: "Receiving and distributing computers",
         stages: [
           {
-            journey: "Mandatory MOC by TOP/BOTTOM determination",
-            frontstage: "Email and wallpaper by superintendency",
+            journey: "Define shared distribution criteria",
+            frontstage: "Internal communications",
             tone: "blue" as const,
           },
           {
             journey: "Kit delivery",
-            frontstage: "NTIS",
+            frontstage: "IT team",
             tone: "blue" as const,
           },
           {
@@ -287,8 +287,8 @@ const pageCopy = {
             tone: "mint" as const,
           },
           {
-            journey: "Equipment distributed according to the MOC",
-            frontstage: "NTIS",
+            journey: "Distribute equipment using the agreed criteria",
+            frontstage: "IT team",
             tone: "mint" as const,
           },
         ],
@@ -303,8 +303,8 @@ const pageCopy = {
           },
           {
             journey:
-              "As soon as new equipment is requested, the DTI team notifies the user",
-            frontstage: "TEAM",
+              "The team notifies the person who requested the new equipment",
+            frontstage: "Support channel",
             tone: "lavender" as const,
           },
           {
@@ -315,12 +315,12 @@ const pageCopy = {
           },
           {
             journey: "Collect old equipment",
-            frontstage: "NTIS",
+            frontstage: "IT team",
             tone: "mint" as const,
           },
           {
-            journey: "Equipment distributed according to the MOC",
-            frontstage: "NTIS",
+            journey: "Distribute equipment using the agreed criteria",
+            frontstage: "IT team",
             tone: "mint" as const,
           },
         ],
@@ -360,8 +360,8 @@ const pageCopy = {
       "How might we increase the lifespan of desktops that are out of warranty?",
       "How might we extend the lifespan of Ultrabook equipment?",
       "How might we define the time for replacement? Which criteria?",
-      "How might we create procedures to separate equipment: to repair, to donate, to reuse?",
-      "How might we have an efficient asset management system that meets ICT equipment specificities?",
+      "How can we decide which devices to repair, donate or reuse?",
+      "How can we track the useful life of IT equipment?",
       "How might we prevent locations from acquiring other desktops / ultrabooks via T.A.C.?",
       "How might we avoid sending still-useful equipment to storage when new ones arrive?",
     ],

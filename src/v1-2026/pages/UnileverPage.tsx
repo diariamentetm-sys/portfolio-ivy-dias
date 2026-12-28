@@ -285,7 +285,7 @@ const pageCopy = {
     s05VisionBlocks: [
       {
         label: "Para…",
-        body: "Colaboradores da Unilever — em especial operadores de fábrica, conferentes, promotores e vendedores de ICE — com pouca familiaridade com sistemas, devices diversificados, sem e-mail corporativo e baixa paciência com processos de RH; muitos desistem do acesso e recorrem a superiores, compartilhando “caminhos” com os pares.",
+        body: "Profissionais da fábrica usavam aparelhos diferentes para consultar o holerite. Sem acesso ao e-mail corporativo, alguns precisavam pedir ajuda a colegas ou supervisores.",
       },
       {
         label: "Cujo…",
@@ -305,7 +305,7 @@ const pageCopy = {
       },
       {
         label: "Diferente do…",
-        body: "Referências de mercado no canvas: Gen.te (LG) ✕ · ADP Global View ✓ · Workday ✓ · Mix Web ✓.",
+        body: "Comparamos soluções de RH para entender como cada uma apresentava os dados de pagamento.",
       },
       {
         label: "Nosso produto…",
@@ -314,7 +314,7 @@ const pageCopy = {
     ],
     s05VisionStatementLabel: "Declaração de visão",
     s05VisionStatement:
-      "Para colaboradores da Unilever — especialmente profissionais operacionais com pouca familiaridade com sistemas e sem acesso ao e-mail corporativo — cujo problema é a dificuldade de acessar, compreender e gerir informações de pagamento, o UNA App é um hub de soluções de RH que proporciona autossuficiência por meio de uma experiência simples, intuitiva e que dispense treinamento; diferente de alternativas como Gen.te, ADP Global View, Workday e Mix Web, nosso produto prioriza orientação contextual, histórico comparativo, consulta e download de holerites, explicação dos campos, senha única, padronização de layout e busca.",
+      "A proposta do UNA App era permitir que cada funcionário consultasse o próprio holerite com privacidade. No aplicativo, seria possível entender cada campo, comparar valores com os meses anteriores e baixar o documento.",
 
     s06Label: "06 · Cocriação e prototipação",
     s06Title: "uma ideia para o RH veio da Netflix.",
@@ -342,7 +342,7 @@ const pageCopy = {
     s07Label: "07 · Experimentação e validação",
     s07Title: "nove funcionários testaram o protótipo em Valinhos.",
     s07Body: [
-      "Na fábrica, acompanhamos a execução das tarefas e ouvimos como os funcionários interpretavam as telas. O protótipo teve uma taxa de sucesso ponderada de 86,6%.",
+      "Na fábrica, observamos nove participantes usando o protótipo e ouvimos como interpretavam as telas. A avaliação reuniu 22 questões pontuadas e registrou uma taxa de sucesso ponderada de 86,6%.",
     ],
     s07ResultsTitle: "Resultados consolidados",
     s07ResultsMetrics: [
@@ -440,7 +440,7 @@ const pageCopy = {
       },
     ],
     s08Note:
-      "Itens consolidados a partir do feedback da validação (incluindo demanda explícita de tracking). Informe de rendimentos e gerenciamento de benefícios aparecem em ondas distintas conforme prioridade de entrega.",
+      "Organizamos as sugestões dos participantes por prioridade. A consulta ao informe de rendimentos e a gestão de benefícios ficaram previstas para etapas diferentes.",
 
     closingLabel: "EMPLOYEE EXPERIENCE · UNILEVER",
     closingQuote:
@@ -696,7 +696,7 @@ const pageCopy = {
     s05VisionBlocks: [
       {
         label: "For…",
-        body: "Unilever employees — especially factory operators, checkers, promoters and ICE sellers — with little systems familiarity, diverse devices, no corporate email and low patience for HR processes; many give up access and escalate to superiors, sharing “paths” with peers.",
+        body: "Factory employees used different devices to check their payslips. Without company email access, some needed help from colleagues or supervisors.",
       },
       {
         label: "Whose…",
@@ -716,7 +716,7 @@ const pageCopy = {
       },
       {
         label: "Unlike…",
-        body: "Market references on the canvas: Gen.te (LG) ✕ · ADP Global View ✓ · Workday ✓ · Mix Web ✓.",
+        body: "We compared HR products to see how each presented pay information.",
       },
       {
         label: "Our product…",
@@ -725,7 +725,7 @@ const pageCopy = {
     ],
     s05VisionStatementLabel: "Vision statement",
     s05VisionStatement:
-      "For Unilever employees — especially operational professionals with little systems familiarity and no corporate email — whose problem is difficulty accessing, understanding and managing payment information, UNA App is an HR solutions hub that enables self-sufficiency through a simple, intuitive experience that needs no training; unlike alternatives such as Gen.te, ADP Global View, Workday and Mix Web, our product prioritizes contextual guidance, comparative history, payslip view and download, field explanations, a single password, layout standardization and search.",
+      "We designed UNA App to let employees check their payslips privately. They could look up what each field meant, compare previous months and download the document.",
 
     s06Label: "06 · Co-creation and prototyping",
     s06Title: "an idea for HR came from Netflix.",
@@ -753,7 +753,7 @@ const pageCopy = {
     s07Label: "07 · Experimentation and validation",
     s07Title: "nine employees tested the prototype in Valinhos.",
     s07Body: [
-      "At the factory, we observed employees completing tasks and listened to how they interpreted the screens. The prototype reached a weighted task success rate of 86.6%.",
+      "At the factory, we observed nine participants using the prototype and listened to how they interpreted the screens. Across 22 scored questions, the weighted success rate was 86.6%.",
     ],
     s07ResultsTitle: "Consolidated results",
     s07ResultsMetrics: [
@@ -851,7 +851,7 @@ const pageCopy = {
       },
     ],
     s08Note:
-      "Items consolidated from validation feedback (including an explicit ask for tracking). Income statement and benefits management sit in different waves by delivery priority.",
+      "We prioritized participant feedback and planned separate releases for annual income statements and benefits management.",
 
     closingLabel: "EMPLOYEE EXPERIENCE · UNILEVER",
     closingQuote:
