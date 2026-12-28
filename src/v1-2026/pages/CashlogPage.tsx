@@ -69,7 +69,6 @@ export function CashlogPage() {
     screen("dashboard", 2732, 2016, caseData.wireframeAlts[0]),
     screen("tancagem", 2732, 1282, caseData.wireframeAlts[1]),
     screen("acompanhamento", 2732, 1282, caseData.wireframeAlts[2]),
-    screen("resumo", 2424, 8192, locale === "pt" ? "Resumo da demanda de investimento" : "Investment request summary"),
   ];
   const uiScreens = [
     screen("dashboard-raizen", 2400, 1700, caseData.uiScreenAlts[0]),
