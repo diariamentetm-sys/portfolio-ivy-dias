@@ -37,14 +37,16 @@
 }
 .case-mac .case-mac-lid button.mac-screen > img[src] {
   position:absolute;
-  inset:0;
+  inset:0 0 auto;
   width:100%!important;
-  height:100%!important;
-  object-fit:contain!important;
+  height:auto!important;
+  max-height:none!important;
+  object-position:center top!important;
   border-radius:0!important;
   box-shadow:none!important;
 }
 .case-mac .case-mac-lid button.mac-long > img[src] {
+  height:100%!important;
   object-fit:cover!important;
   object-position:50% var(--mac-y)!important;
   transition:object-position .45s ease-in-out;
