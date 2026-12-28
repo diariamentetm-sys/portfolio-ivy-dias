@@ -987,3 +987,24 @@
   text-decoration: underline;
   text-underline-offset: .2em;
 }
+
+@media (max-width: 760px) {
+  .ivy-home__nav a[lang] {
+    min-width: 32px;
+    justify-content: center;
+  }
+
+  .ivy-site-footer__links {
+    align-items: center;
+    gap: 0 18px;
+  }
+
+  .ivy-site-footer__links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    white-space: nowrap;
+  }
+}
