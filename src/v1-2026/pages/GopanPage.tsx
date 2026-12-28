@@ -120,7 +120,7 @@ const pageCopy = {
     ],
     "beyondMethodsLabel": "Métodos",
     "beyondMethods": "Análises competitivas · Benchmarking · Business Canvas · MVP Canvas · Mapeamento de jornadas · Protótipos navegáveis",
-    "closingQuote": "No PAN, aprendi a alternar entre duas escalas de trabalho. Às vezes, eu precisava enxergar o atendimento inteiro para entender uma dificuldade. Em outras, bastava voltar à lista de propostas e rever o que merecia aparecer primeiro."
+    "closingQuote": "Meu maior aprendizado no Banco PAN foi entender o financiamento de veículos de ponta a ponta. A mesma proposta tinha um significado diferente para quem comprava o carro, para o vendedor, para o operador e para o gestor. Entender o que cada um precisava em cada etapa me ajudou a identificar oportunidades além do go!PAN e a dar forma a produtos digitais que ainda não existiam, como o simulador de financiamento e o programa de incentivo aos vendedores."
   },
   "en": {
     "contextLabel": "01 · Context",
@@ -225,7 +225,7 @@ const pageCopy = {
     ],
     "beyondMethodsLabel": "Methods",
     "beyondMethods": "Competitive analysis · Benchmarking · Business Canvas · MVP Canvas · Journey mapping · Navigable prototypes",
-    "closingQuote": "At PAN, I learned to move between two scales. Sometimes I needed to see the entire service to understand a problem. Other times I just needed to revisit the application list and reconsider what people should see first."
+    "closingQuote": "My biggest lesson at Banco PAN was understanding how vehicle financing works from end to end. The same application meant something different to the car buyer, salesperson, operator and manager. Understanding what each person needed at each stage helped me spot opportunities beyond go!PAN and shape ideas for new digital products, including a financing simulator and a sales incentive program."
   }
 } as const;
 
