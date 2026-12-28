@@ -80,14 +80,6 @@ export function BbnkPage() {
 
   return (
     <CaseStudyLayout config={config} ogImage={INTRO_SRC}>
-      <section className="max-w-5xl mx-auto px-5 md:px-16 pb-4">
-        <CaseImage
-          src={INTRO_SRC}
-          alt={`${config.title}${config.titleAccent ?? ""}`}
-          priority
-        />
-      </section>
-
       <CaseBlockSection label={copy.overviewLabel} title={copy.overviewTitle}>
         <p className="max-w-3xl body-md">{copy.overviewBody}</p>
         <div className="mt-6">
