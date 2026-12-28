@@ -457,7 +457,7 @@ export function IvyGallery({
               ))}
             </div>
             <Link className="ivy-home__open" to={`/${locale}${frameProject.path}`}>
-              {locale === "en" ? "Open project ↗" : "Abrir projeto ↗"}
+              <span>{locale === "en" ? "Open project" : "Abrir projeto"}</span>
             </Link>
           </div>
         </div>
