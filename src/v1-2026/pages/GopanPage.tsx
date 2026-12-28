@@ -12,11 +12,11 @@ import { useContent } from "../../content/ContentContext";
 import { resolveCaseStudyConfig } from "../../data/seedProjects";
 import { useLocale } from "../../i18n/LocaleContext";
 
-const LOGIN_SRC = "/images/v2/gopan/login.webp";
-const PROPOSTAS_SRC = "/images/v2/gopan/propostas.webp";
-const SIMULACAO_SRC = "/images/v2/gopan/simulacao.webp";
-const FLUXO_SRC = "/images/v2/gopan/fluxo-simulacao-leves.png?v=2";
-const JORNADA_OPERADOR_SRC = "/images/v2/gopan/jornada-operador.jpg";
+const LOGIN_SRC = "/images/v2/gopan/g1.png";
+const PROPOSTAS_SRC = "/images/v2/gopan/dashboard-ista.png";
+const SIMULACAO_SRC = "/images/v2/gopan/g3.png";
+const FLUXO_SRC = "/images/v2/gopan/wireflow-go-pan.png";
+const JORNADA_OPERADOR_SRC = "/images/v2/gopan/jornada-4800.png";
 
 const pageCopy = {
   pt: {
@@ -294,8 +294,9 @@ export function GopanPage() {
         <p className="max-w-3xl body-md mt-4 mb-8">{copy.serviceBlueprintBody}</p>
         <CaseImage
           src={JORNADA_OPERADOR_SRC}
+          width={4800}
+          height={4179}
           alt={copy.serviceBlueprintAlt}
-          priority
           zoomable
         />
 
@@ -305,7 +306,7 @@ export function GopanPage() {
 
       <CaseBlockSection label={copy.flowsLabel} title={copy.flowsTitle}>
         <p className="max-w-3xl body-md mb-8">{copy.flowsBody}</p>
-        <CaseImage src={FLUXO_SRC} alt={copy.flowsImageAlt} priority zoomable />
+        <CaseImage src={FLUXO_SRC} width={2712} height={1368} alt={copy.flowsImageAlt} priority zoomable />
       </CaseBlockSection>
 
       <CaseBlockSection label={copy.screensLabel} title={copy.screensTitle}>
@@ -313,14 +314,14 @@ export function GopanPage() {
 
         <HandwritingTitle>{copy.loginTitle}</HandwritingTitle>
         <p className="max-w-3xl body-md mt-3 mb-6">{copy.loginBody}</p>
-        <CaseImage src={LOGIN_SRC} alt={copy.loginTitle} className="mx-auto max-w-[1024px]" width={2048} height={1365} priority zoomable />
+        <CaseImage src={LOGIN_SRC} alt={copy.loginTitle} className="mx-auto max-w-[1024px]" width={3600} height={2400} priority zoomable />
 
         <div className="mt-12">
           <HandwritingTitle>{copy.propostasTitle}</HandwritingTitle>
           <p className="max-w-3xl body-md mt-3 mb-6">{copy.propostasBody}</p>
-          <CaseImage src={PROPOSTAS_SRC} alt={copy.propostasTitle} className="mx-auto max-w-[1024px]" width={2048} height={1541} zoomable />
+          <CaseImage src={PROPOSTAS_SRC} alt={copy.propostasTitle} className="mx-auto max-w-[1024px]" width={2780} height={2092} zoomable />
           <div className="mt-6">
-            <CaseImage src="/images/v2/gopan/mobile.webp" className="mx-auto max-w-[1024px]" width={2048} height={1365}
+            <CaseImage src="/images/v2/gopan/g2.png" className="mx-auto max-w-[1024px]" width={3600} height={2400}
               alt={locale === "pt" ? "Simulação e consulta de propostas no celular" : "Mobile simulation and proposal list"} zoomable />
           </div>
         </div>
@@ -328,9 +329,9 @@ export function GopanPage() {
         <div className="mt-12">
           <HandwritingTitle>{copy.simulacaoTitle}</HandwritingTitle>
           <p className="max-w-3xl body-md mt-3 mb-6">{copy.simulacaoBody}</p>
-          <CaseImage src={SIMULACAO_SRC} alt={copy.simulacaoTitle} className="mx-auto max-w-[1024px]" width={2048} height={1365} zoomable />
+          <CaseImage src={SIMULACAO_SRC} alt={copy.simulacaoTitle} className="mx-auto max-w-[1024px]" width={3600} height={2400} zoomable />
           <div className="mt-6">
-            <CaseImage src="/images/v2/gopan/dados-proposta.webp" className="mx-auto max-w-[1024px]" width={2048} height={1365}
+            <CaseImage src="/images/v2/gopan/g4.png" className="mx-auto max-w-[1024px]" width={3600} height={2400}
               alt={locale === "pt" ? "Dados pessoais e endereço de cobrança da proposta" : "Personal details and billing address for the proposal"} zoomable />
           </div>
         </div>
@@ -345,9 +346,9 @@ export function GopanPage() {
         <p className="max-w-3xl body-md">{copy.beyondMethods}</p>
         <figure className="mx-auto mt-10 max-w-[1024px]">
           <CaseImage
-            src="/images/v2/gopan/fidelidade-5.webp"
-            width={2048}
-            height={1365}
+            src="/images/v2/gopan/fidelidade-5.png"
+            width={3600}
+            height={2400}
             alt={locale === "pt" ? "Painel do vendedor com posição no ranking regional, metas, saldo e extrato de recompensas" : "Sales dashboard with regional ranking, goals, balance and rewards history"}
             zoomable
           />
