@@ -3,7 +3,6 @@ import {
   CaseQuote,
   CaseSection,
 } from "../../components/cases/CaseBlocks";
-import { CaseEmbed } from "../../components/cases/CaseEmbed";
 import {
   HandwritingTitle,
   ScratchColumns,
@@ -23,9 +22,6 @@ import {
   getSectionImages,
   resolveOverviewSrc,
 } from "../../utils/projectMedia";
-
-/** Bump whenever the Cashlog embed is rebuilt — forces a fresh iframe shell. */
-const EMBED_SRC = "/embeds/cashlog/index.html?v=20260731a";
 
 function ImageGrid({
   label,
@@ -78,7 +74,6 @@ export function CashlogPage() {
   ];
   const uiScreens = [
     screen("dashboard-raizen", 2400, 1700, caseData.uiScreenAlts[0]),
-    screen("priorizador", 2395, 1704, caseData.uiScreenAlts[1]),
     screen("linha-investimento", 2410, 3678, locale === "pt" ? "Seleção da linha de investimento" : "Investment category selection"),
   ];
 
@@ -238,23 +233,6 @@ export function CashlogPage() {
         <ImageGrid
           label={page.sections.s05.uiScreensLabel}
           images={uiScreens}
-        />
-
-        <p className="eyebrow mt-12 mb-3">{page.sections.s05.protoLabel}</p>
-        <HandwritingTitle>
-          {locale === "pt" ? "Explore o Cashlog" : "Explore Cashlog"}
-        </HandwritingTitle>
-        <p className="max-w-3xl body-md mt-3 mb-8">{page.sections.s05.protoBody}</p>
-        <CaseEmbed
-          src={EMBED_SRC}
-          title={
-            locale === "en"
-              ? "Cashlog Raízen — navigable prototype"
-              : "Cashlog Raízen — protótipo navegável"
-          }
-          designWidth={1200}
-          designHeight={857}
-          mobileLayout="scaled"
         />
       </CaseSection>
 
