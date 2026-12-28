@@ -84,6 +84,7 @@ export function V2PresenceCursor(_props: V2PresenceCursorProps) {
 
     const paint = () => {
       frame = 0;
+      show();
       selfEl.style.setProperty("--label-x", pendingX > window.innerWidth - 84 ? "-74px" : "0px");
       selfEl.style.setProperty("--label-y", pendingY > window.innerHeight - 48 ? "-44px" : "0px");
       selfEl.style.transform = `translate3d(${pendingX}px, ${pendingY}px, 0)`;
@@ -97,6 +98,8 @@ export function V2PresenceCursor(_props: V2PresenceCursorProps) {
     };
 
     const hide = () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = 0;
       if (!visible) return;
       visible = false;
       selfEl.style.opacity = "0";
@@ -105,7 +108,6 @@ export function V2PresenceCursor(_props: V2PresenceCursorProps) {
 
     const onMove = (event: PointerEvent) => {
       if (event.pointerType === "touch") return hide();
-      show();
       pendingX = event.clientX;
       pendingY = event.clientY;
       if (!frame) frame = window.requestAnimationFrame(paint);

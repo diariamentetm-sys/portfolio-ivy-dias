@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 import { useLocation } from "react-router-dom";
 import {
   jumpScrollInstant,
@@ -8,14 +8,33 @@ import {
 export function ScrollToTop() {
   const { pathname, hash } = useLocation();
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (peekHomeOriginReturn()) {
       jumpScrollInstant(0);
       return;
     }
 
     if (hash) {
-      const id = decodeURIComponent(hash.slice(1));
+      let id = hash.slice(1);
+      try { id = decodeURIComponent(id); } catch { return; }
+      if (/^\/(pt|en)\/cases\//.test(pathname)) {
+        const jump = () => {
+          const target = document.getElementById(id);
+          if (!target) return false;
+          target.scrollIntoView({ behavior: "instant", block: "start" });
+          return true;
+        };
+        if (jump()) return;
+        const observer = new MutationObserver(() => {
+          if (jump()) observer.disconnect();
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+        const timeout = window.setTimeout(() => observer.disconnect(), 2000);
+        return () => {
+          clearTimeout(timeout);
+          observer.disconnect();
+        };
+      }
       let cancelled = false;
       let userMoved = false;
       const markMoved = () => {

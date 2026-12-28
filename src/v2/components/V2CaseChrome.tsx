@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useLayoutEffect, useState, useRef, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useLocale } from "../../i18n/LocaleContext";
 import { useLocalizedPath } from "../../i18n/useLocalizedPath";
@@ -55,7 +55,9 @@ export function V2CaseChrome({
   } | null>(null);
   const [sections, setSections] = useState<{ id: string; label: string }[]>([]);
 
-  useEffect(() => {
+  const menu = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    menu.current?.scrollTo({ left: 0, behavior: "instant" });
     const nodes = [
       ...document.querySelectorAll<HTMLElement>(
         ".ivy-case #contexto, .ivy-case .v2-case-section[id], .ivy-case .v2-editorial[id]",
@@ -68,15 +70,12 @@ export function V2CaseChrome({
     );
     const used = new Set<string>();
     setSections(
-      unique.slice(0, 4).map((node) => {
+      unique.map((node) => {
         let label = sectionNavLabel(node, locale);
         if (used.has(label.toLowerCase())) {
           label =
             node.querySelector("h2")?.textContent?.trim() ||
             `${label} ${node.id.replace("secao-", "")}`;
-        }
-        if (label.length > 22) {
-          label = `${label.slice(0, 20).trim()}…`;
         }
         used.add(label.toLowerCase());
         return { id: node.id, label };
@@ -136,6 +135,7 @@ export function V2CaseChrome({
         </span>
         {sections.length > 0 ? (
           <nav
+            ref={menu}
             className="ivy-case-chrome__nav"
             aria-label={locale === "en" ? "Case sections" : "Seções do case"}
           >
@@ -149,6 +149,7 @@ export function V2CaseChrome({
         <Link
           to={`${lp("/")}#${galleryHashForSlug(slug)}`}
           onClick={(event) => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
             event.preventDefault();
             goHome();
           }}
@@ -179,6 +180,7 @@ export function V2CaseChrome({
           <Link
             to={prev ? lp(`/cases/${prev.slug}`) : `${lp("/")}#${galleryHashForSlug(slug)}`}
             onClick={(event) => {
+              if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
               if (!prev) {
                 event.preventDefault();
                 goHome();
@@ -199,6 +201,7 @@ export function V2CaseChrome({
             <Link
               to={lp(`/cases/${next.slug}`)}
               onClick={(event) => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
                 event.preventDefault();
                 goCase(next.slug, next.themeColor);
               }}
@@ -209,6 +212,7 @@ export function V2CaseChrome({
             <Link
               to={`${lp("/")}#${galleryHashForSlug(slug)}`}
               onClick={(event) => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
                 event.preventDefault();
                 goHome();
               }}
