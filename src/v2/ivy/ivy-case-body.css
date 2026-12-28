@@ -1152,3 +1152,44 @@ html:has(.ivy-case) .v2-postit-focus__quote {
     flex: 0 0 min(72vw, 280px);
   }
 }
+
+/* Unilever: six equally sized metrics, sized to the case column. */
+.ivy-case .unilever-results {
+  container: unilever-results / inline-size;
+}
+.ivy-case #case-content .unilever-results .prototype-results {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+}
+.ivy-case #case-content .unilever-results .prototype-results__item {
+  grid-column: auto;
+  container-type: inline-size;
+  min-height: 0;
+  padding: clamp(14px, 2cqi, 32px);
+  gap: 18px;
+}
+.ivy-case #case-content .unilever-results p.prototype-results__value {
+  font-size: clamp(24px, 23cqi, 72px) !important;
+  white-space: nowrap;
+  margin: 0;
+}
+.ivy-case #case-content .unilever-results p.prototype-results__label {
+  max-width: none;
+  margin: 0;
+  line-height: 1.3 !important;
+  font-size: clamp(12px, 5cqi, 16px) !important;
+  word-break: normal;
+  overflow-wrap: normal;
+  text-wrap: balance;
+}
+@container unilever-results (max-width: 720px) {
+  .ivy-case #case-content .unilever-results .prototype-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container unilever-results (max-width: 330px) {
+  .ivy-case #case-content .unilever-results .prototype-results {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
