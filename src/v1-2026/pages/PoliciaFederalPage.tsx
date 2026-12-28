@@ -450,9 +450,9 @@ export function PoliciaFederalPage() {
 
       <CaseBlockSection number="04" label={copy.hmwLabel} title={copy.hmwTitle}>
         <p className="max-w-3xl body-md">{copy.hmwBody}</p>
-        <div className="mt-8">
+        <div className="mt-8 pf-hmw">
           <ScratchColumns
-            columns={2}
+            columns={3}
             sticky
             stickyColors={SCRATCH_STICKY_LIMES}
             items={copy.hmw}

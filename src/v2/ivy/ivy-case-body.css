@@ -1109,7 +1109,7 @@ html:has(.ivy-case) .v2-postit-focus__quote {
   justify-content: center;
   padding: clamp(16px, 1.5vw, 24px) !important;
 }
-.ivy-case #case-content .cashlog-findings .v2-case-scratch-grid__body {
+.ivy-case #case-content :is(.cashlog-findings, .pf-hmw) .v2-case-scratch-grid__body {
   font-size: clamp(18px, 1.5vw, 24px) !important;
   font-weight: 700 !important;
   line-height: 1.16 !important;
