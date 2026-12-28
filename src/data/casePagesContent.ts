@@ -42,7 +42,7 @@ export const caseStudyConfigs: Record<
       title: "Cashlog",
       titleAccent: " — Raízen",
       subtitle:
-        "Pesquisa e design de interface para o Cashlog, plataforma da Raízen que usa machine learning para apoiar a aprovação de investimentos.",
+        "Pesquisa e design de interface na MJV para o Cashlog, plataforma da Raízen voltada à análise de pedidos de investimento.",
       tags: ["UX Research", "UI Design", "Machine Learning", "MJV"],
       meta: [
         { k: "Papel", v: "UX / UI Designer" },
@@ -164,7 +164,7 @@ export const caseStudyConfigs: Record<
       ],
       meta: [
         { k: "Papel", v: "CX Lead" },
-        { k: "Empresa", v: "Hitss / Claro Brasil" },
+        { k: "Empresa", v: "HITSS / Claro Brasil" },
         { k: "Cliente final", v: "Tribunal Superior Eleitoral" },
         { k: "Período", v: "2026" },
         {
@@ -234,8 +234,8 @@ export const caseStudyConfigs: Record<
         { k: "Contexto", v: "Tribo de Veículos · Parceiros e cliente final" },
       ],
       about: [
-        "Fui Product Designer no pilar de veículos do Banco PAN, responsável pelas definições de design da stream de parceiros e clientes finais — transitando entre estratégia de produto, design de serviços e interfaces digitais.",
-        "Principalmente no go!PAN, atuei em uma squad ágil com entregas priorizadas por sprint, alinhadas a Product Owners e ao GPM da tribo — do Discovery ao Delivery, com visão transversal das jornadas e interdependências do financiamento de veículos.",
+        "Como Product Designer no Banco PAN, desenhei experiências de financiamento de veículos para parceiros e clientes.",
+        "No go!PAN, levei os achados de pesquisa para a priorização de cada sprint com o time de produto e documentei os fluxos para desenvolvimento.",
       ],
       next: { label: "Próximo: TrustHub →", path: "/cases/trusthub" },
     },
@@ -350,7 +350,7 @@ export const caseStudyConfigs: Record<
       title: "Cashlog",
       titleAccent: " — Raízen",
       subtitle:
-        "UX research and interface design for Cashlog, a Raízen platform that uses machine learning to support investment approvals.",
+        "UX research and interface design at MJV for Cashlog, Raízen’s platform for reviewing investment requests.",
       tags: ["UX Research", "UI Design", "Machine Learning", "MJV"],
       meta: [
         { k: "Role", v: "UX / UI Designer" },
@@ -471,7 +471,7 @@ export const caseStudyConfigs: Record<
       ],
       meta: [
         { k: "Role", v: "CX Lead" },
-        { k: "Company", v: "Hitss / Claro Brasil" },
+        { k: "Company", v: "HITSS / Claro Brasil" },
         { k: "End client", v: "Superior Electoral Court (TSE)" },
         { k: "Period", v: "2026" },
         {
@@ -541,8 +541,8 @@ export const caseStudyConfigs: Record<
         { k: "Context", v: "Vehicles tribe · Partners and end customers" },
       ],
       about: [
-        "I was Product Designer on Banco PAN’s vehicles pillar, owning design decisions for the partner and end-customer stream — moving between product strategy, service design and digital interfaces.",
-        "Primarily on go!PAN, I worked in an agile squad with sprint-prioritized deliveries, aligned with Product Owners and the tribe’s GPM — from Discovery to Delivery, with a transversal view of journeys and interdependencies in vehicle financing.",
+        "As a Product Designer at Banco PAN, I designed vehicle financing experiences for partners and customers.",
+        "On go!PAN, I brought research findings to sprint planning with the product team and documented the flows for developers.",
       ],
       next: { label: "Next: TrustHub →", path: "/cases/trusthub" },
     },
@@ -2193,7 +2193,7 @@ export const cashlogPageContent: Record<Locale, CashlogPageContent> = {
       s01: {
         kicker: "Contexto · Kick off",
         title: "quatro áreas precisavam decidir onde investir.",
-        body: "No Cashlog, uma solicitação de investimento passava por pessoas com responsabilidades diferentes, de operadores a diretores. Meu desafio na Raízen era desenhar uma plataforma que apoiasse essas decisões com machine learning e desse visibilidade ao andamento de cada pedido.",
+        body: "Quem abria uma solicitação de investimento precisava saber com quem estava o pedido. Quem aprovava precisava comparar prioridades. Na MJV, trabalhei no desenho do Cashlog para a Raízen. A proposta era dar visibilidade a cada etapa e usar machine learning para apoiar a análise dos pedidos.",
         stats: [
           { label: "Áreas", value: "Varejo · Aviação · LD&T · B2B" },
           { label: "Perfis", value: "8 tipos de usuários" },
@@ -2235,7 +2235,7 @@ export const cashlogPageContent: Record<Locale, CashlogPageContent> = {
       s01: {
         kicker: "Context · Kick off",
         title: "four business units needed to prioritize investments.",
-        body: "At Raízen, investment requests passed through several hands, from operators to directors. My task was to design Cashlog so people could follow each request and use machine learning to support decisions.",
+        body: "People submitting investment requests needed to know who was reviewing them. Approvers needed to compare priorities. At MJV, I helped design Cashlog for Raízen to make each stage visible and support those decisions with machine learning.",
         stats: [
           { label: "Areas", value: "Retail · Aviation · LD&T · B2B" },
           { label: "Profiles", value: "8 user types" },
@@ -2637,7 +2637,7 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
         items: [
           {
             t: "Acessibilidade limitada",
-            d: "Falta de ajustes automáticos para suporte a diferentes necessidades de usuários PCDs.",
+            d: "Faltavam ajustes automáticos de acessibilidade para atender a diferentes necessidades das pessoas com deficiência.",
           },
           {
             t: "Falta de identidade visual",
@@ -2652,10 +2652,10 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
       s01: {
         label: "01 / 08 · Visão geral",
         title: "a organização do trabalho da squad de CX.",
-        body: "Minha responsabilidade era coordenar o calendário das atividades de pesquisa, síntese e validação e acompanhar o trabalho da squad.",
+        body: "Organizei o cronograma de pesquisa, síntese e validação. A cada etapa, acompanhei com a squad quais dificuldades do primeiro acesso ainda precisávamos investigar.",
         metaLabels: [
           { k: "Papel", v: "CX Lead" },
-          { k: "Empresa", v: "Hitss / Claro Brasil" },
+          { k: "Empresa", v: "HITSS / Claro Brasil" },
           { k: "Cliente", v: "Tribunal Superior Eleitoral" },
           { k: "Período", v: "2026" },
           {
@@ -2807,7 +2807,7 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
         items: [
           {
             t: "Limited accessibility",
-            d: "Lack of automatic adjustments to support different needs of users with disabilities.",
+            d: "The app lacked automatic adjustments to accommodate different accessibility needs.",
           },
           {
             t: "Missing visual identity",
@@ -2822,10 +2822,10 @@ export const etituloPageContent: Record<Locale, EtituloPageContent> = {
       s01: {
         label: "01 / 08 · Overview",
         title: "coordinating the CX squad.",
-        body: "I managed the schedule for research, synthesis and validation and followed the squad’s progress.",
+        body: "I scheduled research, synthesis and validation. At each stage, I worked with the CX team to identify which barriers to first-time access still needed investigation.",
         metaLabels: [
           { k: "Role", v: "CX Lead" },
-          { k: "Company", v: "Hitss / Claro Brasil" },
+          { k: "Company", v: "HITSS / Claro Brasil" },
           { k: "Client", v: "Superior Electoral Court (TSE)" },
           { k: "Period", v: "2026" },
           {

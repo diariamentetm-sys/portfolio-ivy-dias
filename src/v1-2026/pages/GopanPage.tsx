@@ -28,14 +28,14 @@ const pageCopy = {
     "gopanTitle": "o mesmo produto, visto de três lugares.",
     "gopanBody": [
       "O go!PAN é a plataforma de financiamento de veículos do Banco PAN. Na loja, o foco era atender quem queria comprar um carro. Já o operador e o gestor precisavam acompanhar várias propostas ao longo do dia.",
-      "Trabalhei com um pesquisador para entender o que cada perfil precisava enxergar. Levei esses recortes para as conversas com o time de produto, em que definíamos quais problemas investigar primeiro."
+      "Com um pesquisador, comparei como cada perfil consultava uma proposta. Na hora de planejar a sprint, levei essas diferenças para a conversa com o time de produto. Elas ajudaram a decidir quais telas revisar primeiro."
     ],
     "discoveryLabel": "Discovery",
     "discoveryTitle": "Como investiguei",
     "discoveryItems": [
       {
         "t": "Pesquisa em dupla",
-        "d": "Com o pesquisador, comparei as necessidades de lojistas, operadores e gestores."
+        "d": "Investigamos quais informações cada perfil consultava durante o atendimento."
       },
       {
         "t": "Jornadas",
@@ -133,14 +133,14 @@ const pageCopy = {
     "gopanTitle": "one product, three perspectives.",
     "gopanBody": [
       "Banco PAN’s go!PAN is a vehicle financing platform. Dealers focused on the customer in front of them, while operators and managers followed multiple applications throughout the day.",
-      "I worked with a researcher to understand what each person needed to see. Together with the product team, I used those findings to decide which problems to investigate first."
+      "A researcher and I compared how each group reviewed an application. I brought those differences to sprint planning to help the product team decide which screens to revisit first."
     ],
     "discoveryLabel": "Discovery",
     "discoveryTitle": "How I investigated",
     "discoveryItems": [
       {
         "t": "Research partnership",
-        "d": "I compared the needs of dealers, operators and managers with a researcher."
+        "d": "We explored which details each group looked for while helping customers."
       },
       {
         "t": "Journeys",

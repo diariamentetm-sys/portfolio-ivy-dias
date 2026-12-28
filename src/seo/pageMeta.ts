@@ -46,9 +46,9 @@ export const casePageSeo: Record<
 > = {
   pt: {
     cashlog: {
-      title: "Cashlog Raízen | UX & Machine Learning | Ivy DC",
+      title: "Cashlog | Raízen e MJV | UX/UI Design | Ivy DC",
       description:
-        "Case UX/UI do Cashlog (Raízen): plataforma de demandas de investimento com machine learning, pesquisa com 15 profissionais e 8 perfis de usuário distintos.",
+        "Na MJV, entrevistei 15 profissionais e desenhei fluxos e interfaces para acompanhar solicitações de investimento da Raízen no Cashlog.",
       related: [
         { label: "BBNK — banking as a service", path: "/cases/bbnk" },
         { label: "TrustHub — conta digital PME", path: "/cases/trusthub" },
@@ -84,9 +84,9 @@ export const casePageSeo: Record<
       ],
     },
     etitulo: {
-      title: "e-Título TSE | Service Design & A11y | Ivy DC",
+      title: "e-Título | TSE | Liderança de CX | Ivy DC",
       description:
-        "Coordenação do cronograma de Product Discovery e liderança da squad de CX do e-Título.",
+        "Liderei a squad de CX e coordenei o cronograma do Product Discovery para investigar barreiras de acessibilidade no primeiro acesso ao e-Título.",
       related: [
         { label: "Polícia Federal — workshop", path: "/cases/policia-federal" },
         { label: "Cards Claro AMX", path: "/cases/claro" },
@@ -103,9 +103,9 @@ export const casePageSeo: Record<
       ],
     },
     gopan: {
-      title: "go!PAN | Banco Pan | Product Design | Ivy DC",
+      title: "go!PAN | Banco PAN | Product Design | Ivy DC",
       description:
-        "Case Banco PAN: design no ecossistema de financiamento de veículos — go!PAN, novos produtos e visão transversal do Discovery ao Delivery.",
+        "No Banco PAN, trabalhei com pesquisa, produto e desenvolvimento para facilitar a simulação e o acompanhamento de propostas de financiamento de veículos.",
       ogImage: "/images/v2/gopan-hero.jpg",
       related: [
         { label: "BBNK — banking as a service", path: "/cases/bbnk" },
@@ -152,9 +152,9 @@ export const casePageSeo: Record<
   },
   en: {
     cashlog: {
-      title: "Cashlog Raízen | UX & Machine Learning | Ivy DC",
+      title: "Cashlog | Raízen and MJV | UX/UI Design | Ivy DC",
       description:
-        "Cashlog (Raízen) UX/UI case: investment-demand platform powered by machine learning, research with 15 professionals and 8 distinct user profiles.",
+        "At MJV, I interviewed 15 professionals and designed flows and interfaces for tracking investment requests in Raízen’s Cashlog platform.",
       related: [
         { label: "BBNK — banking as a service", path: "/cases/bbnk" },
         { label: "TrustHub — SME digital account", path: "/cases/trusthub" },
@@ -193,9 +193,9 @@ export const casePageSeo: Record<
       ],
     },
     etitulo: {
-      title: "e-Título TSE | Service Design & A11y | Ivy DC",
+      title: "e-Título | TSE | CX Leadership | Ivy DC",
       description:
-        "Coordinating the product discovery schedule and leading the CX squad for e-Título.",
+        "I led the CX team and coordinated the product discovery schedule to investigate accessibility barriers for first-time users of Brazil’s e-Título digital voter ID app.",
       related: [
         {
           label: "Federal Police — workshop",
@@ -215,9 +215,9 @@ export const casePageSeo: Record<
       ],
     },
     gopan: {
-      title: "go!PAN | Banco Pan | Product Design | Ivy DC",
+      title: "go!PAN | Banco PAN | Product Design | Ivy DC",
       description:
-        "Banco PAN case: design in the vehicle-financing ecosystem — go!PAN, new products and a transversal view from Discovery to Delivery.",
+        "At Banco PAN, I worked with research, product and engineering teams to help dealers compare vehicle financing options and track applications.",
       ogImage: "/images/v2/gopan-hero.jpg",
       related: [
         { label: "BBNK — banking as a service", path: "/cases/bbnk" },

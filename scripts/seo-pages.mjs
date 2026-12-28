@@ -14,9 +14,9 @@ const pagesByLocale = {
     },
     {
       barePath: "/cases/cashlog",
-      title: "Cashlog Raízen | UX & Machine Learning | Ivy DC",
+      title: "Cashlog | Raízen e MJV | UX/UI Design | Ivy DC",
       description:
-        "Case UX/UI do Cashlog (Raízen): plataforma de demandas de investimento com machine learning, pesquisa com 15 profissionais e 8 perfis de usuário distintos.",
+        "Na MJV, entrevistei 15 profissionais e desenhei fluxos e interfaces para acompanhar solicitações de investimento da Raízen no Cashlog.",
       type: "article",
     },
     {
@@ -70,9 +70,9 @@ const pagesByLocale = {
     },
     {
       barePath: "/cases/etitulo",
-      title: "e-Título TSE | Service Design & A11y | Ivy DC",
+      title: "e-Título | TSE | Liderança de CX | Ivy DC",
       description:
-        "Redesenho do onboarding do e-Título (TSE): Service Design com acessibilidade, inclusão digital e jornada completa do eleitor desde o primeiro acesso ao app.",
+        "Liderei a squad de CX e coordenei o cronograma do Product Discovery para investigar barreiras de acessibilidade no primeiro acesso ao e-Título.",
       type: "article",
     },
     {
@@ -84,9 +84,9 @@ const pagesByLocale = {
     },
     {
       barePath: "/cases/gopan",
-      title: "go!PAN | Product Design | Ivy DC",
+      title: "go!PAN | Banco PAN | Product Design | Ivy DC",
       description:
-        "Design no ecossistema de financiamento de veículos do Banco PAN — go!PAN, novos produtos e visão transversal do Discovery ao Delivery.",
+        "No Banco PAN, trabalhei com pesquisa, produto e desenvolvimento para facilitar a simulação e o acompanhamento de propostas de financiamento de veículos.",
       type: "article",
     },
     {
@@ -169,9 +169,9 @@ const pagesByLocale = {
     },
     {
       barePath: "/cases/cashlog",
-      title: "Cashlog Raízen | UX & Machine Learning | Ivy DC",
+      title: "Cashlog | Raízen and MJV | UX/UI Design | Ivy DC",
       description:
-        "Cashlog (Raízen) UX/UI case: investment-demand platform with machine learning, research with 15 professionals and 8 distinct user profiles.",
+        "At MJV, I interviewed 15 professionals and designed flows and interfaces for tracking investment requests in Raízen’s Cashlog platform.",
       type: "article",
     },
     {
@@ -225,9 +225,9 @@ const pagesByLocale = {
     },
     {
       barePath: "/cases/etitulo",
-      title: "e-Título TSE | Service Design & A11y | Ivy DC",
+      title: "e-Título | TSE | CX Leadership | Ivy DC",
       description:
-        "e-Título (TSE) onboarding redesign: Service Design with accessibility, digital inclusion and the full voter journey from first access.",
+        "I led the CX team and coordinated the product discovery schedule to investigate accessibility barriers for first-time users of Brazil’s e-Título digital voter ID app.",
       type: "article",
     },
     {
@@ -239,9 +239,9 @@ const pagesByLocale = {
     },
     {
       barePath: "/cases/gopan",
-      title: "go!PAN | Product Design | Ivy DC",
+      title: "go!PAN | Banco PAN | Product Design | Ivy DC",
       description:
-        "Design across Banco PAN’s vehicle-financing ecosystem — go!PAN, new products and a transversal view from Discovery to Delivery.",
+        "At Banco PAN, I worked with research, product and engineering teams to help dealers compare vehicle financing options and track applications.",
       type: "article",
     },
     {
