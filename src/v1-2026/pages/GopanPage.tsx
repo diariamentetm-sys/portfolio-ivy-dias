@@ -75,8 +75,8 @@ const pageCopy = {
     "serviceBody": "Uma tela mostrava só um pedaço do atendimento. No service blueprint, coloquei lado a lado o trabalho da loja, do operador e do banco. Assim, eu conseguia identificar quando uma dúvida na interface tinha origem em outra parte do serviço.",
     "serviceBlueprintLabel": "Service blueprint",
     "serviceBlueprintTitle": "Como organizei a leitura da jornada",
-    "serviceBlueprintBody": "Cada coluna representa um momento do atendimento. As linhas mostram diferentes perspectivas sobre esse mesmo momento. O exemplo é ilustrativo e omite os procedimentos internos.",
-    "serviceBlueprintAlt": "Exemplo ilustrativo de blueprint com três momentos e três perspectivas.",
+    "serviceBlueprintBody": "Cada coluna representa um momento do atendimento. As linhas mostram diferentes perspectivas sobre esse mesmo momento.",
+    "serviceBlueprintAlt": "Blueprint da jornada do operador com as atividades da loja, do operador e do banco.",
     "serviceOtherLabel": "Outros mapeamentos do ecossistema",
     "journeys": [
       {
@@ -94,8 +94,8 @@ const pageCopy = {
     ],
     "flowsLabel": "04 · Fluxos",
     "flowsTitle": "como documentei as telas para o time.",
-    "flowsBody": "No Figma, liguei cada ação à tela seguinte e deixei as observações junto ao estado que elas explicavam. Assim, quem desenvolvia podia seguir o caminho principal e consultar as variações no mesmo arquivo. Recriei abaixo um exemplo simplificado dessa documentação.",
-    "flowsImageAlt": "Exemplo ilustrativo de documentação com telas conectadas, variações e anotações.",
+    "flowsBody": "No Figma, liguei cada ação à tela seguinte e deixei as observações junto ao estado que elas explicavam. Assim, quem desenvolvia podia seguir o caminho principal e consultar as variações no mesmo arquivo.",
+    "flowsImageAlt": "Fluxo do go!PAN documentado no Figma com telas conectadas, variações e anotações.",
     "screensLabel": "05 · Telas go!PAN",
     "screensTitle": "a mesma informação em escalas diferentes.",
     "screensIntro": "Na lista, o parceiro precisa reconhecer uma proposta entre muitas. Ao abrir uma delas, precisa ler os detalhes com calma. Essa diferença orientou o peso dos textos e a posição das ações.",
@@ -180,8 +180,8 @@ const pageCopy = {
     "serviceBody": "I used a service blueprint to compare the work of dealers, operators and the bank. This helped me trace a confusing interaction back to another part of the service.",
     "serviceBlueprintLabel": "Service blueprint",
     "serviceBlueprintTitle": "How I mapped the journey",
-    "serviceBlueprintBody": "Each column represents a moment in the service. Rows show different perspectives on that moment. This illustrative example omits internal procedures.",
-    "serviceBlueprintAlt": "Illustrative service blueprint with three moments and three perspectives.",
+    "serviceBlueprintBody": "Each column represents a moment in the service. Rows show different perspectives on that moment.",
+    "serviceBlueprintAlt": "Operator journey blueprint showing dealer, operator and bank activities.",
     "serviceOtherLabel": "Other ecosystem mappings",
     "journeys": [
       {
@@ -199,8 +199,8 @@ const pageCopy = {
     ],
     "flowsLabel": "04 · Flows",
     "flowsTitle": "how I documented screens for the team.",
-    "flowsBody": "In Figma, I linked each action to the next screen and placed notes beside the state they described. Developers could follow the main path and check variations in one file. I recreated a simplified example below.",
-    "flowsImageAlt": "Illustrative documentation with linked screens, variations and notes.",
+    "flowsBody": "In Figma, I linked each action to the next screen and placed notes beside the state they described. Developers could follow the main path and check variations in one file.",
+    "flowsImageAlt": "Go!PAN flow in Figma with linked screens, variations and notes.",
     "screensLabel": "05 · go!PAN screens",
     "screensTitle": "from overview to detail.",
     "screensIntro": "Finding one application among many calls for a different layout from reading its details. I used that distinction to guide typography and action placement.",
@@ -278,11 +278,7 @@ export function GopanPage() {
         <p className="eyebrow mt-12 mb-3">{copy.serviceBlueprintLabel}</p>
         <HandwritingTitle>{copy.serviceBlueprintTitle}</HandwritingTitle>
         <p className="max-w-3xl body-md mt-4 mb-8">{copy.serviceBlueprintBody}</p>
-        <div role="img" aria-label={copy.serviceBlueprintAlt} style={{display:"grid",gridTemplateColumns:"1.3fr repeat(3,1fr)",gap:4,fontSize:"clamp(10px,1.35vw,18px)"}}>
-          {(locale==="pt" ? ["Momento","Antes","Durante","Depois","Pessoa","Expectativa","Interação","Percepção","Equipe","Preparo","Atendimento","Retorno","Interface","Entrada","Tarefa","Resumo"] : ["Moment","Before","During","After","Person","Expectation","Interaction","Perception","Team","Preparation","Service","Follow-up","Interface","Entry","Task","Summary"]).map((label,i)=>(
-            <div key={i} style={{background:["#111","#d3c9fc","#dff952","#142aea"][Math.floor(i/4)],color:i<4||i>=12?"white":"black",padding:"clamp(5px,1.8vw,25px) 4px",textAlign:"center",fontWeight:i%4===0?800:600,borderRadius:6,overflowWrap:"anywhere"}}>{label}</div>
-          ))}
-        </div>
+        <CaseImage src="/images/v2/gopan/jornada-4800.png" width={4800} height={4179} alt={copy.serviceBlueprintAlt} />
 
         <p className="eyebrow mt-12 mb-4">{copy.serviceOtherLabel}</p>
         <ScratchColumns columns={2} items={copy.journeys} />
@@ -291,23 +287,7 @@ export function GopanPage() {
       <CaseBlockSection label={copy.flowsLabel} title={copy.flowsTitle}>
         <p className="max-w-3xl body-md mb-8">{copy.flowsBody}</p>
         <div style={{ backgroundColor: "var(--ivy-black, var(--ivy-ink, #000))", borderRadius: 20, padding: "clamp(12px, 4vw, 56px)" }}>
-          <svg viewBox="0 0 960 418" role="img" aria-label={copy.flowsImageAlt} style={{display:"block",width:"100%"}}>
-            <defs><marker id="go-tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#dff952"/></marker></defs>
-            {["M192 133H263","M426 133H497","M660 133H731","M228 133V316Q228 328 240 328H263","M426 328H567Q580 328 580 315V194"].map(d=><path key={d} d={d} fill="none" stroke="#dff952" strokeWidth="2" markerEnd="url(#go-tip)"/>)}
-            {[[30,72],[264,72],[498,72],[732,72],[264,267]].map(([x,y],i)=>(
-              <g key={i} transform={`translate(${x} ${y})`}>
-                <text y="-15" fill="white" fontSize="19" fontWeight="600">{(locale==="pt"?["Entrada","Seleção","Revisão","Confirmação","Variação"]:["Entry","Selection","Review","Confirmation","Variation"])[i]}</text>
-                <rect width="162" height="122" rx="7" fill="#fff"/>
-                <rect width="24" height="122" rx="6" fill="#d3c9fc"/>
-                <rect x="36" y="16" width="70" height="7" rx="3" fill="#131313"/>
-                {[0,1,2].map(j=><rect key={j} x="36" y={35+j*17} width={i===3?74:112} height="12" rx="3" fill={i===1&&j===1?"#dff952":i===4&&j===0?"#d3c9fc":"#eee"}/>)}
-                <rect x="93" y="93" width="55" height="16" rx="8" fill="#142aea"/>
-              </g>
-            ))}
-            <path d="M580 328H666" stroke="#d3c9fc" strokeDasharray="4 4"/>
-            <text x="678" y="320" fill="#d3c9fc" fontWeight="700" fontSize="19">{locale==="pt"?"Nota de interface":"Interface note"}</text>
-            <text x="678" y="347" fill="white" fontSize="17">{locale==="pt"?"Destacar a opção escolhida.":"Highlight the selected option."}</text>
-          </svg>
+          <CaseImage src="/images/v2/gopan/originais/wireflow-preview.png" width={4200} height={2400} alt={copy.flowsImageAlt} />
         </div>
       </CaseBlockSection>
 
