@@ -1,3 +1,4 @@
+import { CaseMacbook } from "../../components/cases/CaseMacbook";
 import {
   CaseBlockSection,
   CaseImage,
@@ -317,12 +318,12 @@ export function GopanPage() {
 
         <HandwritingTitle>{copy.loginTitle}</HandwritingTitle>
         <p className="max-w-3xl body-md mt-3 mb-6">{copy.loginBody}</p>
-        <CaseImage src={LOGIN_SRC} alt={copy.loginTitle} className="mx-auto max-w-[1024px]" width={1366} height={768} priority zoomable />
+        <CaseMacbook src={LOGIN_SRC} alt={copy.loginTitle} width={1366} height={768} />
 
         <div className="mt-12">
           <HandwritingTitle>{copy.propostasTitle}</HandwritingTitle>
           <p className="max-w-3xl body-md mt-3 mb-6">{copy.propostasBody}</p>
-          <CaseImage src={PROPOSTAS_SRC} alt={copy.propostasTitle} className="mx-auto max-w-[1024px]" width={2880} height={2092} zoomable />
+          <CaseMacbook src={PROPOSTAS_SRC} alt={copy.propostasTitle} width={2880} height={2092} />
           <div className="mt-6">
             <CaseImage src="/images/v2/gopan/originais/mobile.png" className="mx-auto max-w-[1024px]" width={2840} height={2304}
               alt={locale === "pt" ? "Simulação e consulta de propostas no celular" : "Mobile simulation and proposal list"} zoomable />
@@ -332,10 +333,10 @@ export function GopanPage() {
         <div className="mt-12">
           <HandwritingTitle>{copy.simulacaoTitle}</HandwritingTitle>
           <p className="max-w-3xl body-md mt-3 mb-6">{copy.simulacaoBody}</p>
-          <CaseImage src={SIMULACAO_SRC} alt={copy.simulacaoTitle} className="mx-auto max-w-[1024px]" width={1440} height={890} zoomable />
+          <CaseMacbook src={SIMULACAO_SRC} alt={copy.simulacaoTitle} width={1440} height={890} />
           <div className="mt-6">
-            <CaseImage src="/images/v2/gopan/g4.png" className="mx-auto max-w-[1024px]" width={3600} height={2400}
-              alt={locale === "pt" ? "Dados pessoais e endereço de cobrança da proposta" : "Personal details and billing address for the proposal"} zoomable />
+            <CaseMacbook src="/images/v2/gopan/originais/proposta-desktop.png" width={2054} height={1288}
+              alt={locale === "pt" ? "Dados pessoais e endereço de cobrança da proposta" : "Personal details and billing address for the proposal"} />
           </div>
         </div>
       </CaseBlockSection>

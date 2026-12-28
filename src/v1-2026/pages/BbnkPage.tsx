@@ -1,3 +1,4 @@
+import { CaseMacbook } from "../../components/cases/CaseMacbook";
 import { CaseBlockSection, CaseImage } from "../../components/cases/CaseBlocks";
 import { CaseEmbed } from "../../components/cases/CaseEmbed";
 import { CaseStudyLayout } from "../../components/layout/CaseStudyLayout";
@@ -90,11 +91,7 @@ export function BbnkPage() {
       <CaseBlockSection label={copy.overviewLabel} title={copy.overviewTitle}>
         <p className="max-w-3xl body-md">{copy.overviewBody}</p>
         <div className="mt-6">
-          <CaseImage
-            src={VISAO_GERAL_SRC}
-            alt={copy.overviewTitle}
-            priority
-          />
+          <CaseMacbook src={VISAO_GERAL_SRC} alt={copy.overviewTitle} width={1024} height={560} />
         </div>
       </CaseBlockSection>
       <CaseBlockSection label={copy.visualLabel} title={copy.visualTitle}>
