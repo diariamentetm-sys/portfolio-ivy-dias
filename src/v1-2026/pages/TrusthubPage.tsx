@@ -29,9 +29,9 @@ const pageCopy = {
     uiTitle: "o caminho entre o histórico e os favorecidos.",
     uiBody:
       "No histórico, incluí um filtro por período e destaquei os valores. Em Favorecidos, dei prioridade à busca por nome e aos contatos favoritos.",
-    challengeLabel: "Desafio",
+    challengeLabel: "Aprendizado",
     challenge:
-      "O nome de um fornecedor pode ser a pista para encontrar um comprovante ou o ponto de partida para um novo pagamento. Desenhei a área de transferências pensando nessas duas intenções.",
+      "Na época, as fintechs começavam a descomplicar serviços que os bancos tradicionais cercavam de burocracia. Ao desenhar o portal institucional da TrustHub, aprendi que falar a língua de quem toca uma pequena ou média empresa também era uma forma de transmitir segurança. Eu queria que o portal tivesse a leveza das novas fintechs e transmitisse, já no primeiro contato, o rigor que esses empreendedores esperavam de quem iria cuidar do dinheiro da empresa.",
   },
   en: {
     overviewLabel: "Overview",
@@ -42,9 +42,9 @@ const pageCopy = {
     uiTitle: "from past transfers to saved recipients.",
     uiBody:
       "In the history view, I included a date filter and highlighted amounts. In the recipients view, I prioritized name search and favorites.",
-    challengeLabel: "Challenge",
+    challengeLabel: "What I learned",
     challenge:
-      "A supplier’s name can help someone find a past payment or start a new one. I designed the transfers area around those two intentions.",
+      "At the time, fintechs were starting to cut through the red tape of traditional banking. Designing TrustHub’s website taught me that speaking the language of small and medium-sized business owners was also a way to build trust. I wanted the site to feel as approachable as the new fintechs while conveying, from the first visit, the accountability business owners expected from anyone handling their money.",
   },
 } as const;
 
