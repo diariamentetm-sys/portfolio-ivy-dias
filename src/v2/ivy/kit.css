@@ -3,7 +3,20 @@
   --ivy-pill: 999px;
   --ivy-card-radius: clamp(16px, 1.65vw, 24px);
   --ivy-control: 700 clamp(13px, .97vw, 16px)/1.3 var(--ivy-font);
+  --ivy-cta-bg: var(--ivy-ink);
+  --ivy-cta-fg: var(--ivy-lime);
+  --ivy-cta-hover: var(--ivy-blue);
   --ivy-muted: #525252;
+}
+/* Cobalt surfaces, including the gallery and blue journal tiles. */
+:where(.ivy-home, .ivy-case-close, .ivy-about-fronts, .ivy-library .cobalt,
+  .ivy-case .v2-case-section--inverted, .ivy-case .section-inverted,
+  .ivy-case .v2-legacy-case-body > .ivy-case-quote:last-child,
+  .ivy-site.journal-page .grid > :nth-child(6n + 3), [data-ivy-surface="cobalt"]) {
+  --ivy-cta-bg: var(--ivy-lime);
+  --ivy-cta-fg: var(--ivy-ink);
+  --ivy-cta-hover: var(--ivy-paper);
+  --ivy-cta-fg-hover: var(--ivy-ink);
 }
 .ivy-home a.ivy-home__open:any-link {
   display:inline-flex; align-items:center; gap:4px;
@@ -18,13 +31,13 @@
   display:inline-flex; align-items:center; justify-content:center;
   box-sizing:border-box; border-radius:var(--ivy-pill);
   padding:11px 20px; min-height:44px;
-  background:var(--ivy-ink); color:var(--ivy-lime);
+  background:var(--ivy-cta-bg); color:var(--ivy-cta-fg);
   font:var(--ivy-control); letter-spacing:0; text-transform:none;
-  text-decoration:none; box-shadow:none; border:1px solid var(--ivy-ink);
+  text-decoration:none; box-shadow:none; border:1px solid var(--ivy-cta-bg);
 }
 .ivy-home__open::after {
   content:""; width:44px; padding:0; flex:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d6fa19' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19L19 5M6 5H19V18'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19L19 5M6 5H19V18'/%3E%3C/svg%3E");
   background-position:center; background-size:21px; background-repeat:no-repeat;
 }
 .ivy-site .btn-secondary, .ivy-site .v2-contact__back-btn,
@@ -35,10 +48,12 @@
 .ivy-site :is(.btn-primary,.btn-secondary,.v2-contact__back-btn):hover:not(:disabled),
 .ivy-career-panel nav button:enabled:hover,
 .ivy-site.journal-page a:is(:hover,:focus-visible) .journal-postit .journal-postit__cta {
-  background-color:var(--ivy-blue); border-color:white; color:white; text-decoration:none;
+  background-color:var(--ivy-cta-hover); border-color:white; color:var(--ivy-cta-fg-hover,white); text-decoration:none;
 }
-.ivy-home__pager button:enabled:hover,
-.ivy-case .ivy-case-close__nav a:hover {
+.ivy-case .ivy-case-close__nav a:hover, .ivy-home__header .ivy-home__nav a[lang]:hover {
+  background:white; border-color:white; color:black;
+}
+.ivy-home__pager button:enabled:hover {
   background:var(--ivy-lime); border-color:var(--ivy-lime); color:black;
 }
 .ivy-home__pager button:disabled, .ivy-career-panel nav button:disabled,
