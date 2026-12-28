@@ -2820,3 +2820,32 @@ html.v2-presence-active * {
     transform: rotate(-6deg);
   }
 }
+
+.v2-postit-focus__paper:has(> .v2-visitor-note-close) {
+  padding: 0;
+}
+.v2-visitor-note-close {
+  position: sticky;
+  top: 8px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 8px -44px auto;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  color: var(--ivy-lime);
+  background: var(--ivy-ink);
+  font: 600 30px/1 var(--ivy-font);
+  cursor: pointer;
+}
+.v2-visitor-note-close:is(:hover, :focus-visible) {
+  background: var(--ivy-blue);
+  color: white;
+}
+.v2-visitor-sticky-focus__title {
+  padding-right: 36px;
+  min-height: 28px;
+}

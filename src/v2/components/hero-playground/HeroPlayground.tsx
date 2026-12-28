@@ -230,6 +230,52 @@ export function HeroPlayground({
   const draggedStickyIdRef = useRef<string | null>(null);
   /** Ignore textarea blur while the placing click is still settling focus. */
   const ignoreEditBlurRef = useRef(false);
+  const emptyNotes = useRef(new Map<string, () => void>());
+  useEffect(() => {
+    const notes = emptyNotes.current;
+    return () => {
+      notes.forEach(cancel => cancel());
+      notes.clear();
+    };
+  }, []);
+
+  function discardEmptyNote(id: string) {
+    emptyNotes.current.get(id)?.();
+    let animation: Animation | undefined;
+    const notes = emptyNotes.current;
+    const timer = window.setTimeout(() => {
+      const note = document.querySelector<HTMLElement>(`[data-visitor-sticky="${CSS.escape(id)}"]`);
+      const finish = () => {
+        notes.delete(id);
+        delete draftContacts.current[id];
+        replaceQuiet(prev => prev.filter(item => item.id !== id));
+        setSelectedId(current => current === id ? null : current);
+      };
+      if (!note) return finish();
+      const quiet = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const paper = "polygon(0 0,50% 0,100% 0,100% 50%,100% 100%,50% 100%,0 100%,0 50%)";
+      const fold = "polygon(16% 12%,59% 0,92% 18%,100% 56%,76% 88%,48% 100%,8% 79%,0 36%)";
+      const ball = "polygon(13% 14%,48% 0,85% 12%,100% 46%,86% 85%,51% 100%,15% 88%,0 53%)";
+      const frames: Keyframe[] = quiet ? [{ opacity: 1 }, { opacity: 0 }] : [
+        { offset: 0, clipPath: paper, transform: getComputedStyle(note).transform },
+        { offset: .18, clipPath: fold, transform: "translate(-50%, -50%) rotate(-18deg) scale(.72,.86)", boxShadow: "inset 12px -18px 16px #0002" },
+        { offset: .36, clipPath: ball, transform: "translate(-50%, -65%) rotate(42deg) scale(.32)", boxShadow: "inset -23px -24px 18px #0004, inset 20px 14px 12px #fff8" },
+        { offset: .45, clipPath: ball, transform: "translate(-50%, -60%) rotate(65deg) scale(.37)", easing: "cubic-bezier(.45,0,.9,.55)" },
+        { clipPath: ball, transform: "translate(-15%, 110vh) rotate(360deg) scale(.32)", boxShadow: "inset -23px -24px 18px #0004, inset 20px 14px 12px #fff8" },
+      ];
+      animation = note.animate(frames, { duration: quiet ? 160 : 1050, fill: "forwards" });
+      animation.onfinish = finish;
+    }, 3000);
+    notes.set(id, () => {
+      window.clearTimeout(timer);
+      if (animation) {
+        animation.onfinish = null;
+        animation.cancel();
+      }
+      notes.delete(id);
+    });
+  }
+
   const [focusStickyId, setFocusStickyId] = useState<string | null>(null);
   const [pendingTestimonials, setPendingTestimonials] = useState<PendingTestimonial[]>([]);
   const draftContacts = useRef<Record<string, Omit<TestimonialDraft, "message">>>({});
@@ -1941,6 +1987,7 @@ export function HeroPlayground({
               setStickyGhost(null);
               setTool("select");
               setSelectedId(item.id);
+              emptyNotes.current.get(item.id)?.();
               setFocusStickyId(item.id);
             }}
             style={{
@@ -2065,6 +2112,9 @@ export function HeroPlayground({
                 ]);
               } else if (!pendingNote) {
                 draftContacts.current[focused.id] = { name, email, role };
+                if (![name, email, role, message].some(value => value.trim())) {
+                  discardEmptyNote(focused.id);
+                }
                 const next = message.trim() || PLACEHOLDER.sticky[locale];
                 if (next !== focused.text) {
                   commit((prev) => prev.map((item) => item.id === focused.id ? { ...focused, text: next } : item));
