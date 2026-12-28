@@ -54,8 +54,8 @@ export function CashlogPage() {
   const config = resolveCaseStudyConfig("cashlog", locale, content.projects);
   const page = cashlogPageContent[locale];
   const caseData = cashlogCaseDataContent[locale];
-  const screen = (file: string, width: number, height: number, alt: string) => ({
-    src: `/images/v2/cashlog/originais/${file}.png`, width, height, alt,
+  const screen = (file: string, width: number, height: number, alt: string, extension = "png") => ({
+    src: `/images/v2/cashlog/originais/${file}.${extension}`, width, height, alt,
   });
   const pt = locale === "pt";
   const wireframes = [
@@ -65,7 +65,7 @@ export function CashlogPage() {
   ];
   const uiScreens = [
     screen("dashboard-raizen", 2400, 1700, pt ? "Dashboard da Raízen" : "Raízen dashboard"),
-    screen("linha-investimento", 2410, 3678, pt ? "Linha de investimento" : "Investment category"),
+    screen("linha-de-investimento", 2048, 1456, pt ? "Linha de investimento" : "Investment category", "webp"),
     screen("priorizador", 2395, 1704, pt ? "Priorizador" : "Prioritization tool"),
   ];
 
