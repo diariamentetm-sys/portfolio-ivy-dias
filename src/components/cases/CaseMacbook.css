@@ -1,0 +1,81 @@
+.case-mac {
+  background: #efefef;
+  padding: 6% 3% 5%;
+  border-radius: 20px;
+}
+.case-mac-lid {
+  position: relative;
+  box-sizing: border-box;
+  width: 84%;
+  margin: auto;
+  padding: 1.55% 1% 2%;
+  background: linear-gradient(120deg,#232426,#070708 64%,#171719);
+  border-radius: 3% 3% .6% .6% / 4.5% 4.5% 1% 1%;
+  box-shadow: 0 0 0 1px #555,0 0 0 2px #bbb;
+}
+.case-mac-lid::before {
+  content: "";
+  position: absolute;
+  top: 1.45%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: .65%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(#354257,#06070a 60%,#333);
+}
+.case-mac .case-mac-lid button.mac-screen {
+  display:block;
+  position:relative;
+  width:100%;
+  aspect-ratio:16/10;
+  height:auto!important;
+  background:white;
+  padding:0;
+  overflow:hidden;
+  border-radius:1.6% 1.6% 0 0 / 2.56% 2.56% 0 0!important;
+}
+.case-mac .case-mac-lid button.mac-screen > img[src] {
+  position:absolute;
+  inset:0;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+.case-mac .case-mac-lid button.mac-long > img[src] {
+  object-fit:cover!important;
+  object-position:50% var(--mac-y)!important;
+  transition:object-position .45s ease-in-out;
+}
+.case-mac-base {
+  position:relative;
+  aspect-ratio: 49/1;
+  background:linear-gradient(to bottom,transparent 42%,#0001 53%,#0006 90%,#0009),
+    linear-gradient(90deg,#777,#eee 1%,#aaa 3%,#d1d1d1 9%,#eee 48%,#c2c2c2 93%,#aaa 97%,#eee 99%,#777);
+  border-radius: .3% .3% 6% 6% / 10% 10% 75% 75%;
+  box-shadow:0 6px 9px -5px #0006;
+}
+.case-mac-base::before {
+  content:"";
+  display:block;
+  margin:auto;
+  width:15%;
+  height:48%;
+  background:linear-gradient(90deg,#777,#bcbcbc 8%,#ccc 90%,#777);
+  border-radius:0 0 8% 8% / 0 0 95% 95%;
+}
+.mac-parts {display:flex;justify-content:center;gap:6px;margin-top:3%}
+.mac-parts button {background:white;color:black;border-radius:30px;padding:10px 16px;font:inherit;font-weight:600;font-size:14px}
+.mac-parts button[aria-pressed=true] {background:#1327df;color:white}
+@media(max-width:600px){
+  .case-mac {padding:0}
+  .case-mac-lid {width:100%;padding:0;box-shadow:none;background:none}
+  .case-mac-base,.case-mac-lid::before,.mac-parts {display:none}
+  .case-mac .case-mac-lid button.mac-screen {aspect-ratio:auto;border-radius:12px!important}
+  .case-mac .case-mac-lid button.mac-screen > img[src] {position:static;height:auto!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .case-mac .case-mac-lid button.mac-long > img[src] {transition:none}
+}

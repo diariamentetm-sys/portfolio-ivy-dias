@@ -1,7 +1,7 @@
+import { CaseMacbook } from "../../components/cases/CaseMacbook";
 import { CashlogFlows } from "./CashlogFlows";
 import { CashlogJourney } from "./CashlogJourney";
 import {
-  CaseImage,
   CaseQuote,
   CaseSection,
 } from "../../components/cases/CaseBlocks";
@@ -34,15 +34,7 @@ function ImageGrid({
         {images.map((image) => (
           <figure key={image.src} style={{ margin: "0 auto", width: "min(100%, 1200px)" }}>
             <figcaption className="mb-3 font-semibold">{image.alt}</figcaption>
-            <div>
-              <CaseImage
-                src={image.src}
-                alt={image.alt}
-                width={image.width}
-                height={image.height}
-                zoomable
-              />
-            </div>
+            <CaseMacbook {...image} />
           </figure>
         ))}
       </div>
