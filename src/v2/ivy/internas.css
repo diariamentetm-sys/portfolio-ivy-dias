@@ -1203,23 +1203,7 @@ body:has(.ivy-career-panel[open]) { overflow: hidden; }
   margin-inline: 0;
 }
 
-.ivy-article .journal-postit {
-  display: flex;
-  height: 100%;
-  flex-direction: column;
-  padding: clamp(22px, 2.4vw, 46px);
-  border-radius: 10px;
-  background: var(--ivy-lav);
-}
 
-.ivy-article .grid > *:nth-child(2) .journal-postit {
-  background: var(--ivy-lime);
-}
-
-.ivy-article .journal-postit h3 {
-  margin: 18px 0 0;
-  font-size: clamp(26px, 2.6vw, 42px);
-}
 
 @media (max-width: 760px) {
   .ivy-case-chrome {

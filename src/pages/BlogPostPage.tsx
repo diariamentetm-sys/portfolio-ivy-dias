@@ -172,7 +172,7 @@ export function BlogPostPage() {
                 <p className="eyebrow mb-5">{copy.eyebrow}</p>
                 <h2 className="section-h2">{copy.relatedTitle}</h2>
                 <div className="mt-10 md:mt-12 grid sm:grid-cols-2 gap-5 md:gap-6">
-                  {related.map((item) => {
+                  {related.map((item, index) => {
                     const relatedCopy = getBlogPostCopy(item, locale);
                     const relatedDate = formatBlogDate(
                       item.publishedAt || item.createdAt,
@@ -187,16 +187,18 @@ export function BlogPostPage() {
                       >
                         <article className="journal-postit">
                           <div className="flex flex-wrap gap-3 items-center mb-4">
-                            <span>{relatedDate || copy.undated}</span>
+                            <span className="text-4xl md:text-5xl font-extrabold leading-none">{String(index + 1).padStart(2, "0")}</span>
+                            <span className="post-it-tag w-fit">{relatedDate || copy.undated}</span>
                             {item.tags[0] ? (
                               <p>{item.tags.slice(0, 2).join(" · ")}</p>
                             ) : null}
                           </div>
-                          <h3>{relatedCopy.title}</h3>
+                          <h3 className="font-bold tracking-tight text-balance">{relatedCopy.title}</h3>
                           {relatedCopy.excerpt ? (
-                            <p className="mt-3">{relatedCopy.excerpt}</p>
+                            <p className="mt-3 text-sm leading-relaxed text-pretty line-clamp-3">{relatedCopy.excerpt}</p>
                           ) : null}
-                          <span className="journal-postit__cta mt-6">
+                          <div className="flex-1" />
+                          <span className="journal-postit__cta mt-5">
                             {copy.readMore}
                           </span>
                         </article>

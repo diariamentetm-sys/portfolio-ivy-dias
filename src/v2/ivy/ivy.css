@@ -578,27 +578,27 @@
   max-width: 16ch;
 }
 
-.journal-page:not(.ivy-article) .grid > * {
+.ivy-site.journal-page .grid > * {
   --tile: var(--ivy-mist);
 }
 
-.journal-page:not(.ivy-article) .grid > *:nth-child(6n + 1),
-.journal-page:not(.ivy-article) .grid > *:nth-child(6n + 6) {
+.ivy-site.journal-page .grid > *:nth-child(6n + 1),
+.ivy-site.journal-page .grid > *:nth-child(6n + 6) {
   --tile: var(--ivy-lav);
 }
 
-.journal-page:not(.ivy-article) .grid > *:nth-child(6n + 2),
-.journal-page:not(.ivy-article) .grid > *:nth-child(6n + 5) {
+.ivy-site.journal-page .grid > *:nth-child(6n + 2),
+.ivy-site.journal-page .grid > *:nth-child(6n + 5) {
   --tile: var(--ivy-lime);
 }
 
-.journal-page:not(.ivy-article) .grid > *:nth-child(6n + 3) {
+.ivy-site.journal-page .grid > *:nth-child(6n + 3) {
   --tile: var(--ivy-blue);
   --fg: #fff;
   --visited-title: var(--ivy-lime);
 }
 
-.journal-page:not(.ivy-article) .journal-postit {
+.ivy-site.journal-page .journal-postit {
   background: var(--tile, var(--ivy-mist));
   color: var(--fg, #000);
   padding: clamp(22px, 2.4vw, 46px);
@@ -608,12 +608,12 @@
   transform: none;
 }
 
-.journal-page:not(.ivy-article) .journal-postit::before,
-.journal-page:not(.ivy-article) .journal-postit::after {
+.ivy-site.journal-page .journal-postit::before,
+.ivy-site.journal-page .journal-postit::after {
   display: none;
 }
 
-.journal-page:not(.ivy-article) article.journal-postit,
+.ivy-site.journal-page article.journal-postit,
 .journal-page:not(.ivy-article) .max-w-3xl {
   width: auto;
   max-width: none;
@@ -624,30 +624,30 @@
   max-width: 82%;
 }
 
-.journal-page:not(.ivy-article) a:visited .journal-postit h2 {
+.ivy-site.journal-page a:visited .journal-postit :is(h2,h3) {
   color: var(--visited-title, var(--fg, #000));
 }
 
-.journal-page:not(.ivy-article) .journal-postit h2 {
+.ivy-site.journal-page .journal-postit :is(h2,h3) {
   color: var(--fg, #000);
   font-size: clamp(27px, 2.8vw, 52px);
   margin-top: 24px;
 }
 
-.journal-page:not(.ivy-article) .journal-postit p,
-.journal-page:not(.ivy-article) .journal-postit span,
-.journal-page:not(.ivy-article) .journal-postit button {
+.ivy-site.journal-page .journal-postit p,
+.ivy-site.journal-page .journal-postit span,
+.ivy-site.journal-page .journal-postit button {
   color: inherit;
 }
 
-.journal-page:not(.ivy-article) .journal-postit :is(span, button, div) {
+.ivy-site.journal-page .journal-postit :is(span, button, div) {
   background: transparent;
   border: none;
   box-shadow: none;
   transform: none;
 }
 
-.journal-page:not(.ivy-article) .journal-postit :is(.post-it-tag, .journal-postit__cta) {
+.ivy-site.journal-page .journal-postit :is(.post-it-tag, .journal-postit__cta) {
   padding: 0;
 }
 
@@ -952,7 +952,7 @@
     max-width: 63%;
   }
 
-  .journal-page:not(.ivy-article) .journal-postit h2 {
+  .ivy-site.journal-page .journal-postit :is(h2,h3) {
     font-size: clamp(27px, 7vw, 36px);
   }
 }
