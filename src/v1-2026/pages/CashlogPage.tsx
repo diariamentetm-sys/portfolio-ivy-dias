@@ -70,10 +70,10 @@ export function CashlogPage() {
     screen("tancagem", 2732, 1282, caseData.wireframeAlts[1]),
     screen("acompanhamento", 2732, 1282, caseData.wireframeAlts[2]),
     screen("resumo", 2424, 8192, locale === "pt" ? "Resumo da demanda de investimento" : "Investment request summary"),
-    screen("priorizacao", 2732, 3584, caseData.wireframeAlts[3]),
   ];
   const uiScreens = [
     screen("dashboard-raizen", 2400, 1700, caseData.uiScreenAlts[0]),
+    screen("priorizador", 2395, 1704, caseData.uiScreenAlts[1]),
     screen("linha-investimento", 2410, 3678, locale === "pt" ? "Seleção da linha de investimento" : "Investment category selection"),
   ];
 
