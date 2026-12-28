@@ -380,11 +380,10 @@ export function VisitorStickyFocus({
               </label>
               <p>{copy.hint}</p>
               {submission === "error" && <p role="alert">{copy.error}</p>}
-              {!!draft.message.trim() && (
-                <button type="submit" className="v2-visitor-sticky-focus__done" disabled={!draft.name.trim()}>
-                  {submission === "sending" ? copy.sending : copy.send}
-                </button>
-              )}
+              <button type="submit" className="v2-visitor-sticky-focus__done"
+                disabled={!draft.message.trim() || !draft.name.trim()}>
+                {submission === "sending" ? copy.sending : copy.send}
+              </button>
             </fieldset>
           )}
         </form>
