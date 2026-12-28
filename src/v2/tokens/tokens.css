@@ -1092,9 +1092,9 @@ html.v2-presence-active * {
   min-width: 0;
   min-height: 46px;
   padding: 10px 15px;
-  border: 1px solid rgb(0 0 0 / 14%);
+  border: 1px solid color-mix(in srgb, var(--ivy-ink) 24%, transparent);
   border-radius: 15px;
-  background: color-mix(in srgb, var(--ivy-lime) 76%, white);
+  background: color-mix(in srgb, var(--ivy-lime) 76%, var(--ivy-paper));
   font-family: var(--ivy-font);
   font-size: 16px;
   font-weight: 400;
@@ -1103,12 +1103,12 @@ html.v2-presence-active * {
 }
 
 .v2-visitor-sticky-focus__body :is(input, textarea)::placeholder {
-  color: #56584c;
+  color: color-mix(in srgb, var(--ivy-ink) 68%, transparent);
   opacity: 1;
 }
 .v2-visitor-sticky-focus__body :is(input, textarea):focus {
   border-color: transparent;
-  outline: 2px solid var(--ivy-lav);
+  outline: 2px solid var(--ivy-blue);
   outline-offset: -2px;
   box-shadow: none;
 }
@@ -1118,14 +1118,19 @@ html.v2-presence-active * {
 
 .v2-visitor-sticky-focus__done {
   justify-self: end;
-  padding: 10px 16px;
-  border: 1.5px solid var(--ivy-ink);
+  max-width: 100%;
+  padding: 15px 20px;
+  border: 0;
+  border-radius: 40px;
   background: var(--ivy-ink);
-  color: #fff;
-  font-family: var(--ivy-font);
-  font-size: 13px;
-  font-weight: 700;
+  color: var(--ivy-lime);
+  font: 400 clamp(12px, 0.97vw, 17px) / 1.3 var(--ivy-font);
+  text-transform: uppercase;
   cursor: pointer;
+}
+.v2-visitor-sticky-focus__done:hover:not(:disabled) {
+  background: var(--ivy-blue);
+  color: var(--ivy-paper);
 }
 
 .v2-visitor-sticky-focus__done:disabled {
