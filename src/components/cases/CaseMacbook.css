@@ -28,7 +28,7 @@
   display:block;
   position:relative;
   width:100%;
-  aspect-ratio:16/10;
+  aspect-ratio:var(--mac-ratio, 16 / 10);
   height:auto!important;
   background:white;
   padding:0;

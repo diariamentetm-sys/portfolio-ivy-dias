@@ -318,7 +318,7 @@ export function GopanPage() {
 
         <HandwritingTitle>{copy.loginTitle}</HandwritingTitle>
         <p className="max-w-3xl body-md mt-3 mb-6">{copy.loginBody}</p>
-        <CaseMacbook src={LOGIN_SRC} alt={copy.loginTitle} width={1366} height={768} />
+        <CaseMacbook fitHeight src={LOGIN_SRC} alt={copy.loginTitle} width={1366} height={768} />
 
         <div className="mt-12">
           <HandwritingTitle>{copy.propostasTitle}</HandwritingTitle>
