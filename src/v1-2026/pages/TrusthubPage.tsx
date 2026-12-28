@@ -1,3 +1,4 @@
+import { CaseMacbook } from "../../components/cases/CaseMacbook";
 import { CaseBlockSection, CaseImage, CaseQuote } from "../../components/cases/CaseBlocks";
 import { CaseStudyLayout } from "../../components/layout/CaseStudyLayout";
 import { useContent } from "../../content/ContentContext";
@@ -71,15 +72,14 @@ export function TrusthubPage() {
 
       <CaseBlockSection number="02" label={copy.uiLabel} title={copy.uiTitle}>
         <p className="max-w-3xl body-md">{copy.uiBody}</p>
-        <div className="mt-8 flex flex-col gap-6" style={{ width: "min(100%, 1024px)", marginInline: "auto" }}>
+        <div className="mt-8 flex flex-col gap-6">
           {PLATFORM_SCREENS.map((screen) => (
-            <CaseImage
+            <CaseMacbook
               key={screen.src}
               src={screen.src}
               alt={locale === "pt" ? screen.altPt : screen.altEn}
               width={2880}
               height={screen.height}
-              zoomable
             />
           ))}
         </div>
