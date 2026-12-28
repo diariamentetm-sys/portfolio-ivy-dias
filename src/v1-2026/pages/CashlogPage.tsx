@@ -1,3 +1,4 @@
+import { CashlogFlows } from "./CashlogFlows";
 import { CashlogJourney } from "./CashlogJourney";
 import {
   CaseImage,
@@ -157,6 +158,7 @@ export function CashlogPage() {
             }))}
           />
         </div>
+        <CashlogFlows pt={pt} />
         <ImageGrid
           label={page.sections.s04.wireframesLabel}
           images={wireframes}
