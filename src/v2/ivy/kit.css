@@ -50,7 +50,7 @@
 .ivy-site.journal-page a:is(:hover,:focus-visible) .journal-postit .journal-postit__cta {
   background-color:var(--ivy-cta-hover); border-color:white; color:var(--ivy-cta-fg-hover,white); text-decoration:none;
 }
-.ivy-case .ivy-case-close__nav a:hover, .ivy-home__header .ivy-home__nav a[lang]:hover {
+.ivy-case .ivy-case-close__nav a:hover {
   background:white; border-color:white; color:black;
 }
 .ivy-home__pager button:enabled:hover {
@@ -113,11 +113,8 @@
 .ivy-case .ivy-case-close__nav {flex-wrap:wrap}
 .ivy-case .ivy-case-close__nav a {max-width:100%;overflow-wrap:anywhere}
 .ivy-site-header .ivy-home__nav a[lang], .ivy-home__header .ivy-home__nav a[lang] {
-  min-width:44px; justify-content:center; border-radius:50%;font-weight:700;
-  background:var(--ivy-ink);color:var(--ivy-lime);
+  min-width:44px; justify-content:center;
 }
-.ivy-home__header .ivy-home__nav a[lang] {background:var(--ivy-lime);color:black}
-.ivy-home__nav a[lang]:hover {background:var(--ivy-blue);color:white;text-decoration:none}
 .ivy-site-footer__links a:hover {text-decoration:underline;text-underline-offset:.2em}
 :is(.ivy-site,.ivy-home,.ivy-career-panel) :is(a,button,summary):focus-visible {
   outline:2px solid var(--ivy-blue); outline-offset:2px; box-shadow:0 0 0 5px white;
