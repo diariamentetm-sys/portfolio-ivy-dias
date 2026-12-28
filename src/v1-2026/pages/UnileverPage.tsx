@@ -245,37 +245,15 @@ const pageCopy = {
     s04ToBeLabel: "Jornada TO-BE",
     s04ToBeHeadline: "Por que recebi um valor diferente este mês?",
 
-    s04ToBeLead: "Imagine alguém que percebeu uma diferença no pagamento. Para esclarecer a dúvida pelo celular, essa pessoa precisa encontrar dois holerites, comparar os valores e entender cada campo.",
-
+    s04ToBeLead: "Neste exemplo, o funcionário quer saber se os descontos mudaram de um mês para o outro. Como ele faria essa consulta no protótipo?",
     s04ToBeTitle: "Cinco momentos da experiência proposta",
     s04ToBeSteps: [
-      {
-        n: "01",
-        t: "Instalar o aplicativo",
-        d: "Encontra o UNA App na loja corporativa e instala no celular."
-      },
-      {
-        n: "02",
-        t: "Confirmar a identidade",
-        d: "Segue as orientações de primeiro acesso e confirma seus dados pessoais."
-      },
-      {
-        n: "03",
-        t: "Acessar a conta",
-        d: "Entra com a senha ou usa a biometria. Se esqueceu a senha, pode recuperá-la pelo aplicativo."
-      },
-      {
-        n: "04",
-        t: "Comparar pagamentos",
-        d: "Abre o holerite do mês e consulta o histórico para comparar os valores com os do mês anterior."
-      },
-      {
-        n: "05",
-        t: "Entender a diferença",
-        d: "Consulta a explicação dos campos do holerite e, se quiser guardar uma cópia, baixa o documento."
-      }
+      { n: "01", t: "Acessar o aplicativo", d: "Na tela de boas-vindas, escolhe entre Entrar e Criar conta." },
+      { n: "02", t: "Criar uma conta", d: "No primeiro acesso, informa seus dados, cria uma senha e confirma o cadastro." },
+      { n: "03", t: "Abrir Meus pagamentos", d: "Na tela inicial, toca em Meus pagamentos para consultar os demonstrativos." },
+      { n: "04", t: "Escolher o período", d: "Seleciona o ano e o mês. Em seguida, toca em Mensal para abrir o holerite." },
+      { n: "05", t: "Comparar holerites", d: "Baixa o documento e volta ao filtro para consultar o mês anterior e comparar os descontos." },
     ] satisfies StepItem[],
-
     s04ToBePhases: [
       {
         label: "Primeiro acesso",
@@ -669,37 +647,15 @@ const pageCopy = {
     s04ToBeLabel: "TO-BE journey",
     s04ToBeHeadline: "Why did my pay change this month?",
 
-    s04ToBeLead: "Imagine an employee noticing a change in pay. To understand it on their phone, they need to find two payslips, compare amounts and make sense of each entry.",
-
+    s04ToBeLead: "An employee wants to check whether deductions have changed since last month. Here is how they could do that in the prototype.",
     s04ToBeTitle: "Five moments of the proposed experience",
     s04ToBeSteps: [
-      {
-        n: "01",
-        t: "Install the app",
-        d: "Find UNA App in the company app store and install it on the phone."
-      },
-      {
-        n: "02",
-        t: "Confirm identity",
-        d: "Follow the first-time instructions and confirm personal details."
-      },
-      {
-        n: "03",
-        t: "Sign in",
-        d: "Use a password or biometrics. If needed, reset the password in the app."
-      },
-      {
-        n: "04",
-        t: "Compare payments",
-        d: "Open the current payslip and use the payment history to compare amounts with the previous month."
-      },
-      {
-        n: "05",
-        t: "Understand the change",
-        d: "Read explanations of payslip entries and download the document to keep a copy."
-      }
+      { n: "01", t: "Access the app", d: "Choose Sign in or Create account on the welcome screen." },
+      { n: "02", t: "Set up an account", d: "First-time users enter their details and confirm a password." },
+      { n: "03", t: "Open My payments", d: "On the home screen, tap My payments to see the available records." },
+      { n: "04", t: "Choose a period", d: "Select a year and month, then open the monthly payslip." },
+      { n: "05", t: "Compare payslips", d: "Save the payslip and select the previous month to compare deductions." },
     ] satisfies StepItem[],
-
     s04ToBePhases: [
       {
         label: "Getting started",
@@ -1074,6 +1030,19 @@ export function UnileverPage() {
             />
           </div>
           <span className="sr-only">{copy.s06ProtoMosaicAlt}</span>
+        </div>
+        <div className="una-screens">
+          {[
+            ["acesso", "Entrar ou criar uma conta", "Sign in or create an account"],
+            ["periodo", "Selecionar o mês", "Select a month"],
+            ["pagamentos", "Escolher o tipo de pagamento", "Choose a payment type"],
+          ].map(([file, pt, en]) => (
+            <figure key={file}>
+              <img src={`/images/v2/unilever/${file}.webp`} width={480} height={852}
+                alt="" loading="lazy" decoding="async" />
+              <figcaption>{locale === "pt" ? pt : en}</figcaption>
+            </figure>
+          ))}
         </div>
       </CaseBlockSection>
 
