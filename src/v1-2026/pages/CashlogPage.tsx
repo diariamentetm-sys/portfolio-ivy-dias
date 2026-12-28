@@ -130,12 +130,14 @@ export function CashlogPage() {
       >
         <p className="max-w-3xl body-md">{page.sections.s03.body}</p>
         <p className="eyebrow mt-10 mb-4">{page.sections.s03.discoveriesLabel}</p>
-        <ScratchColumns
-          columns={2}
-          sticky
-          stickyColors={SCRATCH_STICKY_YELLOWS}
-          items={caseData.descobertas}
-        />
+        <div className="cashlog-findings">
+          <ScratchColumns
+            columns={4}
+            sticky
+            stickyColors={SCRATCH_STICKY_YELLOWS}
+            items={caseData.descobertas}
+          />
+        </div>
       </CaseSection>
 
       <CaseSection

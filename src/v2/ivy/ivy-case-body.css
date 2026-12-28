@@ -1103,3 +1103,27 @@ html:has(.ivy-case) .v2-postit-focus__quote {
 .ivy-case #case-content .etitulo-onboarding .tobe-journey__card > p.tobe-journey__step-body {
   font-weight: 400 !important;
 }
+
+.ivy-case #case-content .cashlog-findings .v2-case-scratch-sticky {
+  min-height: clamp(140px, 12vw, 184px);
+  justify-content: center;
+  padding: clamp(16px, 1.5vw, 24px) !important;
+}
+.ivy-case #case-content .cashlog-findings .v2-case-scratch-grid__body {
+  font-size: clamp(18px, 1.5vw, 24px) !important;
+  font-weight: 700 !important;
+  line-height: 1.16 !important;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+@media (max-width: 1099px) {
+  .ivy-case #case-content .cashlog-findings .v2-case-scratch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 760px) {
+  .ivy-case #case-content .cashlog-findings .v2-case-scratch-grid__item {
+    min-width: 0;
+    flex: 0 0 min(72vw, 280px);
+  }
+}
