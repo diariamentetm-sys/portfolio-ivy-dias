@@ -39,9 +39,10 @@ const pageCopy = {
     s01Label: "01 · Contexto e desafio",
     s01Title: "consultar o próprio pagamento ainda dependia de outra pessoa.",
     s01Body: [
-      "Para parte da equipe da fábrica, acessar o holerite e entender os valores recebidos exigia a ajuda de um intermediário.",
-      "Na Stefanini, estruturei e facilitei o discovery de um aplicativo de RH para a Unilever. Começamos pela consulta ao pagamento, uma tarefa pessoal que o funcionário precisava conseguir fazer sozinho.",
+      "Sem e-mail corporativo e com dificuldade para lembrar senhas, alguns funcionários da fábrica recorriam a colegas ou supervisores para consultar o próprio holerite.",
+      "Em 2018, na Stefanini, conduzi o discovery de um aplicativo de RH para a Unilever. Reuni RH, Departamento Pessoal e Tecnologia para entender onde a consulta travava e desenhar uma alternativa para o celular."
     ],
+
     s01ChallengeLabel: "O desafio",
     s01Challenge:
       "O desafio era dar acesso às informações de pagamento também a quem tinha pouca familiaridade com sistemas digitais.",
@@ -242,38 +243,49 @@ const pageCopy = {
       },
     ],
     s04ToBeLabel: "Jornada TO-BE",
-    s04ToBeHeadline: "A autonomia ao alcance das mãos",
-    s04ToBeLead:
-      "Uma nova jornada orientada à simplicidade, à inclusão digital e ao acesso independente às informações de RH, respeitando a realidade dos profissionais do chão de fábrica.",
+    s04ToBeHeadline: "Por que recebi um valor diferente este mês?",
+
+    s04ToBeLead: "Imagine alguém que percebeu uma diferença no pagamento. Para esclarecer a dúvida pelo celular, essa pessoa precisa encontrar dois holerites, comparar os valores e entender cada campo.",
+
     s04ToBeTitle: "Cinco momentos da experiência proposta",
     s04ToBeSteps: [
       {
         n: "01",
-        t: "Instalação",
-        d: "Aplicativo na loja corporativa da Unilever — fácil de localizar e com baixo consumo de armazenamento.",
+        t: "Instalar o aplicativo",
+        d: "Encontra o UNA App na loja corporativa e instala no celular."
       },
       {
         n: "02",
-        t: "Primeiro acesso",
-        d: "Confirmação de identidade com informações pessoais de fácil acesso para o funcionário.",
+        t: "Confirmar a identidade",
+        d: "Segue as orientações de primeiro acesso e confirma seus dados pessoais."
       },
       {
         n: "03",
-        t: "Autenticação",
-        d: "Login simplificado, regras claras de senha e possibilidade de biometria.",
+        t: "Acessar a conta",
+        d: "Entra com a senha ou usa a biometria. Se esqueceu a senha, pode recuperá-la pelo aplicativo."
       },
       {
         n: "04",
-        t: "Recuperação de senha",
-        d: "Autonomia para recuperar o acesso sem depender da intervenção de outras pessoas.",
+        t: "Comparar pagamentos",
+        d: "Abre o holerite do mês e consulta o histórico para comparar os valores com os do mês anterior."
       },
       {
         n: "05",
-        t: "Consulta de pagamentos",
-        d: "Visualização e download de holerites, histórico e explicação dos campos do documento.",
-      },
+        t: "Entender a diferença",
+        d: "Consulta a explicação dos campos do holerite e, se quiser guardar uma cópia, baixa o documento."
+      }
     ] satisfies StepItem[],
-    s04ToBePhases: [{ label: "Jornada futura", count: 5 }],
+
+    s04ToBePhases: [
+      {
+        label: "Primeiro acesso",
+        count: 2
+      },
+      {
+        label: "Consulta ao pagamento",
+        count: 3
+      }
+    ],
 
     s05Label: "05 · Product Discovery e priorização",
     s05Title: "das necessidades às funções do aplicativo.",
@@ -398,13 +410,13 @@ const pageCopy = {
         d: "Percepções e sentimentos associados à utilização da solução.",
       },
     ],
-    s07Close:
-      "Um pedido dos participantes foi poder acompanhar o andamento das solicitações. Essa demanda entrou no planejamento das próximas versões.",
+    s07Close: "As sugestões para as próximas versões também nos ajudaram a entender em que outras situações os funcionários dependiam de alguém do RH.",
 
     s08Label: "08 · Resultados e melhoria contínua",
-    s08Title: "o acompanhamento dos pedidos entrou na terceira onda.",
-    s08Body:
-      "Organizamos as melhorias em três ondas. As consultas de pagamento e os serviços de RH vieram primeiro, seguidos pela autogestão e, depois, pela comunicação e pelo acompanhamento de solicitações.",
+    s08Title: "o que acontece depois de pedir ajuda ao RH?",
+
+    s08Body: "Em Valinhos, os participantes pediram uma forma de acompanhar as solicitações. A autonomia que buscávamos na consulta ao holerite fazia sentido também no atendimento. Quem abriu um pedido queria saber como ele estava andando.",
+
     s08RoadmapLabel: "Roadmap de melhorias",
     s08RoadmapTitle: "Três ondas até a visão futura",
     s08Waves: [
@@ -451,9 +463,10 @@ const pageCopy = {
     s01Label: "01 · Context and challenge",
     s01Title: "checking a payslip still meant asking for help.",
     s01Body: [
-      "Some factory employees needed another person’s help to find their payslip and understand the figures.",
-      "At Stefanini, I planned and facilitated discovery for a Unilever HR app. We started with a personal task employees needed to handle independently.",
+      "Without corporate email and struggling to remember passwords, some factory employees relied on colleagues or supervisors to check their payslips.",
+      "In 2018, at Stefanini, I led discovery for a Unilever HR app. I brought HR, Payroll and Technology together to identify where employees got stuck and design a mobile alternative."
     ],
+
     s01ChallengeLabel: "The challenge",
     s01Challenge:
       "The service had to work for people with little experience using digital systems.",
@@ -654,38 +667,49 @@ const pageCopy = {
       },
     ],
     s04ToBeLabel: "TO-BE journey",
-    s04ToBeHeadline: "Autonomy within reach",
-    s04ToBeLead:
-      "A new journey oriented toward simplicity, digital inclusion and independent access to HR information, respecting the reality of factory-floor professionals.",
+    s04ToBeHeadline: "Why did my pay change this month?",
+
+    s04ToBeLead: "Imagine an employee noticing a change in pay. To understand it on their phone, they need to find two payslips, compare amounts and make sense of each entry.",
+
     s04ToBeTitle: "Five moments of the proposed experience",
     s04ToBeSteps: [
       {
         n: "01",
-        t: "Install",
-        d: "App on Unilever’s corporate store — easy to find and light on storage.",
+        t: "Install the app",
+        d: "Find UNA App in the company app store and install it on the phone."
       },
       {
         n: "02",
-        t: "First access",
-        d: "Identity confirmation with personal information the employee can easily access.",
+        t: "Confirm identity",
+        d: "Follow the first-time instructions and confirm personal details."
       },
       {
         n: "03",
-        t: "Authentication",
-        d: "Simplified login, clear password rules and optional biometrics.",
+        t: "Sign in",
+        d: "Use a password or biometrics. If needed, reset the password in the app."
       },
       {
         n: "04",
-        t: "Password recovery",
-        d: "Autonomy to regain access without depending on other people.",
+        t: "Compare payments",
+        d: "Open the current payslip and use the payment history to compare amounts with the previous month."
       },
       {
         n: "05",
-        t: "Payment lookup",
-        d: "View and download payslips, payment history and field explanations.",
-      },
+        t: "Understand the change",
+        d: "Read explanations of payslip entries and download the document to keep a copy."
+      }
     ] satisfies StepItem[],
-    s04ToBePhases: [{ label: "Future journey", count: 5 }],
+
+    s04ToBePhases: [
+      {
+        label: "Getting started",
+        count: 2
+      },
+      {
+        label: "Checking pay",
+        count: 3
+      }
+    ],
 
     s05Label: "05 · Product Discovery and prioritization",
     s05Title: "from employee needs to app features.",
@@ -810,13 +834,13 @@ const pageCopy = {
         d: "Perceptions and feelings associated with using the solution.",
       },
     ],
-    s07Close:
-      "Participants wanted to track their requests. That need became part of the release plan.",
+    s07Close: "Suggestions for future versions also revealed other situations where employees relied on HR staff.",
 
     s08Label: "08 · Results and continuous improvement",
-    s08Title: "request tracking went into the third wave.",
-    s08Body:
-      "We planned three waves of improvements. Payroll and HR access came first, followed by self-service, then communication and request tracking.",
+    s08Title: "what happens after contacting HR?",
+
+    s08Body: "In Valinhos, participants asked to track their requests. The independence we wanted for payslip access mattered in HR support too. People wanted to check the progress of a request themselves.",
+
     s08RoadmapLabel: "Improvement roadmap",
     s08RoadmapTitle: "Three waves to the future vision",
     s08Waves: [
