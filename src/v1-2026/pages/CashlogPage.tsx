@@ -21,7 +21,6 @@ import { useLocale } from "../../i18n/LocaleContext";
 import {
   getManagedProject,
   getSectionImages,
-  mapManagedOrFallback,
   resolveOverviewSrc,
 } from "../../utils/projectMedia";
 
@@ -33,7 +32,7 @@ function ImageGrid({
   images,
 }: {
   label: string;
-  images: { src: string; alt: string }[];
+  images: { src: string; alt: string; width: number; height: number }[];
 }) {
   return (
     <div className="mt-10">
@@ -44,7 +43,9 @@ function ImageGrid({
             key={image.src}
             src={image.src}
             alt={image.alt}
-            priority
+            width={image.width}
+            height={image.height}
+            zoomable
           />
         ))}
       </div>
@@ -61,23 +62,25 @@ export function CashlogPage() {
   const project = getManagedProject(content.projects, "cashlog");
   const overviewSrc = resolveOverviewSrc(project);
   const researchImages = getSectionImages(project, locale, 1);
-  const uiScreenImages = getSectionImages(project, locale, 4);
 
   const researchSrc = researchImages[0]?.src?.trim() || cashlogData.researchImg;
   const showOverview = Boolean(overviewSrc && overviewSrc !== researchSrc);
 
-  const wireframes = cashlogData.wireframes.map((image, index) => ({
-    src: image.src,
-    alt: caseData.wireframeAlts[index] || image.alt,
-  }));
-
-  const uiScreens = mapManagedOrFallback(
-    uiScreenImages,
-    cashlogData.uiScreens.map((image, index) => ({
-      src: image.src,
-      alt: caseData.uiScreenAlts[index],
-    })),
-  );
+  const screen = (file: string, width: number, height: number, alt: string) => ({
+    src: `/images/v2/cashlog/originais/${file}.png`, width, height, alt,
+  });
+  const wireframes = [
+    screen("dashboard", 2732, 2016, caseData.wireframeAlts[0]),
+    screen("tancagem", 2732, 1282, caseData.wireframeAlts[1]),
+    screen("acompanhamento", 2732, 1282, caseData.wireframeAlts[2]),
+    screen("resumo", 2424, 8192, locale === "pt" ? "Resumo da demanda de investimento" : "Investment request summary"),
+    screen("priorizacao", 2732, 3584, caseData.wireframeAlts[3]),
+  ];
+  const uiScreens = [
+    screen("dashboard-raizen", 2400, 1700, caseData.uiScreenAlts[0]),
+    screen("priorizador", 2395, 1704, caseData.uiScreenAlts[1]),
+    screen("linha-investimento", 2410, 3678, locale === "pt" ? "Seleção da linha de investimento" : "Investment category selection"),
+  ];
 
   return (
     <CaseStudyLayout config={config}>

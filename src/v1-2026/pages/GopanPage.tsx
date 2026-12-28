@@ -12,10 +12,10 @@ import { useContent } from "../../content/ContentContext";
 import { resolveCaseStudyConfig } from "../../data/seedProjects";
 import { useLocale } from "../../i18n/LocaleContext";
 
-const LOGIN_SRC = "/images/v2/gopan/g1.png";
-const PROPOSTAS_SRC = "/images/v2/gopan/dashboard-ista.png";
-const SIMULACAO_SRC = "/images/v2/gopan/g3.png";
-const FLUXO_SRC = "/images/v2/gopan/wireflow-go-pan.png";
+const LOGIN_SRC = "/images/v2/gopan/originais/acesso.png";
+const PROPOSTAS_SRC = "/images/v2/gopan/originais/propostas.png";
+const SIMULACAO_SRC = "/images/v2/gopan/originais/resultado.png";
+const FLUXO_SRC = "/images/v2/gopan/originais/wireflow-preview.png";
 const JORNADA_OPERADOR_SRC = "/images/v2/gopan/jornada-4800.png";
 
 const pageCopy = {
@@ -306,7 +306,10 @@ export function GopanPage() {
 
       <CaseBlockSection label={copy.flowsLabel} title={copy.flowsTitle}>
         <p className="max-w-3xl body-md mb-8">{copy.flowsBody}</p>
-        <CaseImage src={FLUXO_SRC} width={2712} height={1368} alt={copy.flowsImageAlt} priority zoomable />
+        <CaseImage src={FLUXO_SRC} width={4200} height={2400} alt={copy.flowsImageAlt} zoomable />
+        <a className="mt-3 inline-block underline" href="/images/v2/gopan/originais/wireflow.png" target="_blank" rel="noopener noreferrer">
+          {locale === "pt" ? "Abrir fluxo em resolução original" : "Open full-resolution flow"} ↗
+        </a>
       </CaseBlockSection>
 
       <CaseBlockSection label={copy.screensLabel} title={copy.screensTitle}>
@@ -314,14 +317,14 @@ export function GopanPage() {
 
         <HandwritingTitle>{copy.loginTitle}</HandwritingTitle>
         <p className="max-w-3xl body-md mt-3 mb-6">{copy.loginBody}</p>
-        <CaseImage src={LOGIN_SRC} alt={copy.loginTitle} className="mx-auto max-w-[1024px]" width={3600} height={2400} priority zoomable />
+        <CaseImage src={LOGIN_SRC} alt={copy.loginTitle} className="mx-auto max-w-[1024px]" width={1366} height={768} priority zoomable />
 
         <div className="mt-12">
           <HandwritingTitle>{copy.propostasTitle}</HandwritingTitle>
           <p className="max-w-3xl body-md mt-3 mb-6">{copy.propostasBody}</p>
-          <CaseImage src={PROPOSTAS_SRC} alt={copy.propostasTitle} className="mx-auto max-w-[1024px]" width={2780} height={2092} zoomable />
+          <CaseImage src={PROPOSTAS_SRC} alt={copy.propostasTitle} className="mx-auto max-w-[1024px]" width={2880} height={2092} zoomable />
           <div className="mt-6">
-            <CaseImage src="/images/v2/gopan/g2.png" className="mx-auto max-w-[1024px]" width={3600} height={2400}
+            <CaseImage src="/images/v2/gopan/originais/mobile.png" className="mx-auto max-w-[1024px]" width={2840} height={2304}
               alt={locale === "pt" ? "Simulação e consulta de propostas no celular" : "Mobile simulation and proposal list"} zoomable />
           </div>
         </div>
@@ -329,7 +332,7 @@ export function GopanPage() {
         <div className="mt-12">
           <HandwritingTitle>{copy.simulacaoTitle}</HandwritingTitle>
           <p className="max-w-3xl body-md mt-3 mb-6">{copy.simulacaoBody}</p>
-          <CaseImage src={SIMULACAO_SRC} alt={copy.simulacaoTitle} className="mx-auto max-w-[1024px]" width={3600} height={2400} zoomable />
+          <CaseImage src={SIMULACAO_SRC} alt={copy.simulacaoTitle} className="mx-auto max-w-[1024px]" width={1440} height={890} zoomable />
           <div className="mt-6">
             <CaseImage src="/images/v2/gopan/g4.png" className="mx-auto max-w-[1024px]" width={3600} height={2400}
               alt={locale === "pt" ? "Dados pessoais e endereço de cobrança da proposta" : "Personal details and billing address for the proposal"} zoomable />
