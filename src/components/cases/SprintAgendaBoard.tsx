@@ -35,7 +35,7 @@ function activityPhase(
 }
 
 export type SprintAgendaLegendItem = {
-  id: Exclude<SprintAgendaPhaseId, "consolidar">;
+  id: SprintAgendaPhaseId;
   label: string;
 };
 
@@ -130,6 +130,7 @@ export function SprintAgendaBoard({
             {days.map((day) => (
               <AgendaCell
                 key={`${day.label}-am`}
+                legend={legend}
                 phase={day.phase}
                 activities={day.morning}
                 palette={palette}
@@ -142,6 +143,7 @@ export function SprintAgendaBoard({
             {days.map((day) => (
               <AgendaCell
                 key={`${day.label}-pm`}
+                legend={legend}
                 phase={day.phase}
                 activities={day.afternoon}
                 palette={palette}
@@ -158,6 +160,7 @@ export function SprintAgendaBoard({
             <li key={item.id} className="sprint-agenda__legend-item">
               <span
                 className="sprint-agenda__legend-swatch"
+                data-phase={item.id}
                 style={{ backgroundColor: fill }}
                 aria-hidden
               />
@@ -171,10 +174,12 @@ export function SprintAgendaBoard({
 }
 
 function AgendaCell({
+  legend,
   phase,
   activities,
   palette,
 }: {
+  legend: readonly SprintAgendaLegendItem[];
   phase: SprintAgendaPhaseId;
   activities: readonly SprintAgendaActivity[];
   palette: readonly string[];
@@ -204,6 +209,8 @@ function AgendaCell({
           <div
             key={`${label}-${index}`}
             className="sprint-agenda__chip"
+            data-phase={chipPhase}
+            title={legend.find((item) => item.id === chipPhase)?.label}
             style={{
               backgroundColor: fill,
               color: phaseInk(fill, chipPhase),

@@ -692,8 +692,6 @@ html:has(.ivy-case) .v2-board-presence {
 }
 
 .ivy-case .sprint-agenda__cell,
-.ivy-case .sprint-agenda__chip,
-.ivy-case .sprint-agenda__legend-swatch,
 .ivy-case .emotional-curve__emoji,
 .ivy-case .emotional-curve__card {
   background: var(--ivy-mist) !important;
@@ -704,35 +702,56 @@ html:has(.ivy-case) .v2-board-presence {
   border-radius: 8px !important;
 }
 
-.ivy-case .sprint-agenda__chip {
-  background: var(--ivy-lav) !important;
-  background-color: var(--ivy-lav) !important;
+.ivy-case :is(.sprint-agenda__chip, .sprint-agenda__legend-swatch) {
+  background: var(--agenda-fill) !important;
+  color: var(--agenda-text, var(--ivy-ink)) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  border-radius: 8px !important;
+}
+
+.ivy-case :is(.sprint-agenda__chip, .sprint-agenda__legend-swatch)[data-phase="mergulhar"] {
+  --agenda-fill: var(--ivy-lav);
+}
+
+.ivy-case :is(.sprint-agenda__chip, .sprint-agenda__legend-swatch)[data-phase="definir"] {
+  --agenda-fill: var(--ivy-lime);
+}
+
+.ivy-case :is(.sprint-agenda__chip, .sprint-agenda__legend-swatch)[data-phase="criar"] {
+  --agenda-fill: var(--ivy-blue);
+  --agenda-text: #fff;
+}
+
+.ivy-case :is(.sprint-agenda__chip, .sprint-agenda__legend-swatch)[data-phase="experimentar"] {
+  --agenda-fill: var(--ivy-ink);
+  --agenda-text: #fff;
+}
+
+.ivy-case :is(.sprint-agenda__chip, .sprint-agenda__legend-swatch)[data-phase="consolidar"] {
+  --agenda-fill: #fff;
+  border: 1px solid var(--ivy-ink);
 }
 
 .ivy-case .sprint-agenda__day-head {
-  background: var(--ivy-blue) !important;
-  background-color: var(--ivy-blue) !important;
-  color: #fff !important;
+  background: var(--ivy-mist) !important;
+  background-color: var(--ivy-mist) !important;
+  color: var(--ivy-ink) !important;
   font-family: var(--ivy-font) !important;
   text-transform: uppercase;
 }
 
-.ivy-case .sprint-agenda__chip:nth-child(5n + 2),
 .ivy-case .emotional-curve__card-wrap:nth-child(5n + 2) .emotional-curve__card {
   background: var(--ivy-lime) !important;
   background-color: var(--ivy-lime) !important;
 }
 
-.ivy-case .sprint-agenda__chip:nth-child(5n + 3),
 .ivy-case .emotional-curve__card-wrap:nth-child(5n + 3) .emotional-curve__card {
   background: var(--ivy-mist) !important;
   background-color: var(--ivy-mist) !important;
 }
 
-.ivy-case .sprint-agenda__legend-swatch {
-  background: var(--ivy-lime) !important;
-  background-color: var(--ivy-lime) !important;
-}
+
 
 html:has(.ivy-case) .v2-postit-focus {
   --v2-ink: #000;
