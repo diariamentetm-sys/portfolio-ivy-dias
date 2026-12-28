@@ -253,23 +253,39 @@ export function HeroPlayground({
       };
       if (!note) return finish();
       const quiet = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const paper = "polygon(0 0,50% 0,100% 0,100% 50%,100% 100%,50% 100%,0 100%,0 50%)";
-      const fold = "polygon(16% 12%,59% 0,92% 18%,100% 56%,76% 88%,48% 100%,8% 79%,0 36%)";
-      const ball = "polygon(13% 14%,48% 0,85% 12%,100% 46%,86% 85%,51% 100%,15% 88%,0 53%)";
+      const paper = "polygon(0% 0%,25% 0%,50% 0%,78% 0%,100% 0%,100% 24%,100% 50%,100% 77%,100% 100%,74% 100%,50% 100%,23% 100%,0% 100%,0% 74%,0% 52%,0% 26%)";
+      const fold = "polygon(13% 6%,32% 15%,57% 2%,72% 9%,96% 5%,83% 32%,100% 46%,86% 68%,89% 93%,70% 81%,47% 97%,30% 89%,4% 92%,17% 63%,1% 46%,10% 27%)";
+      const ball = "polygon(10% 21%,28% 14%,43% 2%,68% 7%,82% 18%,92% 38%,88% 50%,97% 63%,80% 82%,64% 87%,48% 98%,28% 92%,13% 79%,4% 58%,9% 44%,5% 33%)";
+      const drop = Math.max(100, window.innerHeight - note.getBoundingClientRect().top + 80);
+      const drift = note.getBoundingClientRect().left > window.innerWidth / 2 ? -1 : 1;
+      const duration = 540 + Math.sqrt(2 * drop / 2600) * 1000;
       const frames: Keyframe[] = quiet ? [{ opacity: 1 }, { opacity: 0 }] : [
         { offset: 0, clipPath: paper, transform: getComputedStyle(note).transform },
-        { offset: .18, clipPath: fold, transform: "translate(-50%, -50%) rotate(-18deg) scale(.72,.86)", boxShadow: "inset 12px -18px 16px #0002" },
-        { offset: .36, clipPath: ball, transform: "translate(-50%, -65%) rotate(42deg) scale(.32)", boxShadow: "inset -23px -24px 18px #0004, inset 20px 14px 12px #fff8" },
-        { offset: .45, clipPath: ball, transform: "translate(-50%, -60%) rotate(65deg) scale(.37)", easing: "cubic-bezier(.45,0,.9,.55)" },
-        { clipPath: ball, transform: "translate(-15%, 110vh) rotate(360deg) scale(.32)", boxShadow: "inset -23px -24px 18px #0004, inset 20px 14px 12px #fff8" },
+        { offset: 140 / duration, clipPath: fold, transform: "translate(-50%, -50%) rotate(-12deg) scale(.83,.94)" },
+        { offset: 260 / duration, clipPath: fold, transform: "translate(-50%, -52%) rotate(9deg) scale(.68,.48)" },
+        { offset: 400 / duration, clipPath: ball, transform: "translate(-50%, -58%) rotate(-9deg) scale(.35,.44)" },
+        { offset: 540 / duration, clipPath: ball, transform: "translate(-50%, -66%) rotate(18deg) scale(.4,.37)" },
       ];
-      animation = note.animate(frames, { duration: quiet ? 160 : 1050, fill: "forwards" });
+      if (!quiet) {
+        note.dataset.crumpling = "true";
+        // Constant lateral speed and acceleration under gravity.
+        for (let i = 1; i <= 24; i++) {
+          const t = i / 24;
+          frames.push({
+            clipPath: ball,
+            transform: `translate(calc(-50% + ${drift * 54 * t}px), calc(-66% + ${drop * t * t}px)) rotate(${18 + drift * 260 * t}deg) scale(.4,.37)`,
+          });
+        }
+      }
+      animation = note.animate(frames, { duration: quiet ? 160 : duration, fill: "forwards" });
       animation.onfinish = finish;
     }, 3000);
     notes.set(id, () => {
       window.clearTimeout(timer);
       if (animation) {
         animation.onfinish = null;
+        const target = (animation.effect as KeyframeEffect | null)?.target;
+        target?.removeAttribute("data-crumpling");
         animation.cancel();
       }
       notes.delete(id);

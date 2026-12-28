@@ -1094,7 +1094,7 @@ html.v2-presence-active * {
   padding: 10px 15px;
   border: 1px solid rgb(0 0 0 / 14%);
   border-radius: 15px;
-  background: rgb(255 255 255 / 78%);
+  background: color-mix(in srgb, var(--ivy-lime) 76%, white);
   font-family: var(--ivy-font);
   font-size: 16px;
   font-weight: 400;
@@ -1107,8 +1107,10 @@ html.v2-presence-active * {
   opacity: 1;
 }
 .v2-visitor-sticky-focus__body :is(input, textarea):focus {
-  background: #fff;
-  border-color: var(--ivy-blue);
+  border-color: transparent;
+  outline: 2px solid var(--ivy-lav);
+  outline-offset: -2px;
+  box-shadow: none;
 }
 .v2-visitor-sticky-focus__input {
   resize: vertical;
@@ -1131,7 +1133,7 @@ html.v2-presence-active * {
   cursor: not-allowed;
 }
 
-.v2-visitor-sticky-focus__body :is(button, input, textarea):focus-visible {
+.v2-visitor-sticky-focus__body button:focus-visible {
   outline: 2px solid var(--ivy-blue);
   outline-offset: 2px;
 }
@@ -2859,4 +2861,24 @@ html.v2-presence-active * {
 .v2-visitor-sticky-focus__title {
   padding-right: 48px;
   min-height: 38px;
+}
+
+/* Irregular creases emerge as the sheet compresses. */
+.v2-visitor-sticky[data-crumpling]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 34% 26%, #ffffef55, transparent 38%, #23300070 83%),
+    conic-gradient(from 28deg at 62% 65%, #40540077, transparent 12%, #ffffef88 17%, transparent 28%, #32420088 39%, #fff8 40%, transparent 57%, #36460077 76%, #ffffef88 77%, transparent),
+    conic-gradient(from 118deg at 32% 38%, #fff9, transparent 10%, #38400099 19%, #fffa 20%, transparent 42%, #40550088 55%, #fff8 56%, transparent 72%, #47540088 93%),
+    conic-gradient(from 65deg at 75% 30%, #fff8, transparent 20%, #47570088 32%, transparent 47%, #fff7 69%, #46550088 80%, transparent),
+    var(--ivy-lime);
+  animation: ivy-paper-folds 480ms ease-out both;
+}
+@keyframes ivy-paper-folds {
+  0% { opacity: 0; transform: scale(1.6) rotate(-22deg); }
+  55% { opacity: .8; transform: scale(1.2) rotate(8deg); }
+  100% { opacity: 1; transform: none; }
 }
