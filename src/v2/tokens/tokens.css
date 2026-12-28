@@ -1089,9 +1089,12 @@ html.v2-presence-active * {
 .v2-visitor-sticky-focus__input {
   width: 100%;
   box-sizing: border-box;
-  padding: 7px 9px;
-  border: 1px solid currentColor;
-  background: rgba(255, 255, 255, 0.35);
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 15px;
+  border: 1px solid rgb(0 0 0 / 14%);
+  border-radius: 15px;
+  background: rgb(255 255 255 / 78%);
   font-family: var(--ivy-font);
   font-size: 16px;
   font-weight: 400;
@@ -1099,6 +1102,14 @@ html.v2-presence-active * {
   color: var(--ivy-ink);
 }
 
+.v2-visitor-sticky-focus__body :is(input, textarea)::placeholder {
+  color: #56584c;
+  opacity: 1;
+}
+.v2-visitor-sticky-focus__body :is(input, textarea):focus {
+  background: #fff;
+  border-color: var(--ivy-blue);
+}
 .v2-visitor-sticky-focus__input {
   resize: vertical;
 }
@@ -2826,13 +2837,13 @@ html.v2-presence-active * {
 }
 .v2-visitor-note-close {
   position: sticky;
-  top: 8px;
+  top: 20px;
   z-index: 3;
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
-  margin: 0 8px -44px auto;
+  margin: 0 20px -44px auto;
   padding: 0;
   border: none;
   border-radius: 50%;
@@ -2846,6 +2857,6 @@ html.v2-presence-active * {
   color: white;
 }
 .v2-visitor-sticky-focus__title {
-  padding-right: 36px;
-  min-height: 28px;
+  padding-right: 48px;
+  min-height: 38px;
 }
