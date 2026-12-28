@@ -489,7 +489,8 @@
 }
 
 .ivy-article__column,
-.journal-page article,
+.journal-page:not(.ivy-article) article,
+.journal-page article.journal-postit,
 .journal-page .max-w-3xl {
   width: min(68ch, calc(100% - 2 * var(--ivy-gutter)));
   margin-inline: auto;

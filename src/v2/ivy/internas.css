@@ -1649,6 +1649,10 @@ body:has(.ivy-career-panel[open]) { overflow: hidden; }
 
 /* Entre Jornadas: one gutter shared by the article and site header. */
 .ivy-article main > article {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
   padding-inline: 4vw;
   overflow-wrap: anywhere;
 }
