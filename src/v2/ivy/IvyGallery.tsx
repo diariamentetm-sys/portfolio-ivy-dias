@@ -349,6 +349,108 @@ export function IvyGallery({
     return () => window.removeEventListener("keydown", onKey);
   }, [boardRef, current, destination, jump, locale, navigate, projects.length, show]);
 
+  const sheetsRef = useRef<HTMLDivElement>(null);
+  const entered = useRef(false);
+  const settled = progress === 1;
+  useLayoutEffect(() => {
+    const layer = sheetsRef.current;
+    if (!layer || !settled) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const notes = Array.from(layer.querySelectorAll<HTMLElement>(".ivy-home__sheet"));
+    if (!notes.length || !notes[0].animate) return;
+    let intro: Animation[] = [];
+    let loose: Animation | undefined;
+    let lifted: HTMLElement | undefined;
+    let timer = 0;
+    let frame = 0;
+    let last = performance.now();
+
+    // Only the inner paper moves. Gallery coordinates and drag hit areas stay fixed.
+    if (!entered.current && !location.hash && !motion.matches && !destination) {
+      intro = notes.map((note, i) => {
+        const delay = note.dataset.green ? 620 : 510 * i / notes.length + (i % 4) * 23;
+        return note.animate([
+          { opacity: 0, transform: `translateY(-76%) rotate(${i % 2 ? -13 : 11}deg) scale(.8)` },
+          { opacity: 1, transform: "translateY(4%) scale(1.02)", offset: .78 },
+          { opacity: 1, transform: "none" },
+        ], { delay, duration: 360, easing: "cubic-bezier(.2,.72,.32,1)", fill: "backwards" });
+      });
+    }
+    const finishIntro = () => {
+      entered.current = true;
+      intro.forEach(a => a.cancel());
+      intro = [];
+    };
+    const introEnd = window.setTimeout(finishIntro, 1010);
+    if (destination || motion.matches || location.hash) entered.current = true;
+    const lift = (note?: HTMLElement) => {
+      if (note === lifted) return;
+      lifted?.removeAttribute("data-lift");
+      lifted = note;
+      lifted?.setAttribute("data-lift", "");
+    };
+    function idle() {
+      const remaining = 40000 - (performance.now() - last);
+      if (remaining > 0) { timer = window.setTimeout(idle, remaining); return; }
+      timer = 0;
+      if (motion.matches || document.hidden || dragRef.current || document.querySelector(".v2-postit-focus, dialog[open]")) return;
+      lift();
+      const candidates = notes.filter(n => !n.dataset.green);
+      const note = candidates[Math.floor(Math.random() * candidates.length)];
+      if (!note) return;
+      const tilt = Math.random() > .5 ? 1 : -1;
+      loose = note.animate([
+        { transform: "none" },
+        { transform: `perspective(340px) rotateX(-15deg) rotate(${tilt*4}deg)`, offset: .42 },
+        { transform: `perspective(340px) rotateX(-9deg) rotate(${tilt*3}deg)`, offset: .58 },
+        { transform: `perspective(340px) translateY(28%) rotateX(-29deg) rotate(${tilt*23}deg)`, offset: .84 },
+        { transform: `perspective(340px) translateY(22%) rotateX(-24deg) rotate(${tilt*18}deg)`,
+          boxShadow: "4px 22px 18px #10073966" }
+      ], {duration: 2100, easing:"ease-in-out", fill:"forwards"});
+    }
+    const wake = (e?: Event) => {
+      last = performance.now();
+      if (e && e.type !== "pointermove") { finishIntro(); lift(); }
+      if (loose) {
+        const a = loose;
+        loose = undefined;
+        a.onfinish = () => a.cancel();
+        if (motion.matches || document.hidden) a.cancel();
+        else { a.playbackRate = -7; a.play(); }
+      }
+      if (!timer && !document.hidden && !motion.matches) timer = window.setTimeout(idle, 40000);
+    };
+    const move = (e: PointerEvent) => {
+      wake(e);
+      if (motion.matches || e.pointerType === "touch" || e.buttons || intro.length || frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const rect = layer.getBoundingClientRect();
+        const x = e.clientX - rect.left, y = e.clientY - rect.top;
+        const hit = visible.current.papers.findIndex(p => p && x >= p.x && x <= p.x+p.w && y >= p.y && y <= p.y+p.h);
+        lift(hit < 0 ? undefined : notes[hit]);
+      });
+    };
+    const events = ["pointerdown","keydown","wheel","scroll","resize","blur","pointerleave"];
+    wake();
+    window.addEventListener("pointermove", move, {passive:true});
+    events.forEach(type => window.addEventListener(type, wake, {passive:true}));
+    document.addEventListener("visibilitychange", wake);
+    motion.addEventListener("change", wake);
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(introEnd);
+      cancelAnimationFrame(frame);
+      intro.forEach(a => a.cancel());
+      loose?.cancel();
+      lift();
+      window.removeEventListener("pointermove", move);
+      events.forEach(type => window.removeEventListener(type, wake));
+      document.removeEventListener("visibilitychange", wake);
+      motion.removeEventListener("change", wake);
+    };
+  }, [destination, settled]);
+
   const onPointerDown = (event: ReactPointerEvent<HTMLButtonElement>, id: string) => {
     if (hideTools) return;
     const offset = offsets[id] ?? { x: 0, y: 0 };
@@ -387,7 +489,7 @@ export function IvyGallery({
           ↓ {locale === "en" ? "Projects" : "Projetos"}
         </a>
       )}
-      <div className="ivy-home__papers">
+      <div ref={sheetsRef} className="ivy-home__papers">
         {papers.map((paper, index) => paper && (
           <button
             key={index}

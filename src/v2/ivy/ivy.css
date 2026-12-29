@@ -1042,3 +1042,15 @@
     white-space: nowrap;
   }
 }
+
+.ivy-home__sheet { transform-origin: 50% 5%; }
+@media (prefers-reduced-motion: no-preference) {
+  .ivy-home__sheet {
+    transition: transform 320ms cubic-bezier(.18,.72,.22,1), box-shadow 320ms;
+  }
+  .ivy-home__papers .ivy-home__paper .ivy-home__sheet[data-lift] {
+    transform: perspective(340px) translateY(-4%) rotateX(-25deg) rotate(-5deg);
+    box-shadow: 0 2px 2px #140b4b42, 4px 20px 14px #10073970;
+    transition-duration: 125ms;
+  }
+}
