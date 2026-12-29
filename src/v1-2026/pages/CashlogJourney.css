@@ -1,0 +1,48 @@
+.ivy-case #case-content .mi-map {
+  margin-top:clamp(44px,6vw,96px);
+  font:400 16px/1.35 var(--ivy-font);
+  color:#000;
+}
+#case-content .mi-map h3, #case-content .mi-map h4, #case-content .mi-map h5 {
+  margin:0; font-family:var(--ivy-font); font-weight:800; letter-spacing:-.045em; line-height:1.06;
+}
+#case-content .mi-map h3 {font-size:clamp(30px,3vw,54px)}
+#case-content .mi-map .mi-caption {margin:12px 0 28px; font-size:16px}
+.mi-map .mi-switch {display:none}
+.mi-map .mi-grid {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
+.mi-map .mi-phase {display:grid; grid-template-rows:subgrid; grid-row:1 / span 6; min-width:0}
+#case-content .mi-map h4 {
+  display:flex; align-items:center; gap:12px; background:#101010; color:white;
+  padding:18px; border-radius:9px; font-size:clamp(21px,1.9vw,34px)
+}
+.mi-map h4 span {color:var(--ivy-lime); font-size:16px}
+.mi-map .mi-phase > div {padding:18px; background:var(--ivy-mist); border-radius:9px}
+#case-content .mi-map h5 {font-size:21px; margin-bottom:15px}
+#case-content .mi-map :is(ol,ul,li) {padding:0; margin:0; list-style:none; font:inherit}
+#case-content .mi-map li + li {margin-top:11px}
+.mi-map ol li {display:flex; align-items:baseline; gap:10px}
+.mi-map ol span {color:var(--ivy-blue);font-weight:800;min-width:24px}
+.mi-map .mi-phase .mi-note {background:var(--ivy-lav); align-self:start; position:relative; border-radius:0; padding-bottom:26px;clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)}
+.mi-map .mi-note::after {content:""; position:absolute; bottom:0; right:0; border:11px solid #0002}
+#case-content .mi-map .mi-note p {margin:0; font:700 19px/1.2 var(--ivy-font); letter-spacing:-.025em}
+.mi-map summary {padding-top:18px; font-weight:600; font-size:15px; cursor:pointer}
+#case-content .mi-map details li {border-top:1px solid #0003; padding-top:10px; margin-top:12px}
+.mi-map .mi-tags {display:flex; gap:6px; flex-wrap:wrap}
+.mi-map .mi-tags span {background:white; border-radius:24px; padding:6px 10px; font-weight:600; font-size:14px}
+.mi-map .mi-score {display:flex; align-items:center; gap:10px; margin-top:8px}
+.mi-map .mi-score span {display:flex; gap:4px; margin-left:auto}
+.mi-map .mi-score i {width:12px; height:12px; border-radius:50%; background:#ccc}
+.mi-map .mi-score i[data-lit=true] {background:var(--ivy-blue)}
+.mi-map .mi-phase .mi-op {background:var(--ivy-lime);font-weight:600}
+@supports not (grid-template-rows:subgrid) {
+  .mi-map .mi-phase {display:flex; flex-direction:column; gap:14px}
+}
+@media (max-width:920px) {
+  .mi-map .mi-switch {display:flex; gap:5px; margin-bottom:12px}
+  .mi-map .mi-switch button {flex:1; min-height:50px; border:0; padding:6px 2px; border-radius:6px; background:var(--ivy-mist); color:black; font:700 clamp(12px,3vw,15px)/1.2 var(--ivy-font); overflow-wrap:anywhere}
+  .mi-map .mi-switch button[aria-pressed=true] {background:var(--ivy-blue);color:white}
+  .mi-map .mi-grid {display:block}
+  .mi-map .mi-phase {display:flex;flex-direction:column;gap:10px}
+  .mi-map .mi-phase[data-active=false] {display:none}
+  .mi-map .mi-phase .mi-note {align-self:stretch}
+}

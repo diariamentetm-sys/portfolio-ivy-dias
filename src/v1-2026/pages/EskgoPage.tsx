@@ -17,99 +17,97 @@ const HERO_SRC = "/images/v2/eskgo-hero.jpg";
 const pageCopy = {
   pt: {
     contextLabel: "01 / 04 · Contexto",
-    contextTitle: "Do Design ao Deploy em dois dias",
+    contextTitle: "do design à publicação.",
     contextBody: [
-      "Em novembro de 2026, participei do workshop prático Do Design ao Deploy — também promovido como Black Builders Workshop — ministrado pelo designer e educador Lucas Marte, pela escola AI Creative Builders.",
-      "A proposta era clara: tirar um produto digital real do zero até a publicação, mesmo sem background de programação, combinando ferramentas de interface e inteligência artificial.",
+      "No workshop Do Design ao Deploy, de Lucas Marte, da AI Creative Builders, desenhei e desenvolvi o aplicativo com apoio de IA e o publiquei na Vercel em dois dias.",
     ],
     methodLabel: "02 / 04 · Metodologia",
-    methodTitle: "Ferramentas e ritmo da imersão",
+    methodTitle: "como construí o eskgo.",
     methodBody:
-      "Ao longo de dois dias, o treinamento conectou desenho de produto, geração assistida por IA e deploy. Trabalhamos com Figma, Cursor, Claude Code e Supabase — cada ferramenta cobrindo um pedaço do caminho entre a intenção e o produto publicado.",
+      "Usei ferramentas de IA em cada etapa, da criação da interface à integração com o banco de dados.",
     methodItems: [
       {
-        t: "Interface",
-        d: "Figma para estruturar fluxos, telas e a linguagem visual do assistente.",
+        t: "Direção criativa",
+        d: "Reuni referências e defini cores, tipografia e hierarquia visual para destacar saldos, valores e ações.",
       },
       {
-        t: "Código assistido",
-        d: "Cursor e Claude Code para implementar a experiência com velocidade e revisão contínua.",
+        t: "Desenvolvimento com IA",
+        d: "Com apoio de IA, desenvolvi as telas e a lógica de interação entre os lançamentos e o resumo financeiro.",
       },
       {
-        t: "Backend e publish",
-        d: "Supabase para dados e autenticação, com deploy para deixar o app navegável de verdade.",
+        t: "Integração e deploy",
+        d: "Conectei o aplicativo ao banco de dados para gravar e consultar os lançamentos. Depois, fiz o deploy em produção na Vercel.",
       },
     ],
     productLabel: "03 / 04 · Produto",
-    productTitle: "eskgo. — assistente financeiro",
+    productTitle: "do saldo às metas de economia.",
     productBody:
-      "O eskgo. nasceu nesse ritmo de imersão: um assistente financeiro pessoal para acompanhar saldo, lançamentos, cartões, orçamentos e metas. Mais do que um mock estático, publiquei um produto com o qual dá para entrar, explorar e conversar com o assistente sobre a própria vida financeira.",
+      "No eskgo., quem registra uma despesa pode acompanhar quanto gastou, consultar o limite do orçamento e usar o assistente para analisar as próprias finanças.",
     productItems: [
       {
         t: "Gestão do dia a dia",
-        d: "Lançamentos, cartões, limites de orçamento e metas com depósitos.",
+        d: "Lançamentos, cartões e limites de orçamento.",
       },
       {
         t: "Assistente",
         d: "Modos de documentos, análise, especialidade e simulação a partir dos dados do app.",
       },
       {
-        t: "Deploy real",
-        d: "App publicado — o mesmo que você pode navegar abaixo.",
+        t: "Metas de economia",
+        d: "Depósitos associados a cada meta permitem acompanhar o progresso.",
       },
     ],
-    protoLabel: "04 / 04 · Protótipo navegável",
-    protoTitle: "Explore o eskgo.",
+    protoLabel: "04 / 04 · Demonstração",
+    protoTitle: "experimente o eskgo.",
     protoBody:
-      "Interaja com o protótipo publicado — a experiência mobile do assistente financeiro que construí no workshop.",
+      "Abra o histórico de lançamentos e veja como cada despesa aparece no resumo financeiro. Use apenas os dados de exemplo da demonstração.",
   },
   en: {
     contextLabel: "01 / 04 · Context",
-    contextTitle: "From Design to Deploy in two days",
+    contextTitle: "from design to deployment.",
     contextBody: [
-      "In November 2026, I joined the hands-on workshop From Design to Deploy — also promoted as Black Builders Workshop — taught by designer and educator Lucas Marte through the AI Creative Builders school.",
-      "The brief was clear: take a real digital product from zero to publish, even without a coding background, by combining interface tools and AI.",
+      "During Lucas Marte’s two-day Do Design ao Deploy workshop at AI Creative Builders, I designed eskgo., built the app with AI tools and deployed it to production on Vercel.",
     ],
     methodLabel: "02 / 04 · Method",
-    methodTitle: "Tools and immersion pace",
+    methodTitle: "how I built eskgo.",
     methodBody:
-      "Across two days, the training connected product design, AI-assisted generation, and deploy. We worked with Figma, Cursor, Claude Code, and Supabase — each covering a stretch of the path from intent to a published product.",
+      "I used AI tools at every stage, from interface design to database integration.",
     methodItems: [
       {
-        t: "Interface",
-        d: "Figma to structure flows, screens, and the assistant’s visual language.",
+        t: "Creative direction",
+        d: "I drew on visual references to define colors, typography and visual hierarchy for balances, amounts and actions.",
       },
       {
-        t: "Assisted code",
-        d: "Cursor and Claude Code to implement the experience with speed and continuous review.",
+        t: "AI-assisted development",
+        d: "I used AI tools to build the screens and the logic connecting transactions to the financial overview.",
       },
       {
-        t: "Backend & publish",
-        d: "Supabase for data and auth, with deploy so the app is truly navigable.",
+        t: "Integration and deployment",
+        d: "I connected the app to a database to store and retrieve transactions, then deployed it to production on Vercel.",
       },
     ],
     productLabel: "03 / 04 · Product",
-    productTitle: "eskgo. — financial assistant",
+    productTitle: "from account balance to savings goals.",
     productBody:
-      "eskgo. came out of that immersion pace: a personal finance assistant for balance, transactions, cards, budgets, and goals. More than a static mock, I published a product you can sign into, explore, and talk to about your own finances.",
+      "People can log expenses, track spending against their budget and ask the assistant to analyze their finances.",
     productItems: [
       {
         t: "Day-to-day management",
-        d: "Transactions, cards, budget caps, and goals with deposits.",
+        d: "Transactions, cards and budget limits.",
       },
       {
         t: "Assistant",
         d: "Document, analyst, specialist, and simulation modes grounded in app data.",
       },
       {
-        t: "Real deploy",
-        d: "A published app — the same one you can navigate below.",
+        t: "Savings goals",
+        d: "Deposits linked to individual goals help people track their progress.",
       },
     ],
-    protoLabel: "04 / 04 · Navigable prototype",
-    protoTitle: "Explore eskgo.",
+    protoLabel: "04 / 04 · Interactive demo",
+    protoTitle: "try eskgo.",
     protoBody:
-      "Interact with the published prototype — the mobile experience of the financial assistant I built in the workshop.",
+      "Open the transaction history to see how each expense appears in the financial overview. Please use only the sample data provided.",
   },
 } as const;
 
@@ -156,12 +154,13 @@ export function EskgoPage() {
           src={EMBED_SRC}
           title={
             locale === "pt"
-              ? "eskgo. — protótipo navegável"
-              : "eskgo. — navigable prototype"
+              ? "eskgo. — demonstração interativa"
+              : "eskgo. — interactive demo"
           }
-          designWidth={390}
-          designHeight={844}
+          designWidth={1280}
+          designHeight={800}
           mobileLayout="fluid"
+          lockDesignViewport
         />
       </CaseBlockSection>
     </CaseStudyLayout>

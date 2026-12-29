@@ -1,4 +1,4 @@
-import { v2Theme } from "../tokens/theme";
+import { transitionPalette } from "../tokens/theme";
 
 /**
  * Visual metadata for the v2 project stage.
@@ -19,101 +19,93 @@ export type ProjectVisual = {
   order: number;
 };
 
-/** Morph/stage order — each title has its own Post-it ink. */
+/** Array position drives gallery scroll and case navigation in both languages.
+ * Keep the derived order field for consumers of the original catalog API.
+ */
 export const projectVisuals: ProjectVisual[] = [
+  {
+    slug: "claro",
+    displayName: "claro",
+    themeColor: transitionPalette.lime,
+    postitColor: transitionPalette.lime,
+    summary:
+      "Service Design nos cards de vendas Claro AMX: discovery de regras de negócio, arquitetura de informação e hierarquia visual no e-commerce.",
+  },
   {
     slug: "gerenciador-de-riscos-com-ai",
     displayName: "petrobras",
     heroName: "Petrobras",
-    themeColor: v2Theme.colors.lime,
-    postitColor: v2Theme.colors.lime,
+    themeColor: transitionPalette.lavender,
+    postitColor: transitionPalette.lavender,
     summary:
       "Service Design e IA generativa na Petrobras: RiskAI para gestão de riscos com discovery em cinco torres.",
-    order: 1,
-  },
-  {
-    slug: "claro",
-    displayName: "claro",
-    themeColor: v2Theme.colors.orange,
-    postitColor: v2Theme.colors.orange,
-    summary:
-      "Service Design nos cards de vendas Claro AMX: discovery de regras de negócio, arquitetura de informação e hierarquia visual no e-commerce.",
-    order: 2,
   },
   {
     slug: "eskgo",
     displayName: "eskgo",
     heroName: "eskgo.",
-    themeColor: v2Theme.colors.lime,
-    postitColor: v2Theme.colors.lime,
+    themeColor: transitionPalette.cobalt,
+    postitColor: transitionPalette.cobalt,
     summary:
-      "Assistente financeiro criado no workshop Do Design ao Deploy (Black Builders): de zero ao publish em dois dias com IA.",
-    order: 3,
+      "Design e desenvolvimento com IA de um aplicativo de finanças pessoais, publicado na Vercel em dois dias.",
   },
   {
     slug: "etitulo",
     displayName: "e-Título",
     heroName: "e-Título",
-    themeColor: v2Theme.colors.pink,
-    postitColor: v2Theme.colors.pink,
+    themeColor: transitionPalette.lavender,
+    postitColor: transitionPalette.lavender,
     summary:
       "Service Design no onboarding do e-Título (TSE): cidadania digital com acessibilidade e jornada As-Is / To-Be.",
-    order: 4,
-  },
-  {
-    slug: "cashlog",
-    displayName: "cashlog",
-    themeColor: v2Theme.colors.yellow,
-    postitColor: v2Theme.colors.yellow,
-    summary:
-      "UX/UI na Raízen: plataforma Cashlog com machine learning para aprovar demandas de investimento em Varejo, Aviação, LD&T e B2B.",
-    order: 5,
-  },
-  {
-    slug: "bbnk",
-    displayName: "bbnk",
-    themeColor: v2Theme.colors.pink,
-    postitColor: v2Theme.colors.pink,
-    summary:
-      "UX/UI para banking as a service: plataforma white label BBNK com experiência bancária digital ágil e segura.",
-    order: 6,
   },
   {
     slug: "gopan",
     displayName: "go!pan",
     heroName: "go!PAN",
-    themeColor: v2Theme.colors.cyan,
-    postitColor: v2Theme.colors.cyan,
+    themeColor: transitionPalette.lavender,
+    postitColor: transitionPalette.lavender,
     summary:
       "Design no ecossistema de financiamento de veículos do Banco PAN: go!PAN, novos produtos e visão transversal do Discovery ao Delivery.",
-    order: 7,
+  },
+  {
+    slug: "cashlog",
+    displayName: "cashlog",
+    themeColor: transitionPalette.lime,
+    postitColor: transitionPalette.lime,
+    summary:
+      "UX/UI na Raízen: plataforma Cashlog com machine learning para aprovar demandas de investimento em Varejo, Aviação, LD&T e B2B.",
+  },
+  {
+    slug: "bbnk",
+    displayName: "bbnk",
+    themeColor: transitionPalette.cobalt,
+    postitColor: transitionPalette.cobalt,
+    summary:
+      "UX/UI para banking as a service: plataforma white label BBNK com experiência bancária digital ágil e segura.",
   },
   {
     slug: "trusthub",
     displayName: "trusthub",
-    themeColor: v2Theme.colors.cyan,
-    postitColor: v2Theme.colors.cyan,
+    themeColor: transitionPalette.lime,
+    postitColor: transitionPalette.lime,
     summary:
       "UX/UI para PME: conta digital TrustHub com arquitetura de informação e fluxos de gestão financeira.",
-    order: 8,
   },
   {
     slug: "policia-federal",
     displayName: "policia federal",
-    themeColor: v2Theme.colors.lime,
-    postitColor: v2Theme.colors.lime,
+    themeColor: transitionPalette.cobalt,
+    postitColor: transitionPalette.cobalt,
     summary:
       "Design de serviço na Polícia Federal: workshop nacional de padronização de computadores (AS IS → TO BE).",
-    order: 9,
   },
   {
     slug: "unilever",
     displayName: "unilever",
     heroName: "Unilever",
-    themeColor: v2Theme.colors.cyan,
-    postitColor: v2Theme.colors.cyan,
+    themeColor: transitionPalette.lavender,
+    postitColor: transitionPalette.lavender,
     summary:
       "O RH na palma da mão de quem está no chão de fábrica — Service Design e Product Discovery para autosserviço de pagamento.",
-    order: 10,
   },
-];
+].map((project, index) => ({ ...project, order: index + 1 }));

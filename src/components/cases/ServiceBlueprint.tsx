@@ -223,6 +223,7 @@ export function ServiceBlueprint({
             {rows.map((row, rowIndex) => (
               <div
                 key={`notes-${row.key}`}
+                data-lane={row.key}
                 className={`service-blueprint__notes-row${rowIndex > 0 ? " service-blueprint__notes-row--ruled" : ""}`}
                 style={{ gridTemplateColumns: noteColumns }}
               >

@@ -46,27 +46,27 @@ export const casePageSeo: Record<
 > = {
   pt: {
     cashlog: {
-      title: "Cashlog Raízen | UX & Machine Learning | Ivy DC",
+      title: "Cashlog | Raízen e MJV | UX/UI Design | Ivy DC",
       description:
-        "Case UX/UI do Cashlog (Raízen): plataforma de demandas de investimento com machine learning, pesquisa com 15 profissionais e 8 perfis de usuário distintos.",
+        "Na MJV, entrevistei 15 profissionais e desenhei fluxos e interfaces para acompanhar solicitações de investimento da Raízen no Cashlog.",
       related: [
         { label: "BBNK — banking as a service", path: "/cases/bbnk" },
         { label: "TrustHub — conta digital PME", path: "/cases/trusthub" },
       ],
     },
     claro: {
-      title: "Claro Empresas | Customer Experience | Ivy DC",
+      title: "Claro | Service Design para cards de venda | Ivy DC",
       description:
-        "Discovery e Service Design dos cards de vendas no portal Claro.com.br: regras de negócio, arquitetura de informação e DesignOps para o e-commerce.",
+        "Na Claro, facilitei workshops com produto, design e tecnologia para definir o que destacar nos cards de venda do claro.com.br.",
       related: [
         { label: "eskgo. — assistente financeiro", path: "/cases/eskgo" },
         { label: "e-Título TSE — onboarding", path: "/cases/etitulo" },
       ],
     },
     eskgo: {
-      title: "eskgo. | Assistente financeiro | Ivy DC",
+      title: "eskgo. | Product Builder | Ivy DC",
       description:
-        "Case eskgo.: assistente financeiro do workshop Do Design ao Deploy (Black Builders) — Figma, Cursor, Claude Code e Supabase, do zero ao deploy em dois dias.",
+        "No workshop da AI Creative Builders, desenhei e desenvolvi o eskgo. com IA, integrei o banco de dados e publiquei o app na Vercel em dois dias.",
       ogImage: "/images/v2/eskgo-hero.jpg",
       related: [
         { label: "Cards Claro AMX", path: "/cases/claro" },
@@ -74,9 +74,9 @@ export const casePageSeo: Record<
       ],
     },
     unilever: {
-      title: "Unilever | Service Design e Product Discovery | ivy.dc",
+      title: "Unilever | Product Discovery para um app de RH | Ivy DC",
       description:
-        "Case de Service Design e Product Discovery para a Unilever, com foco em arquitetura metodológica, facilitação de Design Sprint, Employee Experience e validação de uma plataforma digital de autosserviço.",
+        "Na Stefanini, facilitei o discovery de um aplicativo de RH da Unilever e acompanhei testes com nove pessoas para avaliar a consulta ao holerite.",
       ogImage: "/images/v2/unilever/cocriacao.jpg",
       related: [
         { label: "Polícia Federal — workshop", path: "/cases/policia-federal" },
@@ -84,18 +84,18 @@ export const casePageSeo: Record<
       ],
     },
     etitulo: {
-      title: "e-Título TSE | Service Design & A11y | Ivy DC",
+      title: "e-Título | TSE | Liderança de CX | Ivy DC",
       description:
-        "Redesenho do onboarding do e-Título (TSE): Service Design com acessibilidade, inclusão digital e jornada completa do eleitor desde o primeiro acesso ao app.",
+        "Liderei a squad de CX e coordenei o cronograma do Product Discovery para investigar barreiras de acessibilidade no primeiro acesso ao e-Título.",
       related: [
         { label: "Polícia Federal — workshop", path: "/cases/policia-federal" },
         { label: "Cards Claro AMX", path: "/cases/claro" },
       ],
     },
     bbnk: {
-      title: "BBNK | UX Case Study | Ivy DC",
+      title: "BBNK | UX e UI para serviços bancários | Ivy DC",
       description:
-        "Estudo de caso BBNK: plataforma white-label de banking as a service com UX/UI minimalista, protótipo navegável e entrega ágil de produtos bancários digitais.",
+        "Na MJV, desenhei interfaces para o BBNK, uma plataforma bancária que permite a empresas oferecer serviços financeiros com a própria marca.",
       ogImage: "/uploads/bbnk/bbnk-intro.png",
       related: [
         { label: "go!PAN — crédito veicular", path: "/cases/gopan" },
@@ -103,9 +103,9 @@ export const casePageSeo: Record<
       ],
     },
     gopan: {
-      title: "go!PAN | Banco Pan | Product Design | Ivy DC",
+      title: "go!PAN | Banco PAN | Product Design | Ivy DC",
       description:
-        "Case Banco PAN: design no ecossistema de financiamento de veículos — go!PAN, novos produtos e visão transversal do Discovery ao Delivery.",
+        "No Banco PAN, trabalhei com pesquisa, produto e desenvolvimento para facilitar a simulação e o acompanhamento de propostas de financiamento de veículos.",
       ogImage: "/images/v2/gopan-hero.jpg",
       related: [
         { label: "BBNK — banking as a service", path: "/cases/bbnk" },
@@ -113,9 +113,9 @@ export const casePageSeo: Record<
       ],
     },
     trusthub: {
-      title: "TrustHub | UX Case Study | Ivy DC",
+      title: "TrustHub | Conta digital para pequenas empresas | Ivy DC",
       description:
-        "TrustHub Conta Pag Digital: arquitetura da informação e interface web para PME — landing, transferências, favorecidos e navegação clara e consistente.",
+        "Na Tritone, organizei o histórico de transferências e a lista de favorecidos da conta digital da TrustHub para pequenas empresas.",
       ogImage: "/images/trusthub-overview.jpg",
       related: [
         { label: "go!PAN — crédito veicular", path: "/cases/gopan" },
@@ -123,9 +123,9 @@ export const casePageSeo: Record<
       ],
     },
     "policia-federal": {
-      title: "Polícia Federal | Service Design Workshop | Ivy DC",
+      title: "Polícia Federal | Workshop de Service Design | Ivy DC",
       description:
-        "Workshop de padronização de computadores da Polícia Federal: facilitação, jornadas AS IS/TO BE, How Might We e backlog priorizado de melhorias de serviço.",
+        "Na Stefanini, facilitei um workshop com mais de 30 policiais federais para mapear a distribuição e a renovação de computadores em diferentes regiões.",
       ogImage: "/images/policia-federal-overview.png",
       related: [
         {
@@ -136,9 +136,9 @@ export const casePageSeo: Record<
       ],
     },
     "gerenciador-de-riscos-com-ai": {
-      title: "RiskAI | Petrobras | Ivy DC",
+      title: "RiskAI | Petrobras | Service Design | Ivy DC",
       description:
-        "Case Petrobras RiskAI: discovery em 5 torres, Product Canvas, blueprint TO-BE conversacional e validação com CES 6,2.",
+        "Na Claro Empresas, mapeei com as equipes da Petrobras como os analistas consultavam fontes e testei a proposta de um assistente de IA para análise de riscos.",
       robots: "noindex, nofollow",
       related: [
         {
@@ -152,27 +152,27 @@ export const casePageSeo: Record<
   },
   en: {
     cashlog: {
-      title: "Cashlog Raízen | UX & Machine Learning | Ivy DC",
+      title: "Cashlog | Raízen and MJV | UX/UI Design | Ivy DC",
       description:
-        "Cashlog (Raízen) UX/UI case: investment-demand platform powered by machine learning, research with 15 professionals and 8 distinct user profiles.",
+        "At MJV, I interviewed 15 professionals and designed flows and interfaces for tracking investment requests in Raízen’s Cashlog platform.",
       related: [
         { label: "BBNK — banking as a service", path: "/cases/bbnk" },
         { label: "TrustHub — SME digital account", path: "/cases/trusthub" },
       ],
     },
     claro: {
-      title: "Claro Empresas | Customer Experience | Ivy DC",
+      title: "Claro | Service Design for sales cards | Ivy DC",
       description:
-        "Service Design discovery for Claro.com.br sales cards: business rules, information architecture and DesignOps for the e-commerce portal.",
+        "At Claro, I led workshops with product, design and engineering teams to decide what to highlight on sales cards at claro.com.br.",
       related: [
         { label: "eskgo. — financial assistant", path: "/cases/eskgo" },
         { label: "e-Título TSE — onboarding", path: "/cases/etitulo" },
       ],
     },
     eskgo: {
-      title: "eskgo. | Financial assistant | Ivy DC",
+      title: "eskgo. | Product Builder | Ivy DC",
       description:
-        "eskgo. case: financial assistant from the From Design to Deploy (Black Builders) workshop — Figma, Cursor, Claude Code and Supabase, zero to deploy in two days.",
+        "At an AI Creative Builders workshop, I designed and built eskgo. with AI, connected its database and deployed it to Vercel in two days.",
       ogImage: "/images/v2/eskgo-hero.jpg",
       related: [
         { label: "Claro AMX Cards", path: "/cases/claro" },
@@ -180,9 +180,9 @@ export const casePageSeo: Record<
       ],
     },
     unilever: {
-      title: "Unilever | Service Design & Product Discovery | ivy.dc",
+      title: "Unilever | Product discovery for an HR app | Ivy DC",
       description:
-        "Service Design and Product Discovery case for Unilever, focused on methodological architecture, Design Sprint facilitation, Employee Experience and validation of a digital self-service platform.",
+        "At Stefanini, I facilitated discovery for a Unilever HR app and observed nine participants testing how to access their payslips.",
       ogImage: "/images/v2/unilever/cocriacao.jpg",
       related: [
         {
@@ -193,9 +193,9 @@ export const casePageSeo: Record<
       ],
     },
     etitulo: {
-      title: "e-Título TSE | Service Design & A11y | Ivy DC",
+      title: "e-Título | TSE | CX Leadership | Ivy DC",
       description:
-        "e-Título (TSE) onboarding redesign: Service Design focused on accessibility, digital inclusion and the voter journey from the very first app touch.",
+        "I led the CX team and coordinated the product discovery schedule to investigate accessibility barriers for first-time users of Brazil’s e-Título digital voter ID app.",
       related: [
         {
           label: "Federal Police — workshop",
@@ -205,9 +205,9 @@ export const casePageSeo: Record<
       ],
     },
     bbnk: {
-      title: "BBNK | UX Case Study | Ivy DC",
+      title: "BBNK | Banking UX and UI | Ivy DC",
       description:
-        "BBNK UX case study: white-label banking-as-a-service platform with minimalist UX/UI, a navigable prototype and fast delivery of digital banking products.",
+        "At MJV, I designed interfaces for BBNK, a banking platform that lets companies offer financial services under their own brand.",
       ogImage: "/uploads/bbnk/bbnk-intro.png",
       related: [
         { label: "go!PAN — vehicle credit", path: "/cases/gopan" },
@@ -215,9 +215,9 @@ export const casePageSeo: Record<
       ],
     },
     gopan: {
-      title: "go!PAN | Banco Pan | Product Design | Ivy DC",
+      title: "go!PAN | Banco PAN | Product Design | Ivy DC",
       description:
-        "Banco PAN case: design in the vehicle-financing ecosystem — go!PAN, new products and a transversal view from Discovery to Delivery.",
+        "At Banco PAN, I worked with research, product and engineering teams to help dealers compare vehicle financing options and track applications.",
       ogImage: "/images/v2/gopan-hero.jpg",
       related: [
         { label: "BBNK — banking as a service", path: "/cases/bbnk" },
@@ -225,9 +225,9 @@ export const casePageSeo: Record<
       ],
     },
     trusthub: {
-      title: "TrustHub | UX Case Study | Ivy DC",
+      title: "TrustHub | Small business banking | Ivy DC",
       description:
-        "TrustHub Conta Pag Digital: information architecture and web UI for SMEs — landing, transfers, recipients and clear, consistent product navigation.",
+        "At Tritone, I designed the transfer history and recipient list for TrustHub’s small business account.",
       ogImage: "/images/trusthub-overview.jpg",
       related: [
         { label: "go!PAN — vehicle credit", path: "/cases/gopan" },
@@ -235,9 +235,9 @@ export const casePageSeo: Record<
       ],
     },
     "policia-federal": {
-      title: "Federal Police | Service Design Workshop | Ivy DC",
+      title: "Brazilian Federal Police | Service design workshop | Ivy DC",
       description:
-        "Federal Police computer-standardization workshop: facilitation, AS-IS/TO-BE journeys, How Might We prompts and a prioritized Service Design backlog.",
+        "At Stefanini, I facilitated a workshop with over 30 Brazilian federal police officers to map how teams distribute and replace computers across regions.",
       ogImage: "/images/policia-federal-overview.png",
       related: [
         {
@@ -248,9 +248,9 @@ export const casePageSeo: Record<
       ],
     },
     "gerenciador-de-riscos-com-ai": {
-      title: "RiskAI | Petrobras | Ivy DC",
+      title: "RiskAI | Petrobras | Service Design | Ivy DC",
       description:
-        "Petrobras RiskAI case: discovery across 5 towers, Product Canvas, conversational TO-BE blueprint and CES 6.2 validation.",
+        "At Claro Empresas, I mapped how Petrobras analysts consulted sources and tested a proposed AI assistant for risk analysis.",
       robots: "noindex, nofollow",
       related: [
         {

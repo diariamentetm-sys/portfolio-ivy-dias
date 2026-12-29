@@ -126,8 +126,8 @@ export const en: Dictionary = {
       },
       {
         num: "06",
-        title: "Technical leadership & design squads",
-        desc: "I lead design squads with direction, consistency and care for the people on the team.",
+        title: "Technical leadership of CX squads",
+        desc: "I lead CX squads with direction, consistency and care for the people on the team.",
       },
     ],
   },
@@ -203,7 +203,7 @@ export const en: Dictionary = {
         subtitle: "From Design to Deploy · Lucas Marte · Nov 2026",
         title: "eskgo.",
         description:
-          "Personal finance assistant published in two days at the Black Builders Workshop — Figma, Cursor, Claude Code and Supabase, from zero to deploy.",
+          "Creative direction for eskgo. based on Lucas Marte’s concept and business requirements.",
         path: "/cases/eskgo",
       },
       {
@@ -223,7 +223,7 @@ export const en: Dictionary = {
         subtitle: "CX applied to citizenship and accessibility",
         title: "e-Título onboarding",
         description:
-          "Redesign of the digital voter ID onboarding — treated as an ecosystem, not only as an interface.",
+          "Coordinating the product discovery schedule and leading the CX squad for e-Título.",
         path: "/cases/etitulo",
       },
       {
@@ -409,6 +409,9 @@ export const en: Dictionary = {
     allWork: "← All work",
     aboutProject: "About the project",
     alsoSee: "Also see",
+    context: "Context",
+    endStudy: "End of study",
+    backTop: "Back to top ↑",
   },
   blog: {
     eyebrow: "Between Journeys",

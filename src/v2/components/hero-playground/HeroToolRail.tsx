@@ -8,12 +8,10 @@ import {
   type ReactNode,
   type SVGProps,
 } from "react";
-import { v2Theme } from "../../tokens/theme";
 import { HeroToolPopover } from "./HeroToolPopover";
 import { HERO_STAMPS, type HeroStampEmoji, type HeroTool } from "./types";
 
-const ACTIVE_BG = "#E8F1FF";
-const ACTIVE_INK = "#2B6DE5";
+const ACTIVE_BG = "#e3ddff";
 
 type StickyPointerHandlers = Pick<
   ComponentProps<"button">,
@@ -21,6 +19,7 @@ type StickyPointerHandlers = Pick<
 >;
 
 type HeroToolRailProps = {
+  variant?: "rail" | "dock";
   tool: HeroTool;
   onToolChange: (tool: HeroTool) => void;
   stickyPointerHandlers: StickyPointerHandlers;
@@ -35,6 +34,7 @@ type HeroToolRailProps = {
     emoji: HeroStampEmoji,
     point: { clientX: number; clientY: number },
   ) => void;
+  onStampPopoverOpen?: () => void;
   onPlaceShape: (
     shape: "rect" | "circle",
     point: { clientX: number; clientY: number },
@@ -60,221 +60,20 @@ type HeroToolRailProps = {
 
 type PickerId = "stamp" | "shapes";
 
-function Icon({
-  children,
-  ...rest
-}: SVGProps<SVGSVGElement> & { children: ReactNode }) {
-  return (
-    <svg
-      width={18}
-      height={18}
-      viewBox="0 0 18 18"
-      fill="none"
-      aria-hidden="true"
-      {...rest}
-    >
-      {children}
-    </svg>
-  );
+function Icon({ children, ...props }: SVGProps<SVGSVGElement>) {
+  return <svg aria-hidden width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#151515" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" {...props}>{children}</svg>;
 }
-
-function SelectIcon({ active }: { active?: boolean }) {
-  return (
-    <Icon>
-      <path
-        d="M3.2 2.4 8.8 15.2l1.55-5.05L15.6 8.8 3.2 2.4Z"
-        fill={active ? ACTIVE_INK : v2Theme.colors.ink}
-      />
-    </Icon>
-  );
-}
-
-function TextIcon() {
-  return (
-    <Icon>
-      <path
-        d="M4 4.2h10M9 4.2v9.6M6.2 13.8h5.6"
-        stroke={v2Theme.colors.ink}
-        strokeWidth={1.7}
-        strokeLinecap="square"
-      />
-    </Icon>
-  );
-}
-
-function StickyIcon() {
-  return (
-    <Icon>
-      <path
-        d="M3.4 3.2h11.2v8.4L11.4 14.8H3.4V3.2Z"
-        fill={v2Theme.colors.yellow}
-        stroke={v2Theme.colors.ink}
-        strokeWidth={1.2}
-      />
-      <path
-        d="M14.6 11.6H11.4v3.2"
-        stroke={v2Theme.colors.ink}
-        strokeWidth={1.2}
-      />
-    </Icon>
-  );
-}
-
-function ShapesIcon() {
-  return (
-    <Icon>
-      <rect x="2.8" y="2.8" width="7.2" height="7.2" fill={v2Theme.colors.ink} />
-      <circle
-        cx="12.2"
-        cy="12"
-        r="3.5"
-        stroke={v2Theme.colors.ink}
-        strokeWidth={1.4}
-      />
-    </Icon>
-  );
-}
-
-function ConnectIcon() {
-  return (
-    <Icon>
-      <path
-        d="M4 14 14 4"
-        stroke={v2Theme.colors.ink}
-        strokeWidth={1.6}
-        strokeLinecap="round"
-      />
-      <path
-        d="M9.2 4H14v4.8"
-        stroke={v2Theme.colors.ink}
-        strokeWidth={1.6}
-        strokeLinejoin="miter"
-      />
-    </Icon>
-  );
-}
-
-function PenIcon() {
-  return (
-    <Icon>
-      <path
-        d="M5.2 14.6 4.2 16l1.5-.8L13.8 6.2l-2-2.1L5.2 14.6Z"
-        fill={v2Theme.colors.ink}
-      />
-      <path
-        d="M11.4 3.8 13.5 5.9 15 4.3 12.9 2.3 11.4 3.8Z"
-        fill={v2Theme.colors.ink}
-      />
-    </Icon>
-  );
-}
-
-function StickerIcon() {
-  return (
-    <Icon>
-      <path
-        d="M3.6 2.6h7.6c1.2 0 2.1.9 2.1 2.1v5L9.6 15.4H3.6c-1.2 0-2.1-.9-2.1-2.1V4.7c0-1.2.9-2.1 2.1-2.1Z"
-        fill={v2Theme.colors.pink}
-        stroke={v2Theme.colors.ink}
-        strokeWidth={1.15}
-        strokeLinejoin="round"
-      />
-      <path
-        d="M13.3 9.7 9.6 15.4V11.6c0-.9.7-1.6 1.6-1.6h2.1Z"
-        fill="#FFFFFF"
-        stroke={v2Theme.colors.ink}
-        strokeWidth={1.15}
-        strokeLinejoin="round"
-      />
-      <path
-        d="M7.4 5.1 8.2 6.9l1.95.18-1.48 1.28.44 1.9L7.4 9.3 5.7 10.26l.44-1.9L4.66 7.08 6.6 6.9Z"
-        fill={v2Theme.colors.yellow}
-        stroke={v2Theme.colors.ink}
-        strokeWidth={0.65}
-        strokeLinejoin="round"
-      />
-    </Icon>
-  );
-}
-
-function AddIcon() {
-  return (
-    <Icon>
-      <rect
-        x="2.5"
-        y="2.5"
-        width="13"
-        height="13"
-        rx="1.5"
-        fill={v2Theme.colors.ink}
-      />
-      <path
-        d="M9 5.8v6.4M5.8 9h6.4"
-        stroke="#fff"
-        strokeWidth={1.7}
-        strokeLinecap="round"
-      />
-    </Icon>
-  );
-}
-
-function UndoIcon({ disabled }: { disabled?: boolean }) {
-  const stroke = disabled ? "rgba(34,34,34,0.28)" : v2Theme.colors.ink;
-  return (
-    <Icon>
-      <path
-        d="M4.5 7.2H11a3.4 3.4 0 0 1 0 6.8H8.2"
-        stroke={stroke}
-        strokeWidth={1.5}
-        strokeLinecap="round"
-      />
-      <path
-        d="M6.6 4.8 4.2 7.2l2.4 2.4"
-        stroke={stroke}
-        strokeWidth={1.5}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </Icon>
-  );
-}
-
-function ClearIcon({ disabled }: { disabled?: boolean }) {
-  const stroke = disabled ? "rgba(34,34,34,0.28)" : v2Theme.colors.ink;
-  return (
-    <Icon>
-      <path
-        d="M4 5.2h10M6.2 5.2V3.8h5.6v1.4M5.2 5.2l.7 9.2h6.2l.7-9.2"
-        stroke={stroke}
-        strokeWidth={1.5}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </Icon>
-  );
-}
-
-function RedoIcon({ disabled }: { disabled?: boolean }) {
-  const stroke = disabled ? "rgba(34,34,34,0.28)" : v2Theme.colors.ink;
-  return (
-    <Icon>
-      <path
-        d="M13.5 7.2H7a3.4 3.4 0 0 0 0 6.8h2.8"
-        stroke={stroke}
-        strokeWidth={1.5}
-        strokeLinecap="round"
-      />
-      <path
-        d="M11.4 4.8 13.8 7.2l-2.4 2.4"
-        stroke={stroke}
-        strokeWidth={1.5}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </Icon>
-  );
-}
-
+function SelectIcon() { return <Icon><path d="M4 3l16 10-7 1-3 7Z" /></Icon>; }
+function TextIcon() { return <Icon><path d="M4 7V5h16v2M12 5v15m-4 0h8" /></Icon>; }
+function StickyIcon() { return <Icon><path d="M4 4h16v11l-5 5H4ZM15 20v-5h5" /></Icon>; }
+function ShapesIcon() { return <Icon><path d="M3 3h12v8M11 15H3V3M21 15a6 6 0 1 1-12 0 6 6 0 1 1 12 0" /></Icon>; }
+function PenIcon() { return <Icon><path d="M3 21l1-5L16 4q2-2 4 0t0 4L8 20ZM14 6l4 4M4 16l4 4" /></Icon>; }
+function StickerIcon() { return <Icon><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 10v.6m6-.6v.6M8 14q4 5 8 0" /></Icon>; }
+function ConnectIcon() { return <Icon><path d="M4 20L20 4M9 4h11v11" /></Icon>; }
+function AddIcon() { return <Icon><path d="M12 4v16M4 12h16" /></Icon>; }
+function UndoIcon() { return <Icon><path d="M9 5l-6 6 6 6M3 11h11q7 0 7 8" /></Icon>; }
+function RedoIcon() { return <Icon><path d="M15 5l6 6-6 6M21 11H10q-7 0-7 8" /></Icon>; }
+function ClearIcon() { return <Icon><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7" /></Icon>; }
 function ToolButton({
   label,
   active = false,
@@ -328,6 +127,7 @@ function ToolButton({
  * @description Interactive FigJam-style tool rail for the hero playground.
  */
 export function HeroToolRail({
+  variant = "rail",
   tool,
   onToolChange,
   stickyPointerHandlers,
@@ -339,6 +139,7 @@ export function HeroToolRail({
   onRedo,
   onClear,
   onPlaceStamp,
+  onStampPopoverOpen,
   onPlaceShape,
   labels,
 }: HeroToolRailProps) {
@@ -347,10 +148,12 @@ export function HeroToolRail({
   const originRef = useRef<HTMLButtonElement | null>(null);
   const stampButtonRef = useRef<HTMLButtonElement | null>(null);
   const shapesButtonRef = useRef<HTMLButtonElement | null>(null);
+  const [more, setMore] = useState(false);
   const [picker, setPicker] = useState<PickerId | null>(null);
   const [anchor, setAnchor] = useState({ top: 0, left: 54 });
 
   const closePicker = (restoreFocus: boolean) => {
+    setMore(false);
     setPicker(null);
     if (restoreFocus) originRef.current?.focus();
   };
@@ -363,6 +166,19 @@ export function HeroToolRail({
     const buttonBox = button.getBoundingClientRect();
     const panelBox = panel.getBoundingClientRect();
     const scale = rail.offsetWidth > 0 ? railBox.width / rail.offsetWidth : 1;
+    if (variant === "dock") {
+      const popover = rail.querySelector<HTMLElement>(".v2-tool-popover");
+      const popBox = popover?.getBoundingClientRect();
+      const popWidth = popBox && popBox.width > 0 ? popBox.width / scale : 168;
+      const popHeight = popBox && popBox.height > 0 ? popBox.height / scale : 48;
+      setAnchor({
+        top: (buttonBox.top - railBox.top) / scale - popHeight - 12,
+        left:
+          (buttonBox.left + buttonBox.width / 2 - railBox.left) / scale -
+          popWidth / 2,
+      });
+      return;
+    }
     setAnchor({
       top: (buttonBox.top + buttonBox.height / 2 - railBox.top) / scale,
       left: (panelBox.right - railBox.left) / scale + 6,
@@ -370,6 +186,7 @@ export function HeroToolRail({
   };
 
   const togglePicker = (id: PickerId, button: HTMLButtonElement) => {
+    setMore(false);
     if (picker === id) {
       closePicker(false);
       return;
@@ -377,16 +194,17 @@ export function HeroToolRail({
     originRef.current = button;
     measureAnchor(button);
     setPicker(id);
+    if (id === "stamp") onStampPopoverOpen?.();
   };
 
   useLayoutEffect(() => {
     if (!picker) return;
     const button = picker === "stamp" ? stampButtonRef.current : shapesButtonRef.current;
     if (button) measureAnchor(button);
-  }, [picker]);
+  }, [picker, variant]);
 
   useEffect(() => {
-    if (!picker) return;
+    if (!picker && !more) return;
 
     const onPointerDown = (event: PointerEvent) => {
       const target = event.target;
@@ -413,26 +231,28 @@ export function HeroToolRail({
       document.removeEventListener("keydown", onKeyDown, true);
       window.removeEventListener("resize", onReposition);
     };
-  }, [picker]);
+  }, [picker, variant, more]);
 
+  const dock = variant === "dock";
   const panelStyle = {
     display: "flex",
-    flexDirection: "column" as const,
+    flexDirection: dock ? ("row" as const) : ("column" as const),
     alignItems: "center",
-    gap: 4,
-    padding: 6,
-    background: "#FFFFFF",
-    border: "1px solid rgba(34, 34, 34, 0.1)",
-    borderRadius: 14,
-    boxShadow:
-      "0 1px 2px rgba(34, 34, 34, 0.06), 0 8px 24px rgba(34, 34, 34, 0.08)",
+    gap: dock ? 2 : 4,
+    padding: dock ? "8px 10px" : 6,
+    background: dock ? "#F7F6F4" : "#FFFFFF",
+    border: dock ? "none" : "1px solid rgba(34, 34, 34, 0.1)",
+    borderRadius: dock ? 999 : 14,
+    boxShadow: dock
+      ? "0 1px 0 rgba(255,255,255,0.7) inset, 0 8px 18px rgba(6, 14, 64, 0.16)"
+      : "0 1px 2px rgba(34, 34, 34, 0.06), 0 8px 24px rgba(34, 34, 34, 0.08)",
   };
 
   const primary: { id: HeroTool; label: string; icon: ReactNode }[] = [
     {
       id: "select",
       label: labels.select,
-      icon: <SelectIcon active={tool === "select"} />,
+      icon: <SelectIcon />,
     },
     { id: "text", label: labels.text, icon: <TextIcon /> },
     { id: "sticky", label: labels.sticky, icon: <StickyIcon /> },
@@ -445,22 +265,23 @@ export function HeroToolRail({
   return (
     <aside
       ref={railRef}
-      className="v2-hero-tool-rail"
+      className={dock ? "v2-hero-tool-rail v2-hero-tool-rail--dock" : "v2-hero-tool-rail"}
       aria-label={labels.rail}
       style={{
-        position: "absolute",
-        left: "var(--v2-tool-rail-left)",
-        top: "50%",
-        transform: "translateY(-50%)",
+        position: dock ? "relative" : "absolute",
+        left: dock ? undefined : "var(--v2-tool-rail-left)",
+        top: dock ? undefined : "50%",
+        transform: dock ? undefined : "translateY(-50%)",
         zIndex: 6,
         display: "flex",
-        flexDirection: "column",
-        gap: 10,
+        flexDirection: dock ? "row" : "column",
+        alignItems: "center",
+        gap: dock ? 8 : 10,
         pointerEvents: "auto",
       }}
     >
       <div ref={panelRef} style={panelStyle} role="toolbar" aria-label={labels.rail}>
-        {primary.map((item) => {
+        {primary.filter(item => !dock || item.id !== "connect").map((item) => {
           const opensPicker = item.id === "stamp" || item.id === "shapes";
           return (
             <ToolButton
@@ -505,11 +326,25 @@ export function HeroToolRail({
             </ToolButton>
           );
         })}
+        {dock && <ToolButton label={document.documentElement.lang.startsWith("en") ? "More tools" : "Mais ferramentas"}
+          active={more || tool === "connect" || tool === "add"} expanded={more}
+          onClick={(event) => {
+            originRef.current = event.currentTarget;
+            setPicker(null);
+            setMore(!more);
+          }}>
+          <Icon><path strokeWidth="3" d="M5 12h.01M12 12h.01M19 12h.01"/></Icon>
+        </ToolButton>}
+        {(!dock || more) && <div role="group" style={dock ? {
+          ...panelStyle, position: "absolute", bottom: "calc(100% + 10px)", right: 0
+        } : { display: "contents" }}>
+          {dock && <ToolButton label={labels.connect} active={tool === "connect"}
+            onClick={() => { closePicker(false); onToolChange("connect"); }}><ConnectIcon /></ToolButton>}
         <div
           style={{
-            width: 22,
-            height: 1,
-            margin: "4px 0",
+            width: dock ? 1 : 22,
+            height: dock ? 22 : 1,
+            margin: dock ? "0 4px" : "4px 0",
             background: "rgba(34, 34, 34, 0.12)",
           }}
         />
@@ -523,8 +358,52 @@ export function HeroToolRail({
         >
           <AddIcon />
         </ToolButton>
+        {dock ? (
+          <>
+            <div
+              style={{
+                width: 1,
+                height: 22,
+                margin: "0 4px",
+                background: "rgba(34, 34, 34, 0.12)",
+              }}
+            />
+            <ToolButton
+              label={labels.undo}
+              disabled={!canUndo}
+              onClick={() => {
+                closePicker(false);
+                onUndo();
+              }}
+            >
+              <UndoIcon />
+            </ToolButton>
+            <ToolButton
+              label={labels.redo}
+              disabled={!canRedo}
+              onClick={() => {
+                closePicker(false);
+                onRedo();
+              }}
+            >
+              <RedoIcon />
+            </ToolButton>
+            <ToolButton
+              label={labels.clear}
+              disabled={!canClear}
+              onClick={() => {
+                closePicker(false);
+                onClear();
+              }}
+            >
+              <ClearIcon />
+            </ToolButton>
+          </>
+        ) : null}
+        </div>}
       </div>
 
+      {dock ? null : (
       <div style={panelStyle} role="group" aria-label={`${labels.undo} / ${labels.redo}`}>
         <ToolButton
           label={labels.undo}
@@ -534,7 +413,7 @@ export function HeroToolRail({
             onUndo();
           }}
         >
-          <UndoIcon disabled={!canUndo} />
+          <UndoIcon />
         </ToolButton>
         <ToolButton
           label={labels.redo}
@@ -544,7 +423,7 @@ export function HeroToolRail({
             onRedo();
           }}
         >
-          <RedoIcon disabled={!canRedo} />
+          <RedoIcon />
         </ToolButton>
         <ToolButton
           label={labels.clear}
@@ -554,13 +433,15 @@ export function HeroToolRail({
             onClear();
           }}
         >
-          <ClearIcon disabled={!canClear} />
+          <ClearIcon />
         </ToolButton>
       </div>
+      )}
 
       {picker === "stamp" ? (
         <HeroToolPopover
           label={labels.stamp}
+          placement={dock ? "above" : "side"}
           top={anchor.top}
           left={anchor.left}
           options={HERO_STAMPS.map((emoji) => ({
@@ -575,6 +456,7 @@ export function HeroToolRail({
       {picker === "shapes" ? (
         <HeroToolPopover
           label={labels.shapes}
+          placement={dock ? "above" : "side"}
           top={anchor.top}
           left={anchor.left}
           options={[

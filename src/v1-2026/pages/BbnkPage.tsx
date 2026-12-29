@@ -1,3 +1,4 @@
+import { CaseMacbook } from "../../components/cases/CaseMacbook";
 import { CaseBlockSection, CaseImage } from "../../components/cases/CaseBlocks";
 import { CaseEmbed } from "../../components/cases/CaseEmbed";
 import { CaseStudyLayout } from "../../components/layout/CaseStudyLayout";
@@ -21,29 +22,29 @@ const VISAO_GERAL_SRC = "/uploads/bbnk/bbnk-visao-geral.png?v=20260728u";
 const pageCopy = {
   pt: {
     overviewLabel: "01 / 03 · Visão geral",
-    overviewTitle: "Banking as a Service com entregas rápidas",
+    overviewTitle: "uma plataforma bancária para várias marcas.",
     overviewBody:
-      "Com o BBNK, buscamos entregar gestão financeira de forma intuitiva, personalizada e integrada aos seus negócios e dia a dia. Focados no seu sucesso, criamos o seu banco e o seu futuro, de forma simples e rápida.",
+      "Na MJV, trabalhei na plataforma bancária do BBNK. Cada empresa podia aplicar sua própria marca. Ao desenhar a interface, mantive as informações e as ações principais em posições consistentes, mesmo quando mudavam as cores e o logotipo.",
     visualLabel: "02 / 03 · Conceito visual",
-    visualTitle: "Minimalista, vibrante e clean",
+    visualTitle: "a cor orienta a navegação.",
     visualBody:
-      "O conceito visual apresenta-se de forma minimalista, com cores vibrantes e um layout clean. Com uma interface intuitiva, a navegação é fácil e dinâmica, permitindo ao usuário realizar suas operações de forma rápida e segura.",
+      "Usei a cor para destacar a próxima ação e o espaço entre os blocos para agrupar informações relacionadas.",
     protoLabel: "03 / 03 · Protótipo navegável",
-    protoTitle: "Explore a experiência BBNK",
-    protoBody: "Interaja com o protótipo abaixo — layout adaptado para mobile e desktop.",
+    protoTitle: "da tela à próxima ação.",
+    protoBody: "No protótipo, escolha uma ação e siga o caminho até a tela seguinte. Experimente o mesmo percurso no celular e no computador.",
   },
   en: {
     overviewLabel: "01 / 03 · Overview",
-    overviewTitle: "Banking as a Service with fast delivery",
+    overviewTitle: "one banking platform for multiple brands.",
     overviewBody:
-      "With BBNK, we aim to deliver financial management in an intuitive, personalized way, integrated into business and daily life — building your bank and your future, simply and quickly.",
+      "At MJV, I worked on BBNK’s banking platform. Each company could apply its own branding. I kept key information and actions in consistent positions as colors and logos changed.",
     visualLabel: "02 / 03 · Visual concept",
-    visualTitle: "Minimal, vibrant, and clean",
+    visualTitle: "color guides navigation.",
     visualBody:
-      "The visual concept is minimalist, with vibrant colors and a clean layout. An intuitive interface keeps navigation easy and dynamic so users can complete operations quickly and securely.",
-    protoLabel: "03 / 03 · Navigable prototype",
-    protoTitle: "Explore the BBNK experience",
-    protoBody: "Interact with the prototype below — responsive layout for mobile and desktop.",
+      "I used color to draw attention to the next action and spacing to group related information.",
+    protoLabel: "03 / 03 · Interactive prototype",
+    protoTitle: "from one screen to the next.",
+    protoBody: "Pick an action in the prototype and follow it to the next screen. Try the same path on mobile and desktop.",
   },
 } as const;
 
@@ -79,22 +80,10 @@ export function BbnkPage() {
 
   return (
     <CaseStudyLayout config={config} ogImage={INTRO_SRC}>
-      <section className="max-w-5xl mx-auto px-5 md:px-16 pb-4">
-        <CaseImage
-          src={INTRO_SRC}
-          alt={`${config.title}${config.titleAccent ?? ""}`}
-          priority
-        />
-      </section>
-
       <CaseBlockSection label={copy.overviewLabel} title={copy.overviewTitle}>
         <p className="max-w-3xl body-md">{copy.overviewBody}</p>
         <div className="mt-6">
-          <CaseImage
-            src={VISAO_GERAL_SRC}
-            alt={copy.overviewTitle}
-            priority
-          />
+          <CaseMacbook src={VISAO_GERAL_SRC} alt={copy.overviewTitle} width={1024} height={560} />
         </div>
       </CaseBlockSection>
       <CaseBlockSection label={copy.visualLabel} title={copy.visualTitle}>

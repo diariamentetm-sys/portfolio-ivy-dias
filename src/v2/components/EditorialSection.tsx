@@ -7,52 +7,28 @@ type EditorialSectionProps = {
 };
 
 /**
- * @description 12-col editorial block: chapter title left, prose right.
+ * @description Case section in the Petrobras template: mono tag, lowercase title, full-width body.
  */
 export function EditorialSection({
   number,
   title,
   children,
 }: EditorialSectionProps) {
+  const tag = number ? `[ ${number} / ${title} ]` : `[ ${title} ]`;
+
   return (
-    <section className="v2-editorial">
+    <section
+      className="v2-editorial"
+      id={number ? `secao-${number}` : undefined}
+    >
       <div className="v2-editorial__title">
-        {number ? (
-          <p
-            style={{
-              margin: "0 0 8px",
-              fontSize: 12,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              fontWeight: 600,
-              color: "var(--v2-ink)",
-            }}
-          >
-            {number}
-          </p>
-        ) : null}
-        <h2
-          style={{
-            margin: 0,
-            fontFamily: "var(--v2-font-hand)",
-            fontWeight: 600,
-            fontSize: "clamp(1.75rem, 4vw, 2.75rem)",
-            lineHeight: 1.1,
-          }}
-        >
-          {title}
-        </h2>
+        <div className="ivy-case-tag">
+          <span>{tag}</span>
+          <span>{number ? `${number} ↘` : "↘"}</span>
+        </div>
+        <h2>{title}</h2>
       </div>
-      <div
-        className="v2-editorial__body"
-        style={{
-          fontSize: 17,
-          lineHeight: 1.65,
-          maxWidth: "40rem",
-        }}
-      >
-        {children}
-      </div>
+      <div className="v2-editorial__body">{children}</div>
     </section>
   );
 }

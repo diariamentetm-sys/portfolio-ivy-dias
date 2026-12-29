@@ -45,30 +45,28 @@ export function CaseSection({
     ]
       .filter(Boolean)
       .join(" ");
+    const tag = number
+      ? `[ ${number} / ${kicker || title} ]`
+      : `[ ${kicker || title} ]`;
 
     return (
-      <section className={sectionClass}>
+      <section
+        className={sectionClass}
+        id={number ? `secao-${number}` : undefined}
+      >
         <header className="v2-case-section__head">
-          <p className="eyebrow" style={{ margin: "0 0 8px" }}>
-            {eyebrow}
-          </p>
-          <h2 className="text-section-title" style={{ margin: 0 }}>
-            {title}
-          </h2>
-          {tool ? (
-            <p
-              style={{
-                marginTop: 12,
-                fontSize: 14,
-                opacity: inverted ? 0.75 : 0.65,
-              }}
-            >
-              <span className="eyebrow" style={{ marginRight: 8 }}>
-                {toolLabel}
+          <div className="ivy-case-tag">
+            <span>{tag}</span>
+            {tool ? (
+              <span>
+                {toolLabel} · {tool}
               </span>
-              <span>{tool}</span>
-            </p>
-          ) : null}
+            ) : (
+              <span>{number ? `${number} ↘` : "↘"}</span>
+            )}
+          </div>
+          <p className="eyebrow ivy-case-sr">{eyebrow}</p>
+          <h2 className="text-section-title">{title}</h2>
         </header>
         <div className="v2-case-section__body">{children}</div>
       </section>
@@ -189,55 +187,30 @@ export function CaseQuote({
 
   if (chromeMode === "v2") {
     return (
-      <section className="v2-case-section v2-case-section--divided">
-        <div className="v2-case-section__body">
-          <div className="v2-case-quote__label" style={{ marginBottom: 24 }}>
-            <p className="eyebrow" style={{ margin: 0 }}>
-              {label}
-            </p>
-            {showSticker ? (
-              <img
-                className="v2-case-quote__sticker"
-                src="/images/v2/stickers/aprendizado-dog.png"
-                alt=""
-                width={96}
-                height={96}
-                decoding="async"
-                aria-hidden
-              />
-            ) : null}
-          </div>
+      <section className="v2-case-section ivy-case-quote">
+        <div className="ivy-case-tag">
+          <span>[ {label} ]</span>
           {tool ? (
-            <p style={{ marginBottom: 24, fontSize: 14, opacity: 0.72 }}>
-              <span className="eyebrow" style={{ marginRight: 8 }}>
-                {toolLabel}
-              </span>
-              <span>{tool}</span>
-            </p>
-          ) : null}
-          <blockquote
-            className="v2-case-quote__text"
-            style={{
-              margin: 0,
-              maxWidth: "40rem",
-              paddingLeft: 20,
-              borderLeft:
-                "2px solid color-mix(in srgb, var(--v2-ink) 28%, transparent)",
-              fontFamily: "var(--v2-font-hand)",
-              fontWeight: 600,
-              fontSize: "clamp(1.5rem, 5vw, 2.75rem)",
-              lineHeight: 1.2,
-              color: "var(--v2-ink)",
-            }}
-          >
-            “{quote}”
-          </blockquote>
-          {children ? (
-            <div style={{ marginTop: 24, fontSize: 17, lineHeight: 1.65, opacity: 0.85, maxWidth: "40rem" }}>
-              {children}
-            </div>
-          ) : null}
+            <span>
+              {toolLabel} · {tool}
+            </span>
+          ) : (
+            <span>↘</span>
+          )}
         </div>
+        {showSticker ? (
+          <img
+            className="v2-case-quote__sticker"
+            src="/images/v2/stickers/aprendizado-dog.png"
+            alt=""
+            width={96}
+            height={96}
+            decoding="async"
+            aria-hidden
+          />
+        ) : null}
+        <blockquote className="v2-case-quote__text">“{quote}”</blockquote>
+        {children ? <div className="ivy-case-quote__more">{children}</div> : null}
       </section>
     );
   }

@@ -1,9 +1,10 @@
+import { CaseMacbook } from "../../components/cases/CaseMacbook";
+import { CashlogFlows } from "./CashlogFlows";
+import { CashlogJourney } from "./CashlogJourney";
 import {
-  CaseImage,
   CaseQuote,
   CaseSection,
 } from "../../components/cases/CaseBlocks";
-import { CaseEmbed } from "../../components/cases/CaseEmbed";
 import {
   HandwritingTitle,
   ScratchColumns,
@@ -18,34 +19,23 @@ import {
 import { cashlogData } from "../../data/caseStudies";
 import { resolveCaseStudyConfig } from "../../data/seedProjects";
 import { useLocale } from "../../i18n/LocaleContext";
-import {
-  getManagedProject,
-  getSectionImages,
-  mapManagedOrFallback,
-  resolveOverviewSrc,
-} from "../../utils/projectMedia";
-
-/** Bump whenever the Cashlog embed is rebuilt — forces a fresh iframe shell. */
-const EMBED_SRC = "/embeds/cashlog/index.html?v=20260731a";
 
 function ImageGrid({
   label,
   images,
 }: {
   label: string;
-  images: { src: string; alt: string }[];
+  images: { src: string; alt: string; width: number; height: number }[];
 }) {
   return (
     <div className="mt-10">
       <p className="eyebrow mb-4">{label}</p>
       <div className="flex flex-col gap-5">
         {images.map((image) => (
-          <CaseImage
-            key={image.src}
-            src={image.src}
-            alt={image.alt}
-            priority
-          />
+          <figure key={image.src} style={{ margin: "0 auto", width: "min(100%, 1200px)" }}>
+            <figcaption className="mb-3 font-semibold">{image.alt}</figcaption>
+            <CaseMacbook {...image} />
+          </figure>
         ))}
       </div>
     </div>
@@ -58,46 +48,23 @@ export function CashlogPage() {
   const config = resolveCaseStudyConfig("cashlog", locale, content.projects);
   const page = cashlogPageContent[locale];
   const caseData = cashlogCaseDataContent[locale];
-  const project = getManagedProject(content.projects, "cashlog");
-  const overviewSrc = resolveOverviewSrc(project);
-  const researchImages = getSectionImages(project, locale, 1);
-  const uiScreenImages = getSectionImages(project, locale, 4);
-
-  const researchSrc = researchImages[0]?.src?.trim() || cashlogData.researchImg;
-  const showOverview = Boolean(overviewSrc && overviewSrc !== researchSrc);
-
-  const wireframes = cashlogData.wireframes.map((image, index) => ({
-    src: image.src,
-    alt: caseData.wireframeAlts[index] || image.alt,
-  }));
-
-  const uiScreens = mapManagedOrFallback(
-    uiScreenImages,
-    cashlogData.uiScreens.map((image, index) => ({
-      src: image.src,
-      alt: caseData.uiScreenAlts[index],
-    })),
-  );
+  const screen = (file: string, width: number, height: number, alt: string, extension = "png") => ({
+    src: `/images/v2/cashlog/originais/${file}.${extension}`, width, height, alt,
+  });
+  const pt = locale === "pt";
+  const wireframes = [
+    screen("dashboard", 2732, 2016, pt ? "Visão geral" : "Overview"),
+    screen("tancagem", 2732, 1282, pt ? "Nova demanda · Tancagem" : "New request · Tank storage"),
+    screen("priorizacao", 2732, 3584, pt ? "Priorização" : "Prioritization"),
+  ];
+  const uiScreens = [
+    screen("dashboard-raizen", 2400, 1700, pt ? "Dashboard da Raízen" : "Raízen dashboard"),
+    screen("linha-de-investimento", 2048, 1456, pt ? "Linha de investimento" : "Investment category", "webp"),
+    screen("priorizador", 2395, 1704, pt ? "Priorizador" : "Prioritization tool"),
+  ];
 
   return (
     <CaseStudyLayout config={config}>
-      {showOverview ? (
-        <CaseSection
-          number="00"
-          kicker={locale === "pt" ? "Visão geral" : "Overview"}
-          title={
-            locale === "pt" ? "Cashlog na Raízen" : "Cashlog at Raízen"
-          }
-        >
-          <CaseImage
-            src={overviewSrc}
-            alt={`${config.title}${config.titleAccent ?? ""}`}
-            fill
-            priority
-          />
-        </CaseSection>
-      ) : null}
-
       <CaseSection
         number="01"
         kicker={page.sections.s01.kicker}
@@ -148,9 +115,7 @@ export function CashlogPage() {
             d: perfil.d,
           }))}
         />
-        <div className="mt-10">
-          <CaseImage src={researchSrc} alt={caseData.researchImgAlt} />
-        </div>
+        <CashlogJourney pt={pt} />
       </CaseSection>
 
       <CaseSection
@@ -160,12 +125,14 @@ export function CashlogPage() {
       >
         <p className="max-w-3xl body-md">{page.sections.s03.body}</p>
         <p className="eyebrow mt-10 mb-4">{page.sections.s03.discoveriesLabel}</p>
-        <ScratchColumns
-          columns={2}
-          sticky
-          stickyColors={SCRATCH_STICKY_YELLOWS}
-          items={caseData.descobertas}
-        />
+        <div className="cashlog-findings">
+          <ScratchColumns
+            columns={4}
+            sticky
+            stickyColors={SCRATCH_STICKY_YELLOWS}
+            items={caseData.descobertas}
+          />
+        </div>
       </CaseSection>
 
       <CaseSection
@@ -183,6 +150,7 @@ export function CashlogPage() {
             }))}
           />
         </div>
+        <CashlogFlows pt={pt} />
         <ImageGrid
           label={page.sections.s04.wireframesLabel}
           images={wireframes}
@@ -235,23 +203,6 @@ export function CashlogPage() {
         <ImageGrid
           label={page.sections.s05.uiScreensLabel}
           images={uiScreens}
-        />
-
-        <p className="eyebrow mt-12 mb-3">{page.sections.s05.protoLabel}</p>
-        <HandwritingTitle>
-          {locale === "pt" ? "Explore o Cashlog" : "Explore Cashlog"}
-        </HandwritingTitle>
-        <p className="max-w-3xl body-md mt-3 mb-8">{page.sections.s05.protoBody}</p>
-        <CaseEmbed
-          src={EMBED_SRC}
-          title={
-            locale === "en"
-              ? "Cashlog Raízen — navigable prototype"
-              : "Cashlog Raízen — protótipo navegável"
-          }
-          designWidth={1200}
-          designHeight={857}
-          mobileLayout="scaled"
         />
       </CaseSection>
 

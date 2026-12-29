@@ -14,51 +14,93 @@ const pagesByLocale = {
     },
     {
       barePath: "/cases/cashlog",
-      title: "Cashlog Raízen | UX & Machine Learning | Ivy DC",
+      title: "Cashlog | Raízen e MJV | UX/UI Design | Ivy DC",
       description:
-        "Case UX/UI do Cashlog (Raízen): plataforma de demandas de investimento com machine learning, pesquisa com 15 profissionais e 8 perfis de usuário distintos.",
+        "Na MJV, entrevistei 15 profissionais e desenhei fluxos e interfaces para acompanhar solicitações de investimento da Raízen no Cashlog.",
       type: "article",
     },
     {
-      barePath: "/cases/claro",
-      title: "Claro Empresas | Customer Experience | Ivy DC",
+      barePath: "/about",
+      title: "Sobre | Ivy DC",
       description:
-        "Discovery e Service Design dos cards de vendas no portal Claro.com.br: regras de negócio, arquitetura de informação e DesignOps para o e-commerce.",
+        "Sobre Ivy Dias — CX, Service Design e experiência de produto.",
+      type: "website",
+    },
+    {
+      barePath: "/contact",
+      title: "Contato | Ivy DC",
+      description:
+        "Canais para conversar com Ivy Dias sobre CX, Service Design e produto.",
+      type: "website",
+    },
+    {
+      barePath: "/testimonials",
+      title: "Depoimentos | Ivy DC",
+      description:
+        "Depoimentos de quem trabalhou com Ivy Dias em CX, Service Design e produto.",
+      type: "website",
+    },
+    {
+      barePath: "/cases/claro",
+      title: "Claro | Service Design para cards de venda | Ivy DC",
+      description:
+        "Na Claro, facilitei workshops com produto, design e tecnologia para definir o que destacar nos cards de venda do claro.com.br.",
+      type: "article",
+    },
+    {
+      barePath: "/cases/gerenciador-de-riscos-com-ai",
+      title: "RiskAI | Petrobras | Service Design | Ivy DC",
+      description:
+        "Na Claro Empresas, mapeei com as equipes da Petrobras como os analistas consultavam fontes e testei a proposta de um assistente de IA para análise de riscos.",
+      type: "article",
+    },
+    {
+      barePath: "/cases/eskgo",
+      title: "eskgo. | Product Builder | Ivy DC",
+      description:
+        "No workshop da AI Creative Builders, desenhei e desenvolvi o eskgo. com IA, integrei o banco de dados e publiquei o app na Vercel em dois dias.",
       type: "article",
     },
     {
       barePath: "/cases/unilever",
-      title: "Unilever | Service Design e Product Discovery | ivy.dc",
+      title: "Unilever | Product Discovery para um app de RH | Ivy DC",
       description:
-        "Case de Service Design e Product Discovery para a Unilever, com foco em arquitetura metodológica, facilitação de Design Sprint, Employee Experience e validação de uma plataforma digital de autosserviço.",
+        "Na Stefanini, facilitei o discovery de um aplicativo de RH da Unilever e acompanhei testes com nove pessoas para avaliar a consulta ao holerite.",
       type: "article",
     },
     {
       barePath: "/cases/etitulo",
-      title: "e-Título TSE | Service Design & A11y | Ivy DC",
+      title: "e-Título | TSE | Liderança de CX | Ivy DC",
       description:
-        "Redesenho do onboarding do e-Título (TSE): Service Design com acessibilidade, inclusão digital e jornada completa do eleitor desde o primeiro acesso ao app.",
+        "Liderei a squad de CX e coordenei o cronograma do Product Discovery para investigar barreiras de acessibilidade no primeiro acesso ao e-Título.",
       type: "article",
     },
     {
       barePath: "/cases/bbnk",
-      title: "BBNK | Banking as a Service | Ivy DC",
+      title: "BBNK | UX e UI para serviços bancários | Ivy DC",
       description:
-        "Case BBNK: experiência bancária white label e banking as a service com navegação dinâmica e foco em operações rápidas e seguras.",
+        "Na MJV, desenhei interfaces para o BBNK, uma plataforma bancária que permite a empresas oferecer serviços financeiros com a própria marca.",
+      type: "article",
+    },
+    {
+      barePath: "/cases/gopan",
+      title: "go!PAN | Banco PAN | Product Design | Ivy DC",
+      description:
+        "No Banco PAN, trabalhei com pesquisa, produto e desenvolvimento para facilitar a simulação e o acompanhamento de propostas de financiamento de veículos.",
       type: "article",
     },
     {
       barePath: "/cases/trusthub",
-      title: "TrustHub | Conta Digital PME | Ivy DC",
+      title: "TrustHub | Conta digital para pequenas empresas | Ivy DC",
       description:
-        "Case TrustHub: conta digital para PMEs com pagamentos, transferências e suporte em uma experiência clara e consistente.",
+        "Na Tritone, organizei o histórico de transferências e a lista de favorecidos da conta digital da TrustHub para pequenas empresas.",
       type: "article",
     },
     {
       barePath: "/cases/policia-federal",
-      title: "Polícia Federal | Workshop Service Design | Ivy DC",
+      title: "Polícia Federal | Workshop de Service Design | Ivy DC",
       description:
-        "Workshop de padronização de computadores na Polícia Federal: facilitação, jornadas AS-IS/TO-BE e backlog priorizado de Service Design.",
+        "Na Stefanini, facilitei um workshop com mais de 30 policiais federais para mapear a distribuição e a renovação de computadores em diferentes regiões.",
       type: "article",
     },
     {
@@ -127,51 +169,93 @@ const pagesByLocale = {
     },
     {
       barePath: "/cases/cashlog",
-      title: "Cashlog Raízen | UX & Machine Learning | Ivy DC",
+      title: "Cashlog | Raízen and MJV | UX/UI Design | Ivy DC",
       description:
-        "Cashlog (Raízen) UX/UI case: investment-demand platform with machine learning, research with 15 professionals and 8 distinct user profiles.",
+        "At MJV, I interviewed 15 professionals and designed flows and interfaces for tracking investment requests in Raízen’s Cashlog platform.",
       type: "article",
     },
     {
-      barePath: "/cases/claro",
-      title: "Claro Empresas | Customer Experience | Ivy DC",
+      barePath: "/about",
+      title: "About | Ivy DC",
       description:
-        "Discovery and Service Design for sales cards on Claro.com.br: business rules, information architecture and DesignOps for e-commerce.",
+        "About Ivy Dias — CX, Service Design and product experience.",
+      type: "website",
+    },
+    {
+      barePath: "/contact",
+      title: "Contact | Ivy DC",
+      description:
+        "Channels to talk with Ivy Dias about CX, Service Design and product.",
+      type: "website",
+    },
+    {
+      barePath: "/testimonials",
+      title: "Testimonials | Ivy DC",
+      description:
+        "Testimonials from people who worked with Ivy Dias on CX, Service Design and product.",
+      type: "website",
+    },
+    {
+      barePath: "/cases/claro",
+      title: "Claro | Service Design for sales cards | Ivy DC",
+      description:
+        "At Claro, I led workshops with product, design and engineering teams to decide what to highlight on sales cards at claro.com.br.",
+      type: "article",
+    },
+    {
+      barePath: "/cases/gerenciador-de-riscos-com-ai",
+      title: "RiskAI | Petrobras | Service Design | Ivy DC",
+      description:
+        "At Claro Empresas, I mapped how Petrobras analysts consulted sources and tested a proposed AI assistant for risk analysis.",
+      type: "article",
+    },
+    {
+      barePath: "/cases/eskgo",
+      title: "eskgo. | Product Builder | Ivy DC",
+      description:
+        "At an AI Creative Builders workshop, I designed and built eskgo. with AI, connected its database and deployed it to Vercel in two days.",
       type: "article",
     },
     {
       barePath: "/cases/unilever",
-      title: "Unilever | Service Design & Product Discovery | ivy.dc",
+      title: "Unilever | Product discovery for an HR app | Ivy DC",
       description:
-        "Service Design and Product Discovery case for Unilever, focused on methodological architecture, Design Sprint facilitation, Employee Experience and validation of a digital self-service platform.",
+        "At Stefanini, I facilitated discovery for a Unilever HR app and observed nine participants testing how to access their payslips.",
       type: "article",
     },
     {
       barePath: "/cases/etitulo",
-      title: "e-Título TSE | Service Design & A11y | Ivy DC",
+      title: "e-Título | TSE | CX Leadership | Ivy DC",
       description:
-        "e-Título (TSE) onboarding redesign: Service Design with accessibility, digital inclusion and the full voter journey from first access.",
+        "I led the CX team and coordinated the product discovery schedule to investigate accessibility barriers for first-time users of Brazil’s e-Título digital voter ID app.",
       type: "article",
     },
     {
       barePath: "/cases/bbnk",
-      title: "BBNK | Banking as a Service | Ivy DC",
+      title: "BBNK | Banking UX and UI | Ivy DC",
       description:
-        "BBNK case: white-label banking and banking-as-a-service experience with dynamic navigation and fast, secure operations.",
+        "At MJV, I designed interfaces for BBNK, a banking platform that lets companies offer financial services under their own brand.",
+      type: "article",
+    },
+    {
+      barePath: "/cases/gopan",
+      title: "go!PAN | Banco PAN | Product Design | Ivy DC",
+      description:
+        "At Banco PAN, I worked with research, product and engineering teams to help dealers compare vehicle financing options and track applications.",
       type: "article",
     },
     {
       barePath: "/cases/trusthub",
-      title: "TrustHub | SME Digital Account | Ivy DC",
+      title: "TrustHub | Small business banking | Ivy DC",
       description:
-        "TrustHub case: digital account for SMEs with payments, transfers and support in a clear, consistent experience.",
+        "At Tritone, I designed the transfer history and recipient list for TrustHub’s small business account.",
       type: "article",
     },
     {
       barePath: "/cases/policia-federal",
-      title: "Federal Police | Service Design Workshop | Ivy DC",
+      title: "Brazilian Federal Police | Service design workshop | Ivy DC",
       description:
-        "Federal Police computer-standardization workshop: facilitation, AS-IS/TO-BE journeys and a prioritized Service Design backlog.",
+        "At Stefanini, I facilitated a workshop with over 30 Brazilian federal police officers to map how teams distribute and replace computers across regions.",
       type: "article",
     },
     {

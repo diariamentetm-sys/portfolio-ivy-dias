@@ -116,7 +116,7 @@ export const TextSceneLayer = forwardRef<TextSceneHandle, TextSceneLayerProps>(
       setOverlayText(null);
       setCtrlZState({ visible: false, x: 0, y: 0 });
       setActiveMeta(null);
-      const roles = document.querySelector<HTMLElement>(".v2-hero-roles");
+      const roles = document.querySelector<HTMLElement>("[data-scene-subtitle], .v2-hero-roles");
       if (roles) {
         roles.style.opacity = "";
         roles.style.transform = "";
@@ -141,7 +141,7 @@ export const TextSceneLayer = forwardRef<TextSceneHandle, TextSceneLayerProps>(
       async (id: SceneId, freezeAt: number | null) => {
         const layer = layerRef.current;
         const board = boardRef.current;
-        const subtitle = document.querySelector<HTMLElement>(".v2-hero-roles");
+        const subtitle = document.querySelector<HTMLElement>("[data-scene-subtitle], .v2-hero-roles");
         if (!layer || !board || !subtitle) return;
 
         const reducedMotion = window.matchMedia(
@@ -159,6 +159,9 @@ export const TextSceneLayer = forwardRef<TextSceneHandle, TextSceneLayerProps>(
         const meta = SCENE_META[id];
         setActiveMeta({ color: meta.color, label: meta.label(locale) });
 
+        const typography = window.getComputedStyle(subtitle);
+        layer.style.setProperty("--scene-color", typography.color);
+        layer.style.setProperty("--scene-size", typography.fontSize);
         const metrics = measureSubtitle(subtitle, layer);
         const layerSize = {
           width: layer.clientWidth,
@@ -261,8 +264,12 @@ export const TextSceneLayer = forwardRef<TextSceneHandle, TextSceneLayerProps>(
             onSceneEnd(true);
           }
         } catch {
-          // aborted
-          clearDecor();
+          if (!ac.signal.aborted) {
+            runningRef.current = false;
+            activeIdRef.current = null;
+            clearDecor();
+            onSceneEnd(true);
+          }
         } finally {
           timeline.dispose();
           if (timelineRef.current === timeline) timelineRef.current = null;
@@ -272,12 +279,13 @@ export const TextSceneLayer = forwardRef<TextSceneHandle, TextSceneLayerProps>(
     );
 
     const requestStart = useCallback(() => {
-      if (runningRef.current) return false;
+      if (runningRef.current || !layerRef.current || !boardRef.current ||
+          !document.querySelector("[data-scene-subtitle], .v2-hero-roles")) return false;
       const debug = parseDebugParams();
       const id = debug.scene ?? bagRef.current.next();
       void runScene(id, debug.t);
       return true;
-    }, [runScene]);
+    }, [boardRef, runScene]);
 
     useImperativeHandle(
       ref,
@@ -386,6 +394,11 @@ export const TextSceneLayer = forwardRef<TextSceneHandle, TextSceneLayerProps>(
           <div
             className="v2-text-scene__overlay-text"
             style={{
+              color: "var(--scene-color)",
+              fontSize: "var(--scene-size, 16px)",
+              fontWeight: 600,
+              letterSpacing: "normal",
+              zIndex: 2,
               left: overlayText.centered
                 ? overlayText.left
                 : overlayText.left,

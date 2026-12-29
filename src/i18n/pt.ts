@@ -127,8 +127,8 @@ export const pt: Dictionary = {
       },
       {
         num: "06",
-        title: "Liderança técnica & squads de design",
-        desc: "Lidero squads com direção, consistência e cuidado com as pessoas do time.",
+        title: "Liderança técnica de squads de CX",
+        desc: "Lidero squads de CX com direção, consistência e cuidado com as pessoas do time.",
       },
     ],
   },
@@ -203,7 +203,7 @@ export const pt: Dictionary = {
         subtitle: "Do Design ao Deploy · Lucas Marte · nov 2026",
         title: "eskgo.",
         description:
-          "Assistente financeiro pessoal publicado em dois dias no Black Builders Workshop — Figma, Cursor, Claude Code e Supabase, do zero ao deploy.",
+          "Direção criativa do eskgo. a partir da ideia e dos requisitos de negócio de Lucas Marte.",
         path: "/cases/eskgo",
       },
       {
@@ -223,7 +223,7 @@ export const pt: Dictionary = {
         subtitle: "CX aplicado a cidadania e acessibilidade",
         title: "Onboarding do e-Título",
         description:
-          "Redesenho do onboarding do serviço de identificação digital do eleitor — tratado como ecossistema, não apenas como interface.",
+          "Coordenação do cronograma de Product Discovery e liderança da squad de CX do e-Título.",
         path: "/cases/etitulo",
       },
       {
@@ -411,6 +411,9 @@ export const pt: Dictionary = {
     allWork: "← Todos os trabalhos",
     aboutProject: "Sobre o projeto",
     alsoSee: "Veja também",
+    context: "Contexto",
+    endStudy: "Fim do estudo",
+    backTop: "Voltar ao início ↑",
   },
   blog: {
     eyebrow: "Entre Jornadas",

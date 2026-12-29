@@ -2,7 +2,12 @@ import { createContext, useContext, type ReactNode } from "react";
 
 export type CaseChromeMode = "v1" | "v2";
 
-const CaseChromeContext = createContext<CaseChromeMode>("v1");
+type CaseChromeValue = {
+  mode: CaseChromeMode;
+  caseName?: string;
+};
+
+const CaseChromeContext = createContext<CaseChromeValue>({ mode: "v1" });
 
 /**
  * When mode is `v2`, CaseStudyLayout renders only its children so V2CaseChrome
@@ -10,18 +15,24 @@ const CaseChromeContext = createContext<CaseChromeMode>("v1");
  */
 export function CaseChromeProvider({
   mode,
+  caseName,
   children,
 }: {
   mode: CaseChromeMode;
+  caseName?: string;
   children: ReactNode;
 }) {
   return (
-    <CaseChromeContext.Provider value={mode}>
+    <CaseChromeContext.Provider value={{ mode, caseName }}>
       {children}
     </CaseChromeContext.Provider>
   );
 }
 
 export function useCaseChromeMode(): CaseChromeMode {
-  return useContext(CaseChromeContext);
+  return useContext(CaseChromeContext).mode;
+}
+
+export function useCaseChromeName(): string | undefined {
+  return useContext(CaseChromeContext).caseName;
 }

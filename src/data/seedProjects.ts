@@ -358,17 +358,16 @@ function buildEskgoLocale(locale: Locale): ProjectLocaleContent {
           {
             number: "01",
             kicker: "01 / 04 · Contexto",
-            title: "Do Design ao Deploy em dois dias",
+            title: "Do design à publicação",
             body: joinParagraphs([
-              "Em novembro de 2026, participei do workshop prático Do Design ao Deploy (Black Builders Workshop), ministrado por Lucas Marte na AI Creative Builders.",
-              "A proposta: tirar um produto digital real do zero até a publicação, combinando design e IA.",
+              "No workshop Do Design ao Deploy, de Lucas Marte, da AI Creative Builders, desenhei e desenvolvi o aplicativo com apoio de IA e o publiquei na Vercel em dois dias.",
             ]),
           },
           {
             number: "02",
             kicker: "02 / 04 · Metodologia",
-            title: "Ferramentas e ritmo da imersão",
-            body: "Figma, Cursor, Claude Code e Supabase — do desenho ao deploy em dois dias.",
+            title: "Como construí o eskgo.",
+            body: "Usei ferramentas de IA em cada etapa, da criação da interface à integração com o banco de dados. Defini a identidade visual, desenvolvi o app com IA, integrei o banco de dados e publiquei na Vercel.",
           },
           {
             number: "03",
@@ -378,26 +377,25 @@ function buildEskgoLocale(locale: Locale): ProjectLocaleContent {
           },
           {
             number: "04",
-            kicker: "04 / 04 · Protótipo navegável",
+            kicker: "04 / 04 · Demonstração",
             title: "Explore o eskgo.",
-            body: "Interaja com o protótipo publicado do assistente financeiro.",
+            body: "Explore o aplicativo com dados de exemplo.",
           },
         ]
       : [
           {
             number: "01",
             kicker: "01 / 04 · Context",
-            title: "From Design to Deploy in two days",
+            title: "From design to deployment",
             body: joinParagraphs([
-              "In November 2026, I joined the From Design to Deploy workshop (Black Builders Workshop), taught by Lucas Marte at AI Creative Builders.",
-              "The brief: take a real digital product from zero to publish, combining design and AI.",
+              "During Lucas Marte’s two-day Do Design ao Deploy workshop at AI Creative Builders, I designed eskgo., built the app with AI tools and deployed it to production on Vercel.",
             ]),
           },
           {
             number: "02",
             kicker: "02 / 04 · Method",
-            title: "Tools and immersion pace",
-            body: "Figma, Cursor, Claude Code, and Supabase — from design to deploy in two days.",
+            title: "How I built eskgo.",
+            body: "I used AI tools at every stage, from interface design to database integration. I defined the visual identity, built the app with AI tools, integrated the database and deployed to Vercel.",
           },
           {
             number: "03",
@@ -407,18 +405,18 @@ function buildEskgoLocale(locale: Locale): ProjectLocaleContent {
           },
           {
             number: "04",
-            kicker: "04 / 04 · Navigable prototype",
+            kicker: "04 / 04 · Interactive demo",
             title: "Explore eskgo.",
-            body: "Interact with the published financial-assistant prototype.",
+            body: "Explore the app with sample data.",
           },
         ];
 
   return {
     kicker: preview.kicker,
-    subtitle: preview.subtitle,
+    subtitle: config.subtitle,
     title: config.title,
     titleAccent: config.titleAccent,
-    description: preview.description,
+    description: config.subtitle,
     breadcrumb: config.breadcrumb,
     caseKicker: config.kicker,
     tags: config.tags,
@@ -1104,19 +1102,30 @@ export function managedProjectToCaseStudyConfig(
 ): CaseStudyConfig {
   const copy = project[locale];
   const fallback = caseStudyConfigs[locale][id];
+  // Replace stale workshop and onboarding credits in older project records.
+  const legacyWorkshop = id === "eskgo" && (
+    !copy.meta.some(item => /^(Papel|Role)$/i.test(item.k) && /^Product Builder$/i.test(item.v)) ||
+    copy.meta.some(item => /^(Briefing|Brief)$/i.test(item.k) || /Lucas Marte/i.test(item.v)) ||
+    /requisitos|requirements|Lucas Marte definiu|Lucas Marte provided/i.test(JSON.stringify(copy.about))
+  );
+  const legacyTse = id === "etitulo" && !/squad de CX|CX squad/i.test(
+    [copy.description, JSON.stringify(copy.about)].join(" ")
+  );
 
   return {
     id: project.slug,
     path: `/cases/${project.slug}`,
     accent: fallback.accent,
     breadcrumb: copy.breadcrumb,
-    kicker: copy.caseKicker,
+    kicker: legacyWorkshop || legacyTse ? fallback.kicker : copy.caseKicker,
     title: copy.title,
     titleAccent: copy.titleAccent,
-    subtitle: copy.description,
-    tags: copy.tags,
-    meta: copy.meta,
-    about: copy.about,
+    subtitle: legacyWorkshop || legacyTse ? fallback.subtitle : copy.description,
+    tags: legacyWorkshop ? fallback.tags : copy.tags,
+    meta: legacyWorkshop ? fallback.meta : id === "etitulo"
+      ? copy.meta.map(item => /^(Papel|Role)$/i.test(item.k) ? { ...item, v: "CX Lead" } : item)
+      : copy.meta,
+    about: legacyWorkshop || legacyTse ? fallback.about : copy.about,
     headerStats: fallback.headerStats,
     next: fallback.next,
   };

@@ -97,6 +97,10 @@ export type HeroNamePixel = {
   shade: number;
   shadow: string;
   letter: string;
+  /** Preview lettering only: photographed paper height as % of board width. */
+  paperH?: number;
+  /** Preview lettering only: extracted paper cutout. */
+  paperSrc?: string;
 };
 
 export type HeroStamp = {

@@ -904,13 +904,13 @@
   color: var(--v2-ink) !important;
   border-top: 1px solid color-mix(in srgb, var(--v2-ink) 18%, transparent);
   border-bottom: 1px solid color-mix(in srgb, var(--v2-ink) 18%, transparent);
-  /* Keep page grid: 1200px + gutters (do not full-bleed) */
+  /* Fallback geometry. The case theme sets the shared section grid. */
   width: 100%;
-  max-width: 1200px !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  padding-left: var(--v2-gutter) !important;
-  padding-right: var(--v2-gutter) !important;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--v2-gutter);
+  padding-right: var(--v2-gutter);
   box-sizing: border-box;
 }
 

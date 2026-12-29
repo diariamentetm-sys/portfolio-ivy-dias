@@ -3,7 +3,7 @@ import { Navigate, useParams } from "react-router-dom";
 import { CaseChromeProvider } from "../../components/layout/CaseChromeContext";
 import { SeoHead } from "../../components/seo/SeoHead";
 import { useContent } from "../../content/ContentContext";
-import type { CaseStudyId } from "../../data/casePagesContent";
+import { caseStudyConfigs, type CaseStudyId } from "../../data/casePagesContent";
 import { cashlogData } from "../../data/caseStudies";
 import { resolveCaseStudyConfig } from "../../data/seedProjects";
 import { useLocale } from "../../i18n/LocaleContext";
@@ -30,6 +30,8 @@ import { V2CaseChrome } from "../components/V2CaseChrome";
 import { projectVisuals } from "../data/projectVisuals";
 import "../tokens/tokens.css";
 import "../tokens/v2-case-body.css";
+import "../ivy/internas.css";
+import "../ivy/ivy-case-body.css";
 
 const V1_CASE_PAGES: Record<string, ComponentType> = {
   cashlog: CashlogPage,
@@ -68,6 +70,12 @@ export function V2CasePage() {
 
   const caseId = slug as CaseStudyId;
   const config = resolveCaseStudyConfig(caseId, locale, content.projects);
+  // Older records may omit the employer or label an in-house team as a client.
+  const organization = /^(empresa|company|cliente|client|cliente final|end client)$/i;
+  const credits = caseStudyConfigs[locale][caseId].meta.filter(item => organization.test(item.k));
+  const heroMeta = credits.length
+    ? [...credits, ...config.meta.filter(item => !organization.test(item.k))]
+    : config.meta;
   const pageSeo = getCasePageSeo(caseId, locale);
   const fullTitle =
     pageSeo?.title ?? `${config.title}${config.titleAccent ?? ""}`.trim();
@@ -113,14 +121,17 @@ export function V2CasePage() {
         <CaseHero
           name={visual.heroName ?? visual.displayName}
           kicker={config.kicker}
-          subtitle={config.subtitle}
-          meta={config.meta}
+          subtitle={caseStudyConfigs[locale][caseId].subtitle}
+          meta={heroMeta}
+          stats={config.headerStats}
           color={visual.themeColor}
-          backgroundImage={backgroundImage}
         />
 
         <div id="case-content" style={{ width: "100%", maxWidth: "100%", minWidth: 0, overflowX: "clip" }}>
-          <CaseChromeProvider mode="v2">
+          <CaseChromeProvider
+            mode="v2"
+            caseName={visual.heroName ?? visual.displayName}
+          >
             <LegacyBody />
           </CaseChromeProvider>
         </div>

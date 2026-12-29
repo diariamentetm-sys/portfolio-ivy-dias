@@ -24,10 +24,9 @@ export default {
         error: "#DC4C4C",
       },
       fontFamily: {
-        sans: ["Radnika", "system-ui", "sans-serif"],
-        // Temporary test: handwriting in place of Space Mono
-        mono: ["Caveat", "cursive"],
-        hand: ["Caveat", "cursive"],
+        sans: ["DM Sans", "system-ui", "sans-serif"],
+        mono: ["DM Mono", "ui-monospace", "monospace"],
+        hand: ["DM Sans", "system-ui", "sans-serif"],
       },
       fontSize: {
         display: ["clamp(3.5rem,8vw,6rem)", { lineHeight: "0.98", letterSpacing: "-0.03em", fontWeight: "800" }],

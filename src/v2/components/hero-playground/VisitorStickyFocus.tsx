@@ -293,22 +293,7 @@ export function VisitorStickyFocus({
         }}
       />
 
-      <button
-        type="button"
-        className="v2-postit-focus__close"
-        aria-label={copy.close}
-        style={{
-          opacity: contentVisible ? 0.85 : 0,
-          pointerEvents: contentVisible ? "auto" : "none",
-        }}
-        onClick={(event) => {
-          event.stopPropagation();
-          beginZoomOut();
-        }}
-        disabled={phase !== "focus" || submission === "sending" || submission === "sent"}
-      >
-        ×
-      </button>
+
 
       <div
         ref={paperRef}
@@ -322,6 +307,22 @@ export function VisitorStickyFocus({
         style={paperStyle}
         onClick={(event) => event.stopPropagation()}
       >
+        <button
+          type="button"
+          className="v2-visitor-note-close"
+          aria-label={copy.close}
+          style={{
+            opacity: contentVisible ? 1 : 0,
+            pointerEvents: contentVisible ? "auto" : "none",
+          }}
+          onClick={(event) => {
+            event.stopPropagation();
+            beginZoomOut();
+          }}
+          disabled={phase !== "focus" || submission === "sending" || submission === "sent"}
+        >
+          ×
+        </button>
         <form
           onSubmit={send}
           aria-busy={submission === "sending"}
@@ -379,11 +380,10 @@ export function VisitorStickyFocus({
               </label>
               <p>{copy.hint}</p>
               {submission === "error" && <p role="alert">{copy.error}</p>}
-              {!!draft.message.trim() && (
-                <button type="submit" className="v2-visitor-sticky-focus__done" disabled={!draft.name.trim()}>
-                  {submission === "sending" ? copy.sending : copy.send}
-                </button>
-              )}
+              <button type="submit" className="v2-visitor-sticky-focus__done"
+                disabled={!draft.message.trim() || !draft.name.trim()}>
+                {submission === "sending" ? copy.sending : copy.send}
+              </button>
             </fieldset>
           )}
         </form>

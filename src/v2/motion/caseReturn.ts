@@ -24,6 +24,20 @@ function orderedVisuals() {
 }
 
 function indexForSlug(slug: string): number {
+  const galleryOrder = [
+    "claro",
+    "gerenciador-de-riscos-com-ai",
+    "cashlog",
+    "eskgo",
+    "unilever",
+    "etitulo",
+    "bbnk",
+    "gopan",
+    "trusthub",
+    "policia-federal",
+  ];
+  const galleryIndex = galleryOrder.indexOf(slug);
+  if (galleryIndex >= 0) return galleryIndex;
   const index = orderedVisuals().findIndex((item) => item.slug === slug);
   return Math.max(0, index);
 }
@@ -87,6 +101,11 @@ function consumeCaseReturn(): CaseReturnPayload | null {
 }
 
 function estimateHoldScrollY(activeIndex: number): number {
+  const board = document.querySelector<HTMLElement>(".ivy-home__board");
+  if (board) {
+    const step = Math.round(board.clientHeight * 0.94);
+    return (activeIndex + 1) * step;
+  }
   const work = document.getElementById("work");
   const workTop = work
     ? work.getBoundingClientRect().top + window.scrollY

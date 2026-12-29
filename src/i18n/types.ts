@@ -161,6 +161,9 @@ export type Dictionary = {
     allWork: string;
     aboutProject: string;
     alsoSee: string;
+    context: string;
+    endStudy: string;
+    backTop: string;
   };
   blog: {
     eyebrow: string;

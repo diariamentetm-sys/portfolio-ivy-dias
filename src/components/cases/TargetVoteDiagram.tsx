@@ -54,6 +54,16 @@ const RING_ARC: Record<RingId, { start: number; span: number }> = {
 };
 
 function placeOnRing(ring: RingId, index: number, count: number) {
+  // Reserve the vertical axis above the notes for all three ring labels.
+  const slots: Record<RingId, number[][]> = {
+    primary: [[37, 44], [50, 44], [63, 44], [37, 59], [50, 59], [63, 59]],
+    secondary: [[19, 50], [81, 50]],
+    tertiary: [[16, 24], [84, 24], [50, 90]],
+  };
+  if (count === slots[ring].length) {
+    const [x, y] = slots[ring][index];
+    return { left: x + "%", top: y + "%", rotate: 0 };
+  }
   const { start, span } = RING_ARC[ring];
   const step = count <= 1 ? 0 : span / count;
   const deg = start + index * step + step / 2;

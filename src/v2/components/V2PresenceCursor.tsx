@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from "react";
-import { v2Theme } from "../tokens/theme";
+import { createPortal } from "react-dom";
+import { useLayoutEffect, useEffect, useRef, useState } from "react";
 import "../tokens/tokens.css";
 
-const SELF_COLOR = v2Theme.colors.cyan;
+const SELF_COLOR = "#d6fa19";
 const ACTIVE_CLASS = "v2-presence-active";
 
 function CursorPointer({ color }: { color: string }) {
@@ -35,10 +35,33 @@ type V2PresenceCursorProps = {
 /**
  * @description Site-wide Miro/FigJam “euzinho” cursor — follows the pointer on every v2 screen.
  */
-export function V2PresenceCursor({ locale }: V2PresenceCursorProps) {
+export function V2PresenceCursor(_props: V2PresenceCursorProps) {
+  // Move the portal host with the native dialog, preserving the pointer position.
+  const [host] = useState(() => document.createElement("div"));
+  useLayoutEffect(() => {
+    host.id = "ivy-cursor-host";
+    const place = () => {
+      const dialogs = document.querySelectorAll(
+        CSS.supports("selector(dialog:modal)") ? "dialog:modal" : "dialog[open]",
+      );
+      const parent = dialogs[dialogs.length - 1] ?? document.body;
+      if (host.parentElement !== parent) parent.appendChild(host);
+    };
+    place();
+    const observer = new MutationObserver(records => {
+      if (records.some(record => record.target instanceof HTMLDialogElement || !host.isConnected || Array.from(record.addedNodes).some(node => node instanceof HTMLDialogElement && node.open))) place();
+    });
+    observer.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"], childList: true });
+    document.addEventListener("ivy-cursor-layer", place);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("ivy-cursor-layer", place);
+      host.remove();
+    };
+  }, [host]);
   const selfRef = useRef<HTMLDivElement>(null);
   const [enabled, setEnabled] = useState(false);
-  const selfLabel = locale === "en" ? "me" : "euzinho";
+  const selfLabel = "euzinho";
 
   useEffect(() => {
     const fine = window.matchMedia("(pointer: fine)");
@@ -61,6 +84,9 @@ export function V2PresenceCursor({ locale }: V2PresenceCursorProps) {
 
     const paint = () => {
       frame = 0;
+      show();
+      selfEl.style.setProperty("--label-x", pendingX > window.innerWidth - 84 ? "-74px" : "0px");
+      selfEl.style.setProperty("--label-y", pendingY > window.innerHeight - 48 ? "-44px" : "0px");
       selfEl.style.transform = `translate3d(${pendingX}px, ${pendingY}px, 0)`;
     };
 
@@ -72,6 +98,8 @@ export function V2PresenceCursor({ locale }: V2PresenceCursorProps) {
     };
 
     const hide = () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = 0;
       if (!visible) return;
       visible = false;
       selfEl.style.opacity = "0";
@@ -79,7 +107,7 @@ export function V2PresenceCursor({ locale }: V2PresenceCursorProps) {
     };
 
     const onMove = (event: PointerEvent) => {
-      show();
+      if (event.pointerType === "touch") return hide();
       pendingX = event.clientX;
       pendingY = event.clientY;
       if (!frame) frame = window.requestAnimationFrame(paint);
@@ -87,13 +115,13 @@ export function V2PresenceCursor({ locale }: V2PresenceCursorProps) {
 
     const onLeave = () => hide();
 
-    window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("pointermove", onMove, { passive: true, capture: true });
     document.documentElement.addEventListener("mouseleave", onLeave);
     window.addEventListener("blur", onLeave);
 
     return () => {
       if (frame) window.cancelAnimationFrame(frame);
-      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointermove", onMove, true);
       document.documentElement.removeEventListener("mouseleave", onLeave);
       window.removeEventListener("blur", onLeave);
       root.classList.remove(ACTIVE_CLASS);
@@ -102,14 +130,14 @@ export function V2PresenceCursor({ locale }: V2PresenceCursorProps) {
 
   if (!enabled) return null;
 
-  return (
+  return createPortal(
     <div
       className="v2-presence-layer"
       aria-hidden
       style={{
         position: "fixed",
         inset: 0,
-        zIndex: 10000,
+        zIndex: 2147483647,
         pointerEvents: "none",
         overflow: "hidden",
       }}
@@ -130,12 +158,13 @@ export function V2PresenceCursor({ locale }: V2PresenceCursorProps) {
           <CursorPointer color={SELF_COLOR} />
           <span
             className="v2-board-presence__label"
-            style={{ background: SELF_COLOR }}
+            style={{ background: SELF_COLOR, transform: "translate(var(--label-x), var(--label-y))" }}
           >
             {selfLabel}
           </span>
         </div>
       </div>
-    </div>
+    </div>,
+    host,
   );
 }

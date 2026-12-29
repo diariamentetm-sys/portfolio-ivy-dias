@@ -1,13 +1,13 @@
-import { useState, type ReactNode } from "react";
+import { useLayoutEffect, useState, useRef, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useLocale } from "../../i18n/LocaleContext";
 import { useLocalizedPath } from "../../i18n/useLocalizedPath";
 import { projectVisuals } from "../data/projectVisuals";
 import { useCaseEnter } from "../hooks/useCaseEnter";
+import { galleryHashForSlug } from "../ivy/galleryCatalog";
 import { queueCaseReturn, rememberCaseStage } from "../motion/caseReturn";
 import { v2Motion } from "../motion/timings";
-import { v2Theme } from "../tokens/theme";
-import { readableOn } from "../utils/contrast";
+import { IvySiteFooter, IvySiteHeader } from "../ivy/IvySiteHeader";
 import { CircleReveal } from "./CircleReveal";
 
 type V2CaseChromeProps = {
@@ -17,8 +17,26 @@ type V2CaseChromeProps = {
   children: ReactNode;
 };
 
+function sectionNavLabel(
+  node: HTMLElement,
+  locale: "pt" | "en",
+): string {
+  const tag = node.querySelector(".ivy-case-tag span")?.textContent?.trim();
+  const fromTag = tag
+    ?.replace(/^\[\s*/, "")
+    .replace(/\s*\]$/, "")
+    .replace(/^\d+\s*\/\s*/, "")
+    .trim();
+  if (fromTag) {
+    if (fromTag.length <= 22) return fromTag;
+    return fromTag.split("·")[0]?.trim() || fromTag;
+  }
+  if (node.id === "contexto") return locale === "en" ? "Context" : "Contexto";
+  return node.querySelector("h2")?.textContent?.trim() || node.id.replace("secao-", "");
+}
+
 /**
- * @description Shared v2 case chrome: sticky close, gallery/next links, enter/exit motion.
+ * @description Shared case chrome in the Petrobras template: section nav, close band, footer.
  */
 export function V2CaseChrome({
   slug,
@@ -26,7 +44,7 @@ export function V2CaseChrome({
   stageColor,
   children,
 }: V2CaseChromeProps) {
-  const { locale } = useLocale();
+  const { locale, t } = useLocale();
   const lp = useLocalizedPath();
   const navigate = useNavigate();
   const enter = useCaseEnter(slug);
@@ -35,11 +53,39 @@ export function V2CaseChrome({
     to: string;
     origin?: { x: number; y: number };
   } | null>(null);
+  const [sections, setSections] = useState<{ id: string; label: string }[]>([]);
 
-  const ordered = [...projectVisuals].sort((a, b) => a.order - b.order);
-  const index = ordered.findIndex((item) => item.slug === slug);
-  const prev = index > 0 ? ordered[index - 1] : null;
-  const next = index >= 0 && index < ordered.length - 1 ? ordered[index + 1] : null;
+  const menu = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    menu.current?.scrollTo({ left: 0, behavior: "instant" });
+    const nodes = [
+      ...document.querySelectorAll<HTMLElement>(
+        ".ivy-case #contexto, .ivy-case .v2-case-section[id], .ivy-case .v2-editorial[id]",
+      ),
+    ];
+    const unique = nodes.filter(
+      (node, index) =>
+        nodes.findIndex((item) => item.id === node.id) === index &&
+        node.id !== "secao-00",
+    );
+    const used = new Set<string>();
+    setSections(
+      unique.map((node) => {
+        let label = sectionNavLabel(node, locale);
+        if (used.has(label.toLowerCase())) {
+          label =
+            node.querySelector("h2")?.textContent?.trim() ||
+            `${label} ${node.id.replace("secao-", "")}`;
+        }
+        used.add(label.toLowerCase());
+        return { id: node.id, label };
+      }),
+    );
+  }, [locale, slug]);
+
+  const index = projectVisuals.findIndex((item) => item.slug === slug);
+  const prev = index > 0 ? projectVisuals[index - 1] : null;
+  const next = index >= 0 && index < projectVisuals.length - 1 ? projectVisuals[index + 1] : null;
 
   /**
    * Leave case → zoom out into this project's title on the home stage.
@@ -48,7 +94,7 @@ export function V2CaseChrome({
    */
   const returnToStageTitle = () => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const to = lp("/");
+    const to = `${lp("/")}#${galleryHashForSlug(slug)}`;
     if (reduced) {
       rememberCaseStage(slug);
       navigate(to);
@@ -59,7 +105,7 @@ export function V2CaseChrome({
   };
 
   const goHome = () => returnToStageTitle();
-  const goBrandHome = () => returnToStageTitle();
+
 
   const goCase = (targetSlug: string, color: string) => {
     rememberCaseStage(targetSlug);
@@ -72,182 +118,111 @@ export function V2CaseChrome({
     setCrossfade({ color, to });
   };
 
-  /* Same stage hue, light transparency; type picks white/ink for AA on stage. */
-  const chromeFg = readableOn(stageColor, v2Theme.colors.ink, "#ffffff");
-  const chromeOnLight = chromeFg === v2Theme.colors.ink;
-
   return (
     <div
-      className="v2-root"
+      className="v2-root ivy-site ivy-case"
+      id="topo"
       style={{
-        background: stageColor,
+        backgroundColor: "#fff",
+        color: "#000",
         ["--v2-case-stage" as string]: stageColor,
       }}
     >
-      <div
-        className="v2-case-chrome__bar"
-        style={{
-          position: "sticky",
-          top: 0,
-          zIndex: 30,
-          display: "grid",
-          gridTemplateColumns: "auto minmax(0, 1fr) auto",
-          alignItems: "center",
-          columnGap: 12,
-          padding: "var(--v2-space-3) var(--v2-gutter)",
-          background: `color-mix(in srgb, ${stageColor} 78%, transparent)`,
-          color: chromeFg,
-          backdropFilter: "blur(10px)",
-          WebkitBackdropFilter: "blur(10px)",
-          width: "100%",
-          maxWidth: "100%",
-          boxSizing: "border-box",
-        }}
-      >
-        <Link
-          to={lp("/")}
-          aria-label="ivy.DC"
-          onClick={(event) => {
-            event.preventDefault();
-            goBrandHome();
-          }}
-          style={{
-            minHeight: 44,
-            display: "inline-flex",
-            alignItems: "center",
-            lineHeight: 0,
-            flexShrink: 0,
-          }}
-        >
-          <img
-            src="/images/ivy-dc-cx-logo.png"
-            alt="ivy.DC"
-            width={120}
-            height={36}
-            decoding="async"
-            style={{
-              display: "block",
-              height: 28,
-              width: "auto",
-              maxWidth: 96,
-              filter: chromeOnLight
-                ? "brightness(0)"
-                : "brightness(0) invert(1)",
-            }}
-          />
-        </Link>
-        <span
-          className="v2-case-chrome__crumb"
-          style={{
-            fontSize: 13,
-            color: chromeFg,
-            fontWeight: 500,
-            textAlign: "center",
-            overflow: "hidden",
-            textOverflow: "ellipsis",
-            whiteSpace: "nowrap",
-            minWidth: 0,
-            paddingInline: 4,
-          }}
-        >
+      <IvySiteHeader />
+      <div className="ivy-case-chrome">
+        <span className="ivy-case-chrome__crumb" hidden>
           {breadcrumb}
         </span>
+        {sections.length > 0 ? (
+          <nav
+            ref={menu}
+            className="ivy-case-chrome__nav"
+            aria-label={locale === "en" ? "Case sections" : "Seções do case"}
+          >
+            {sections.map((section) => (
+              <a key={section.id} href={`#${section.id}`}>
+                {section.label}
+              </a>
+            ))}
+          </nav>
+        ) : null}
         <Link
-          to={lp("/#work")}
+          to={`${lp("/")}#${galleryHashForSlug(slug)}`}
           onClick={(event) => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
             event.preventDefault();
             goHome();
           }}
-          style={{
-            fontWeight: 600,
-            fontSize: 14,
-            minHeight: 44,
-            display: "inline-flex",
-            alignItems: "center",
-            flexShrink: 0,
-            justifySelf: "end",
-            color: chromeFg,
-          }}
         >
-          {locale === "en" ? "Close" : "Fechar"}
+          {locale === "en" ? "← Projects" : "← Projetos"}
         </Link>
       </div>
 
       <div style={enter.style}>{children}</div>
 
-      <nav
+      <section
+        className="ivy-case-close"
         style={{
-          display: "flex",
-          justifyContent: "space-between",
-          gap: 16,
-          padding: "var(--v2-space-4) var(--v2-gutter) var(--v2-space-5)",
-          borderTop: `1px solid color-mix(in srgb, ${v2Theme.colors.ink} 18%, transparent)`,
-          maxWidth: 1200,
-          margin: "0 auto",
           opacity: enter.style.opacity,
           transition: `opacity ${v2Motion.contentEnterMs}ms ${v2Motion.easeSoft}`,
         }}
-        aria-label={locale === "en" ? "Case navigation" : "Navegação do case"}
       >
-        <Link
-          to={prev ? lp(`/cases/${prev.slug}`) : lp("/#work")}
-          onClick={(event) => {
-            if (!prev) {
-              event.preventDefault();
-              goHome();
-              return;
-            }
-            event.preventDefault();
-            goCase(prev.slug, prev.themeColor);
-          }}
-          style={{
-            fontWeight: 600,
-            minHeight: 44,
-            display: "inline-flex",
-            alignItems: "center",
-          }}
+        <div className="ivy-case-close__row">
+          <small>{t.caseChrome.endStudy}</small>
+          <a href="#topo">
+            <b>{t.caseChrome.backTop}</b>
+          </a>
+        </div>
+        <nav
+          className="ivy-case-close__nav"
+          aria-label={locale === "en" ? "Case navigation" : "Navegação do case"}
         >
-          ←{" "}
-          {prev
-            ? (prev.heroName ?? prev.displayName)
-            : locale === "en"
-              ? "Gallery"
-              : "Galeria"}
-        </Link>
-        {next ? (
           <Link
-            to={lp(`/cases/${next.slug}`)}
+            to={prev ? lp(`/cases/${prev.slug}`) : `${lp("/")}#${galleryHashForSlug(slug)}`}
             onClick={(event) => {
+              if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+              if (!prev) {
+                event.preventDefault();
+                goHome();
+                return;
+              }
               event.preventDefault();
-              goCase(next.slug, next.themeColor);
-            }}
-            style={{
-              fontWeight: 600,
-              minHeight: 44,
-              display: "inline-flex",
-              alignItems: "center",
+              goCase(prev.slug, prev.themeColor);
             }}
           >
-            {next.heroName ?? next.displayName} →
+            ←{" "}
+            {prev
+              ? (prev.heroName ?? prev.displayName)
+              : locale === "en"
+                ? "Gallery"
+                : "Galeria"}
           </Link>
-        ) : (
-          <Link
-            to={lp("/#work")}
-            onClick={(event) => {
-              event.preventDefault();
-              goHome();
-            }}
-            style={{
-              fontWeight: 600,
-              minHeight: 44,
-              display: "inline-flex",
-              alignItems: "center",
-            }}
-          >
-            {locale === "en" ? "Gallery" : "Galeria"} →
-          </Link>
-        )}
-      </nav>
+          {next ? (
+            <Link
+              to={lp(`/cases/${next.slug}`)}
+              onClick={(event) => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+                event.preventDefault();
+                goCase(next.slug, next.themeColor);
+              }}
+            >
+              {next.heroName ?? next.displayName} →
+            </Link>
+          ) : (
+            <Link
+              to={`${lp("/")}#${galleryHashForSlug(slug)}`}
+              onClick={(event) => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+                event.preventDefault();
+                goHome();
+              }}
+            >
+              {locale === "en" ? "Gallery" : "Galeria"} →
+            </Link>
+          )}
+        </nav>
+      </section>
+      <IvySiteFooter />
 
       {crossfade ? (
         <CircleReveal

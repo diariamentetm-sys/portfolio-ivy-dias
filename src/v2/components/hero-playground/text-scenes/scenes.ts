@@ -409,7 +409,11 @@ export async function runJuridico(api: SceneApi) {
   // Measure notice width approximately
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d");
-  if (ctx) ctx.font = `500 16px ${getComputedStyle(document.body).fontFamily}`;
+  if (ctx) {
+    const subtitle = document.querySelector("[data-scene-subtitle], .v2-hero-roles");
+    const style = getComputedStyle(subtitle ?? document.body);
+    ctx.font = `600 ${style.fontSize} ${style.fontFamily}`;
+  }
   const noticeW = (ctx?.measureText(notice).width ?? 110) + 12;
   const noticeLeft = m.centerX - noticeW / 2;
 
@@ -519,7 +523,7 @@ export const SCENE_META: Record<
 > = {
   stakeholder: {
     color: "#C49AFF",
-    label: () => "Stakeholder",
+    label: () => "Product Manager",
     run: runStakeholder,
   },
   designer: {

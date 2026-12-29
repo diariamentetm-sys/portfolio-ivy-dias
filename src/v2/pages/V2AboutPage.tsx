@@ -1,101 +1,245 @@
-import {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type CSSProperties,
-} from "react";
+import { useLayoutEffect, useRef, useState, useEffect, useMemo, type ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { SeoHead } from "../../components/seo/SeoHead";
 import { useLocale } from "../../i18n/LocaleContext";
+import { useApprovedTestimonials, loadApprovedTestimonials } from "../data/approvedTestimonialsStore";
 import { BrandMarquee } from "../components/BrandMarquee";
-import { SiteHeader } from "../components/SiteHeader";
-import { useCircleExit } from "../hooks/useCircleExit";
-import { useNavStageColor } from "../hooks/useNavStageColor";
+import { AboutHighlighter } from "../ivy/AboutHighlighter";
+import { AboutScrollObjects } from "../ivy/AboutScrollObjects";
+import { IvySiteFooter, IvySiteHeader } from "../ivy/IvySiteHeader";
 import { ensureHomeOriginReturn } from "../motion/homeOriginReturn";
-import { v2Theme } from "../tokens/theme";
 import "../tokens/tokens.css";
 
-const LANG_STICKERS: Record<"pt" | "en" | "it", { src: string; alt: string }> = {
-  pt: {
-    src: "/images/v2/stickers/lang-portuguese.png",
-    alt: "Figurinha: EnergiSa ou EnergiZa?",
-  },
-  en: {
-    src: "/images/v2/stickers/lang-english.png",
-    alt: 'Figurinha: "Put that cookie down"',
-  },
-  it: {
-    src: "/images/v2/stickers/lang-italian.png",
-    alt: 'Figurinha: "margheriti"',
-  },
+const careerNotes: Record<string, [string, string]> = {
+  "DC Creative": ["Eu até formatava formulário em PHP.", "I even styled forms in PHP."],
+  "MJV Technology & Innovation": ["Três projetos. Um favorito, o Cashlog.", "Three projects. One favorite, Cashlog."],
+  "Banco BV": ["Foi aqui que me apaixonei por Service Design.", "Where I fell for service design."],
+  "Genial & Banco Pan": ["Do Cascágil ao go!PAN.", "From Wagile to go!PAN."],
+  Stix: ["De 0 a 10, como foi coordenar CX?", "On a scale of 0 to 10, how was leading CX?"],
+  "Claro Brasil": ["45 pessoas no workshop. Todo mundo me ouve?", "45 people in a workshop. Can everyone hear me?"],
+  Vaibes: ["Aguardando a AIMA, abri um estúdio.", "While waiting for AIMA, I started a studio."],
 };
 
-const TIMELINE_PANEL_COLORS = [
-  v2Theme.colors.yellow,
-  v2Theme.colors.orange,
-  v2Theme.colors.lime,
-  v2Theme.colors.cyan,
-  v2Theme.colors.pink,
-] as const;
+function goToSection(id: string) {
+  const section = document.getElementById(id);
+  if (!section) return;
+  section.tabIndex = -1;
+  section.focus({ preventScroll: true });
+  section.scrollIntoView({
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    block: "start",
+  });
+}
 
-const TIMELINE_STICKERS: Record<string, { src: string; alt: string }> = {
-  "DC Creative": {
-    src: "/images/v2/timeline/dc-creative.png",
-    alt: "Figurinha: Ivy criança com paleta e pincel",
-  },
-  "MJV Technology & Innovation": {
-    src: "/images/v2/timeline/mjv.png",
-    alt: "Figurinha: equipe MJV",
-  },
-  "Banco BV": {
-    src: "/images/v2/timeline/feirao-bv.png",
-    alt: "Figurinha: Ivy no Feirão BV com carro coberto de post-its",
-  },
-  "Genial & Banco Pan": {
-    src: "/images/v2/timeline/banco-pan.png",
-    alt: "Figurinha: go!PAN — conversível azul",
-  },
-  "Banco Pan": {
-    src: "/images/v2/timeline/banco-pan.png",
-    alt: "Figurinha: go!PAN — conversível azul",
-  },
-  "Claro Brasil": {
-    src: "/images/v2/timeline/claro.png",
-    alt: "Figurinha: Claro Talk Show",
-  },
-  Stix: {
-    src: "/images/v2/timeline/stix.png?v=3",
-    alt: "Figurinha: Ivy na Stix — workshop com quadro de soluções e post-its",
-  },
-  Vaibes: {
-    src: "/images/v2/timeline/vaibes-sticker.png",
-    alt: "Figurinha: Ivy com senha A287 na espera",
-  },
-};
-
-function timelineStickerFor(company: string) {
+function NextSection({ id, label }: { id: string; label: string }) {
   return (
-    TIMELINE_STICKERS[company] ??
-    Object.entries(TIMELINE_STICKERS).find(
-      ([name]) =>
-        company.toLowerCase().includes(name.toLowerCase()) ||
-        name.toLowerCase().includes(company.toLowerCase()),
-    )?.[1]
+    <button className="ivy-section-next" type="button" aria-label={label}
+      onClick={() => goToSection(id)}>
+      <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3v17m-7-7 7 7 7-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+    </button>
   );
 }
 
-function timelineItemKey(company: string, period: string) {
-  return `${company}-${period}`.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+function Testimonials() {
+  const { t, locale } = useLocale();
+  const en = locale === "en";
+  const approved = useApprovedTestimonials();
+  const items = useMemo(() => {
+    const originals = t.testimonials.items.map((row, i) => ({ ...row, id: "original-" + i }));
+    const seen = new Set<string>();
+    return [...originals, ...approved].filter(row => {
+      const key = (row.name.trim() + "|" + row.quote.trim()).replace(/\s+/g, " ").toLowerCase();
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }, [approved, t.testimonials.items]);
+  const [selected, select] = useState<string | null>(null);
+  const panel = useRef<HTMLDialogElement>(null);
+  const index = items.findIndex(row => row.id === selected);
+  const current = items[index];
+  const move = (step: number) => select(items[(index + step + items.length) % items.length]!.id);
+  const opened = Boolean(current);
+
+  useEffect(() => {
+    const refresh = () => {
+      if (!document.hidden) void loadApprovedTestimonials().catch(() => undefined);
+    };
+    const timer = window.setInterval(refresh, 60000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, []);
+  useLayoutEffect(() => {
+    const dialog = panel.current;
+    if (!opened || !dialog) return;
+    dialog.showModal();
+    document.dispatchEvent(new Event("ivy-cursor-layer"));
+    return () => {
+      dialog.close();
+      document.dispatchEvent(new Event("ivy-cursor-layer"));
+    };
+  }, [opened]);
+  useLayoutEffect(() => {
+    if (panel.current) panel.current.scrollTop = 0;
+  }, [selected]);
+
+  return (
+    <section className="ivy-voices" id="depoimentos" aria-labelledby="ivy-voices-heading">
+      <div className="ivy-voices-title">
+        <h2 id="ivy-voices-heading">{en ? "testimonials" : "depoimentos"}</h2>
+        <p>{en ? "Pick a bubble to read a message." : "Toque em um balão para ler."}</p>
+      </div>
+      <div className="ivy-voices-stack">
+        {items.map((item, i) => (
+          <button key={item.id} type="button" className="ivy-bubble" aria-haspopup="dialog"
+            aria-label={(en ? "Read testimonial by " : "Ler depoimento de ") + item.name}
+            style={{ animationDelay: Math.min(i, 6) * 65 + "ms" }}
+            onClick={() => select(item.id)}>
+            <span className="ivy-bubble-ink">
+              <span className="ivy-dots" aria-hidden="true"><i/><i/><i/></span>
+              <span className="ivy-bubble-name">{item.name.trim().split(/\s+/)[0]}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+      <dialog ref={panel} className="ivy-career-panel ivy-voice-panel" aria-labelledby="ivy-author"
+        onCancel={e => { e.preventDefault(); select(null); }}
+        onClick={e => { if (e.target === e.currentTarget) select(null); }}
+        onKeyDown={e => {
+          if (e.key === "ArrowRight") move(1);
+          if (e.key === "ArrowLeft") move(-1);
+        }}>
+        {current && <div className="ivy-career-body">
+          <div className="ivy-career-bar">
+            <small>{index + 1} / {items.length}</small>
+            <button type="button" aria-label={en ? "Close" : "Fechar"} onClick={() => select(null)}>×</button>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <h3 id="ivy-author">{current.name}</h3>
+            {current.role && <strong>{current.role}</strong>}
+            <p>{current.quote}</p>
+          </div>
+          <nav aria-label={t.testimonials.carouselLabel}>
+            <button type="button" onClick={() => move(-1)}>← {en ? "Previous" : "Anterior"}</button>
+            <button type="button" onClick={() => move(1)}>{en ? "Next" : "Próximo"} →</button>
+          </nav>
+        </div>}
+      </dialog>
+    </section>
+  );
+}
+
+function Words({ text }: { text: string }) {
+  return text.split(/(\s+)/).map((part, index) =>
+    part.trim() ? (
+      <span data-word="" key={`${part}-${index}`}>
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+}
+
+function splitAround(text: string, token: string) {
+  const index = text.indexOf(token);
+  if (index < 0) return null;
+  return {
+    before: text.slice(0, index),
+    token,
+    after: text.slice(index + token.length),
+  };
+}
+
+function AboutIntro({
+  locale,
+  before,
+  after,
+  muted,
+  close,
+}: {
+  locale: "pt" | "en";
+  before: string;
+  after: string;
+  muted: string;
+  close: string;
+}) {
+  const typeBreak = locale === "en" ? "advertising," : "publicidade,";
+  const roleStart =
+    locale === "en" ? "Service Design, Product Discovery" : "Service Designer, Product Discovery";
+  const roleEnd = locale === "en" ? "Customer Experience." : "Customer Experience.";
+  const vision = locale === "en" ? "systems thinking," : "visão sistêmica,";
+  const marked =
+    locale === "en"
+      ? "making the experience work end to end."
+      : "fazer a experiência funcionar de ponta a ponta.";
+
+  const typeSplit = splitAround(after, typeBreak);
+  const greeting = typeSplit && splitAround(typeSplit.before, "Ivy DC");
+  const roleSplit = typeSplit ? splitAround(typeSplit.after, roleStart) : null;
+  const roleTail = roleSplit ? splitAround(roleSplit.after, roleEnd) : null;
+  const visionSplit = splitAround(close, vision);
+  const markSplit = visionSplit ? splitAround(visionSplit.after, marked) : splitAround(close, marked);
+
+  const role: ReactNode = roleSplit && roleTail ? (
+    <em>
+      <Words text={`${roleSplit.token}${roleTail.before}`} />
+      <i className="ivy-about-icon ivy-about-icon--notes" aria-hidden="true" />
+      <Words text={roleTail.token} />
+    </em>
+  ) : (
+    <Words text={after} />
+  );
+
+  return (
+    <p className="ivy-about-intro" data-locale={locale}>
+      <span className="ivy-greeting"><Words text={before} /></span>{" "}
+      {typeSplit && roleSplit && roleTail ? (
+        <>
+          {greeting ? (
+            <>
+              <span className="ivy-greeting"><Words text={greeting.before} /></span>
+              <span className="ivy-greeting ivy-greeting--name"><Words text={greeting.token} /></span>
+              <Words text={greeting.after + typeSplit.token} />
+            </>
+          ) : <Words text={typeSplit.before + typeSplit.token} />}
+          <i className="ivy-about-icon ivy-about-icon--type" aria-hidden="true" />
+          <Words text={roleSplit.before} />
+          {role}
+          <Words text={roleTail.after} />
+        </>
+      ) : (
+        <Words text={after} />
+      )}{" "}
+      <Words text={muted} />{" "}
+      {visionSplit && markSplit ? (
+        <>
+          <Words text={visionSplit.before} />
+          <Words text={visionSplit.token} />
+          <i className="ivy-binoculars" aria-hidden="true" />
+          <Words text={markSplit.before} />
+          <mark>
+            <Words text={markSplit.token} />
+          </mark>
+          <Words text={markSplit.after} />
+        </>
+      ) : (
+        <Words text={close} />
+      )}
+    </p>
+  );
 }
 
 /**
- * @description v2 About — bio, formação, línguas, marcas, trajetória + frentes.
+ * @description v2 About — approved Sobre composition with full locale copy.
  */
 export function V2AboutPage() {
   const { locale, t } = useLocale();
-  const stageColor = useNavStageColor(v2Theme.colors.board);
-  const { exitToHome, busy } = useCircleExit(stageColor);
-  const ink = v2Theme.colors.ink;
 
   useEffect(() => {
     ensureHomeOriginReturn();
@@ -107,365 +251,220 @@ export function V2AboutPage() {
           title: "About | Ivy DC",
           description:
             "About Ivy Dias — CX, Service Design and product experience.",
-          back: "Back to home",
         }
       : {
           title: "Sobre | Ivy DC",
           description:
             "Sobre Ivy Dias — CX, Service Design e experiência de produto.",
-          back: "Voltar à home",
         };
 
-  /* One-stage journey: past → present, masked panels in the same space. */
   const timelineItems = useMemo(
     () => [...t.timeline.items].reverse(),
     [t.timeline.items],
   );
-  const timelineTrackRef = useRef<HTMLDivElement>(null);
-  const [activeTimelineIndex, setActiveTimelineIndex] = useState(0);
-  const activeTimelineItem =
-    timelineItems[activeTimelineIndex] ?? timelineItems[0];
-  const activeTimelineKey = activeTimelineItem
-    ? timelineItemKey(activeTimelineItem.company, activeTimelineItem.period)
-    : "";
+  const [selected, setSelected] = useState<number | null>(null);
+  const panelRef = useRef<HTMLDialogElement>(null);
+  const experience = selected === null ? null : timelineItems[selected];
+  const move = (delta: number) => setSelected(current =>
+    current === null ? null : (current + delta + timelineItems.length) % timelineItems.length
+  );
 
-  useEffect(() => {
-    const track = timelineTrackRef.current;
-    if (!track || timelineItems.length === 0) return;
-
-    const updateActiveFromScroll = () => {
-      const rect = track.getBoundingClientRect();
-      const trackTop = window.scrollY + rect.top;
-      const usable = Math.max(track.offsetHeight - window.innerHeight, 1);
-      const progress = (window.scrollY - trackTop) / usable;
-      const index = Math.min(
-        timelineItems.length - 1,
-        Math.max(0, Math.round(progress * (timelineItems.length - 1))),
-      );
-      setActiveTimelineIndex((prev) => (prev === index ? prev : index));
-    };
-
-    updateActiveFromScroll();
-    window.addEventListener("scroll", updateActiveFromScroll, { passive: true });
-    window.addEventListener("resize", updateActiveFromScroll);
+  const opened = selected !== null;
+  useLayoutEffect(() => {
+    const panel = panelRef.current;
+    if (!opened || !panel) return;
+    panel.showModal();
+    document.dispatchEvent(new Event("ivy-cursor-layer"));
     return () => {
-      window.removeEventListener("scroll", updateActiveFromScroll);
-      window.removeEventListener("resize", updateActiveFromScroll);
+      panel.close();
+      document.dispatchEvent(new Event("ivy-cursor-layer"));
     };
-  }, [timelineItems]);
+  }, [opened]);
+  useLayoutEffect(() => {
+    if (panelRef.current) panelRef.current.scrollTop = 0;
+  }, [selected]);
 
-  const scrollToTimelineIndex = (index: number) => {
-    const track = timelineTrackRef.current;
-    if (!track || timelineItems.length <= 1) {
-      setActiveTimelineIndex(index);
-      return;
-    }
-    const rect = track.getBoundingClientRect();
-    const trackTop = window.scrollY + rect.top;
-    const usable = Math.max(track.offsetHeight - window.innerHeight, 1);
-    const targetY =
-      trackTop + (index / (timelineItems.length - 1)) * usable;
-    window.scrollTo({ top: targetY, behavior: "smooth" });
-    setActiveTimelineIndex(index);
-  };
-
-  const sectionGapStyle = {
-    marginTop: "calc(var(--v2-space-5) + var(--v2-about-section-gap))",
-    paddingTop: "var(--v2-space-4)",
-    borderTop: `1px solid color-mix(in srgb, ${ink} 14%, transparent)`,
-  } as const;
+  const education = useMemo(
+    () => [...t.about.education].reverse(),
+    [t.about.education],
+  );
 
   return (
-    <div className="v2-root v2-board-surface" style={{ minHeight: "100svh" }}>
+    <div className="v2-root ivy-site ivy-about" id="topo">
       <SeoHead
         title={copy.title}
         description={copy.description}
         path="/about"
         locale={locale}
       />
-      <SiteHeader />
-      <main
-        style={{
-          padding: "var(--v2-space-6) 0 var(--v2-space-5)",
-          width: "100%",
-          boxSizing: "border-box",
-          overflowX: "clip",
-        }}
-      >
-        <div
-          style={{
-            paddingInline: "var(--v2-gutter)",
-            maxWidth: 1100,
-            margin: "0 auto",
-            width: "100%",
-            boxSizing: "border-box",
-          }}
-        >
-          <p
-            style={{
-              margin: "0 0 var(--v2-space-4)",
-              fontSize: 13,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              opacity: 0.65,
-              fontFamily: "var(--v2-font-body)",
-            }}
-          >
-            {t.nav.about}
-          </p>
-
-          <p className="v2-about-intro">
-            <span>{t.about.introBefore}</span>{" "}
-            <img
-              className="v2-about-intro__sticker"
-              src="/images/v2/hero/bobs.png?v=2"
-              alt=""
-              aria-hidden
-              loading="eager"
-              decoding="async"
-            />{" "}
-            <span>{t.about.introAfter}</span>{" "}
-            <span className="v2-about-intro__muted">{t.about.introMuted}</span>{" "}
-            <span>{t.about.introClose}</span>
-          </p>
-
-          <section
-            className="v2-about-education"
-            aria-labelledby="v2-about-education"
-            style={sectionGapStyle}
-          >
-            <p id="v2-about-education" className="v2-about-education__label">
-              {t.about.educationLabel}
-            </p>
-            <ul className="v2-about-education__list">
-              {t.about.education.map((item) => (
-                <li key={item.school} className="v2-about-education__card">
-                  <h3 className="v2-about-education__school">{item.school}</h3>
-                  <p className="v2-about-education__degree">{item.degree}</p>
-                  <p className="v2-about-education__period">{item.period}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section
-            aria-labelledby="v2-about-languages"
-            style={sectionGapStyle}
-          >
-            <p
-              id="v2-about-languages"
-              style={{
-                margin: "0 0 var(--v2-space-4)",
-                fontSize: 12,
-                letterSpacing: "0.08em",
-                textTransform: "uppercase",
-                opacity: 0.55,
-                fontFamily: "var(--v2-font-body)",
-                fontWeight: 500,
-              }}
-            >
-              {t.about.languagesLabel}
-            </p>
-
-            <ul className="v2-about-languages">
-              {t.about.languages.map((lang) => {
-                const sticker = LANG_STICKERS[lang.id];
-                return (
-                  <li
-                    key={lang.id}
-                    className="v2-about-languages__card"
-                    tabIndex={0}
-                  >
-                    <img
-                      className="v2-about-languages__sticker"
-                      src={sticker.src}
-                      alt={sticker.alt}
-                      loading="eager"
-                      decoding="async"
-                    />
-                    <div className="v2-about-languages__copy">
-                      <h3 className="v2-about-languages__name">{lang.name}</h3>
-                      <p className="v2-about-languages__level">{lang.level}</p>
-                      <ul className="v2-about-languages__bullets">
-                        <li>{lang.body}</li>
-                      </ul>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-
-          <p
-            style={{
-              margin: "calc(50px + var(--v2-about-section-gap)) 0 var(--v2-space-3)",
-              fontSize: 12,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              opacity: 0.55,
-              fontFamily: "var(--v2-font-body)",
-              fontWeight: 500,
-            }}
-          >
-            {t.about.brandsLabel}
-          </p>
-        </div>
-
-        <BrandMarquee label={t.about.brandsLabel} />
-
-        <section
-          className="v2-about-timeline-section"
-          aria-labelledby="v2-about-timeline"
-        >
-          <div
-            ref={timelineTrackRef}
-            className="v2-about-timeline-track"
-            style={
-              {
-                "--v2-timeline-count": timelineItems.length,
-              } as CSSProperties
-            }
-          >
-            <div className="v2-about-timeline">
-              <div className="v2-about-timeline-section__head">
-                <p className="v2-about-timeline-section__eyebrow">
-                  {t.nav.timeline}
-                </p>
-                <h2
-                  id="v2-about-timeline"
-                  className="v2-about-timeline-section__title"
-                >
-                  {t.timeline.title}
-                </h2>
-              </div>
-
-              <div className="v2-about-timeline__body">
-                <nav
-                  className="v2-about-timeline__years"
-                  aria-label={t.nav.timeline}
-                >
-                  {timelineItems.map((item, index) => {
-                    const key = timelineItemKey(item.company, item.period);
-                    const active = key === activeTimelineKey;
-                    return (
-                      <button
-                        key={key}
-                        type="button"
-                        className={
-                          active
-                            ? "v2-about-timeline__year is-active"
-                            : "v2-about-timeline__year"
-                        }
-                        aria-current={active ? "true" : undefined}
-                        onClick={() => scrollToTimelineIndex(index)}
-                      >
-                        <h3 className="v2-about-timeline__year-label">
-                          {item.period}
-                        </h3>
-                      </button>
-                    );
-                  })}
-                </nav>
-
-                <div className="v2-about-timeline__stage" aria-live="polite">
-                  {timelineItems.map((item, index) => {
-                    const key = timelineItemKey(item.company, item.period);
-                    const active = index === activeTimelineIndex;
-                    const panelColor =
-                      TIMELINE_PANEL_COLORS[index % TIMELINE_PANEL_COLORS.length];
-                    const sticker = timelineStickerFor(item.company);
-                    return (
-                      <article
-                        key={key}
-                        className={
-                          active
-                            ? "v2-about-timeline__panel is-active"
-                            : "v2-about-timeline__panel"
-                        }
-                        style={
-                          {
-                            "--v2-timeline-panel": panelColor,
-                          } as CSSProperties
-                        }
-                        aria-hidden={active ? undefined : true}
-                        tabIndex={active ? 0 : undefined}
-                      >
-                        <div className="v2-about-timeline__copy">
-                          {sticker ? (
-                            <img
-                              className="v2-about-timeline__sticker"
-                              src={sticker.src}
-                              alt={sticker.alt}
-                              loading="lazy"
-                              decoding="async"
-                            />
-                          ) : null}
-                          <h2 className="v2-about-timeline__company">
-                            {item.company}
-                          </h2>
-                          <p className="v2-about-timeline__role">{item.role}</p>
-                          <p className="v2-about-timeline__scope">
-                            {item.scope}
-                          </p>
-                        </div>
-                      </article>
-                    );
-                  })}
-                </div>
-              </div>
+      <IvySiteHeader />
+      <AboutHighlighter key={locale} />
+      <AboutScrollObjects />
+      <main>
+        <section className="ivy-about-hero" id="sobre">
+          <div className="ivy-about-stage">
+            <div className="ivy-about-copy">
+              <h1>{t.nav.about}</h1>
+              <AboutIntro
+                locale={locale}
+                before={t.about.introBefore}
+                after={t.about.introAfter}
+                muted={t.about.introMuted}
+                close={t.about.introClose}
+              />
+              <div className="ivy-about-pen" aria-hidden="true" />
+            </div>
+            <div className="ivy-about-meta">
+              <span>Porto / Portugal</span>
+              <button type="button" className="ivy-scroll-next"
+                aria-label={locale === "en" ? "Continue reading" : "Continuar a leitura"}
+                onClick={event => {
+                  const hero = event.currentTarget.closest("#sobre");
+                  if (hero?.classList.contains("is-ready") && !hero.classList.contains("intro-complete")) {
+                    window.scrollBy({ top: window.innerHeight * .42, behavior: "smooth" });
+                  } else {
+                    goToSection("trajetoria");
+                  }
+                }}>
+                <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3v17m-7-7 7 7 7-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <span className="ivy-scroll-tip">{locale === "en" ? "Scroll to discover" : "Role para descobrir"}</span>
+              </button>
             </div>
           </div>
         </section>
 
-        <div
-          style={{
-            paddingInline: "var(--v2-gutter)",
-            maxWidth: 1100,
-            margin: "0 auto",
-            width: "100%",
-            boxSizing: "border-box",
-          }}
-        >
-          <section
-            className="v2-about-fronts-section"
-            aria-labelledby="v2-about-fronts"
-            style={sectionGapStyle}
+        <section className="ivy-about-path" id="trajetoria">
+          <div className="ivy-career" role="group" aria-label={t.nav.timeline}>
+            <div className="ivy-career-heading">
+              <h2>{t.nav.timeline}</h2>
+              <p>{locale === "en" ? "Pick a note" : "Escolha um post-it"}</p>
+              <svg viewBox="0 0 98 44" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 5C11 37 52 46 90 12M69 14L93 9L86 32" />
+              </svg>
+            </div>
+            {timelineItems.map((item, index) => (
+              <button
+                key={item.period}
+                type="button"
+                id={`etapa${index}`}
+                className="ivy-career-note"
+                aria-haspopup="dialog"
+                aria-controls="career-detail"
+                onClick={(event) => {
+                  event.currentTarget.focus({ preventScroll: true });
+                  setSelected(index);
+                }}
+              >
+                <span>
+                  <small>{String(index + 1).padStart(2, "0")} / {item.period}</small>
+                  <strong>{careerNotes[item.company]?.[locale === "en" ? 1 : 0] ?? item.role}</strong>
+                  <b>{item.company.startsWith("MJV") ? "MJV" : item.company}</b>
+                </span>
+              </button>
+            ))}
+          </div>
+          <dialog
+            ref={panelRef}
+            id="career-detail"
+            className="ivy-career-panel"
+            aria-labelledby="career-title"
+            onCancel={event => { event.preventDefault(); setSelected(null); }}
+            onClick={event => { if (event.target === event.currentTarget) setSelected(null); }}
+            onKeyDown={event => {
+              if (event.altKey || event.ctrlKey || event.metaKey) return;
+              if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+                event.preventDefault();
+                move(event.key === "ArrowRight" ? 1 : -1);
+              }
+            }}
           >
-            <h2 id="v2-about-fronts" className="v2-about-fronts-section__title">
-              {t.about.frontsTitle}
-            </h2>
-            <ul className="v2-about-fronts">
-              {t.specialties.items.map((item) => (
-                <li key={item.num} className="v2-about-fronts__card">
-                  <p className="v2-about-fronts__num">{item.num}</p>
-                  <h3 className="v2-about-fronts__title">{item.title}</h3>
-                  <p className="v2-about-fronts__desc">{item.desc}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
+            {experience && selected !== null && (
+              <div className="ivy-career-body">
+                <div className="ivy-career-bar">
+                  <small>{String(selected + 1).padStart(2, "0")} / {experience.period}</small>
+                  <button type="button" onClick={() => setSelected(null)}
+                    aria-label={locale === "en" ? "Close" : "Fechar"}>×</button>
+                </div>
+                <div aria-live="polite" aria-atomic="true">
+                  <h3 id="career-title">{experience.company}</h3>
+                  <strong>{experience.role}</strong>
+                  <p>{experience.scope}</p>
+                </div>
+                <nav aria-label={locale === "en" ? "Career history" : "Trajetória"}>
+                  <button type="button" onClick={() => move(-1)}>← {locale === "en" ? "Previous" : "Anterior"}</button>
+                  <small>{selected + 1} / {timelineItems.length}</small>
+                  <button type="button" onClick={() => move(1)}>{locale === "en" ? "Next" : "Próxima"} →</button>
+                </nav>
+              </div>
+            )}
+          </dialog>
+          <NextSection id="frentes" label={locale === "en" ? "Expertise" : "Áreas de atuação"} />
+        </section>
 
-          <p style={{ marginTop: "var(--v2-space-5)" }}>
-            <button
-              type="button"
-              onClick={() => void exitToHome()}
-              disabled={busy}
-              style={{
-                border: "none",
-                background: "transparent",
-                padding: 0,
-                font: "inherit",
-                fontWeight: 600,
-                color: "inherit",
-                cursor: busy ? "wait" : "pointer",
-                minHeight: 44,
-              }}
-            >
-              ← {copy.back}
-            </button>
-          </p>
-        </div>
+        <section className="ivy-about-fronts" id="frentes">
+          <div>
+            <h2>{locale === "en" ? "Bottom line," : "Resumo da ópera,"}</h2>
+            <p>
+              {locale === "en"
+                ? "I can be really good on these fronts"
+                : "posso ser muito boa atuando nessas frentes"}
+            </p>
+          </div>
+          <div>
+            {t.specialties.items.map((item, index) => (
+              <details key={item.num} open={index === 0}>
+                <summary>
+                  <small>{item.num}</small> {item.title}
+                </summary>
+                <p>{item.desc}</p>
+              </details>
+            ))}
+          </div>
+          <NextSection id="formacao" label={locale === "en" ? "Education" : "Formação"} />
+        </section>
+
+        <section className="ivy-about-study" id="formacao">
+          <h2>{t.about.educationLabel}</h2>
+          <div className="ivy-about-cards ivy-about-cards--study">
+            {education.map((item) => (
+              <article className="ivy-about-card" key={item.school}>
+                <small>{item.period}</small>
+                <div>
+                  <h3>{item.school}</h3>
+                  <p>{item.degree}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <NextSection id="idiomas" label={locale === "en" ? "Languages" : "Idiomas"} />
+          <h2 id="idiomas">{t.about.languagesLabel}</h2>
+          <div className="ivy-about-cards ivy-about-cards--lang">
+            {t.about.languages.map((lang) => (
+              <article className="ivy-about-card" key={lang.id}>
+                <small>{lang.level}</small>
+                <div>
+                  <h3>{lang.name}</h3>
+                  <p>{lang.body}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <NextSection id="marcas" label={locale === "en" ? "Brands" : "Marcas"} />
+          <h2 id="marcas">{t.about.brandsLabel}</h2>
+          <BrandMarquee label={t.about.brandsLabel} />
+          <NextSection id="depoimentos" label={locale === "en" ? "Testimonials" : "Depoimentos"} />
+          <Testimonials />
+          <NextSection id="rodape" label={locale === "en" ? "Contact" : "Contato"} />
+        </section>
       </main>
+      <IvySiteFooter contactLead />
+      <p className="ivy-about-home">
+        <Link to={`/${locale}`}>
+          {locale === "en" ? "← Back to home" : "← Voltar à home"}
+        </Link>
+      </p>
     </div>
   );
 }
