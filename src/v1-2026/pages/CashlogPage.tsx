@@ -207,7 +207,7 @@ export function CashlogPage() {
         />
       </CaseSection>
 
-      <CaseQuote quote={<RiskMark closing text={caseData.quote} phrase={locale === "en" ? "support strategic decisions" : "suportar as decisões estratégicas"} />} maxWidth="max-w-3xl" showSticker />
+      <CaseQuote quote={<RiskMark closing text={caseData.quote} phrase={locale === "en" ? ["support strategic decisions","intuitive for operational staff"] : ["suportar as decisões estratégicas","intuitiva para colaboradores operacionais"]} />} maxWidth="max-w-3xl" showSticker />
     </CaseStudyLayout>
   );
 }

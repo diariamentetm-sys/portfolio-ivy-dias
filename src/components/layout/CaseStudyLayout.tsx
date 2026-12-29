@@ -1,4 +1,4 @@
-import { RiskMark } from "../cases/RiskMark";
+import { RiskMark, useCasePen } from "../cases/RiskMark";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useContent } from "../../content/ContentContext";
@@ -28,6 +28,7 @@ export function CaseStudyLayout({
   const chromeMode = useCaseChromeMode();
   const caseName = useCaseChromeName();
   const { locale, t } = useLocale();
+  const penRoot = useCasePen(config.id, locale, config.about.join("\n"));
   const lp = useLocalizedPath();
   const { content } = useContent();
   const project = getManagedProject(content.projects, config.id);
@@ -47,7 +48,7 @@ export function CaseStudyLayout({
   if (chromeMode === "v2") {
     const contextName = caseName ?? config.title;
     return (
-      <div className="v2-legacy-case-body">
+      <div ref={penRoot} className="v2-legacy-case-body">
         <section
           className="v2-case-section ivy-case-dark"
           id="contexto"
@@ -220,15 +221,15 @@ export function CaseStudyLayout({
   );
 }
 
-const contextHighlights: Record<string, { pt: string; en: string }> = {
-  "cashlog": { pt: "otimizar a aprovação de demandas", en: "optimize investment line demand approval" },
-  "claro": { pt: "o que o cliente precisava ver primeiro", en: "what customers should see first" },
-  "eskgo": { pt: "publiquei na Vercel em dois dias", en: "deployed it to production on Vercel" },
-  "unilever": { pt: "autonomia dos funcionários operacionais", en: "giving Unilever factory workers autonomy" },
-  "etitulo": { pt: "liderei a squad de CX", en: "led a CX squad" },
-  "bbnk": { pt: "operações rápidas e seguras", en: "fast, secure operations" },
-  "gopan": { pt: "priorização de cada sprint", en: "sprint planning" },
-  "trusthub": { pt: "simplificar a gestão financeira", en: "simplify financial management" },
-  "policia-federal": { pt: "alinhar especialistas de diversas regiões", en: "align specialists from many regions" },
-  "gerenciador-de-riscos-com-ai": { pt: "consultavam e conferiam informações", en: "found and verified information" },
+const contextHighlights: Record<string, { pt: string[]; en: string[] }> = {
+  "cashlog": { pt: ["otimizar a aprovação de demandas","8 perfis distintos"], en: ["optimize investment line demand approval","8 distinct user profiles"] },
+  "claro": { pt: ["o que o cliente precisava ver primeiro","discovery dos cards de venda"], en: ["what customers should see first","discovery for the sales cards"] },
+  "eskgo": { pt: ["publiquei na Vercel em dois dias","com apoio de IA"], en: ["deployed it to production on Vercel","built the app with AI tools"] },
+  "unilever": { pt: ["autonomia dos funcionários operacionais","validar hipóteses"], en: ["giving Unilever factory workers autonomy","validate hypotheses"] },
+  "etitulo": { pt: ["liderei a squad de CX","Product Discovery"], en: ["led a CX squad","product discovery"] },
+  "bbnk": { pt: ["operações rápidas e seguras","banking as a service"], en: ["fast, secure operations","banking-as-a-service"] },
+  "gopan": { pt: ["priorização de cada sprint","financiamento de veículos para parceiros e clientes"], en: ["sprint planning","vehicle financing experiences for partners and customers"] },
+  "trusthub": { pt: ["simplificar a gestão financeira","arquitetura da informação"], en: ["simplify financial management","information architecture"] },
+  "policia-federal": { pt: ["alinhar especialistas de diversas regiões","a jornada futura"], en: ["align specialists from many regions","the future journey"] },
+  "gerenciador-de-riscos-com-ai": { pt: ["consultavam e conferiam informações","orientar os testes do assistente"], en: ["found and verified information","guide testing of the assistant"] },
 };

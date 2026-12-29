@@ -88,7 +88,7 @@ export function TrusthubPage() {
 
       <CaseQuote
         label={copy.challengeLabel}
-        quote={<RiskMark closing text={copy.challenge} phrase={locale === "en" ? "a way to build trust" : "uma forma de transmitir segurança"} />}
+        quote={<RiskMark closing text={copy.challenge} phrase={locale === "en" ? ["a way to build trust","cut through the red tape","the accountability business owners expected"] : ["uma forma de transmitir segurança","descomplicar serviços","o rigor que esses empreendedores esperavam"]} />}
         maxWidth="max-w-3xl"
       />
     </CaseStudyLayout>

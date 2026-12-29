@@ -1864,7 +1864,7 @@ export function RiskaiPage() {
         maxWidth="max-w-3xl"
         showSticker
       >
-        <p>{copy.closeBody}</p>
+        <p><RiskMark closing text={copy.closeBody} phrase={locale === "en" ? "from the first question to the source check" : "da dúvida inicial à conferência da fonte"} /></p>
       </CaseQuote>
     </CaseStudyLayout>
   );

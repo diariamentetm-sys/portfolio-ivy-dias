@@ -365,7 +365,7 @@ export function EtituloPage() {
 
       <CaseQuote
         label={page.sections.closing.kicker}
-        quote={<RiskMark closing text={`${page.sections.closing.titleBefore}${page.sections.closing.titleAccent}`} phrase={locale === "en" ? "barriers in the voter’s digital experience" : "dificuldades de acesso enfrentadas pelo cidadão"} />}
+        quote={<RiskMark closing text={`${page.sections.closing.titleBefore}${page.sections.closing.titleAccent}`} phrase={locale === "en" ? ["barriers in the voter’s digital experience","connecting each stage of discovery"] : ["dificuldades de acesso enfrentadas pelo cidadão","conectar as etapas do discovery"]} />}
         showSticker
         maxWidth="max-w-3xl"
       />

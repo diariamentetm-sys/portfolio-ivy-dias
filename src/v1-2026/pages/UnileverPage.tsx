@@ -1116,7 +1116,7 @@ export function UnileverPage() {
 
       <CaseQuote
         label={copy.closingLabel}
-        quote={<RiskMark closing text={copy.closingQuote} phrase={locale === "en" ? "what each activity needed to leave behind for the next" : "o que cada atividade precisava deixar para a seguinte"} />}
+        quote={<RiskMark closing text={copy.closingQuote} phrase={locale === "en" ? ["what each activity needed to leave behind for the next","watched nine people"] : ["o que cada atividade precisava deixar para a seguinte","observar nove pessoas"]} />}
         maxWidth="max-w-3xl"
         showSticker
       />

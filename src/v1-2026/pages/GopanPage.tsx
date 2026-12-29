@@ -343,7 +343,7 @@ export function GopanPage() {
         </figure>
       </CaseBlockSection>
 
-      <CaseQuote quote={<RiskMark closing text={copy.closingQuote} phrase={locale === "en" ? "vehicle financing works from end to end" : "financiamento de veículos de ponta a ponta"} />} maxWidth="max-w-3xl" showSticker />
+      <CaseQuote quote={<RiskMark closing text={copy.closingQuote} phrase={locale === "en" ? ["vehicle financing works from end to end","what each person needed at each stage","shape ideas for new digital products"] : ["financiamento de veículos de ponta a ponta","o que cada um precisava em cada etapa","dar forma a produtos digitais que ainda não existiam"]} />} maxWidth="max-w-3xl" showSticker />
     </CaseStudyLayout>
   );
 }
