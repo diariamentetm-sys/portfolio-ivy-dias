@@ -42,6 +42,18 @@ function NextSection({ id, label }: { id: string; label: string }) {
   );
 }
 
+function replayDots(bubble: HTMLButtonElement) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const dots = bubble.querySelector<HTMLElement>(".ivy-dots");
+  if (!dots) return;
+  dots.style.setProperty("--beat", "0s");
+  const points = dots.querySelectorAll("i");
+  points.forEach(point => { point.style.animationName = "none"; });
+  // Flush once per bubble so even rapid re-entry restarts the same CSS sequence.
+  void dots.offsetWidth;
+  points.forEach(point => { point.style.removeProperty("animation-name"); });
+}
+
 function Testimonials() {
   const { t, locale } = useLocale();
   const en = locale === "en";
@@ -97,6 +109,12 @@ function Testimonials() {
       <div className="ivy-voices-stack">
         {items.map((item, i) => (
           <button key={item.id} type="button" className="ivy-bubble" aria-haspopup="dialog"
+            onPointerEnter={event => {
+              if (event.pointerType === "mouse") replayDots(event.currentTarget);
+            }}
+            onFocus={event => {
+              if (event.currentTarget.matches(":focus-visible")) replayDots(event.currentTarget);
+            }}
             aria-label={(en ? "Read testimonial by " : "Ler depoimento de ") + item.name}
             style={{ animationDelay: Math.min(i, 6) * 65 + "ms" }}
             onClick={() => select(item.id)}>
