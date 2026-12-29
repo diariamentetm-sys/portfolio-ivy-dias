@@ -163,11 +163,25 @@ function play(id,trigger){
  const session=current
  audio=new Audio(src('disco.mp3'));audio.play().catch(()=>{if(session===current)msg('Som indisponível')})
  const stage=node('inset:0;background:#03031b;overflow:hidden')
- run(stage,[{opacity:0},{opacity:1,offset:.06},{opacity:1,offset:.8},{opacity:0}],10000,0,'ease-in-out')
- const crowd=document.createElement('video');crowd.playsInline=crowd.muted=crowd.loop=true;crowd.poster=src('gatos-na-pista.jpg');crowd.src=src('gatos-na-pista.mp4')
- crowd.style.cssText='width:100%;height:100%;object-fit:contain;opacity:.78'
- stage.append(crowd)
- if(!low)crowd.play().catch(()=>{crowd.removeAttribute('src');crowd.load()})
+ const duration=584/30*1000
+ const crowd=document.createElement('video')
+ crowd.playsInline=crowd.defaultMuted=crowd.muted=true
+ crowd.src=src('gatos-wide.mp4')
+ crowd.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.85'
+ // Extend the lighting beyond the widescreen frame without cropping the cats.
+ const glow=document.createElement('canvas')
+ glow.width=72;glow.height=39
+ glow.style.cssText='position:absolute;inset:-10%;width:120%;height:120%;filter:blur(32px);opacity:.65'
+ const light=glow.getContext('2d')
+ const illuminate=()=>{if(light&&crowd.readyState>=2)light.drawImage(crowd,0,0,72,39)}
+ stage.append(glow,crowd)
+ const finish=()=>{if(current===session)stop()}
+ crowd.onended=crowd.onerror=finish
+ crowd.ontimeupdate=illuminate
+ crowd.onloadeddata=illuminate
+ audio.loop=true
+ if(low){crowd.preload='auto';later(finish,duration)}
+ else crowd.play().catch(finish)
  const rays=document.createElement('div');stage.append(rays)
  rays.style.cssText='position:absolute;inset:0;background:linear-gradient(#03003299,transparent 70%),repeating-conic-gradient(from 25deg at 50% 20%,transparent 0deg 9deg,#6855ff42 10deg,transparent 12deg)'
  const sphere=node('top:0;left:50%;translate:-50% 0;width:min(55vw,37vh);aspect-ratio:1;filter:drop-shadow(0 0 18px #8274fe)','canvas')
@@ -206,9 +220,9 @@ function play(id,trigger){
  spin(start)
  }
  texture.src=src('fx.png')
- run(sphere,low?[{opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.82},{opacity:0}]:[{transform:'translateY(-110%)',opacity:0},{transform:'none',opacity:1,offset:.1},{transform:'none',opacity:1,offset:.84},{transform:'translateY(-110%)',opacity:0}],10000,0,'ease-in-out')
+ run(sphere,low?[{opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.82},{opacity:0}]:[{transform:'translateY(-110%)',opacity:0},{transform:'none',opacity:1,offset:.1},{transform:'none',opacity:1,offset:.84},{transform:'translateY(-110%)',opacity:0}],duration,0,'ease-in-out')
  if(!low){
- for(let i=0;i<42;i++){let p=node('width:4px;height:4px;border-radius:50%;background:white;box-shadow:0 0 12px 4px hsl('+i*43+' 100% 65%);left:'+Math.random()*100+'%;top:'+Math.random()*100+'%');run(p,[{opacity:0},{opacity:1,translate:'62px 35px'},{opacity:0,translate:'-80px 75px'}],1900,i*5);anim.at(-1).effect.updateTiming({iterations:5})}
+ for(let i=0;i<42;i++){let p=node('width:4px;height:4px;border-radius:50%;background:white;box-shadow:0 0 12px 4px hsl('+i*43+' 100% 65%);left:'+Math.random()*100+'%;top:'+Math.random()*100+'%');run(p,[{opacity:0},{opacity:1,translate:'62px 35px'},{opacity:0,translate:'-80px 75px'}],1900,i*5);anim.at(-1).effect.updateTiming({iterations:10})}
  }
  const noteLayers=new Map()
  const board=root.getBoundingClientRect()
@@ -227,7 +241,7 @@ function play(id,trigger){
    {opacity:normalOpacity*.5,offset:.12},
    {opacity:normalOpacity*.5,offset:.76,easing:'ease-in-out'},
    {opacity:normalOpacity},
- ],9700,0,'linear')
+ ],duration-300,0,'linear')
  if(low)return
  const bounds=paper.getBoundingClientRect()
  const x=bounds.left-board.left,y=bounds.top-board.top
@@ -241,16 +255,19 @@ function play(id,trigger){
  const targetY=maxY*(.5+.43*Math.sin(angle*2+phase))
  return {translate:drift*(targetX-x)+'px '+drift*(targetY-y)+'px'}
  })
- run(paper,keyframes,7372,0,'linear')
+ run(paper,keyframes,duration*.74,0,'linear')
  })
  extra=()=>{
+ crowd.onended=crowd.onerror=crowd.onloadeddata=crowd.ontimeupdate=null
  crowd.pause()
+ crowd.removeAttribute('src')
+ crowd.load()
  for(const [layer,state] of noteLayers){
    layer.style.zIndex=state.zIndex
    layer.inert=state.inert
  }
  }
- later(stop,10000)
+
  }else{
    // All coordinates are in hero pixels, including transformed gallery tiles.
    const box=root.getBoundingClientRect()
