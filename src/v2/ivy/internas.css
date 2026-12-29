@@ -312,7 +312,10 @@ body:has(.ivy-career-panel[open]) { overflow: hidden; }
   font: 700 14px/1.2 var(--ivy-font);
   cursor: pointer;
 }
-.ivy-career-panel nav button:last-child { background: var(--ivy-lime); }
+.ivy-career-panel nav button:last-child:enabled:not(:hover) {
+  background: var(--ivy-lime);
+  color: var(--ivy-ink);
+}
 .ivy-career-panel nav small { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ivy-career-panel::backdrop { background: rgb(7 9 30 / .45); }
 .ivy-career-panel > .ivy-career-body { background: white; border-radius: inherit; padding: clamp(22px, 4vw, 40px); }
