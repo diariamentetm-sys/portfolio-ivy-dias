@@ -1,3 +1,4 @@
+import { BoardCrew, assemble, positionCrew, introMs } from "./BoardCrew";
 import {
   useCallback,
   useEffect,
@@ -74,7 +75,7 @@ export function IvyGallery({
   });
   const [origin, setOrigin] = useState(visible.current);
   const animation = useRef(0);
-  const [size, setSize] = useState({ w: 1280, h: 760 });
+  const [size, setSize] = useState(() => ({ w: typeof window === "undefined" ? 1280 : window.innerWidth, h: typeof window === "undefined" ? 760 : window.innerHeight }));
   const [offsets, setOffsets] = useState<Record<string, { x: number; y: number }>>({});
   const dragRef = useRef<{
     id: string;
@@ -351,6 +352,10 @@ export function IvyGallery({
 
   const sheetsRef = useRef<HTMLDivElement>(null);
   const entered = useRef(false);
+  useLayoutEffect(() => {
+    const layer = sheetsRef.current;
+    if (layer && progress === 1) positionCrew(layer, destination > 0, papers.find(p => p?.green) ?? undefined);
+  }, [papers, destination, progress]);
   const settled = progress === 1;
   useLayoutEffect(() => {
     const layer = sheetsRef.current;
@@ -386,23 +391,18 @@ export function IvyGallery({
     let frame = 0;
     let last = performance.now();
 
-    // Only the inner paper moves. Gallery coordinates and drag hit areas stay fixed.
+    const crew = layer.parentElement?.querySelector(".ivy-crew");
     if (!entered.current && !location.hash && !motion.matches && !destination) {
-      intro = notes.map((note, i) => {
-        const delay = note.dataset.green ? 620 : 510 * i / notes.length + (i % 4) * 23;
-        return note.animate([
-          { opacity: 0, transform: `translateY(-76%) rotate(${i % 2 ? -13 : 11}deg) scale(.8)` },
-          { opacity: 1, transform: "translateY(4%) scale(1.02)", offset: .78 },
-          { opacity: 1, transform: "none" },
-        ], { delay, duration: 360, easing: "cubic-bezier(.2,.72,.32,1)", fill: "backwards" });
-      });
+      crew?.setAttribute("data-assembling", "");
+      intro = assemble(layer, notes);
     }
     const finishIntro = () => {
       entered.current = true;
       intro.forEach(a => a.cancel());
       intro = [];
+      crew?.removeAttribute("data-assembling");
     };
-    const introEnd = window.setTimeout(finishIntro, 1010);
+    const introEnd = window.setTimeout(finishIntro, introMs);
     if (destination || motion.matches || location.hash) entered.current = true;
     const lift = (note?: HTMLElement) => {
       if (note === lifted) return;
@@ -476,6 +476,7 @@ export function IvyGallery({
     return () => {
       clearTimeout(timer);
       clearTimeout(introEnd);
+      crew?.removeAttribute("data-assembling");
       cancelAnimationFrame(frame);
       intro.forEach(a => a.cancel());
       clearSleep(false);
@@ -525,6 +526,7 @@ export function IvyGallery({
           ↓ {locale === "en" ? "Projects" : "Projetos"}
         </a>
       )}
+      <BoardCrew />
       <div ref={sheetsRef} className="ivy-home__papers" aria-hidden="true">
         {papers.map((paper, index) => paper && (
           <button
