@@ -45,7 +45,53 @@ export function CaseSectionMenu({ sections, locale }: {
   const measure = useRef<HTMLDivElement>(null);
   const [starts, setStarts] = useState([0]);
   const [anchor, setAnchor] = useState(0);
+  const browsing = useRef(false);
+  const [activeId, setActiveId] = useState("");
   const en = locale === "en";
+
+  useLayoutEffect(() => {
+    const bar = menu.current?.parentElement;
+    if (!bar) return;
+    const nodes = sections.map(section => document.getElementById(section.id));
+    let frame = 0;
+    let current = -1;
+    let scrolled = false;
+    const sync = () => {
+      frame = 0;
+      // Account for the sticky bar and the site's anchor offset.
+      const line = Math.max(80, bar.offsetHeight + 24);
+      let index = -1;
+      nodes.forEach((node, i) => {
+        if (node && node.getClientRects().length && node.getBoundingClientRect().top <= line) index = i;
+      });
+      if (index !== current || (scrolled && browsing.current)) {
+        setActiveId(sections[index]?.id ?? "");
+        setAnchor(Math.max(0, index));
+        browsing.current = false;
+        current = index;
+      }
+      scrolled = false;
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(sync);
+    };
+    const onScroll = () => {
+      scrolled = true;
+      schedule();
+    };
+    const observer = new ResizeObserver(schedule);
+    nodes.forEach(node => { if (node) observer.observe(node); });
+    observer.observe(bar);
+    sync();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [sections]);
 
   useLayoutEffect(() => {
     const nav = menu.current;
@@ -96,7 +142,7 @@ export function CaseSectionMenu({ sections, locale }: {
       <button type="button" className="ivy-case-chrome__step"
         aria-label={back ? (en ? "Previous sections" : "Seções anteriores") : (en ? "Next sections" : "Próximas seções")}
         aria-disabled={target === undefined}
-        onClick={() => { if (target !== undefined) setAnchor(target); }}>
+        onClick={() => { if (target !== undefined) { browsing.current = true; setAnchor(target); } }}>
         <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <path d={back ? "M13 4l-6 6 6 6" : "M7 4l6 6-6 6"} stroke="currentColor"
             strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -112,7 +158,7 @@ export function CaseSectionMenu({ sections, locale }: {
       {step(-1)}
       <div className="ivy-case-chrome__links" aria-live="polite" aria-atomic="true">
         {sections.slice(starts[page], starts[page + 1]).map(s => (
-          <a key={s.id} href={`#${s.id}`} onClick={() => setAnchor(sections.indexOf(s))}>{s.label}</a>
+          <a key={s.id} href={`#${s.id}`} aria-current={activeId === s.id ? "location" : undefined} onClick={() => setAnchor(sections.indexOf(s))}>{s.label}</a>
         ))}
       </div>
       {step(1)}
