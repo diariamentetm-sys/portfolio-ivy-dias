@@ -11,7 +11,9 @@
 .ivy-crew[data-project] .ivy-peer:nth-child(1) .ivy-roam{animation-delay:-6s}
 .ivy-crew[data-project] .ivy-peer:nth-child(2) .ivy-roam{animation-delay:-11s}
 .ivy-roam svg{width:17px;height:20px}
-.ivy-peer[data-flip] span{left:auto;right:5px;top:7px}
+.ivy-crew .ivy-peer[data-flip] .ivy-roam svg{transform:scaleX(-1)}
+.ivy-crew .ivy-peer[data-flip] .ivy-roam span{left:auto;right:22px;top:4px;border-radius:12px 4px 12px 12px}
+.ivy-home__board:has(.ivy-crew[data-assembling]) .ivy-home__rail-slot{transition:none}
 .ivy-home__board:has(.ivy-crew[data-pending]) :is(.ivy-home__papers,.ivy-home__rail-slot,.ivy-crew,.ivy-home__sub,.ivy-home__down){visibility:hidden}
 .ivy-crew[data-assembling] .ivy-peer .ivy-roam{animation:none}
 @media(max-width:739px){

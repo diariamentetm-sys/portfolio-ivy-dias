@@ -125,7 +125,7 @@ export function IvyGallery({
       return;
     }
     setProgress(0);
-    const duration = next === 0 ? 820 : 680;
+    const duration = next === 0 ? 420 : 680;
     const begin = performance.now();
     const tick = (now: number) => {
       const t = clamp01((now - begin) / duration);
@@ -351,7 +351,7 @@ export function IvyGallery({
   }, [boardRef, current, destination, jump, locale, navigate, projects.length, show]);
 
   const sheetsRef = useRef<HTMLDivElement>(null);
-  const entered = useRef(false);
+  const returningHome = destination === 0 && progress < 1;
   useLayoutEffect(() => {
     const layer = sheetsRef.current;
     if (layer && progress === 1) positionCrew(layer, destination > 0, papers.find(p => p?.green) ?? undefined);
@@ -398,7 +398,7 @@ export function IvyGallery({
       cancelAnimationFrame(pending);
       crew?.removeAttribute("data-pending");
     };
-    if (!entered.current && !location.hash && !motion.matches && !destination) {
+    if (!location.hash && !motion.matches && !destination) {
       crew?.setAttribute("data-assembling", "");
       crew?.setAttribute("data-pending", "");
       // The toolbar moves into its portal after the initial render.
@@ -416,13 +416,11 @@ export function IvyGallery({
     }
     const finishIntro = () => {
       cancelStart();
-      entered.current = true;
       intro.forEach(a => a.cancel());
       intro = [];
       crew?.removeAttribute("data-assembling");
     };
 
-    if (destination || motion.matches || location.hash) entered.current = true;
     const lift = (note?: HTMLElement) => {
       if (note === lifted) return;
       lifted?.removeAttribute("data-lift");
@@ -506,7 +504,7 @@ export function IvyGallery({
       document.removeEventListener("visibilitychange", wake);
       motion.removeEventListener("change", wake);
     };
-  }, [destination, settled]);
+  }, [destination, settled, location.hash, location.key]);
 
   const onPointerDown = (event: ReactPointerEvent<HTMLButtonElement>, id: string) => {
     if (hideTools) return;
@@ -538,7 +536,7 @@ export function IvyGallery({
 
   return (
     <>
-      {!galleryOn && (
+      {!galleryOn && !returningHome && (
         <a style={copyStyle} className="ivy-home__down" href={`/${locale}#${projects[0]?.hash ?? ""}`} onClick={(event) => {
           event.preventDefault();
           jump(1);
@@ -547,7 +545,7 @@ export function IvyGallery({
         </a>
       )}
       <BoardCrew slug={galleryOn ? frameProject.slug : ""} en={locale === "en"} />
-      <div ref={sheetsRef} className="ivy-home__papers" aria-hidden="true">
+      <div ref={sheetsRef} className="ivy-home__papers" aria-hidden="true" style={returningHome ? {opacity:1-ease(progress/.42)} : undefined}>
         {papers.map((paper, index) => paper && (
           <button
             key={index}
@@ -626,7 +624,7 @@ export function IvyGallery({
           </div>
         </div>
       )}
-      {!galleryOn && (
+      {!galleryOn && !returningHome && (
         <p style={{ ...copyStyle, pointerEvents: "none" }} className="ivy-home__sub">
           <span data-scene-subtitle="" style={{ display: "inline-block" }}>
             Service Design / Product Design / Product Builder

@@ -37,7 +37,9 @@ export function BoardCrew({slug,en}:{slug:string;en:boolean}) {
 
 type Point = { x:number; y:number; w:number; h:number; green?:boolean };
 const move = (x:number,y:number) => `translate3d(${x}px,${y}px,0)`;
-export const introMs = 3650;
+const pace = 1.4;
+const sequence = 3650;
+export const introMs = sequence * pace;
 
 export function positionCrew(layer: HTMLElement, project: boolean, dot?: Point) {
   const crew = layer.parentElement!.querySelector<HTMLElement>(".ivy-crew")!;
@@ -56,8 +58,8 @@ export function positionCrew(layer: HTMLElement, project: boolean, dot?: Point) 
       const width = el.querySelector("span")!.offsetWidth;
       if(compact || dot.x+dot.w+widest+52>w){
         el.setAttribute("data-flip","");
-        x = Math.max(width+24, dot.x + dot.w*.5 + (i===1 ? 8 : -8));
-        y = dot.y + dot.h + 4 + i*gap;
+        x = Math.max(width+40, dot.x + dot.w*.5 + (compact ? 0 : Math.min(58, w*.045)) + (i===1 ? 8 : -8));
+        y = dot.y + dot.h + 4 + i*gap + (compact ? Math.min(dot.h*2,24) : 0);
       }
     }
     el.style.transform = move(Math.max(12,Math.min(w-(el.hasAttribute("data-flip")?27:74),x)),Math.max(58,Math.min(h-65,y)));
@@ -69,8 +71,8 @@ export function assemble(layer:HTMLElement, notes:HTMLElement[]) {
   const crew = board.querySelector<HTMLElement>(".ivy-crew")!;
   const peers=Array.from(crew.querySelectorAll<HTMLElement>(".ivy-peer"));
   const animations:Animation[]=[];
-  const fly=(el:HTMLElement,frames:Keyframe[],delay=0,duration=introMs)=>{
-    animations.push(el.animate(frames,{duration,delay,fill:"backwards",easing:"linear"}));
+  const fly=(el:HTMLElement,frames:Keyframe[],delay=0,duration=sequence)=>{
+    animations.push(el.animate(frames,{duration:duration*pace,delay:delay*pace,fill:"backwards",easing:"linear"}));
   };
   const rail=board.querySelector<HTMLElement>(".ivy-home__rail-slot");
   const easing="cubic-bezier(.36,.03,.19,1)";
@@ -102,21 +104,21 @@ export function assemble(layer:HTMLElement, notes:HTMLElement[]) {
     const group=papers.slice(Math.round(i*papers.length/3),Math.round((i+1)*papers.length/3));
     const frames:Keyframe[]=[
       {transform:move(x+(i-1)*90,y-115),opacity:0,offset:0},
-      {transform:move(x+(i-1)*90,y-115),opacity:0,offset:(640+i*65)/introMs},
-      {transform:move(x+(i-1)*80,y-90),opacity:1,offset:(850+i*65)/introMs,easing},
+      {transform:move(x+(i-1)*90,y-115),opacity:0,offset:(640+i*65)/sequence},
+      {transform:move(x+(i-1)*80,y-90),opacity:1,offset:(850+i*65)/sequence,easing},
     ];
     for(let n=0;n<3;n++){
       const batch=group.filter((_,j)=>j%3===n);
       const lead=batch[0];
       if(!lead)continue;
       const at=1040+n*580+i*110;
-      frames.push({transform:pickup,offset:at/introMs,easing},
-        {transform:move(lead.x,lead.y),offset:(at+340)/introMs,easing});
+      frames.push({transform:pickup,offset:at/sequence,easing},
+        {transform:move(lead.x,lead.y),offset:(at+340)/sequence,easing});
       batch.forEach(({el},j)=>carry(el,at+j*26,340));
     }
     if(i===0 && dot){
-      frames.push({transform:pickup,offset:2950/introMs,easing},
-        {transform:move(dot.x,dot.y),offset:3380/introMs,easing});
+      frames.push({transform:pickup,offset:2950/sequence,easing},
+        {transform:move(dot.x,dot.y),offset:3380/sequence,easing});
       carry(dot.el,2950,430);
     }
     frames.push({transform:peer.style.transform,opacity:1,offset:1});
