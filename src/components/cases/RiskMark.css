@@ -8,9 +8,19 @@
   background-color: var(--ivy-lime);
   color: #101010;
 }
-.ivy-case .risk-mark-pen {
-  width: clamp(72px, 10.5vw, 155px);
-  transition: none;
+.risk-mark-pen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 39;
+  pointer-events: none;
+  width: clamp(100px, 13vw, 175px);
+  aspect-ratio: 3;
+  transform-origin: 0 66%;
+  background: url("/ivy/about/pen.png") center / contain no-repeat;
+  filter: drop-shadow(1px 3px 2px #1113);
+  opacity: 0;
+  transition: opacity 160ms ease;
 }
 @media (prefers-reduced-motion: reduce) {
   .risk-mark-pen { display: none; }
