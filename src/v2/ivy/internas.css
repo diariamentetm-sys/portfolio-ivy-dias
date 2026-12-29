@@ -855,7 +855,7 @@ body:has(.ivy-career-panel[open]) { overflow: hidden; }
   background: var(--ivy-mist);
   font: 400 13px / 1.2 var(--ivy-mono);
   text-transform: uppercase;
-  overflow-x: auto;
+  overflow: clip;
 }
 
 .ivy-case-chrome__nav a {
@@ -1661,10 +1661,58 @@ body:has(.ivy-career-panel[open]) { overflow: hidden; }
 }
 
 .ivy-case .ivy-case-chrome__nav {
-  overflow-y: hidden;
-  scroll-padding-inline: 12px;
-  scrollbar-width: thin;
+  --step-size: 36px;
+  position: relative;
+  min-width: 0;
+  width: min(62vw, 820px);
+  box-sizing: border-box;
+  overflow: clip;
 }
+.ivy-case-chrome__measure, .ivy-case-chrome__links {
+  display: flex;
+  gap: inherit;
+  align-items: center;
+}
+.ivy-case-chrome__measure {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+  width: max-content;
+  white-space: nowrap;
+}
+.ivy-case-chrome__links { flex: 1; min-width: 0; }
+.ivy-case .ivy-case-chrome__nav:not(:has(button)) { background: transparent; padding-inline: 5px; }
+.ivy-case-chrome__nav:not(:has(button)) .ivy-case-chrome__links {
+  flex: none;
+  border-radius: var(--ivy-pill);
+  background: var(--ivy-mist);
+  box-shadow: 5px 0 var(--ivy-mist), -5px 0 var(--ivy-mist);
+}
+.ivy-case-chrome__links a:only-child { margin-inline: auto; }
+.ivy-case .ivy-case-chrome__links a {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ivy-case-chrome__step {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--step-size);
+  height: var(--step-size);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--ivy-lime);
+  background: var(--ivy-ink);
+  cursor: pointer;
+}
+.ivy-case-chrome__step:hover { color: white; background: var(--ivy-blue); }
+.ivy-case-chrome__step[aria-disabled="true"] { color: #666; background: #ddd; cursor: default; }
+.ivy-case .ivy-case-chrome__step:focus-visible { outline-offset: 0; }
+
 .ivy-case .ivy-case-chrome__nav a:focus-visible {
   outline: 2px solid var(--ivy-blue);
   outline-offset: -2px;

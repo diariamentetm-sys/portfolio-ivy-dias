@@ -108,7 +108,8 @@
   border-radius:var(--ivy-pill); gap:4px; padding-inline:5px;
   font:600 13px/1.2 var(--ivy-font); text-transform:none;
 }
-.ivy-site .ivy-case-chrome__nav a {padding-inline:13px;border-radius:var(--ivy-pill)}
+.ivy-site .ivy-case-chrome__measure span,
+.ivy-site .ivy-case-chrome__nav a {padding-inline:clamp(6px,1vw,13px);border-radius:var(--ivy-pill)}
 .ivy-site .ivy-case-chrome__nav a:is(:hover,[aria-current="location"]) {background:black;color:var(--ivy-lime)}
 .ivy-case .ivy-case-close__nav {flex-wrap:wrap}
 .ivy-case .ivy-case-close__nav a {max-width:100%;overflow-wrap:anywhere}

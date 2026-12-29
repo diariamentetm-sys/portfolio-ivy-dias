@@ -35,6 +35,91 @@ function sectionNavLabel(
   return node.querySelector("h2")?.textContent?.trim() || node.id.replace("secao-", "");
 }
 
+type Section = { id: string; label: string };
+
+export function CaseSectionMenu({ sections, locale }: {
+  sections: Section[];
+  locale: "pt" | "en";
+}) {
+  const menu = useRef<HTMLElement>(null);
+  const measure = useRef<HTMLDivElement>(null);
+  const [starts, setStarts] = useState([0]);
+  const [anchor, setAnchor] = useState(0);
+  const en = locale === "en";
+
+  useLayoutEffect(() => {
+    const nav = menu.current;
+    const row = measure.current;
+    if (!nav || !row) return;
+    const followHash = () => {
+      const index = sections.findIndex(s => "#" + s.id === window.location.hash);
+      if (index >= 0) setAnchor(index);
+    };
+    followHash();
+    window.addEventListener("hashchange", followHash);
+    // Measure the full label row independently so pagination never changes its own input.
+    const paginate = () => {
+      const style = getComputedStyle(nav);
+      const gap = parseFloat(style.columnGap);
+      const width = nav.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      const pages = [0];
+      if (row.getBoundingClientRect().width > width) {
+        const available = width - 2 * (parseFloat(style.getPropertyValue("--step-size")) + gap);
+        let used = 0;
+        Array.from(row.children).forEach((item, index) => {
+          const size = item.getBoundingClientRect().width;
+          if (used && used + gap + size > available) {
+            pages.push(index);
+            used = 0;
+          }
+          used += (used ? gap : 0) + size;
+        });
+      }
+      setStarts(pages);
+    };
+    paginate();
+    const observer = new ResizeObserver(paginate);
+    observer.observe(nav);
+    observer.observe(row);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("hashchange", followHash);
+    };
+  }, [sections]);
+
+  const page = starts.reduce((active, start, i) => start <= anchor ? i : active, 0);
+  const step = (direction: -1 | 1) => {
+    if (starts.length === 1) return null;
+    const back = direction < 0;
+    const target = starts[page + direction];
+    return (
+      <button type="button" className="ivy-case-chrome__step"
+        aria-label={back ? (en ? "Previous sections" : "Seções anteriores") : (en ? "Next sections" : "Próximas seções")}
+        aria-disabled={target === undefined}
+        onClick={() => { if (target !== undefined) setAnchor(target); }}>
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d={back ? "M13 4l-6 6 6 6" : "M7 4l6 6-6 6"} stroke="currentColor"
+            strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+    );
+  };
+  return (
+    <nav ref={menu} className="ivy-case-chrome__nav" aria-label={en ? "Case sections" : "Seções do case"}>
+      <div className="ivy-case-chrome__measure" ref={measure} aria-hidden="true">
+        {sections.map(s => <span key={s.id}>{s.label}</span>)}
+      </div>
+      {step(-1)}
+      <div className="ivy-case-chrome__links" aria-live="polite" aria-atomic="true">
+        {sections.slice(starts[page], starts[page + 1]).map(s => (
+          <a key={s.id} href={`#${s.id}`} onClick={() => setAnchor(sections.indexOf(s))}>{s.label}</a>
+        ))}
+      </div>
+      {step(1)}
+    </nav>
+  );
+}
+
 /**
  * @description Shared case chrome in the Petrobras template: section nav, close band, footer.
  */
@@ -53,11 +138,9 @@ export function V2CaseChrome({
     to: string;
     origin?: { x: number; y: number };
   } | null>(null);
-  const [sections, setSections] = useState<{ id: string; label: string }[]>([]);
+  const [sections, setSections] = useState<Section[]>([]);
 
-  const menu = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
-    menu.current?.scrollTo({ left: 0, behavior: "instant" });
     const nodes = [
       ...document.querySelectorAll<HTMLElement>(
         ".ivy-case #contexto, .ivy-case .v2-case-section[id], .ivy-case .v2-editorial[id]",
@@ -134,17 +217,7 @@ export function V2CaseChrome({
           {breadcrumb}
         </span>
         {sections.length > 0 ? (
-          <nav
-            ref={menu}
-            className="ivy-case-chrome__nav"
-            aria-label={locale === "en" ? "Case sections" : "Seções do case"}
-          >
-            {sections.map((section) => (
-              <a key={section.id} href={`#${section.id}`}>
-                {section.label}
-              </a>
-            ))}
-          </nav>
+          <CaseSectionMenu key={`${slug}-${locale}`} sections={sections} locale={locale} />
         ) : null}
         <Link
           to={`${lp("/")}#${galleryHashForSlug(slug)}`}
