@@ -141,3 +141,13 @@
   .ivy-home__open span {padding-inline:12px}
   .ivy-site .ivy-home__nav a[lang],.ivy-home .ivy-home__nav a[lang] {min-width:36px;min-height:36px}
 }
+
+/* Contrast and focus for the note editor rendered outside the page shell. */
+.v2-visitor-sticky-focus__body :is(input,textarea):not(:focus,:user-invalid) {
+  border-color: #646d30;
+}
+.v2-visitor-sticky-focus__body :is(input,textarea)::placeholder { color: #424919; }
+.v2-postit-focus__paper .v2-visitor-note-close:focus-visible {
+  outline: 2px solid var(--ivy-blue);
+  outline-offset: 3px;
+}

@@ -49,9 +49,13 @@ async function insertInbox(row: InboxInsert): Promise<{ ok: true } | { ok: false
     return { ok: false, error: "Inbox is not configured" };
   }
 
-  const { error } = await supabase.schema("public").from("portfolio_inbox").insert(row);
-  if (error) return { ok: false, error: error.message };
-  return { ok: true };
+  try {
+    const { error } = await supabase.schema("public").from("portfolio_inbox").insert(row);
+    if (error) return { ok: false, error: error.message };
+    return { ok: true };
+  } catch {
+    return { ok: false, error: "Could not reach the inbox" };
+  }
 }
 
 export async function sendContactMessage(

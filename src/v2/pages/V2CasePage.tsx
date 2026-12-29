@@ -85,6 +85,8 @@ export function V2CasePage() {
     config.subtitle;
 
   const heroOverrides: Record<string, string> = {
+    bbnk: "/uploads/bbnk/bbnk-intro.png",
+    "policia-federal": "/images/policia-federal-overview.png",
     claro: "/images/v2/claro-hero.jpg",
     eskgo: "/images/v2/eskgo-hero.jpg",
     etitulo: "/images/v2/tse-hero.jpg",

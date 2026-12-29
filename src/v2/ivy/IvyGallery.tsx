@@ -313,7 +313,7 @@ export function IvyGallery({
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (boardRef.current?.hasAttribute("data-traco-active")) return;
+      if (boardRef.current?.hasAttribute("data-traco-active") || document.querySelector(".v2-postit-focus,dialog[open]")) return;
       const target = event.target as HTMLElement | null;
       if (
         target &&
@@ -525,7 +525,7 @@ export function IvyGallery({
           ↓ {locale === "en" ? "Projects" : "Projetos"}
         </a>
       )}
-      <div ref={sheetsRef} className="ivy-home__papers">
+      <div ref={sheetsRef} className="ivy-home__papers" aria-hidden="true">
         {papers.map((paper, index) => paper && (
           <button
             key={index}
@@ -533,7 +533,7 @@ export function IvyGallery({
             className="ivy-home__paper"
             tabIndex={-1}
             data-lettering-id={paper.id}
-            aria-label={galleryOn ? current?.displayName : "ivy.dc"}
+
             style={{
               transform: `translate3d(${paper.x}px, ${paper.y}px, 0) scale(${paper.w / 100}, ${paper.h / 100}) rotate(${paper.r}deg)`,
               opacity: paper.opacity,
@@ -548,7 +548,7 @@ export function IvyGallery({
           >
             <span className="ivy-home__sheet" data-green={paper.green || undefined}
               data-brand={paper.src.startsWith("/ivy/notes/poc-") || undefined} aria-hidden="true">
-              <img src={paper.src} alt="" draggable={false} />
+              <img src={paper.src} alt="" draggable={false} decoding="async" width={100} height={100} />
             </span>
           </button>
         ))}
@@ -560,7 +560,7 @@ export function IvyGallery({
             <div>
               <b>{String(frameIndex).padStart(2, "0")}</b> /{" "}
               {String(projects.length).padStart(2, "0")}
-              {locale === "en" ? " selected work" : " trabalhos selecionados"}
+              {locale === "en" ? " selected projects" : " trabalhos selecionados"}
             </div>
             <div>
               <button
@@ -589,7 +589,7 @@ export function IvyGallery({
           </div>
           <div className="ivy-home__details">
             {/* A shared grid cell reserves the tallest copy at each viewport width. */}
-            <div className="ivy-home__copy" data-case-stage-title={frameProject.slug}>
+            <div aria-live="polite" aria-atomic="true" className="ivy-home__copy" data-case-stage-title={frameProject.slug}>
               {projects.map((project, index) => (
                 <div key={project.slug} aria-hidden={frameIndex !== index + 1}>
                   <h2 className="sr-only">{project.displayName}</h2>
@@ -598,7 +598,7 @@ export function IvyGallery({
                 </div>
               ))}
             </div>
-            <Link className="ivy-home__open" to={`/${locale}${frameProject.path}`}>
+            <Link className="ivy-home__open" aria-label={`${locale === "en" ? "Open project" : "Abrir projeto"} ${frameProject.displayName}`} to={`/${locale}${frameProject.path}`}>
               <span>{locale === "en" ? "Open project" : "Abrir projeto"}</span>
             </Link>
           </div>

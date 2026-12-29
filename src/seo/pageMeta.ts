@@ -30,7 +30,7 @@ export const homePageSeo: Record<Locale, PageSeoCopy> = {
   en: {
     title: "Ivy DC | Customer Experience Specialist | UX & Service Design",
     description:
-      "Portfolio of Ivy Dias de Campos: 20+ years in CX, Service Design and User Research. Real cases with TSE, Claro, Federal Police, TrustHub and B2B fintechs.",
+      "Explore two decades of work in customer experience, service design and user research, including projects for Claro, Petrobras and Brazil’s electoral court.",
     ogImage: "/images/ivy-hero-glass-board.png",
   },
 };

@@ -3,6 +3,19 @@ export const SITE_ORIGIN = "https://www.ivydc.cx";
 export const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/images/ivy-hero-glass-board.png`;
 export const LOCALES = ["pt", "en"];
 
+const caseImages = {
+  "/cases/claro": "/images/v2/claro-hero.jpg",
+  "/cases/eskgo": "/images/v2/eskgo-hero.jpg",
+  "/cases/etitulo": "/images/v2/tse-hero.jpg",
+  "/cases/gerenciador-de-riscos-com-ai": "/images/v2/petrobras-hero.png",
+  "/cases/cashlog": "/images/v2/raizen-hero.png",
+  "/cases/gopan": "/images/v2/gopan-hero.jpg",
+  "/cases/trusthub": "/images/v2/trusthub-hero.jpg",
+  "/cases/unilever": "/images/v2/unilever/cocriacao.jpg",
+  "/cases/bbnk": "/uploads/bbnk/bbnk-intro.png",
+  "/cases/policia-federal": "/images/policia-federal-overview.png"
+};
+
 const pagesByLocale = {
   pt: [
     {
@@ -164,7 +177,7 @@ const pagesByLocale = {
       barePath: "/",
       title: "Ivy DC | Customer Experience Specialist | UX & Service Design",
       description:
-        "Portfolio of Ivy Dias de Campos: 20+ years in CX, Service Design and User Research. Real cases with TSE, Claro, Federal Police, TrustHub and B2B fintechs.",
+        "Explore two decades of work in customer experience, service design and user research, including projects for Claro, Petrobras and Brazil’s electoral court.",
       type: "website",
     },
     {
@@ -185,7 +198,7 @@ const pagesByLocale = {
       barePath: "/contact",
       title: "Contact | Ivy DC",
       description:
-        "Channels to talk with Ivy Dias about CX, Service Design and product.",
+        "Get in touch with Ivy Dias about customer experience, service design and product discovery.",
       type: "website",
     },
     {
@@ -328,7 +341,8 @@ export const publicPages = LOCALES.flatMap((locale) =>
     title: page.title,
     description: page.description,
     type: page.type,
-    image: DEFAULT_OG_IMAGE,
+    image: caseImages[page.barePath] ?? DEFAULT_OG_IMAGE,
+    robots: page.barePath === "/testimonials" ? "noindex, follow" : "index, follow",
     lang: locale === "pt" ? "pt-BR" : "en",
   })),
 );

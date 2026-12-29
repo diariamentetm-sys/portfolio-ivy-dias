@@ -350,7 +350,7 @@ export const caseStudyConfigs: Record<
       title: "Cashlog",
       titleAccent: " — Raízen",
       subtitle:
-        "UX research and interface design at MJV for Cashlog, Raízen’s platform for reviewing investment requests.",
+        "At MJV, I interviewed staff and designed the screens they use to review investment requests in Raízen’s Cashlog platform.",
       tags: ["UX Research", "UI Design", "Machine Learning", "MJV"],
       meta: [
         { k: "Role", v: "UX / UI Designer" },
@@ -375,7 +375,7 @@ export const caseStudyConfigs: Record<
       title: "Claro AMX ",
       titleAccent: "Cards",
       subtitle:
-        "Service design to map requirements for new sales cards on claro.com.br and define how customers compare offers.",
+        "I worked with Claro’s teams to decide which details customers need to compare plans on claro.com.br.",
       tags: [],
       meta: [
         { k: "Role", v: "Service Designer" },
@@ -401,7 +401,7 @@ export const caseStudyConfigs: Record<
       title: "eskgo.",
       titleAccent: "",
       subtitle:
-        "Design and AI-assisted development of a personal finance app, deployed to Vercel in two days.",
+        "I designed and built a personal finance app with AI and deployed it to Vercel in two days.",
       tags: ["Creative direction", "AI-assisted development", "Database integration", "Vercel"],
       meta: [
         { k: "Role", v: "Product Builder" },
@@ -423,7 +423,7 @@ export const caseStudyConfigs: Record<
       kicker: "Case study · Service Design",
       title: "Unilever",
       titleAccent: "",
-      subtitle: "Facilitation of product discovery for a self-service platform where Unilever factory workers can check their payslips.",
+      subtitle: "I led discovery for an app that lets Unilever factory workers check their payslips on their phones.",
       tags: [
         "Service Design",
         "Product Discovery",
@@ -461,7 +461,7 @@ export const caseStudyConfigs: Record<
       title: "e-Título",
       titleAccent: "",
       subtitle:
-        "CX squad leadership and product discovery coordination to simplify registration and first-time access to Brazil’s e-Título digital voter ID app.",
+        "I led the CX team and coordinated discovery to simplify registration and first-time access to e-Título, Brazil’s digital voter ID app.",
       tags: [
         "Service Design",
         "Discovery",
@@ -502,7 +502,7 @@ export const caseStudyConfigs: Record<
       title: "BBNK ",
       titleAccent: "Bank",
       subtitle:
-        "UX and UI consulting for BBNK’s banking platform, which lets companies offer financial services under their own brand.",
+        "I designed interfaces for BBNK’s platform, which lets companies offer banking services under their own brand.",
       tags: ["UX", "UI", "Innovation", "Fintech", "BaaS"],
       meta: [
         { k: "Role", v: "Innovation, UX & UI consultant" },
@@ -526,7 +526,7 @@ export const caseStudyConfigs: Record<
       title: "go!",
       titleAccent: "PAN",
       subtitle:
-        "Product design for vehicle financing simulations and application tracking on Banco PAN’s go!PAN platform.",
+        "I designed tools for dealers to compare vehicle financing options and track applications on Banco PAN’s go!PAN platform.",
       tags: [
         "Product Design",
         "UX/UI",
@@ -555,7 +555,7 @@ export const caseStudyConfigs: Record<
       title: "Trust",
       titleAccent: "Hub",
       subtitle:
-        "Information architecture and UI design for transaction history and payee management in TrustHub’s small business banking account.",
+        "I organized transaction history and payee management for small businesses using TrustHub’s banking platform.",
       tags: ["UX", "UI", "Fintech", "Information Architecture", "Tritone"],
       meta: [
         { k: "Role", v: "UX/UI Designer" },
@@ -585,7 +585,7 @@ export const caseStudyConfigs: Record<
       title: "Federal ",
       titleAccent: "Police",
       subtitle:
-        "Planning and facilitation of a service design workshop to standardize computer distribution and replacement across Brazil’s Federal Police.",
+        "I planned and facilitated a workshop on how Brazil’s Federal Police could standardize computer distribution and replacement.",
       tags: [
         "Service Design",
         "Facilitation",
@@ -621,7 +621,7 @@ export const caseStudyConfigs: Record<
       title: "RiskAI",
       titleAccent: " — Petrobras",
       subtitle:
-        "Service design to map how Petrobras assesses risk and identify where an AI assistant could support analysts.",
+        "I mapped how Petrobras analysts assess risk and explored where an AI assistant could help them.",
       tags: [
         "Service Design",
         "Lean Inception",

@@ -33,7 +33,7 @@ export default function IvyHomePage() {
         }
         description={
           locale === "en"
-            ? "Portfolio of Ivy Dias de Campos: 20+ years in CX, Service Design and User Research. Real cases with TSE, Claro, Federal Police, TrustHub and B2B fintechs."
+            ? "Explore two decades of work in customer experience, service design and user research, including projects for Claro, Petrobras and Brazil’s electoral court."
             : "Portfólio de Ivy Dias de Campos: 20+ anos em CX, Service Design e User Research. Cases reais com TSE, Claro, Polícia Federal, TrustHub e fintechs B2B."
         }
         path="/"
@@ -46,7 +46,7 @@ export default function IvyHomePage() {
           aria-label="ivy.dc"
         >
           <IvySiteHeader home />
-          <h1 className="sr-only">ivy.dc</h1>
+          <h1 className="sr-only">Ivy DC | Service Design, Product Design &amp; Product Builder</h1>
           <IvyGallery
             locale={locale === "en" ? "en" : "pt"}
             boardRef={boardRef}
@@ -61,7 +61,7 @@ export default function IvyHomePage() {
       <footer className="ivy-home__footer">
         <Link to={`/${locale}`}>{locale === "en" ? "Home" : "Início"}</Link>
         <Link to={`/${locale}/about`}>{locale === "en" ? "About" : "Sobre"}</Link>
-        <Link to={`/${locale}/entre-jornadas`}>Entre Jornadas</Link>
+        <Link to={`/${locale}/entre-jornadas`}>{locale === "en" ? "Between Journeys" : "Entre Jornadas"}</Link>
         <Link to={`/${locale}/contact`}>{locale === "en" ? "Contact" : "Contato"}</Link>
       </footer>
     </div>

@@ -99,7 +99,7 @@ export function V2ContactPage() {
     {
       href: "https://adplist.org/mentors/ivy-dc",
       label: locale === "en" ? "ADPList / mentorship" : "ADPList / mentoria",
-      badge: "free",
+      badge: locale === "en" ? "free" : "grátis",
       external: true,
     },
     {
@@ -145,6 +145,10 @@ export function V2ContactPage() {
                 <a
                   className="v2-contact__channel"
                   href={channel.href}
+                  onClick={() => window.gtag?.("event", "contact_click", {
+                    channel: channel.external ? new URL(channel.href).hostname : "email",
+                    language: locale,
+                  })}
                   {...(channel.external
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}

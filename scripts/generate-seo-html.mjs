@@ -31,6 +31,9 @@ function applyPageMeta(html, page) {
   const robots = page.robots ?? "index, follow";
   const type = page.type ?? "website";
 
+  const escape = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;")
+    .replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  page = { ...page, title: escape(page.title), description: escape(page.description) };
   let next = html;
   next = replaceTagContent(
     next,
@@ -144,6 +147,18 @@ async function main() {
     await writeFile(outFile, html, "utf8");
     console.log(`seo-html: ${page.path} -> ${path.relative(distDir, outFile)}`);
   }
+
+  const urls = publicPages.filter(page => !page.robots.startsWith("noindex")).map(page => {
+    const links = [...LOCALES, "x-default"].map(lang => {
+      const href = localizePath(lang === "x-default" ? "pt" : lang, page.barePath);
+      return `    <xhtml:link rel="alternate" hreflang="${lang === "pt" ? "pt-BR" : lang}" href="${SITE_ORIGIN}${href}" />`;
+    });
+    return [`  <url>`, `    <loc>${SITE_ORIGIN}${page.path}</loc>`, ...links, "  </url>"].join("\n");
+  });
+  const sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    ...urls, "</urlset>", ""].join("\n");
+  await writeFile(path.join(distDir, "sitemap.xml"), sitemap, "utf8");
 
   // Keep root index as a soft entry that mirrors PT home meta (Vercel also redirects / → /pt).
   const ptHome = publicPages.find(

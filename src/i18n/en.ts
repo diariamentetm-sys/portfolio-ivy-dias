@@ -43,12 +43,12 @@ export const en: Dictionary = {
     title: "Customer Experience strategist",
     introBefore: "Well...",
     introAfter:
-      "I'm Ivy DC and I've done a lot in advertising, design and product. Today I work in Service Design, Product Discovery and Customer Experience.",
+      "I'm Ivy DC. I started in advertising, moved into design and then into product. Today I work in Service Design, Product Discovery and Customer Experience.",
     introMuted:
-      "I have more than two decades in products, services and digital brands — technical leadership, endless agendas and stakeholders of every kind.",
+      "For over 20 years, I’ve worked on digital products, services and brands, leading teams and bringing people with different priorities together.",
     introClose:
       "What I care about is systems thinking, design depth and making the experience work end to end.",
-    p1: "I'm Ivy DC and I've done a lot in advertising, design and product. Today I work in Service Design, Product Discovery and Customer Experience.",
+    p1: "I'm Ivy DC. I started in advertising, moved into design and then into product. Today I work in Service Design, Product Discovery and Customer Experience.",
     p2: "I have more than two decades in products, services and digital brands — technical leadership, endless agendas and stakeholders of every kind. What I care about is systems thinking, design depth and making the experience work end to end.",
     brandsLabel: "Brands I've collaborated with",
     brands:
@@ -307,7 +307,7 @@ export const en: Dictionary = {
       title: "Write your note",
       readTitle: "Your note",
       close: "Close note",
-      hint: "Your note is saved for me to read. If I approve it, it joins the Testimonials mural.",
+      hint: "I review each note before it appears on the testimonials board.",
       formName: "Name",
       formEmail: "Email",
       formRole: "Role / context (optional)",
@@ -318,10 +318,10 @@ export const en: Dictionary = {
       messagePlaceholder: "What would you like to share?",
       send: "Send",
       sending: "Sending…",
-      successTitle: "Wow, that note was amazing!",
+      successTitle: "Thanks for your note!",
       successBody:
-        "Thank you! The post-it stays on the board with your note while it awaits my approval.",
-      error: "Couldn't send your note. It's still here; please try again.",
+        "Your note will stay on the board while I review it.",
+      error: "We couldn’t send your note. Your draft is still here. Please try again.",
       pending: "Awaiting approval",
     },
   },
@@ -334,7 +334,7 @@ export const en: Dictionary = {
         company: "Vaibes",
         role: "Owner & Head of CX",
         scope:
-          "Now living in Portugal while I wait for my residence title from AIMA (I already had the interview — it should be arriving soon), I founded Vaibes to keep my mind busy and put my repertoire to the test. Here I build products, assets and all kinds of digital experiences with an AI-first approach. In seven months I've already collected a brood of nine projects — plus a lineup of digital assets sold on marketplaces.",
+          "After moving to Portugal, I founded Vaibes to put my experience to work. I use AI to design and build digital products, websites and creative assets. In seven months, I’ve worked on nine projects and created a collection of digital assets for online marketplaces.",
       },
       {
         period: "2022–2026",
@@ -382,7 +382,7 @@ export const en: Dictionary = {
   },
   contact: {
     eyebrow: "(06) Contact",
-    title: "Shall we talk?",
+    title: "Let’s talk.",
     subtitle:
       "Available for remote and hybrid projects. Tell me about the challenge and I'll reply personally.",
     tags: ["CX Design"],
@@ -410,7 +410,7 @@ export const en: Dictionary = {
     aboutProject: "About the project",
     alsoSee: "Also see",
     context: "Context",
-    endStudy: "End of study",
+    endStudy: "End of case study",
     backTop: "Back to top ↑",
   },
   blog: {

@@ -16,9 +16,9 @@ export function IvySiteHeader({ home = false }: { home?: boolean }) {
       </Link>
       <nav className="ivy-home__nav" aria-label={locale === "en" ? "Main" : "Principal"}>
         <Link to={`/${locale}/about`}>{locale === "en" ? "About" : "Sobre"}</Link>
-        <Link to={`/${locale}/entre-jornadas`}>Entre Jornadas</Link>
+        <Link to={`/${locale}/entre-jornadas`}>{locale === "en" ? "Between Journeys" : "Entre Jornadas"}</Link>
         <Link to={`/${locale}/contact`}>{locale === "en" ? "Contact" : "Contato"}</Link>
-        <Link to={`${translated}${search}${hash}`} lang={other} replace>
+        <Link to={`${translated}${search}${hash}`} lang={other} aria-label={other === "en" ? "Switch to English" : "Mudar para português"} replace>
           {other.toUpperCase()}
         </Link>
       </nav>

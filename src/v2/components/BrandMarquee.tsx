@@ -47,7 +47,7 @@ export function BrandMarquee({ label }: BrandMarqueeProps) {
                   key={`${copy}-${brand.name}`}
                   src={brand.src}
                   alt={copy === 0 ? brand.name : ""}
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
                 />
               ))}

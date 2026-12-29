@@ -205,6 +205,7 @@ export function CaseQuote({
             alt=""
             width={96}
             height={96}
+            loading="lazy"
             decoding="async"
             aria-hidden
           />

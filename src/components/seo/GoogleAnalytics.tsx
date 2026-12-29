@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 
 const GA_MEASUREMENT_ID = import.meta.env.VITE_GA_MEASUREMENT_ID?.toString().trim();
@@ -31,17 +31,20 @@ function ensureGtag() {
 /** Loads GA4 when VITE_GA_MEASUREMENT_ID is set and tracks SPA route changes. */
 export function GoogleAnalytics() {
   const location = useLocation();
+  const lastView = useRef("");
 
   useEffect(() => {
     if (!ensureGtag() || !GA_MEASUREMENT_ID || !window.gtag) return;
 
-    const pagePath = `${location.pathname}${location.search}`;
+    const pagePath = location.pathname;
+    if (lastView.current === pagePath) return;
+    lastView.current = pagePath;
     window.gtag("event", "page_view", {
       page_path: pagePath,
       page_title: document.title,
-      page_location: window.location.href,
+      page_location: window.location.origin + pagePath,
     });
-  }, [location.pathname, location.search]);
+  }, [location.pathname]);
 
   return null;
 }

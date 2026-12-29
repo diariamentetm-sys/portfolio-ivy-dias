@@ -113,6 +113,7 @@ export function VisitorStickyFocus({
   }, [onClose, showSticky]);
 
   useEffect(() => {
+    const previousFocus = document.activeElement;
     const home = captureHomeState({
       scrollY: window.scrollY,
       noteCount: 1,
@@ -168,6 +169,7 @@ export function VisitorStickyFocus({
 
     return () => {
       isMounted.current = false;
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus({ preventScroll: true });
       window.cancelAnimationFrame(frame);
       window.cancelAnimationFrame(closeFrame.current ?? 0);
       window.clearTimeout(done);
@@ -184,7 +186,7 @@ export function VisitorStickyFocus({
   }, []);
 
   useEffect(() => {
-    if (phase === "focus") textareaRef.current?.focus({ preventScroll: true });
+    if (phase === "focus") (textareaRef.current ?? paperRef.current?.querySelector("button"))?.focus({ preventScroll: true });
   }, [phase]);
 
   const beginZoomOut = useCallback((sent = false) => {
@@ -258,12 +260,25 @@ export function VisitorStickyFocus({
       setSubmission("error");
       return;
     }
+    window.gtag?.("event", "testimonial_submitted", { language: locale });
     setSubmission("sent");
     successTimer.current = window.setTimeout(() => beginZoomOut(true), 2000);
   };
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Tab") {
+        const paper = paperRef.current;
+        if (!paper) return;
+        const controls = Array.from(paper.querySelectorAll<HTMLElement>("button:enabled,input:enabled,textarea:enabled"));
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        const focused = document.activeElement;
+        if (!first || !paper.contains(focused) || focused === (event.shiftKey ? first : last)) {
+          event.preventDefault();
+          ((event.shiftKey ? last : first) ?? paper).focus({ preventScroll: true });
+        }
+      }
       if (event.key === "Escape") {
         event.preventDefault();
         beginZoomOut();
@@ -297,6 +312,7 @@ export function VisitorStickyFocus({
 
       <div
         ref={paperRef}
+        tabIndex={-1}
         className={[
           "v2-postit-focus__paper",
           "v2-postit",
@@ -368,7 +384,7 @@ export function VisitorStickyFocus({
               </label>
               <label>
                 {copy.formEmail}
-                <input type="email" autoComplete="email" required maxLength={254} value={draft.email}
+                <input type="email" pattern={String.raw`[^@\s]+@[^@\s]+\.[^@\s]+`} title={locale === "en" ? "Use a full email address, such as name@example.com" : "Use um e-mail completo, como nome@exemplo.com"} autoComplete="email" required maxLength={254} value={draft.email}
                   placeholder={copy.emailPlaceholder}
                   onChange={(event) => updateDraft("email", event.target.value)} />
               </label>
