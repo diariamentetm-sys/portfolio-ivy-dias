@@ -290,7 +290,7 @@ export function IvyGallery({
       if (!a || !b) return null;
       const opacity = (start?.opacity ?? 0) * (1 - t) + (end ? t : 0);
       if (opacity < 0.005) return null;
-      const src = (t < 0.5 ? a : b).src;
+      const { src, green } = t < 0.5 ? a : b;
       const offset = offsets[(t < 0.5 ? a : b).id] ?? { x: 0, y: 0 };
       return {
         ...a,
@@ -301,6 +301,7 @@ export function IvyGallery({
         h: a.h + (b.h - a.h) * t,
         r: a.r + (b.r - a.r) * t + spread * Math.sin(index) * 90,
         src,
+        green,
         opacity,
       };
     });
@@ -407,7 +408,11 @@ export function IvyGallery({
               dragRef.current = null;
             }}
           >
-            <img src={paper.src} alt="" draggable={false} />
+            {paper.src.startsWith("/ivy/notes/poc-") ? (
+              <span className="ivy-home__sheet" data-green={paper.green || undefined} aria-hidden="true" />
+            ) : (
+              <img src={paper.src} alt="" draggable={false} />
+            )}
           </button>
         ))}
       </div>
