@@ -408,11 +408,10 @@ export function IvyGallery({
               dragRef.current = null;
             }}
           >
-            {paper.src.startsWith("/ivy/notes/poc-") ? (
-              <span className="ivy-home__sheet" data-green={paper.green || undefined} aria-hidden="true" />
-            ) : (
+            <span className="ivy-home__sheet" data-green={paper.green || undefined}
+              data-brand={paper.src.startsWith("/ivy/notes/poc-") || undefined} aria-hidden="true">
               <img src={paper.src} alt="" draggable={false} />
-            )}
+            </span>
           </button>
         ))}
       </div>
