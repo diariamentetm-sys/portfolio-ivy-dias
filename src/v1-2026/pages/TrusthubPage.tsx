@@ -1,3 +1,4 @@
+import { RiskMark } from "../../components/cases/RiskMark";
 import { CaseMacbook } from "../../components/cases/CaseMacbook";
 import { CaseBlockSection, CaseImage, CaseQuote } from "../../components/cases/CaseBlocks";
 import { CaseStudyLayout } from "../../components/layout/CaseStudyLayout";
@@ -87,7 +88,7 @@ export function TrusthubPage() {
 
       <CaseQuote
         label={copy.challengeLabel}
-        quote={copy.challenge}
+        quote={<RiskMark closing text={copy.challenge} phrase={locale === "en" ? "a way to build trust" : "uma forma de transmitir segurança"} />}
         maxWidth="max-w-3xl"
       />
     </CaseStudyLayout>

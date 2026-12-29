@@ -1,3 +1,4 @@
+import { RiskMark } from "../../components/cases/RiskMark";
 import { CaseMacbook } from "../../components/cases/CaseMacbook";
 import { CaseBlockSection, CaseImage } from "../../components/cases/CaseBlocks";
 import { CaseEmbed } from "../../components/cases/CaseEmbed";
@@ -87,7 +88,7 @@ export function BbnkPage() {
         </div>
       </CaseBlockSection>
       <CaseBlockSection label={copy.visualLabel} title={copy.visualTitle}>
-        <p className="max-w-3xl body-md">{copy.visualBody}</p>
+        <p className="max-w-3xl body-md"><RiskMark closing text={copy.visualBody} phrase={locale === "en" ? "draw attention to the next action" : "destacar a próxima ação"} /></p>
         <SectionGallery images={visualImages} title={copy.visualTitle} />
       </CaseBlockSection>
       <CaseBlockSection label={copy.protoLabel} title={copy.protoTitle}>

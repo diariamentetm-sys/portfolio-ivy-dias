@@ -1,3 +1,4 @@
+import { RiskMark } from "../../components/cases/RiskMark";
 import { CaseMacbook } from "../../components/cases/CaseMacbook";
 import { CashlogFlows } from "./CashlogFlows";
 import { CashlogJourney } from "./CashlogJourney";
@@ -206,7 +207,7 @@ export function CashlogPage() {
         />
       </CaseSection>
 
-      <CaseQuote quote={caseData.quote} maxWidth="max-w-3xl" showSticker />
+      <CaseQuote quote={<RiskMark closing text={caseData.quote} phrase={locale === "en" ? "support strategic decisions" : "suportar as decisões estratégicas"} />} maxWidth="max-w-3xl" showSticker />
     </CaseStudyLayout>
   );
 }

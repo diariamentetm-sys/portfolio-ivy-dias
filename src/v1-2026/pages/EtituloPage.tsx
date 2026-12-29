@@ -1,3 +1,4 @@
+import { RiskMark } from "../../components/cases/RiskMark";
 import {
   AsIsJourneyMap,
   ASIS_STICKY_PINKS,
@@ -364,7 +365,7 @@ export function EtituloPage() {
 
       <CaseQuote
         label={page.sections.closing.kicker}
-        quote={`${page.sections.closing.titleBefore}${page.sections.closing.titleAccent}`}
+        quote={<RiskMark closing text={`${page.sections.closing.titleBefore}${page.sections.closing.titleAccent}`} phrase={locale === "en" ? "barriers in the voter’s digital experience" : "dificuldades de acesso enfrentadas pelo cidadão"} />}
         showSticker
         maxWidth="max-w-3xl"
       />

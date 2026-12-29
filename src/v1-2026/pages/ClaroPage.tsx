@@ -1,3 +1,4 @@
+import { RiskMark } from "../../components/cases/RiskMark";
 import {
   BulletList,
   CaseImage,
@@ -260,7 +261,7 @@ export function ClaroPage() {
         </div>
       </CaseSection>
 
-      <CaseQuote quote={caseData.quote} maxWidth="max-w-2xl" showSticker />
+      <CaseQuote quote={<RiskMark closing text={caseData.quote} phrase={locale === "en" ? "what customers needed to compare at a glance" : "o que o cliente precisava comparar de imediato"} />} maxWidth="max-w-2xl" showSticker />
     </CaseStudyLayout>
   );
 }

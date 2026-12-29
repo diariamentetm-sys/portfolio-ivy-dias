@@ -61,9 +61,7 @@ export function CaseStudyLayout({
           <div className="v2-case-section__body ivy-case-dark__copy">
             {config.about.map((paragraph) => (
               <p key={paragraph.slice(0, 24)}>
-                {config.id === "gerenciador-de-riscos-com-ai"
-                  ? <RiskMark text={paragraph} phrase={locale === "en" ? "found and verified information" : "consultavam e conferiam informações"} />
-                  : paragraph}
+                <RiskMark text={paragraph} phrase={contextHighlights[config.id]?.[locale] ?? ""} />
               </p>
             ))}
             {config.tags.length ? (
@@ -221,3 +219,16 @@ export function CaseStudyLayout({
     </div>
   );
 }
+
+const contextHighlights: Record<string, { pt: string; en: string }> = {
+  "cashlog": { pt: "otimizar a aprovação de demandas", en: "optimize investment line demand approval" },
+  "claro": { pt: "o que o cliente precisava ver primeiro", en: "what customers should see first" },
+  "eskgo": { pt: "publiquei na Vercel em dois dias", en: "deployed it to production on Vercel" },
+  "unilever": { pt: "autonomia dos funcionários operacionais", en: "giving Unilever factory workers autonomy" },
+  "etitulo": { pt: "liderei a squad de CX", en: "led a CX squad" },
+  "bbnk": { pt: "operações rápidas e seguras", en: "fast, secure operations" },
+  "gopan": { pt: "priorização de cada sprint", en: "sprint planning" },
+  "trusthub": { pt: "simplificar a gestão financeira", en: "simplify financial management" },
+  "policia-federal": { pt: "alinhar especialistas de diversas regiões", en: "align specialists from many regions" },
+  "gerenciador-de-riscos-com-ai": { pt: "consultavam e conferiam informações", en: "found and verified information" },
+};

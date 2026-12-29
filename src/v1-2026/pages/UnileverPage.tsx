@@ -1,3 +1,4 @@
+import { RiskMark } from "../../components/cases/RiskMark";
 import {
   CaseBentoGallery,
   CaseBlockSection,
@@ -1115,7 +1116,7 @@ export function UnileverPage() {
 
       <CaseQuote
         label={copy.closingLabel}
-        quote={copy.closingQuote}
+        quote={<RiskMark closing text={copy.closingQuote} phrase={locale === "en" ? "what each activity needed to leave behind for the next" : "o que cada atividade precisava deixar para a seguinte"} />}
         maxWidth="max-w-3xl"
         showSticker
       />

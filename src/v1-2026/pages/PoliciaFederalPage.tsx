@@ -1,3 +1,4 @@
+import { RiskMark } from "../../components/cases/RiskMark";
 import {
   CaseBlockSection,
   CaseImage,
@@ -508,7 +509,7 @@ export function PoliciaFederalPage() {
         </div>
       </CaseBlockSection>
 
-      <CaseQuote quote={copy.closingQuote} maxWidth="max-w-3xl" showSticker />
+      <CaseQuote quote={<RiskMark closing text={copy.closingQuote} phrase={locale === "en" ? "where we still needed to listen" : "onde ainda precisávamos ouvir as equipes"} />} maxWidth="max-w-3xl" showSticker />
     </CaseStudyLayout>
   );
 }

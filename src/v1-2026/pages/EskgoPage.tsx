@@ -1,3 +1,4 @@
+import { RiskMark } from "../../components/cases/RiskMark";
 import { CaseBlockSection } from "../../components/cases/CaseBlocks";
 import { CaseEmbed } from "../../components/cases/CaseEmbed";
 import {
@@ -128,7 +129,7 @@ export function EskgoPage() {
       </CaseBlockSection>
 
       <CaseBlockSection label={copy.methodLabel} title={copy.methodTitle}>
-        <p className="max-w-3xl body-md">{copy.methodBody}</p>
+        <p className="max-w-3xl body-md"><RiskMark closing text={copy.methodBody} phrase={locale === "en" ? "from interface design to database integration" : "da criação da interface à integração com o banco de dados"} /></p>
         <div className="mt-8">
           <ScratchColumns columns={3} items={[...copy.methodItems]} />
         </div>

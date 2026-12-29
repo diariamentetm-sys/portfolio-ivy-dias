@@ -5,7 +5,7 @@ export function RiskMark({ text, phrase, closing = false }: {
   text: string; phrase: string; closing?: boolean;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const start = text.indexOf(phrase);
+  const start = phrase ? text.indexOf(phrase) : -1;
 
   useEffect(() => {
     const target = ref.current;

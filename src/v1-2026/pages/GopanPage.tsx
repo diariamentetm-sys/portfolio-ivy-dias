@@ -1,3 +1,4 @@
+import { RiskMark } from "../../components/cases/RiskMark";
 import { CaseMacbook } from "../../components/cases/CaseMacbook";
 import {
   CaseBlockSection,
@@ -342,7 +343,7 @@ export function GopanPage() {
         </figure>
       </CaseBlockSection>
 
-      <CaseQuote quote={copy.closingQuote} maxWidth="max-w-3xl" showSticker />
+      <CaseQuote quote={<RiskMark closing text={copy.closingQuote} phrase={locale === "en" ? "vehicle financing works from end to end" : "financiamento de veículos de ponta a ponta"} />} maxWidth="max-w-3xl" showSticker />
     </CaseStudyLayout>
   );
 }
