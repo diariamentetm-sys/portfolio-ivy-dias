@@ -15,7 +15,10 @@ function play(id,trigger){
  const items=Array.from(notas()).filter(n=>n.getBoundingClientRect().width),anim=[],timers=[]
  const root=document.createElement('div'),shadow=root.attachShadow({mode:'open'})
  root.style.cssText='position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:9999'
- hero.append(root)
+ if(id==='luz'){
+   root.style.cssText+=';position:fixed;inset:0;z-index:2147483646;pointer-events:auto'
+   document.body.append(root)
+ }else hero.append(root)
  function node(css='',tag='div'){let n=document.createElement(tag);n.style.cssText='position:absolute;'+css;shadow.append(n);return n}
  const w=root.clientWidth,h=root.clientHeight,low=matchMedia('(prefers-reduced-motion:reduce)').matches
  let extra=()=>{}
@@ -167,19 +170,16 @@ function play(id,trigger){
  const crowd=document.createElement('video')
  crowd.playsInline=crowd.defaultMuted=crowd.muted=true
  crowd.src=src('gatos-wide.mp4')
- crowd.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.85'
- // Extend the lighting beyond the widescreen frame without cropping the cats.
- const glow=document.createElement('canvas')
- glow.width=72;glow.height=39
- glow.style.cssText='position:absolute;inset:-10%;width:120%;height:120%;filter:blur(32px);opacity:.65'
- const light=glow.getContext('2d')
- const illuminate=()=>{if(light&&crowd.readyState>=2)light.drawImage(crowd,0,0,72,39)}
- stage.append(glow,crowd)
+ crowd.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.85'
+ stage.append(crowd)
  const finish=()=>{if(current===session)stop()}
- crowd.onended=crowd.onerror=finish
- crowd.ontimeupdate=illuminate
- crowd.onloadeddata=illuminate
- audio.loop=true
+ crowd.onended=crowd.onerror=crowd.onabort=finish
+ crowd.ontimeupdate=()=>{
+   if(crowd.ended || (crowd.duration>0 && crowd.currentTime>=crowd.duration))finish()
+ }
+ // Bound playback even if the device stalls or omits the ended event.
+ later(finish,duration+4000)
+ crowd.onplaying=()=>{later(finish,duration+400);crowd.onplaying=null}
  if(low){crowd.preload='auto';later(finish,duration)}
  else crowd.play().catch(finish)
  const rays=document.createElement('div');stage.append(rays)
@@ -224,18 +224,16 @@ function play(id,trigger){
  if(!low){
  for(let i=0;i<42;i++){let p=node('width:4px;height:4px;border-radius:50%;background:white;box-shadow:0 0 12px 4px hsl('+i*43+' 100% 65%);left:'+Math.random()*100+'%;top:'+Math.random()*100+'%');run(p,[{opacity:0},{opacity:1,translate:'62px 35px'},{opacity:0,translate:'-80px 75px'}],1900,i*5);anim.at(-1).effect.updateTiming({iterations:10})}
  }
- const noteLayers=new Map()
- const board=root.getBoundingClientRect()
- items.forEach((note,i)=>{
- const paper=note.closest('.ivy-home__paper')||note
- let layer=paper
- while(layer.parentElement&&layer.parentElement!==hero)layer=layer.parentElement
- if(layer.parentElement===hero&&!noteLayers.has(layer)){
-   noteLayers.set(layer,{zIndex:layer.style.zIndex,inert:layer.inert})
-   layer.style.zIndex='10000'
-   layer.inert=true
- }
- const normalOpacity=Number(getComputedStyle(note).opacity)
+ // Render the papers in viewport coordinates, outside the transformed hero.
+ items.forEach((source,i)=>{
+ const bounds=source.getBoundingClientRect()
+ const paper=node('left:'+bounds.left+'px;top:'+bounds.top+'px;width:'+bounds.width+'px;height:'+bounds.height+'px;pointer-events:none')
+ const note=document.createElement('img')
+ note.src=source.currentSrc||source.src
+ note.alt=''
+ note.style.cssText='display:block;width:100%;height:100%;object-fit:contain'
+ paper.append(note)
+ const normalOpacity=Number(getComputedStyle(source).opacity)
  run(note,[
    {opacity:normalOpacity},
    {opacity:normalOpacity*.5,offset:.12},
@@ -243,8 +241,7 @@ function play(id,trigger){
    {opacity:normalOpacity},
  ],duration-300,0,'linear')
  if(low)return
- const bounds=paper.getBoundingClientRect()
- const x=bounds.left-board.left,y=bounds.top-board.top
+ const x=bounds.left,y=bounds.top
  const maxX=Math.max(0,w-bounds.width),maxY=Math.max(0,h-bounds.height)
  const phase=i*2.39996
  const keyframes=Array.from({length:61},(_,index)=>{
@@ -258,14 +255,11 @@ function play(id,trigger){
  run(paper,keyframes,duration*.74,0,'linear')
  })
  extra=()=>{
- crowd.onended=crowd.onerror=crowd.onloadeddata=crowd.ontimeupdate=null
+ crowd.onended=crowd.onerror=crowd.onabort=crowd.onplaying=crowd.ontimeupdate=null
  crowd.pause()
  crowd.removeAttribute('src')
  crowd.load()
- for(const [layer,state] of noteLayers){
-   layer.style.zIndex=state.zIndex
-   layer.inert=state.inert
- }
+
  }
 
  }else{
