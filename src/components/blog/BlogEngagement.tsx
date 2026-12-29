@@ -100,7 +100,7 @@ export function BlogEngagement({
             : "border-neutral-200 bg-white text-neutral-500 hover:border-accent/40 hover:text-accent"
         } ${compact ? "text-xs" : "text-sm"}`}
         aria-pressed={liked}
-        aria-label={liked ? likedLabel : likeLabel}
+        aria-label={`${liked ? likedLabel : likeLabel} (${likes})`}
       >
         <HeartIcon filled={liked} />
         <span className="font-semibold tabular-nums leading-none">{likes}</span>

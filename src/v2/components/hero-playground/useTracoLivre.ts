@@ -1,4 +1,4 @@
-import { useEffect, useRef, type RefObject } from "react";
+import { useEffect, useState, useRef, type RefObject } from "react";
 
 export type TracoMessages = {
   youStart: string;
@@ -44,7 +44,7 @@ type UseTracoLivreArgs = {
   onHistoryChange: () => void;
 };
 
-const TRACO_ASSET = "v=4";
+const TRACO_ASSET = "v=5";
 
 function ensureStylesheet() {
   const id = "ivy-traco-css";
@@ -147,7 +147,14 @@ export function useTracoLivre({
   const historyRef = useRef(onHistoryChange);
   historyRef.current = onHistoryChange;
 
+  // Keep the drawing history after the first activation.
+  const [requested, setRequested] = useState(false);
   useEffect(() => {
+    if (drawingEnabled) setRequested(true);
+  }, [drawingEnabled]);
+
+  useEffect(() => {
+    if (!requested) return;
     const host = layerRef.current;
     if (!layerReady || !host) return;
     let cancelled = false;
@@ -175,7 +182,7 @@ export function useTracoLivre({
       host.replaceChildren();
       host.classList.remove("v2-traco", "is-drawing", "is-busy", "is-match");
     };
-  }, [layerReady, layerRef]);
+  }, [layerReady, layerRef, requested]);
 
   useEffect(() => {
     handleRef.current?.setDrawingEnabled(drawingEnabled);

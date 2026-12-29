@@ -583,6 +583,7 @@ export function HeroPlayground({
       setTool("select");
       setStickyGhost(null);
       triggerSettle(item.id);
+      return item.id;
     },
     [commit, locale, newStickyPaper, triggerSettle],
   );
@@ -2054,7 +2055,10 @@ export function HeroPlayground({
               onLostPointerCapture: cancelStickyToolDrag,
             }}
             onStickyClick={(event) => {
-              if (event.detail === 0) pickUpSticky(event.currentTarget, newStickyPaper());
+              if (event.detail === 0) {
+                const id = placeSticky({ x: 72, y: 46 });
+                setFocusStickyId(id);
+              }
             }}
             canUndo={tracoTick >= 0 && (canUndo || Boolean(tracoRef.current?.canUndo()))}
             canRedo={tracoTick >= 0 && (canRedo || Boolean(tracoRef.current?.canRedo()))}

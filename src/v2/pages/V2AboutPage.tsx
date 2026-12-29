@@ -317,7 +317,7 @@ export function V2AboutPage() {
             <div className="ivy-about-meta">
               <span>Porto / Portugal</span>
               <button type="button" className="ivy-scroll-next"
-                aria-label={locale === "en" ? "Continue reading" : "Continuar a leitura"}
+                aria-label={locale === "en" ? "Scroll to discover" : "Role para descobrir"}
                 onClick={event => {
                   const hero = event.currentTarget.closest("#sobre");
                   if (hero?.classList.contains("is-ready") && !hero.classList.contains("intro-complete")) {
@@ -427,7 +427,7 @@ export function V2AboutPage() {
 
         <section className="ivy-about-study" id="formacao">
           <h2>{t.about.educationLabel}</h2>
-          <div className="ivy-about-cards ivy-about-cards--study">
+          <div className="ivy-about-cards ivy-about-cards--study" tabIndex={0} role="group" aria-label={locale === "en" ? "Education" : "Formação"}>
             {education.map((item) => (
               <article className="ivy-about-card" key={item.school}>
                 <small>{item.period}</small>
@@ -440,7 +440,7 @@ export function V2AboutPage() {
           </div>
           <NextSection id="idiomas" label={locale === "en" ? "Languages" : "Idiomas"} />
           <h2 id="idiomas">{t.about.languagesLabel}</h2>
-          <div className="ivy-about-cards ivy-about-cards--lang">
+          <div className="ivy-about-cards ivy-about-cards--lang" tabIndex={0} role="group" aria-label={locale === "en" ? "Languages" : "Idiomas"}>
             {t.about.languages.map((lang) => (
               <article className="ivy-about-card" key={lang.id}>
                 <small>{lang.level}</small>
@@ -460,11 +460,11 @@ export function V2AboutPage() {
         </section>
       </main>
       <IvySiteFooter contactLead />
-      <p className="ivy-about-home">
+      <nav className="ivy-about-home" aria-label={locale === "en" ? "Home" : "Início"}>
         <Link to={`/${locale}`}>
           {locale === "en" ? "← Back to home" : "← Voltar à home"}
         </Link>
-      </p>
+      </nav>
     </div>
   );
 }

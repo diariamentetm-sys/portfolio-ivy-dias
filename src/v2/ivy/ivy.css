@@ -1084,3 +1084,8 @@
   45% { transform: translate(10px,calc((var(--nap-rise) + var(--nap-start)) / 2)) rotate(-9deg) scale(.86) }
   100% { transform: translate(0,var(--nap-rise)) rotate(5deg) scale(1.1); opacity:0 }
 }
+
+:is(.blueprint-carousel__viewport, .v2-case-scratch-grid--personas, .ivy-about-cards):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -3px;
+}

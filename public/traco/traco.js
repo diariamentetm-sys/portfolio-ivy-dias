@@ -130,9 +130,7 @@ export function mountTraco(root, options = {}) {
   let unlocked = false;
   const bank = pitches.map((_, i) => {
     const url = new URL(`sons/${i}.wav`, assetBase);
-    const player = new Audio(url.href);
-    player.preload = "auto";
-    return { url, player };
+    return { url, player: null };
   });
 
   function unlock() {
@@ -190,7 +188,7 @@ export function mountTraco(root, options = {}) {
       pending = null;
       return;
     }
-    const player = item.player;
+    const player = (item.player ??= new Audio(item.url.href));
     player.currentTime = 0;
     pending = { f: freq, t: performance.now() };
     player.play().then(() => {
@@ -1451,6 +1449,7 @@ export function mountTraco(root, options = {}) {
       host.removeEventListener("pointerup", activate);
       root.removeEventListener("keydown", onKey);
       for (const item of bank) {
+        if (!item.player) continue;
         item.player.pause();
         item.player.src = "";
       }

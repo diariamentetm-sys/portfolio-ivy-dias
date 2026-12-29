@@ -289,7 +289,7 @@ export function V2CaseChrome({
       }}
     >
       <IvySiteHeader />
-      <div className="ivy-case-chrome">
+      <div role="region" aria-label={locale === "en" ? "Project" : "Projeto"} className="ivy-case-chrome">
         <span className="ivy-case-chrome__crumb" hidden>
           {breadcrumb}
         </span>
@@ -311,7 +311,7 @@ export function V2CaseChrome({
       <div style={enter.style}>{children}</div>
 
       <section
-        className="ivy-case-close"
+        className="ivy-case-close" aria-label={t.caseChrome.endStudy}
         style={{
           opacity: enter.style.opacity,
           transition: `opacity ${v2Motion.contentEnterMs}ms ${v2Motion.easeSoft}`,

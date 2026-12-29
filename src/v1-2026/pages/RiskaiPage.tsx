@@ -206,6 +206,7 @@ function PersonaScratchGrid({
   return (
     <ul
       className="v2-case-scratch-grid v2-case-scratch-grid--personas"
+      role="group" aria-label="Personas" tabIndex={0}
       data-cols={columns}
       style={{ ["--scratch-cols" as string]: columns }}
     >

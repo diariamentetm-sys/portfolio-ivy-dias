@@ -94,6 +94,15 @@ export function BlueprintCarouselScroll({
 
       <div
         ref={viewportRef}
+        tabIndex={canPrev || canNext ? 0 : undefined}
+        role="group"
+        aria-label={locale === "en" ? "Scrollable diagram" : "Diagrama com rolagem"}
+        onKeyDown={(event) => {
+          if (event.target !== event.currentTarget || event.altKey || event.ctrlKey || event.metaKey) return;
+          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+          event.preventDefault();
+          scrollByPage(event.key === "ArrowLeft" ? -1 : 1);
+        }}
         className={`service-blueprint__scroll blueprint-carousel__viewport ${viewportClassName}`.trim()}
       >
         {children}
