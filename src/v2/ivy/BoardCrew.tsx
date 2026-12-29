@@ -18,9 +18,9 @@ function roles(slug:string, en:boolean) {
   return projects[slug] ?? ["Product Designer","CX","UX/UI"];
 }
 
-export function BoardCrew({slug,en}:{slug:string;en:boolean}) {
+export function BoardCrew({slug,en,internal}:{slug:string;en:boolean;internal?:boolean}) {
   return (
-    <div className="ivy-crew" aria-hidden="true">
+    <div className="ivy-crew" data-project={internal || undefined} aria-hidden="true">
       {roles(slug,en).map((name,i) => (
         <div className="ivy-peer" key={colors[i]}>
           <div className="ivy-roam">

@@ -1,7 +1,10 @@
-import type { MouseEvent } from "react";
+import { useLayoutEffect, useRef, type MouseEvent } from "react";
 import { useLocale } from "../../i18n/LocaleContext";
 
+import { BoardCrew } from "../ivy/BoardCrew";
+
 type CaseHeroProps = {
+  slug?: string;
   name: string;
   subtitle: string;
   meta: { k: string; v: string }[];
@@ -42,6 +45,7 @@ function caseCards(
  * @usedBy V2CasePage | V2ClaroPage
  */
 export function CaseHero({
+  slug,
   name,
   subtitle,
   meta,
@@ -50,6 +54,39 @@ export function CaseHero({
   scrollTargetId = "contexto",
 }: CaseHeroProps) {
   const { locale } = useLocale();
+  const heading = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const host = heading.current;
+    const dot = host?.querySelector<HTMLElement>(".ivy-title-dot");
+    const crew = host?.querySelector<HTMLElement>(".ivy-crew");
+    if (!host || !dot || !crew) return;
+    const labels = Array.from(crew.querySelectorAll("span"));
+    const position = () => {
+      const width = Math.max(...labels.map(label => label.offsetWidth));
+      const room = host.clientWidth - dot.offsetLeft - dot.offsetWidth;
+      const below = room < width + 60 || host.clientWidth < 620;
+      const flip = below && dot.offsetLeft > host.clientWidth / 2;
+      const x = below
+        ? Math.max(flip ? width + 40 : 10, Math.min(dot.offsetLeft, host.clientWidth - (flip ? 26 : width + 42)))
+        : dot.offsetLeft + dot.offsetWidth + 12;
+      const title = host.querySelector("h1")!;
+      const y = below ? title.offsetHeight + 6 : dot.offsetTop + dot.offsetHeight / 2 - 41;
+      crew.style.left = x + "px";
+      crew.style.top = y + "px";
+      crew.querySelectorAll(".ivy-peer").forEach(peer => peer.toggleAttribute("data-flip", flip));
+      host.style.paddingBottom = Math.max(0, y + 93 - title.offsetHeight) + "px";
+    };
+    position();
+    const observer = new ResizeObserver(position);
+    observer.observe(host);
+    observer.observe(dot);
+    labels.forEach(label => observer.observe(label));
+    document.fonts.addEventListener("loadingdone", position);
+    return () => {
+      observer.disconnect();
+      document.fonts.removeEventListener("loadingdone", position);
+    };
+  }, [slug, locale, name]);
   const cards = caseCards(stats, meta);
   const period =
     meta.find((item) => /per[ií]odo|period/i.test(item.k))?.v ?? "";
@@ -70,7 +107,10 @@ export function CaseHero({
         {kicker ? <mark>{kicker}</mark> : <span />}
         {period ? <span>{period}</span> : null}
       </div>
-      <h1>{name}</h1>
+      <div className="ivy-title-board" ref={heading}>
+        <h1>{name}<span aria-hidden="true" className="ivy-title-dot" /></h1>
+        {slug && <BoardCrew slug={slug} en={locale === "en"} internal />}
+      </div>
       <div className="ivy-case-hero__row">
         <p className="ivy-case-hero__lead ivy-intro-case">{subtitle}</p>
         <a

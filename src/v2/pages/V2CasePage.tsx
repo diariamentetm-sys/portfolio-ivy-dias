@@ -121,6 +121,7 @@ export function V2CasePage() {
 
       <main>
         <CaseHero
+          slug={slug}
           name={visual.heroName ?? visual.displayName}
           kicker={config.kicker}
           subtitle={caseStudyConfigs[locale][caseId].subtitle}
