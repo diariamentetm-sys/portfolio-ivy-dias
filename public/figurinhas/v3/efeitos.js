@@ -166,7 +166,7 @@ function play(id,trigger){
  const session=current
  audio=new Audio(src('disco.mp3'));audio.play().catch(()=>{if(session===current)msg('Som indisponível')})
  const stage=node('inset:0;background:#03031b;overflow:hidden')
- const duration=584/30*1000
+ const duration=9000
  const crowd=document.createElement('video')
  crowd.playsInline=crowd.defaultMuted=crowd.muted=true
  crowd.src=src('gatos-wide.mp4')
@@ -174,13 +174,19 @@ function play(id,trigger){
  stage.append(crowd)
  const finish=()=>{if(current===session)stop()}
  crowd.onended=crowd.onerror=crowd.onabort=finish
- crowd.ontimeupdate=()=>{
-   if(crowd.ended || (crowd.duration>0 && crowd.currentTime>=crowd.duration))finish()
+ // One timeline for the entire sticker, including the handoff to the live hero.
+ run(root,[{opacity:1},{opacity:1,offset:.87,easing:'ease-in-out'},{opacity:0}],duration,0,'linear')
+ const timeline=anim.at(-1)
+ timeline.onfinish=finish
+ later(finish,duration+180)
+ const fadeAudio=()=>{
+   if(current!==session)return
+   const elapsed=Number(timeline.currentTime||0)
+   audio.volume=Math.min(1,Math.max(0,(duration-elapsed)/1100))
+   if(elapsed<duration)volumeFrame=requestAnimationFrame(fadeAudio)
  }
- // Bound playback even if the device stalls or omits the ended event.
- later(finish,duration+4000)
- crowd.onplaying=()=>{later(finish,duration+400);crowd.onplaying=null}
- if(low){crowd.preload='auto';later(finish,duration)}
+ let volumeFrame=requestAnimationFrame(fadeAudio)
+ if(low)crowd.preload='auto'
  else crowd.play().catch(finish)
  const rays=document.createElement('div');stage.append(rays)
  rays.style.cssText='position:absolute;inset:0;background:linear-gradient(#03003299,transparent 70%),repeating-conic-gradient(from 25deg at 50% 20%,transparent 0deg 9deg,#6855ff42 10deg,transparent 12deg)'
@@ -222,7 +228,7 @@ function play(id,trigger){
  texture.src=src('fx.png')
  run(sphere,low?[{opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.82},{opacity:0}]:[{transform:'translateY(-110%)',opacity:0},{transform:'none',opacity:1,offset:.1},{transform:'none',opacity:1,offset:.84},{transform:'translateY(-110%)',opacity:0}],duration,0,'ease-in-out')
  if(!low){
- for(let i=0;i<42;i++){let p=node('width:4px;height:4px;border-radius:50%;background:white;box-shadow:0 0 12px 4px hsl('+i*43+' 100% 65%);left:'+Math.random()*100+'%;top:'+Math.random()*100+'%');run(p,[{opacity:0},{opacity:1,translate:'62px 35px'},{opacity:0,translate:'-80px 75px'}],1900,i*5);anim.at(-1).effect.updateTiming({iterations:10})}
+ for(let i=0;i<42;i++){let p=node('width:4px;height:4px;border-radius:50%;background:white;box-shadow:0 0 12px 4px hsl('+i*43+' 100% 65%);left:'+Math.random()*100+'%;top:'+Math.random()*100+'%');run(p,[{opacity:0},{opacity:1,translate:'62px 35px'},{opacity:0,translate:'-80px 75px'}],1900,i*5);anim.at(-1).effect.updateTiming({iterations:5})}
  }
  // Render the papers in viewport coordinates, outside the transformed hero.
  items.forEach((source,i)=>{
@@ -239,23 +245,26 @@ function play(id,trigger){
    {opacity:normalOpacity*.5,offset:.12},
    {opacity:normalOpacity*.5,offset:.76,easing:'ease-in-out'},
    {opacity:normalOpacity},
- ],duration-300,0,'linear')
+  ],duration,0,'linear')
  if(low)return
  const x=bounds.left,y=bounds.top
  const maxX=Math.max(0,w-bounds.width),maxY=Math.max(0,h-bounds.height)
  const phase=i*2.39996
  const keyframes=Array.from({length:61},(_,index)=>{
  const progress=index/60
- const drift=Math.sin(Math.PI*progress)**2
+ const drift=progress<.25 ? Math.sin(progress*2*Math.PI)**2 :
+   progress<.78 ? 1 : Math.cos((progress-.78)/.22*Math.PI/2)**2
  const angle=progress*2*Math.PI
  const targetX=maxX*(.5+.43*Math.cos(angle+phase))
  const targetY=maxY*(.5+.43*Math.sin(angle*2+phase))
  return {translate:drift*(targetX-x)+'px '+drift*(targetY-y)+'px'}
  })
- run(paper,keyframes,duration*.74,0,'linear')
+ run(paper,keyframes,duration,0,'linear')
  })
  extra=()=>{
- crowd.onended=crowd.onerror=crowd.onabort=crowd.onplaying=crowd.ontimeupdate=null
+ cancelAnimationFrame(volumeFrame)
+ timeline.onfinish=null
+ crowd.onended=crowd.onerror=crowd.onabort=null
  crowd.pause()
  crowd.removeAttribute('src')
  crowd.load()
