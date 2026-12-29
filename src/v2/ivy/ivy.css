@@ -1054,3 +1054,33 @@
     transition-duration: 125ms;
   }
 }
+
+/* The visitor's cursor lives in a portal outside the board. */
+@media (prefers-reduced-motion: no-preference) {
+  .v2-board-presence__self[data-dozing] { --nap-rise: -94px; --nap-start: -8px; }
+  .v2-board-presence__self[data-dozing="below"] { --nap-rise: 122px; --nap-start: 42px; }
+  .v2-board-presence__self[data-dozing]::before,
+  .v2-board-presence__self[data-dozing]::after {
+    content: "ZzzzZZZ…";
+    position: absolute;
+    left: var(--nap-x);
+    top: 0;
+    font: 800 17px/1 var(--ivy-font);
+    letter-spacing: -.04em;
+    color: var(--ivy-lime);
+    text-shadow: 0 1px 3px #100739aa;
+    opacity: 0;
+    animation: ivy-doze 3.8s ease-out 5;
+  }
+  .v2-board-presence__self[data-dozing]::after {
+    content: "zzzzZZZ…";
+    color: white;
+    animation-delay: 1.9s;
+  }
+}
+@keyframes ivy-doze {
+  0% { transform: translate(-6px,var(--nap-start)) scale(.48); opacity:0 }
+  20%,60% { opacity:1 }
+  45% { transform: translate(10px,calc((var(--nap-rise) + var(--nap-start)) / 2)) rotate(-9deg) scale(.86) }
+  100% { transform: translate(0,var(--nap-rise)) rotate(5deg) scale(1.1); opacity:0 }
+}

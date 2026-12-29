@@ -359,7 +359,28 @@ export function IvyGallery({
     const notes = Array.from(layer.querySelectorAll<HTMLElement>(".ivy-home__sheet"));
     if (!notes.length || !notes[0].animate) return;
     let intro: Animation[] = [];
-    let loose: Animation | undefined;
+    const idleDelay = 30_000;
+    const loose = new Map<HTMLElement, Animation>();
+    let cursor: HTMLElement | null = null;
+    const clearSleep = (restore: boolean) => {
+      cursor?.removeAttribute("data-dozing");
+      cursor = null;
+      loose.forEach((animation, note) => {
+        const active = animation.currentTime != null && Number(animation.currentTime) > Number(animation.effect?.getTiming().delay ?? 0);
+        const pose = active && restore ? getComputedStyle(note).transform : "none";
+        const fell = active && restore && note.getBoundingClientRect().top > innerHeight;
+        animation.cancel();
+        if (restore && active && !motion.matches && !document.hidden) {
+          if (fell) {
+            note.animate([{opacity:0,transform:"translateY(-45%) rotate(-9deg)"},{opacity:1,transform:"none"}],
+              {duration:360,easing:"ease-out"});
+          } else {
+            note.animate([{transform: pose}, {transform:"none"}], {duration:300,easing:"ease-out"});
+          }
+        }
+      });
+      loose.clear();
+    };
     let lifted: HTMLElement | undefined;
     let timer = 0;
     let frame = 0;
@@ -390,35 +411,50 @@ export function IvyGallery({
       lifted?.setAttribute("data-lift", "");
     };
     function idle() {
-      const remaining = 40000 - (performance.now() - last);
+      const remaining = idleDelay - (performance.now() - last);
       if (remaining > 0) { timer = window.setTimeout(idle, remaining); return; }
       timer = 0;
       if (motion.matches || document.hidden || dragRef.current || document.querySelector(".v2-postit-focus, dialog[open]")) return;
       lift();
       const candidates = notes.filter(n => !n.dataset.green);
-      const note = candidates[Math.floor(Math.random() * candidates.length)];
-      if (!note) return;
-      const tilt = Math.random() > .5 ? 1 : -1;
-      loose = note.animate([
-        { transform: "none" },
-        { transform: `perspective(340px) rotateX(-15deg) rotate(${tilt*4}deg)`, offset: .42 },
-        { transform: `perspective(340px) rotateX(-9deg) rotate(${tilt*3}deg)`, offset: .58 },
-        { transform: `perspective(340px) translateY(28%) rotateX(-29deg) rotate(${tilt*23}deg)`, offset: .84 },
-        { transform: `perspective(340px) translateY(22%) rotateX(-24deg) rotate(${tilt*18}deg)`,
-          boxShadow: "4px 22px 18px #10073966" }
-      ], {duration: 2100, easing:"ease-in-out", fill:"forwards"});
+      cursor = document.querySelector<HTMLElement>("#ivy-cursor-host .v2-board-presence__self");
+      if (cursor) {
+        const {left, top} = cursor.getBoundingClientRect();
+        cursor.dataset.dozing = top < 128 ? "below" : "above";
+        cursor.style.setProperty("--nap-x", left > innerWidth - 155 ? "-86px" : "18px");
+      }
+      // Leave enough sheets in place to keep even short project names readable.
+      const count = Math.min(5, Math.max(2, Math.floor(candidates.length / 10)));
+      for (let i = 0; i < count && candidates.length; i++) {
+        const [note] = candidates.splice(Math.floor(Math.random() * candidates.length), 1);
+        const tilt = Math.random() > .5 ? 1 : -1;
+        const fall = i === 1 || i === 4;
+        const drop = (innerHeight + 120) * 100 / Math.max(1, note.getBoundingClientRect().height);
+        const hinge = tilt > 0 ? "96% 2%" : "4% 2%";
+        const peel = (degrees: number, curl: number) =>
+          `perspective(340px) rotate(${tilt * degrees}deg) rotateX(${-curl}deg)`;
+        const frames: Keyframe[] = [
+          { transform:"none", transformOrigin:hinge },
+          { transform:peel(4,16), transformOrigin:hinge },
+          { transform:peel(2,10), transformOrigin:hinge },
+          { transform:peel(32,27), transformOrigin:hinge, boxShadow:"4px 20px 16px #10073966" },
+          { transform:peel(20,19), transformOrigin:hinge },
+          { transform:peel(24,22), transformOrigin:hinge, boxShadow:"4px 17px 15px #10073960" },
+        ];
+        if (fall) {
+          frames.push({ transform:peel(36,38), transformOrigin:hinge, easing:"cubic-bezier(.36,0,.7,.45)",offset:.76 },
+            { transform:`translate(${tilt*155}%,${drop}%) rotate(${tilt*208}deg) rotateX(68deg)`, transformOrigin:hinge });
+        }
+        loose.set(note, note.animate(frames, {
+          delay:i*2800, duration:fall ? 4300 : 2650, fill:"forwards",
+        }));
+      }
     }
     const wake = (e?: Event) => {
       last = performance.now();
       if (e && e.type !== "pointermove") { finishIntro(); lift(); }
-      if (loose) {
-        const a = loose;
-        loose = undefined;
-        a.onfinish = () => a.cancel();
-        if (motion.matches || document.hidden) a.cancel();
-        else { a.playbackRate = -7; a.play(); }
-      }
-      if (!timer && !document.hidden && !motion.matches) timer = window.setTimeout(idle, 40000);
+      if (loose.size || cursor) clearSleep(true);
+      if (!timer && !document.hidden && !motion.matches) timer = window.setTimeout(idle, idleDelay);
     };
     const move = (e: PointerEvent) => {
       wake(e);
@@ -442,7 +478,7 @@ export function IvyGallery({
       clearTimeout(introEnd);
       cancelAnimationFrame(frame);
       intro.forEach(a => a.cancel());
-      loose?.cancel();
+      clearSleep(false);
       lift();
       window.removeEventListener("pointermove", move);
       events.forEach(type => window.removeEventListener(type, wake));
