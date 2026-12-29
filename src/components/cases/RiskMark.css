@@ -1,0 +1,17 @@
+.ivy-case .risk-mark { position: relative; }
+.ivy-case .risk-mark-done {
+  background: var(--ivy-lime);
+  color: #101010;
+}
+.risk-mark::highlight(risk-context),
+.risk-mark::highlight(risk-lesson) {
+  background-color: var(--ivy-lime);
+  color: #101010;
+}
+.ivy-case .risk-mark-pen {
+  width: clamp(72px, 10.5vw, 155px);
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .risk-mark-pen { display: none; }
+}

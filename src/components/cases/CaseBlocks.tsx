@@ -176,7 +176,7 @@ export function CaseQuote({
   showSticker = true,
 }: {
   label?: string;
-  quote: string;
+  quote: ReactNode;
   maxWidth?: string;
   children?: ReactNode;
   tool?: string;

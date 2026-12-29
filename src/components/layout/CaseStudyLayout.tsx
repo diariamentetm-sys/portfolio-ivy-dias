@@ -1,3 +1,4 @@
+import { RiskMark } from "../cases/RiskMark";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useContent } from "../../content/ContentContext";
@@ -59,7 +60,11 @@ export function CaseStudyLayout({
           <h2 className="ivy-case-sr">{t.caseChrome.aboutProject}</h2>
           <div className="v2-case-section__body ivy-case-dark__copy">
             {config.about.map((paragraph) => (
-              <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+              <p key={paragraph.slice(0, 24)}>
+                {config.id === "gerenciador-de-riscos-com-ai"
+                  ? <RiskMark text={paragraph} phrase={locale === "en" ? "found and verified information" : "consultavam e conferiam informações"} />
+                  : paragraph}
+              </p>
             ))}
             {config.tags.length ? (
               <div className="v2-case-about__tags">

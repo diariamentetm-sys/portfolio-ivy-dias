@@ -1,3 +1,4 @@
+import { RiskMark } from "../../components/cases/RiskMark";
 import { BlueprintCarouselScroll } from "../../components/cases/BlueprintCarouselScroll";
 import { CaseBlockSection, CaseImage, CaseQuote } from "../../components/cases/CaseBlocks";
 import { FeatureSequencer } from "../../components/cases/FeatureSequencer";
@@ -1859,7 +1860,7 @@ export function RiskaiPage() {
 
       <CaseQuote
         label={copy.closeLabel}
-        quote={copy.closeQuote}
+        quote={<RiskMark closing text={copy.closeQuote} phrase={locale === "en" ? "solves the pain of people in the day-to-day" : "resolve a dor de quem está no dia a dia"} />}
         maxWidth="max-w-3xl"
         showSticker
       >
