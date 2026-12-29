@@ -1,4 +1,5 @@
-export type IvyFigurinhaId = "polegar" | "fogo" | "luz" | "alvo";
+import { playKanban } from "./kanban";
+export type IvyFigurinhaId = "polegar" | "fogo" | "luz" | "alvo" | "check";
 
 export type IvyFigurinhasFx = {
   play: (id: IvyFigurinhaId, trigger?: Element | null) => boolean | void;
@@ -18,6 +19,7 @@ declare global {
 }
 
 export const FIGURINHA_BY_EMOJI: Partial<Record<string, IvyFigurinhaId>> = {
+  "✅": "check",
   "👍": "polegar",
   "🔥": "fogo",
   "💡": "luz",
@@ -81,13 +83,31 @@ export function loadFigurinhasScript() {
   return scriptPromise;
 }
 
-export function createHomeFigurinhas(hero: HTMLElement) {
+export function createHomeFigurinhas(hero: HTMLElement): IvyFigurinhasFx | null {
   if (!window.criarFigurinhas) return null;
-  return window.criarFigurinhas({
+  const fx = window.criarFigurinhas({
     hero,
     notas: () =>
       [...hero.querySelectorAll<HTMLImageElement>(".ivy-home__paper img, img.preview-v2__paper")].filter(
         (image) => Boolean(image.currentSrc || image.src),
       ),
   });
+  let cancel: (()=>void) | undefined;
+  function stop(){
+    cancel?.();
+    cancel = undefined;
+    fx.stop();
+  }
+  return {
+    prepare: () => fx.prepare(),
+    stop,
+    play(id, trigger) {
+      cancel?.();
+      cancel = undefined;
+      if (id !== "check") return fx.play(id, trigger);
+      fx.stop();
+      cancel = playKanban(hero, /^\/en(?:\/|$)/.test(location.pathname));
+      return true;
+    }
+  };
 }

@@ -1,0 +1,18 @@
+.playing-kanban :is(.ivy-crew,.ivy-home__sub,.ivy-home__down){visibility:hidden}
+.playing-kanban .ivy-home__paper{pointer-events:none!important}
+.ivy-kanban{position:absolute;left:50%;top:48%;z-index:75;pointer-events:none;color:white;font-family:"DM Sans",sans-serif}
+.ivy-kanban>div{position:absolute;left:0;top:0}
+.ivy-kanban .ik-head{width:260px;margin-left:-130px;text-align:center;padding-bottom:13px;border-bottom:1px solid #ffffff80;font:bold 20px "DM Sans",sans-serif}
+.ivy-kanban .ik-note{width:138px;height:138px;margin:-69px;box-sizing:border-box;display:grid;place-items:center;padding:9px;color:#12111a;text-align:center;font:800 21px/1.08 "DM Sans",sans-serif;letter-spacing:-.05em;background:linear-gradient(175deg,#ffffff37,transparent 35%,#2302320d 92%,#fff2),var(--ik,var(--ivy-lav));box-shadow:1px 5px 6px #0003,0 1px 0 #fff6 inset}
+.ivy-kanban .ik-note:after{content:"";position:absolute;bottom:0;right:0;border:9px solid transparent;border-right-color:#0002;border-bottom-color:#0002}
+.ivy-kanban .ik-peer{background:var(--ik);color:black;white-space:nowrap;margin:19px 0 0 14px;padding:4px 10px;border:1px solid;border-radius:22px;font:650 15px/1.1 "DM Sans",sans-serif}
+.ivy-kanban .left{translate:calc(-100% - 28px) 0}
+.ivy-kanban .ik-peer:before,.ivy-kanban .ik-peer:after{content:"";position:absolute;left:-15px;top:-20px;width:23px;height:25px;clip-path:polygon(0 0,100% 60%,52% 66%,27% 100%);background:#121212}
+.ivy-kanban .ik-peer:after{background:var(--ik);scale:.8}
+.ivy-kanban .left:is(.ik-peer):before,.ivy-kanban .left:is(.ik-peer):after{left:auto;right:-15px;transform:scaleX(-1)}
+.ivy-kanban .ik-line{color:var(--ivy-lime);text-align:center;width:500px;translate:-50% -50%;font:italic 800 43px/1.08 "DM Sans",sans-serif;letter-spacing:-.055em}
+.ivy-kanban .ik-chip{background:var(--ik);width:10px;height:10px}
+.ivy-kanban.compact .ik-head{width:104px;margin-left:-52px;font-size:15px}
+.ivy-kanban.compact .ik-note{width:104px;height:104px;margin:-52px;font-size:16px;padding:4px}
+.ivy-kanban.compact .ik-peer{font-size:12px;padding:4px 6px}
+.ivy-kanban.compact .ik-line{width:208px;font-size:26px}
