@@ -1,26 +1,25 @@
-.ivy-crew{position:absolute;inset:0;pointer-events:none;z-index:16;overflow:hidden}
+.ivy-crew{position:absolute;inset:0;pointer-events:none;z-index:905;overflow:hidden}
 .ivy-crew *{pointer-events:none}
-.ivy-pad{position:absolute;top:50%;left:50%;translate:-50% -50%;width:min(134px,22vw,18vh);aspect-ratio:1;opacity:0;background:#b3ca20;box-shadow:0 12px 18px #00104b70,2px 3px 4px #04104355}
-.ivy-pad:before,.ivy-pad i{content:"";position:absolute;inset:0;background:var(--ivy-lime)}
-.ivy-pad:before{transform:translate(1px,-4px);box-shadow:0 1px #98aa23,0 2px #cfea1e,0 3px #8da514}
-.ivy-pad i{transform:translate(2px,-8px);background:linear-gradient(175deg,#363d0012,transparent 23%,#fff2 86%,#fff4),var(--ivy-lime);box-shadow:0 1px #9ead22,0 2px #d5ef28,0 3px #8ea117}
 .ivy-peer{position:absolute;top:0;left:0;transition:transform .65s cubic-bezier(.27,.72,.26,1)}
 .ivy-roam{position:absolute;top:0;left:0;animation:ivy-roam 12s ease-in-out infinite alternate;filter:drop-shadow(0 2px 2px #07196040)}
-.ivy-peer:nth-child(3) .ivy-roam{animation-duration:15s;animation-direction:alternate-reverse}
-.ivy-peer:nth-child(4) .ivy-roam{animation-duration:10s;animation-delay:-4s}
-.ivy-roam span{position:absolute;left:13px;top:19px;border:1px solid #111;border-radius:4px 12px 12px 12px;color:#101010;font:600 12px/1.1 var(--ivy-font);padding:4px 8px;white-space:nowrap}
+.ivy-peer:nth-child(2) .ivy-roam{animation-duration:15s;animation-direction:alternate-reverse}
+.ivy-peer:nth-child(3) .ivy-roam{animation-duration:10s;animation-delay:-4s}
+.ivy-roam span{position:absolute;left:13px;top:19px;border:1px solid #111;border-radius:4px 12px 12px 12px;color:#101010;font:600 10px/1.1 var(--ivy-font);padding:3px 6px;white-space:nowrap}
 .ivy-crew[data-project] .ivy-roam{animation-name:ivy-hover-dot}
 @keyframes ivy-roam{0%,100%{transform:none}25%{transform:translate(5vw,4vh)}43%{transform:translate(3vw,-3vh)}70%{transform:translate(-5vw,2vh)}}
-@keyframes ivy-hover-dot{0%,100%{transform:translate(-9px,0)}33%{transform:translate(5px,-6px)}70%{transform:translate(-4px,6px)}}
-.ivy-crew[data-project] .ivy-peer:nth-child(2) .ivy-roam{animation-delay:-6s}
-.ivy-crew[data-project] .ivy-peer:nth-child(3) .ivy-roam{animation-delay:-11s}
-.ivy-crew[data-assembling] .ivy-roam{animation:none}
+@keyframes ivy-hover-dot{0%,100%{transform:translate(-9px,0)}33%{transform:translate(5px,-3px)}70%{transform:translate(-4px,3px)}}
+.ivy-crew[data-project] .ivy-peer:nth-child(1) .ivy-roam{animation-delay:-6s}
+.ivy-crew[data-project] .ivy-peer:nth-child(2) .ivy-roam{animation-delay:-11s}
+.ivy-roam svg{width:17px;height:20px}
+.ivy-peer[data-flip] span{left:auto;right:5px;top:7px}
+.ivy-home__board:has(.ivy-crew[data-pending]) :is(.ivy-home__papers,.ivy-home__rail-slot,.ivy-crew,.ivy-home__sub,.ivy-home__down){visibility:hidden}
+.ivy-crew[data-assembling] .ivy-peer .ivy-roam{animation:none}
 @media(max-width:739px){
  .ivy-crew:not([data-project]) .ivy-roam{animation-name:ivy-roam-small}
  @keyframes ivy-roam-small{0%,100%{transform:none}32%{transform:translate(6vw,1vh)}68%{transform:translate(-5vw,-2vh)}}
  .ivy-roam svg{width:16px;height:18px}
- .ivy-roam span{font-size:10px;left:8px;top:14px;padding:3px 6px}
+ .ivy-roam span{font-size:9px;left:8px;top:14px;padding:3px 6px}
  .ivy-peer:last-child span{left:auto;right:9px}
- .ivy-crew[data-project] span{display:none}
+
 }
 @media(prefers-reduced-motion:reduce){.ivy-crew{display:none}}

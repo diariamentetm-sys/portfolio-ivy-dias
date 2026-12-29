@@ -392,17 +392,36 @@ export function IvyGallery({
     let last = performance.now();
 
     const crew = layer.parentElement?.querySelector(".ivy-crew");
+    let pending = 0;
+    let introEnd = 0;
+    const cancelStart = () => {
+      cancelAnimationFrame(pending);
+      crew?.removeAttribute("data-pending");
+    };
     if (!entered.current && !location.hash && !motion.matches && !destination) {
       crew?.setAttribute("data-assembling", "");
-      intro = assemble(layer, notes);
+      crew?.setAttribute("data-pending", "");
+      // The toolbar moves into its portal after the initial render.
+      const begin = performance.now();
+      const start = () => {
+        if (!layer.parentElement?.querySelector(".ivy-home__rail-slot button") && performance.now()-begin < 350) {
+          pending = requestAnimationFrame(start);
+          return;
+        }
+        intro = assemble(layer, notes);
+        crew?.removeAttribute("data-pending");
+        introEnd = window.setTimeout(finishIntro, introMs);
+      };
+      pending = requestAnimationFrame(start);
     }
     const finishIntro = () => {
+      cancelStart();
       entered.current = true;
       intro.forEach(a => a.cancel());
       intro = [];
       crew?.removeAttribute("data-assembling");
     };
-    const introEnd = window.setTimeout(finishIntro, introMs);
+
     if (destination || motion.matches || location.hash) entered.current = true;
     const lift = (note?: HTMLElement) => {
       if (note === lifted) return;
@@ -476,6 +495,7 @@ export function IvyGallery({
     return () => {
       clearTimeout(timer);
       clearTimeout(introEnd);
+      cancelStart();
       crew?.removeAttribute("data-assembling");
       cancelAnimationFrame(frame);
       intro.forEach(a => a.cancel());
@@ -526,7 +546,7 @@ export function IvyGallery({
           ↓ {locale === "en" ? "Projects" : "Projetos"}
         </a>
       )}
-      <BoardCrew />
+      <BoardCrew slug={galleryOn ? frameProject.slug : ""} en={locale === "en"} />
       <div ref={sheetsRef} className="ivy-home__papers" aria-hidden="true">
         {papers.map((paper, index) => paper && (
           <button
