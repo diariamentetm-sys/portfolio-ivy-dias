@@ -1688,7 +1688,7 @@ body:has(.ivy-career-panel[open]) { overflow: hidden; }
   background: var(--ivy-mist);
   box-shadow: 5px 0 var(--ivy-mist), -5px 0 var(--ivy-mist);
 }
-.ivy-case-chrome__links a:only-child { margin-inline: auto; }
+.ivy-case-chrome__links a:only-of-type { margin-inline: auto; }
 .ivy-case .ivy-case-chrome__links a {
   min-width: 0;
   max-width: 100%;

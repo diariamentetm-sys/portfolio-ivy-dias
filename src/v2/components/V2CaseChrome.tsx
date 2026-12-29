@@ -134,6 +134,36 @@ export function CaseSectionMenu({ sections, locale }: {
   }, [sections]);
 
   const page = starts.reduce((active, start, i) => start <= anchor ? i : active, 0);
+  const marker = useRef<HTMLSpanElement>(null);
+  const lastPage = useRef(page);
+  useLayoutEffect(() => {
+    const pill = marker.current;
+    const track = pill?.parentElement;
+    if (!pill || !track) return;
+    const link = track.querySelector<HTMLElement>('a[aria-current="location"]');
+    const direction = Math.sign(page - lastPage.current);
+    lastPage.current = page;
+    const from = pill.getBoundingClientRect();
+    pill.getAnimations().forEach(animation => animation.cancel());
+    track.removeAttribute("data-sliding");
+    pill.hidden = !link;
+    if (!link) return;
+    const bounds = track.getBoundingClientRect();
+    const to = link.getBoundingClientRect();
+    pill.style.left = (to.left - bounds.left) + "px";
+    pill.style.width = to.width + "px";
+    if (!from.width || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const delta = direction ? direction * Math.min(to.width, 72) : from.left - to.left;
+    if (Math.abs(delta) < 1 && Math.abs(from.width - to.width) < 1) return;
+    track.setAttribute("data-sliding", "");
+    const slide = pill.animate([
+      { transform: `translateX(${delta}px) scaleX(${from.width / to.width})` },
+      { transform: "none" },
+    ], { duration: 310, easing: "cubic-bezier(.22,.72,.26,1)" });
+    slide.onfinish = () => track.removeAttribute("data-sliding");
+    return () => { slide.onfinish = null; };
+  }, [activeId, page, starts]);
+
   const step = (direction: -1 | 1) => {
     if (starts.length === 1) return null;
     const back = direction < 0;
@@ -157,6 +187,7 @@ export function CaseSectionMenu({ sections, locale }: {
       </div>
       {step(-1)}
       <div className="ivy-case-chrome__links" aria-live="polite" aria-atomic="true">
+        <span ref={marker} className="ivy-case-chrome__marker" aria-hidden="true" />
         {sections.slice(starts[page], starts[page + 1]).map(s => (
           <a key={s.id} href={`#${s.id}`} aria-current={activeId === s.id ? "location" : undefined} onClick={() => setAnchor(sections.indexOf(s))}>{s.label}</a>
         ))}
@@ -288,9 +319,13 @@ export function V2CaseChrome({
       >
         <div className="ivy-case-close__row">
           <small>{t.caseChrome.endStudy}</small>
-          <a href="#topo">
+          <Link to="#topo" onClick={(event) => {
+            if (window.location.hash !== "#topo" || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+            event.preventDefault();
+            window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+          }}>
             <b>{t.caseChrome.backTop}</b>
-          </a>
+          </Link>
         </div>
         <nav
           className="ivy-case-close__nav"

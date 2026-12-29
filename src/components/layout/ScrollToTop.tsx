@@ -21,7 +21,8 @@ export function ScrollToTop() {
         const jump = () => {
           const target = document.getElementById(id);
           if (!target) return false;
-          target.scrollIntoView({ behavior: "instant", block: "start" });
+          const smooth = id === "topo" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          target.scrollIntoView({ behavior: smooth ? "smooth" : "instant", block: "start" });
           return true;
         };
         if (jump()) return;
