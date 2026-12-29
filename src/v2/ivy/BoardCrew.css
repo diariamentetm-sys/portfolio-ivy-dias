@@ -44,3 +44,47 @@
 @media(prefers-reduced-motion:reduce){
   .ivy-title-board { padding-bottom:0 !important; }
 }
+
+@media (prefers-reduced-motion:no-preference) {
+  .ivy-case-hero:has(.ivy-title-board) { overflow-x:clip; }
+  .ivy-title-board .ivy-peer {
+    --from:calc(-1 * var(--landing-x) - 190px);
+    --arc:-54px;
+    animation:ivy-arrival 1.05s 80ms both;
+  }
+  .ivy-title-board .ivy-peer:nth-child(2) {
+    --from:calc(100vw - var(--landing-x) + 190px);
+    --arc:32px;
+    animation-delay:220ms;
+    animation-duration:.93s;
+  }
+  .ivy-title-board .ivy-peer:nth-child(3) {
+    --arc:62px;
+    animation-delay:360ms;
+    animation-duration:1.13s;
+  }
+  @keyframes ivy-arrival {
+    0% { transform:translate(var(--from),0); animation-timing-function:ease-in; }
+    34% { transform:translate(calc(var(--from)*.72),var(--arc)); animation-timing-function:cubic-bezier(.28,.65,.38,1); }
+    78% { transform:translate(5px,-3px); animation-timing-function:ease-out; }
+    90% { transform:translate(-4px,2px); }
+    100% { transform:none; }
+  }
+  .ivy-title-board .ivy-crew[data-project] .ivy-peer .ivy-roam {
+    animation:ivy-dart 3.4s ease-in-out infinite;
+  }
+  .ivy-title-board .ivy-crew[data-project] .ivy-peer:nth-child(2) .ivy-roam {
+    animation-duration:2.85s; animation-direction:reverse; animation-delay:-.8s;
+  }
+  .ivy-title-board .ivy-crew[data-project] .ivy-peer:nth-child(3) .ivy-roam {
+    animation-duration:3.85s; animation-delay:-1.6s;
+  }
+  @keyframes ivy-dart {
+    0%,100% { transform:translate(-4px,0); }
+    20% { transform:translate(11px,-4px); }
+    33% { transform:translate(8px,-2px); }
+    57% { transform:translate(-11px,3px); }
+    74% { transform:translate(3px,4px); }
+    88% { transform:translate(-6px,-2px); }
+  }
+}

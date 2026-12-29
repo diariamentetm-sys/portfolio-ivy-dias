@@ -64,13 +64,14 @@ export function CaseHero({
     const position = () => {
       const width = Math.max(...labels.map(label => label.offsetWidth));
       const room = host.clientWidth - dot.offsetLeft - dot.offsetWidth;
-      const below = room < width + 60 || host.clientWidth < 620;
+      const below = room < width + 71 || host.clientWidth < 620;
       const flip = below && dot.offsetLeft > host.clientWidth / 2;
       const x = below
-        ? Math.max(flip ? width + 40 : 10, Math.min(dot.offsetLeft, host.clientWidth - (flip ? 26 : width + 42)))
+        ? Math.max(flip ? width + 48 : 10, Math.min(dot.offsetLeft, host.clientWidth - (flip ? 40 : width + 50)))
         : dot.offsetLeft + dot.offsetWidth + 12;
       const title = host.querySelector("h1")!;
       const y = below ? title.offsetHeight + 6 : dot.offsetTop + dot.offsetHeight / 2 - 41;
+      crew.style.setProperty("--landing-x", (host.getBoundingClientRect().left + x) + "px");
       crew.style.left = x + "px";
       crew.style.top = y + "px";
       crew.querySelectorAll(".ivy-peer").forEach(peer => peer.toggleAttribute("data-flip", flip));
@@ -109,7 +110,7 @@ export function CaseHero({
       </div>
       <div className="ivy-title-board" ref={heading}>
         <h1>{name}<span aria-hidden="true" className="ivy-title-dot" /></h1>
-        {slug && <BoardCrew slug={slug} en={locale === "en"} internal />}
+        {slug && <BoardCrew key={slug} slug={slug} en={locale === "en"} internal />}
       </div>
       <div className="ivy-case-hero__row">
         <p className="ivy-case-hero__lead ivy-intro-case">{subtitle}</p>
