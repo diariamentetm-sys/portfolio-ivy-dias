@@ -42,49 +42,6 @@ function glass(audio:AudioContext) {
   }
 }
 
-function drawVortex(g:CanvasRenderingContext2D,t:number,x:number,y:number,r:number){
-  const k=Math.min(1,t/.75,(3.12-t)/.52);
-  if(k<=0)return;
-  g.save();
-  g.translate(x,y);
-  g.rotate(-.24);
-  g.scale(k*r,k*r);
-  const halo=g.createRadialGradient(0,0,.8,0,0,2.7);
-  halo.addColorStop(0,"#fff4fc");
-  halo.addColorStop(.12,"#be94ffbc");
-  halo.addColorStop(.33,"#643dff55");
-  halo.addColorStop(1,"#4d33ff00");
-  g.fillStyle=halo;
-  g.fillRect(-3,-3,6,6);
-  function disk(front:boolean){
-    for(let i=0;i<32;i++){
-      const size=1.1+i*.054;
-      const start=t*3/(size*size)+i*2.4;
-      g.beginPath();
-      g.ellipse(0,0,size,size*.24,0,front?0:Math.PI,front?Math.PI:2*Math.PI);
-      g.lineWidth=.035;
-      g.strokeStyle=i%3?"#cdbaff44":"#fdf6ff88";
-      g.stroke();
-      g.save();
-      g.beginPath();
-      g.rect(-3,front?0:-1,6,1);
-      g.clip();
-      g.beginPath();
-      g.ellipse(0,0,size,size*.24,0,start,start+.8);
-      g.strokeStyle="#fffbe4ac";
-      g.stroke();
-      g.restore();
-    }
-  }
-  disk(false);
-  g.beginPath();
-  g.arc(0,0,1,0,Math.PI*2);
-  g.fillStyle="#030114";g.fill();
-  g.lineWidth=.045;g.strokeStyle="#fff4e8";g.stroke();
-  disk(true);
-  g.restore();
-}
-
 export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const duration=reduced?3400:14000;
@@ -133,14 +90,16 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
     animations.push(a);
     return a;
   }
+  let video:HTMLVideoElement|undefined;
   let frame=0, audio:AudioContext|undefined, sounded=false, stopped=false;
   function stop(){
     if(stopped)return;
     stopped=true;
     cancelAnimationFrame(frame);
     animations.forEach(a=>a.cancel());
+    if(video){video.pause();video.removeAttribute("src");video.load();}
     scene.remove();sky.remove();
-    hero.classList.remove("ivy-wishing");
+    hero.classList.remove("ivy-wishing","ivy-collapse");
     window.removeEventListener("keydown",key);
     window.removeEventListener("resize",resize);
     document.removeEventListener("visibilitychange",hide);
@@ -153,7 +112,7 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
   window.addEventListener("resize",resize);
   document.addEventListener("visibilitychange",hide);
   const clock=run(sky,reduced?[{opacity:.72},{opacity:.72}]:[
-    {opacity:0},{offset:.14,opacity:1},{offset:.78,opacity:1},{opacity:0}]);
+    {opacity:0},{offset:.13,opacity:1},{offset:.72,opacity:1},{opacity:0}]);
   clock.onfinish=stop;
   me.style.opacity="0";
   if(reduced){
@@ -162,14 +121,59 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
     end.textContent="⭐ "+end.textContent;
     return stop;
   }
+  hero.classList.add("ivy-collapse");
   try{audio=new AudioContext();}catch{ /* Silent playback. */ }
-  run(ask,[{opacity:0},{offset:.21,opacity:0},{offset:.26,opacity:1},{offset:.46,opacity:1},{offset:.51,opacity:0},{opacity:0}]);
+  run(ask,[{opacity:0},{offset:.54,opacity:0},{offset:.58,opacity:1},{offset:.66,opacity:1},{offset:.70,opacity:0},{opacity:0}]);
   run(end,[{opacity:0},{offset:.77,opacity:0},{offset:.81,opacity:1},{offset:.945,opacity:1},{opacity:0}]);
   if(trigger)run(trigger,[{opacity:0},{opacity:0}]);
   const live=document.querySelector("#ivy-cursor-host .v2-board-presence__self");
-  if(live)run(live,[{offset:.29,opacity:1},{offset:.315,opacity:0},{offset:.80,opacity:0},{offset:.83,opacity:1}]);
-  const cx=w/2, cy=h*.47;
-  const radius=Math.min(w*.085,h*.078);
+  if(live)run(live,[{offset:.17,opacity:1},{offset:.21,opacity:0},{offset:.80,opacity:0},{offset:.83,opacity:1}]);
+  const cx=w/2, cy=h/2;
+  const portal=el("wish-portal",sky);
+  video=document.createElement("video");
+  video.muted=true;
+  video.playsInline=true;
+  video.src="/wish/hole.mp4";
+  portal.append(video);
+  void video.play().catch(()=>video?.remove());
+  const size=Math.min(w*.97,h*.89);
+  const zoom=Math.hypot(w,h)*5.5/size;
+  portal.style.width=size+"px";
+  run(portal,[
+    {offset:0,scale:"0",opacity:0},{offset:.045,scale:"0",opacity:1},
+    {offset:.105,scale:".65"},{offset:.21,scale:"1",easing:"cubic-bezier(.72,0,.98,.5)"},
+    {offset:.28,scale:String(zoom),opacity:1},{offset:.302,scale:String(zoom),opacity:0},
+    {scale:"0",opacity:0}
+  ]);
+  const guest=new Image();
+  guest.className="wish-guest";
+  guest.alt="";
+  guest.src="/wish/guest.webp";
+  scene.append(guest);
+  // Two opposing cuts from the single transparent frame.
+  run(guest,[
+    {opacity:0},{offset:.325,opacity:0,transform:"translate(-54%,10%) rotate(-5deg)"},
+    {offset:.365,opacity:1,transform:"translate(-51%,0) rotate(-2deg)"},
+    {offset:.415,transform:"translate(-50%,0)",easing:"steps(1,end)"},
+    {offset:.417,transform:"translate(-50%,0) scaleX(-1)"},
+    {offset:.495,opacity:1,transform:"translate(-46%,0) scaleX(-1) rotate(-3deg)"},
+    {offset:.54,opacity:0,transform:"translate(-47%,12%) scaleX(-1)"},{opacity:0}
+  ]);
+  // Individual transforms preserve the toolbar's existing horizontal centering.
+  const parts=Array.from(hero.querySelectorAll<HTMLElement>(
+    ".ivy-home__header,.ivy-home__sub,.ivy-home__down,.ivy-home__rail-slot,.ivy-crew,.ivy-home__playground"
+  ));
+  const boxes=parts.map(node=>node.getBoundingClientRect());
+  parts.forEach((node,i)=>{
+    const box=boxes[i];
+    const dx=cx-box.left-box.width/2,dy=cy-box.top-box.height/2;
+    const rest={translate:"0px 0px",scale:"1",rotate:"0deg",opacity:getComputedStyle(node).opacity};
+    const sink={translate:dx+"px "+dy+"px",scale:"0.001",rotate:"225deg",opacity:0};
+    run(node,[rest,{...rest,offset:.082+i*.008,easing:"ease-in"},
+      {offset:.16+i*.005,translate:(dx*.55-dy*.21)+"px "+(dy*.55+dx*.21)+"px",rotate:"40deg",scale:".53",opacity:rest.opacity},
+      {...sink,offset:.217+i*.004},{...sink,offset:.77,rotate:"0deg",easing:"ease-out"},
+      {...rest,offset:.87},rest]);
+  });
   // Measure before animating. Paper transforms are anchored at the top left.
   const layout=papers.map(p=>{
     const rect=p.getBoundingClientRect();
@@ -182,7 +186,7 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
     const {x,y,matrix,opacity}=layout[i];
     if(!opacity)return;
     const dx=x-cx,dy=y-cy;
-    const delay=.32+.5*Math.min(1,Math.hypot(dx,dy)/(.44*w))+.23*(i%13)/13;
+    const delay=.70+.5*Math.min(1,Math.hypot(dx,dy)/(.44*w))+.23*(i%13)/13;
     const home={transform:matrix.toString(),opacity};
     const spiral=Array.from({length:26},(_,j)=>{
       const f=j/25;
@@ -203,28 +207,24 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
       easing:"cubic-bezier(.15,.74,.26,1)"},{...home,offset:(restore+(p===green ? .32:1.28))/14},home]);
   });
   const catchX=w*.56, catchY=h*.50;
-  const chase:Beat[]=[[4.4,w*.16,h*.83],[5.35,w*.37,h*.59],[6.1,w*.62,h*.48],
-    [6.8,w*.68,h*.55],[7.8,catchX,catchY],[8.65,catchX,catchY],
+  const chase:Beat[]=[[7.5,w*.18,h*.75],[8.35,catchX,catchY],[8.65,catchX,catchY],
     [9.5,(catchX+gx)/2,Math.min(gy,catchY)-h*.09],[10.7,gx,gy],[11.3,gx,gy+16]];
-  const flight:Beat[]=[[0,ox,oy],[1.35,w*.12,h*.29],[3.25,w*.87,h*.56],
-    [4.38,w*.76,h*.48],[5.25,w*.39,h*.54],[6.05,w*.77,h*.36],[6.95,w*.84,h*.45],[8.18,catchX,catchY]];
+  const flight:Beat[]=[[0,ox,oy],[.67,cx,cy],[7.42,cx,cy],[7.8,w*.74,h*.42],[8.35,catchX,catchY]];
   function position(t:number):Point{
-    if(t>=8.18)return at(t,chase);
-    const [x,y]=at(t,flight);
-    return [x,y-h*.09*Math.sin(Math.PI*Math.min(1,Math.max(0,(t-1.35)/1.9)))];
+    return at(t,t>=8.35?chase:flight);
   }
   const draw=(g:CanvasRenderingContext2D)=>{
     const t=Number(clock.currentTime??0)/1000;
     g.clearRect(0,0,w,h);
-    if(t<3.12) drawVortex(g,t,cx,cy,radius);
+
     const [x,y]=position(t);
     const [mx,my]=at(t,chase);
-    me.style.opacity=String(Math.max(0,Math.min(1,(t-4.45)*3,(11.2-t)*3)));
+    me.style.opacity=String(Math.max(0,Math.min(1,(t-7.5)*3,(11.2-t)*3)));
     me.style.transform="translate("+mx+"px,"+my+"px)";
     if(t>=10.7&&!sounded){sounded=true;if(audio)glass(audio);}
     g.save();
     g.fillStyle="#fffbd0";
-    if(t<10.85){
+    if(t<.74 || (t>7.42 && t<10.85)){
       for(let j=40;j>0;j--){
         const [u,v]=position(Math.max(0,t-j*.014));
         g.globalAlpha=(1-j/41)*.72;

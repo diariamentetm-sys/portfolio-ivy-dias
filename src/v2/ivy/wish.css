@@ -10,8 +10,15 @@
 .ivy-wish .wish-me{position:absolute;top:0;left:0;padding:4px 10px;margin:19px 0 0 14px;color:#101010;background:var(--ivy-lime);font:650 14px/1.1 var(--ivy-font);letter-spacing:0;border:1px solid;border-radius:20px}
 .ivy-wish .wish-me:before,.ivy-wish .wish-me:after{content:"";position:absolute;left:-15px;top:-20px;width:22px;height:25px;clip-path:polygon(0 0,100% 60%,52% 66%,27% 100%);background:#121212}
 .ivy-wish .wish-me:after{background:var(--ivy-lime);scale:.8}
-.ivy-wishing :is(.ivy-crew,.ivy-home__sub,.ivy-home__down){visibility:hidden}
+.ivy-wishing:not(.ivy-collapse) :is(.ivy-crew,.ivy-home__sub,.ivy-home__down){visibility:hidden}
 .ivy-wishing .ivy-home__paper{pointer-events:none!important}
 @media(prefers-reduced-motion:reduce){.ivy-wish-sky:after{animation:none}}
 .ivy-wish .wish-left{translate:calc(-100% - 28px) 0}
 .ivy-wish .wish-left:before,.ivy-wish .wish-left:after{left:auto;right:-15px;transform:scaleX(-1)}
+
+.ivy-collapse .ivy-wish-sky{background:#02030c radial-gradient(ellipse at 70% 85%,#28214e,transparent 58%)}
+.ivy-collapse .ivy-wish-sky:before{background:radial-gradient(#fff9 .6px,transparent 1.4px) 0 0/83px 107px,radial-gradient(#bcbdff99 .7px,transparent 1.5px) 15px 26px/137px 79px,radial-gradient(#fff5 .5px,transparent 1px) 9px 3px/47px 67px;transform:rotate(-13deg) scale(1.5)}
+.ivy-collapse .ivy-wish-sky:after{display:none}
+.ivy-wish .wish-guest{position:absolute;bottom:0;left:50%;width:min(97vw,70vh,680px);height:auto;max-width:none;transform-origin:50% 70%}
+.wish-portal{position:absolute;left:50%;top:50%;translate:-50% -50%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:center/cover url("/wish/ring.webp");mask-image:radial-gradient(closest-side,black 68%,transparent 100%)}
+.wish-portal video{width:100%;height:100%;object-fit:cover}
