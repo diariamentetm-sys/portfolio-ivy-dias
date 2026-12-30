@@ -12,7 +12,7 @@ try {
   if (Number.isInteger(saved) && endings[saved]) nextEnding = saved;
 } catch { /* Keep rotating in memory when storage is disabled. */ }
 
-const guests=["visitor-a.webp","visitor-b.webp","look.mp4"];
+const guests=["dafoe.mp4","scott.mp4","look.mp4"];
 let guestIndex=0;
 function takeGuest(){
   const key="ivy.wish.guest";
@@ -193,31 +193,19 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
     {offset:.28,scale:String(zoom),opacity:1},{offset:.302,scale:String(zoom),opacity:0},
   ]);
   const file=takeGuest();
-  const actor=file==="look.mp4"?clip(file):null;
+  const actor=clip(file);
   const guest=document.createElement("canvas");
   guest.className="wish-guest";
-  guest.width=446; guest.height=326;
-  if(!actor){
-    const portrait=new Image();
-    portrait.src="/wish/"+file;
-    portrait.alt="";
-    portrait.className="wish-guest";
-    const side=file==="visitor-a.webp";
-    if(side)portrait.style.left="0";
-    const center=side?"0":"-50%";
-    scene.append(portrait);
-    caption(portrait,4.35,8.45);
-    run(portrait,[
-      {offset:4.35/15.6,transform:"translate("+center+", 12%) scale(.98)",easing:"ease-out"},
-      {offset:5.1/15.6,transform:"translate("+center+",0) scale(1.02)"},
-      {offset:8.45/15.6,transform:"translate("+center+",0) scale(1.14)"}
-    ]);
-  }else scene.append(guest);
+  if(file==="dafoe.mp4"){
+    guest.style.left="0";
+    guest.style.transform="none";
+  }
+  scene.append(guest);
   caption(guest,4.35,8.45);
   const output=guest.getContext("2d");
   // The lower half of the silent clip stores the alpha matte for iOS and desktop.
   const buffer=document.createElement("canvas");
-  buffer.width=446; buffer.height=652;
+
   const pixels=buffer.getContext("2d",{willReadFrequently:true});
   let last=-1,started=false,returning=false;
   function footage(t:number){
@@ -226,14 +214,20 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
       portal.replaceChildren(back);
       void back.play().catch(()=>back.remove());
     }
-    if(!actor||t<4.35||t>8.45)return;
+    if(t<4.35||t>8.45)return;
     if(!started){started=true;void actor.play().catch(()=>{});}
     const index=Math.floor(actor.currentTime*20);
     if(!pixels||!output||actor.readyState<2||index===last)return;
     last=index;
+    const width=actor.videoWidth, height=actor.videoHeight/2;
+    if(buffer.width!==width||buffer.height!==height*2){
+      guest.width=buffer.width=width;
+      guest.height=height;
+      buffer.height=height*2;
+    }
     pixels.drawImage(actor,0,0);
-    const rgb=pixels.getImageData(0,0,446,326);
-    const matte=pixels.getImageData(0,326,446,326).data;
+    const rgb=pixels.getImageData(0,0,width,height);
+    const matte=pixels.getImageData(0,height,width,height).data;
     for(let i=0;i<matte.length;i+=4)rgb.data[i+3]=matte[i];
     output.putImageData(rgb,0,0);
   }
