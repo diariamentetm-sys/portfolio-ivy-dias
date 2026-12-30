@@ -1301,7 +1301,10 @@ html:has(.ivy-case) .v2-postit-focus__quote {
 .ivy-case #case-content .v2-case-section__body > p {
   font-size: var(--case-copy-size);
   line-height: 1.4;
-  margin-block: 0 var(--case-gap);
+  margin-block-end: var(--case-gap);
+}
+.ivy-case #case-content .v2-case-section__body > .validation-persona-grid + p {
+  margin-block-start: 2.5rem;
 }
 .ivy-case #case-content :is(.card,.card-ui,.case-card,.ivy-card,.case-methods article,
   .case-criteria__column,.case-mvp > div,.v2-case-section__body .grid > :has(> h3)):not(.post-it) {
