@@ -5,6 +5,7 @@
  */
 
 .ivy-case {
+  --case-copy-size: 16px;
   --case-inset: clamp(20px, 2.2vw, 36px);
   --v2-canvas: #fff;
   --v2-board: var(--ivy-mist);
@@ -954,7 +955,7 @@ html:has(.ivy-case) .v2-postit-focus__quote {
 }
 .ivy-case #case-content .case-bullets > li,
 .ivy-case #case-content .case-criteria__column > ul > li {
-  font: 400 clamp(18px, 1.55vw, 28px)/1.45 var(--ivy-font) !important;
+  font: 400 var(--case-copy-size)/1.45 var(--ivy-font) !important;
   letter-spacing: -0.03em;
   color: #000 !important;
   margin: 0;
@@ -1298,7 +1299,7 @@ html:has(.ivy-case) .v2-postit-focus__quote {
 }
 
 .ivy-case #case-content .v2-case-section__body > p {
-  font-size: clamp(18px, 1.55vw, 28px);
+  font-size: var(--case-copy-size);
   line-height: 1.4;
   margin-block: 0 var(--case-gap);
 }
@@ -1306,7 +1307,7 @@ html:has(.ivy-case) .v2-postit-focus__quote {
   .case-criteria__column,.case-mvp > div,.v2-case-section__body .grid > :has(> h3)):not(.post-it) {
   padding: var(--case-inset);
   & > p {
-    font-size: clamp(16px, 1.32vw, 22px) !important;
+    font-size: var(--case-copy-size) !important;
     line-height: 1.4;
     margin: 0;
   }
@@ -1358,7 +1359,16 @@ html:has(.ivy-case) .v2-postit-focus__quote {
     line-height: 1.1 !important;
   }
   & > .v2-case-scratch-grid__body {
-    font-size: clamp(16px, 1.32vw, 22px) !important;
+    font-size: var(--case-copy-size) !important;
     line-height: 1.4 !important;
   }
+}
+
+/* Narrative paragraphs, findings and card descriptions share one reading size. */
+.ivy-case #case-content :is(.v2-case-section__body, .v2-editorial__body):not(#contexto *, .ivy-case-dark *)
+  :is(p.body-md, p.body-lg, .case-finding > p, .case-methods article > p, .case-mvp > div > p),
+.ivy-case #case-content :is(.v2-case-section__body, .v2-editorial__body):not(#contexto *, .ivy-case-dark *)
+  > p:not(.eyebrow, .v2-case-hand-title, .v2-case-quote__text),
+.ivy-case .ivy-case-hero__grid article p {
+  font-size: var(--case-copy-size) !important;
 }
