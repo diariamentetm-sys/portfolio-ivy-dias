@@ -1,3 +1,4 @@
+import { inboxRecovery, supabase } from "../lib/supabase";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { SeoHead } from "../components/seo/SeoHead";
@@ -31,6 +32,10 @@ function formatDate(value: string) {
 export function InboxAdminPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [mode, setMode] = useState<"login" | "request" | "reset">("login");
+  const [confirm, setConfirm] = useState("");
+  const [notice, setNotice] = useState("");
+  const [busy, setBusy] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
   const [ready, setReady] = useState(false);
   const [messages, setMessages] = useState<InboxMessage[]>([]);
@@ -53,6 +58,22 @@ export function InboxAdminPage() {
     getInboxAdminSession()
       .then(async (session) => {
         if (cancelled) return;
+        if (inboxRecovery) {
+          const userId = await inboxRecovery;
+          if (cancelled) return;
+          if (!userId || userId !== session?.user.id) {
+            setMode("request");
+            setError("O link expirou ou é inválido. Solicite outro abaixo.");
+            return;
+          }
+          if (!(await isInboxAdmin())) {
+            await signOutInboxAdmin();
+            setError("Esta conta não tem acesso aos recados.");
+            return;
+          }
+          setMode("reset");
+          return;
+        }
         if (!session) {
           setSignedIn(false);
           return;
@@ -80,10 +101,58 @@ export function InboxAdminPage() {
     };
   }, []);
 
+  async function handleRecovery(event: FormEvent) {
+    event.preventDefault();
+    if (busy) return;
+    setError("");
+    setNotice("");
+    setBusy(true);
+    try {
+      if (!supabase) throw new Error();
+      if (mode === "request") {
+        const { error: sendError } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+          redirectTo: "https://www.ivydc.cx/admin/recados",
+        });
+        if (sendError) {
+          setError(sendError.status === 429 ? "Aguarde alguns minutos antes de pedir outro link." : "Não foi possível solicitar o link. Tente novamente.");
+          return;
+        }
+        setNotice("Se o e-mail estiver cadastrado, você receberá um link. Confira também o spam.");
+        return;
+      }
+      if (password !== confirm) {
+        setError("As senhas precisam ser iguais.");
+        return;
+      }
+      const userId = await inboxRecovery;
+      if (!userId || (await getInboxAdminSession())?.user.id !== userId || !(await isInboxAdmin())) {
+        setMode("request");
+        setError("Sessão inválida. Solicite um novo link.");
+        return;
+      }
+      const { error: updateError } = await supabase.auth.updateUser({ password });
+      if (updateError) {
+        setError(updateError.code === "same_password" ? "Escolha uma senha diferente da anterior." :
+          "Não foi possível salvar. Tente uma senha mais forte ou solicite outro link.");
+        return;
+      }
+      setPassword("");
+      setConfirm("");
+      await signOutInboxAdmin();
+      setMode("login");
+      setNotice("Senha alterada. Entre com a nova senha.");
+    } catch {
+      setError("Não foi possível concluir. Confira sua conexão e tente novamente.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function handleLogin(event: FormEvent) {
     event.preventDefault();
     setError("");
     try {
+      setNotice("");
       await signInInboxAdmin(email.trim(), password);
       const allowed = await isInboxAdmin();
       if (!allowed) {
@@ -137,12 +206,14 @@ export function InboxAdminPage() {
           robots="noindex, nofollow"
           locale="pt"
         />
-        <form onSubmit={handleLogin} className="card w-full max-w-md p-8 flex flex-col gap-4">
-          <h1 className="text-2xl font-bold text-neutral-950">Recados</h1>
+        <form onSubmit={mode === "login" ? handleLogin : handleRecovery} className="card w-full max-w-md p-8 flex flex-col gap-4">
+          <h1 className="text-2xl font-bold text-neutral-950">{mode === "login" ? "Recados" : mode === "request" ? "Recuperar senha" : "Nova senha"}</h1>
           <p className="text-sm text-neutral-500">
-            Entre para ler e aprovar as mensagens enviadas pelo site.
+            {mode === "login" ? "Entre para ler e aprovar as mensagens enviadas pelo site." :
+              mode === "request" ? "Informe o e-mail da conta administrativa para receber o link." :
+              "Escolha uma senha com pelo menos 8 caracteres."}
           </p>
-          <label className="flex flex-col gap-2">
+          {mode !== "reset" && <label className="flex flex-col gap-2">
             <span className="eyebrow">E-mail</span>
             <input
               type="email"
@@ -153,20 +224,37 @@ export function InboxAdminPage() {
               required
               autoFocus
             />
-          </label>
-          <label className="flex flex-col gap-2">
-            <span className="eyebrow">Senha</span>
+          </label>}
+          {mode !== "request" && <label className="flex flex-col gap-2">
+            <span className="eyebrow">{mode === "reset" ? "Nova senha" : "Senha"}</span>
             <input
               type="password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               className="input-field"
-              autoComplete="current-password"
+              autoComplete={mode === "reset" ? "new-password" : "current-password"}
+              minLength={mode === "reset" ? 8 : undefined}
               required
             />
-          </label>
-          {error && <p className="text-sm text-error">{error}</p>}
-          <button type="submit" className="btn-primary">Entrar</button>
+          </label>}
+          {mode === "reset" && <label className="flex flex-col gap-2">
+            <span className="eyebrow">Confirme a nova senha</span>
+            <input className="input-field" type="password" autoComplete="new-password" required
+              value={confirm} onChange={(event) => setConfirm(event.target.value)} />
+          </label>}
+          {error && <p role="alert" className="text-sm text-error">{error}</p>}
+          {notice && <p role="status" className="text-sm text-neutral-950">{notice}</p>}
+          <button type="submit" disabled={busy} className="btn-primary">
+            {busy ? "Aguarde…" : mode === "login" ? "Entrar" : mode === "reset" ? "Salvar nova senha" : "Enviar link"}
+          </button>
+          <button type="button" disabled={busy} className="text-sm underline text-neutral-950"
+            onClick={async () => {
+              if (mode === "reset") await signOutInboxAdmin();
+              setPassword(""); setConfirm(""); setError(""); setNotice("");
+              setMode(mode === "login" ? "request" : "login");
+            }}>
+            {mode === "login" ? "Esqueci minha senha" : "Voltar ao login"}
+          </button>
           <Link to="/" className="text-sm text-center text-neutral-500 hover:text-accent">
             ← Portfólio
           </Link>
