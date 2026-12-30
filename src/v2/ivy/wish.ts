@@ -12,6 +12,39 @@ try {
   if (Number.isInteger(saved) && endings[saved]) nextEnding = saved;
 } catch { /* Keep rotating in memory when storage is disabled. */ }
 
+const guests=["visitor-a.webp","visitor-b.webp","look.mp4"];
+let guestIndex=0;
+function takeGuest(){
+  const key="ivy.wish.guest";
+  try{
+    const saved=Number(sessionStorage.getItem(key));
+    if(Number.isInteger(saved)&&guests[saved]) guestIndex=saved;
+  }catch{ /* In-memory rotation */ }
+  const file=guests[guestIndex];
+  guestIndex=(guestIndex+1)%guests.length;
+  try{sessionStorage.setItem(key,String(guestIndex));}catch{ /* In-memory rotation */ }
+  return file;
+}
+
+function suction(audio:AudioContext){
+  const noise=audio.createBuffer(1,audio.sampleRate*3,audio.sampleRate);
+  const samples=noise.getChannelData(0);
+  for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
+  const source=audio.createBufferSource(), filter=audio.createBiquadFilter(), gain=audio.createGain();
+  const t=audio.currentTime+.5;
+  source.buffer=noise;
+  filter.type="bandpass";
+  filter.Q.value=.74;
+  filter.frequency.setValueAtTime(120,t);
+  filter.frequency.exponentialRampToValueAtTime(1300,t+2.35);
+  filter.frequency.exponentialRampToValueAtTime(85,t+2.84);
+  gain.gain.setValueAtTime(0,t);
+  gain.gain.linearRampToValueAtTime(.14,t+2.35);
+  gain.gain.linearRampToValueAtTime(0,t+2.9);
+  source.connect(filter).connect(gain).connect(audio.destination);
+  source.start(t);
+}
+
 type Point = [number,number];
 type Beat = [number,number,number];
 
@@ -136,7 +169,7 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
     return stop;
   }
   hero.classList.add("ivy-collapse");
-  try{audio=new AudioContext();}catch{ /* Silent playback. */ }
+  try{audio=new AudioContext();suction(audio);}catch{ /* Silent playback. */ }
   function caption(node:HTMLElement,start:number,finish:number){
     run(node,[{opacity:0},{offset:start/15.6,opacity:0},{offset:(start+.24)/15.6,opacity:1},
       {offset:(finish-.24)/15.6,opacity:1},{offset:finish/15.6,opacity:0},{opacity:0}]);
@@ -159,11 +192,27 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
     {offset:.105,scale:".65"},{offset:.21,scale:"1",easing:"cubic-bezier(.72,0,.98,.5)"},
     {offset:.28,scale:String(zoom),opacity:1},{offset:.302,scale:String(zoom),opacity:0},
   ]);
-  const actor=clip("look.mp4");
+  const file=takeGuest();
+  const actor=file==="look.mp4"?clip(file):null;
   const guest=document.createElement("canvas");
   guest.className="wish-guest";
   guest.width=446; guest.height=326;
-  scene.append(guest);
+  if(!actor){
+    const portrait=new Image();
+    portrait.src="/wish/"+file;
+    portrait.alt="";
+    portrait.className="wish-guest";
+    const side=file==="visitor-a.webp";
+    if(side)portrait.style.left="0";
+    const center=side?"0":"-50%";
+    scene.append(portrait);
+    caption(portrait,4.35,8.45);
+    run(portrait,[
+      {offset:4.35/15.6,transform:"translate("+center+", 12%) scale(.98)",easing:"ease-out"},
+      {offset:5.1/15.6,transform:"translate("+center+",0) scale(1.02)"},
+      {offset:8.45/15.6,transform:"translate("+center+",0) scale(1.14)"}
+    ]);
+  }else scene.append(guest);
   caption(guest,4.35,8.45);
   const output=guest.getContext("2d");
   // The lower half of the silent clip stores the alpha matte for iOS and desktop.
@@ -177,7 +226,7 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
       portal.replaceChildren(back);
       void back.play().catch(()=>back.remove());
     }
-    if(t<4.35||t>8.45)return;
+    if(!actor||t<4.35||t>8.45)return;
     if(!started){started=true;void actor.play().catch(()=>{});}
     const index=Math.floor(actor.currentTime*20);
     if(!pixels||!output||actor.readyState<2||index===last)return;
@@ -197,10 +246,17 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
     const box=boxes[i];
     const dx=cx-box.left-box.width/2,dy=cy-box.top-box.height/2;
     const rest={translate:"0px 0px",scale:"1",rotate:"0deg",opacity:getComputedStyle(node).opacity};
-    const sink={translate:dx+"px "+dy+"px",scale:"0.001",rotate:"225deg",opacity:0};
-    rewind(node,[{...rest,offset:0},{...rest,offset:.082+i*.008,easing:"ease-in"},
-      {offset:.16+i*.005,translate:(dx*.55-dy*.21)+"px "+(dy*.55+dx*.21)+"px",rotate:"40deg",scale:".53",opacity:rest.opacity},
-      {...sink,offset:.217+i*.004}]);
+    const orbit=Array.from({length:53},(_,j)=>{
+      const f=j/52,angle=f*f*8.6+f*1.6;
+      const r=1-f**3;
+      const rx=dx*Math.cos(angle)-dy*w/h*Math.sin(angle);
+      const ry=dy*Math.cos(angle)+dx*h/w*Math.sin(angle);
+      return {offset:(.76+i*.085+2.13*f)/14,
+        translate:(dx-r*rx)+"px "+(dy-r*ry)+"px",
+        rotate:(angle*57.296)+"deg",scale:String(Math.max(.001,(1-f*f)*(1-.55*Math.sin(f*Math.PI)))),
+        opacity:Number(rest.opacity)*Math.min(1,(1-f)*8)};
+    });
+    rewind(node,[{...rest,offset:0},...orbit]);
   });
   // Measure before animating. Paper transforms are anchored at the top left.
   const layout=papers.map(p=>{
@@ -216,16 +272,15 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
     const dx=x-cx,dy=y-cy;
     const delay=.70+.5*Math.min(1,Math.hypot(dx,dy)/(.44*w))+.23*(i%13)/13;
     const home={transform:matrix.toString(),opacity};
-    const spiral=Array.from({length:26},(_,j)=>{
-      const f=j/25;
-      const turn=f*f*5.6;
-      const r=1-f*f;
-      const nx=cx+r*(dx*Math.cos(turn)-dy*Math.sin(turn));
-      const ny=cy+r*(dx*Math.sin(turn)+dy*Math.cos(turn))*Math.min(1,h/w+.45);
-      const ty=ny+(y-cy)*(1-Math.min(1,h/w+.45))*(1-f)**3;
+    const spiral=Array.from({length:61},(_,j)=>{
+      const f=j/60;
+      const turn=f*1.7+f*f*(10.7+i%4*.57);
+      const r=1-f**3;
+      const nx=cx+r*(dx*Math.cos(turn)-dy*w/h*Math.sin(turn));
+      const ty=cy+r*(dx*h/w*Math.sin(turn)+dy*Math.cos(turn));
       const transform=new DOMMatrix().translate(nx,ty).rotate(turn*95)
         .scale(Math.max(.01,1-f**3)).translate(-x,-y).multiply(matrix);
-      return {offset:(delay+1.78*f)/14,transform:transform.toString(),
+      return {offset:(delay+1.96*f)/14,transform:transform.toString(),
         opacity:opacity*Math.min(1,(1-f)*6)};
     });
     rewind(p,[{...home,offset:0},...spiral]);
@@ -241,6 +296,28 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
     footage(t);
     g.clearRect(0,0,w,h);
 
+    // Thin curved streaks follow the same accelerating orbit as the paper.
+    const phase=Math.min(t,15.6-t);
+    if(phase>.65&&phase<3.45){
+      g.save();
+      g.translate(cx,cy);
+      g.scale(w/2,h/2);
+      g.lineWidth=1.6/Math.max(w,h);
+      for(let j=0;j<68;j++){
+        const f=((phase-.65)*.85+j*.618)%1;
+        const r=.98*(1-f*f);
+        const angle=j*2.4+f*f*10;
+        g.strokeStyle=j%4?"#eceaff":"#ffddac";
+        g.globalAlpha=.48*Math.sin(f*Math.PI)*Math.min(1,(phase-.65)*3,(3.45-phase)*3);
+        g.beginPath();
+        for(let k=0;k<8;k++){
+          const a=angle-k*.09*f;
+          g.lineTo((r+k*.009)*Math.cos(a),(r+k*.009)*Math.sin(a));
+        }
+        g.stroke();
+      }
+      g.restore();
+    }
     const [x,y]=position(t);
     const [mx,my]=at(t,chase);
     me.style.opacity=String(Math.max(0,Math.min(1,(t-8.42)*3,(11.4-t)*3)));
@@ -277,7 +354,7 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
       g.globalAlpha=1;
     }
     if(t>=8.86 && t<11.12) markShown();
-    if(t<12.5)frame=requestAnimationFrame(()=>draw(g));
+    if(t<15.6)frame=requestAnimationFrame(()=>draw(g));
   };
   draw(ctx);
   return stop;
