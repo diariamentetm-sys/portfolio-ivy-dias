@@ -39,5 +39,5 @@
 @keyframes ivyWink{0%,18%,80%,100%{opacity:0}32%,65%{opacity:1}}
 @keyframes ivySmile{42%{transform:translateY(-9px) scale(1.055)}}
 @media(prefers-reduced-motion:reduce){
-  .ivy-home__word .ivy-signature *{transition:none;animation:none}
+  .ivy-home__word .ivy-signature g,.ivy-home__word .ivy-signature path{transition:none;animation:none}
 }
