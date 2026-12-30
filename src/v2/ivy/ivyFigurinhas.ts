@@ -1,5 +1,6 @@
+import { playWish } from "./wish";
 import { playKanban } from "./kanban";
-export type IvyFigurinhaId = "polegar" | "fogo" | "luz" | "alvo" | "check";
+export type IvyFigurinhaId = "polegar" | "fogo" | "luz" | "alvo" | "check" | "star";
 
 export type IvyFigurinhasFx = {
   play: (id: IvyFigurinhaId, trigger?: Element | null) => boolean | void;
@@ -19,6 +20,7 @@ declare global {
 }
 
 export const FIGURINHA_BY_EMOJI: Partial<Record<string, IvyFigurinhaId>> = {
+  "⭐": "star",
   "✅": "check",
   "👍": "polegar",
   "🔥": "fogo",
@@ -104,9 +106,10 @@ export function createHomeFigurinhas(hero: HTMLElement): IvyFigurinhasFx | null 
     play(id, trigger) {
       cancel?.();
       cancel = undefined;
-      if (id !== "check") return fx.play(id, trigger);
+      if (id !== "check" && id !== "star") return fx.play(id, trigger);
       fx.stop();
-      cancel = playKanban(hero, /^\/en(?:\/|$)/.test(location.pathname));
+      const en = /^\/en(?:\/|$)/.test(location.pathname);
+      cancel = id === "star" ? playWish(hero,en,trigger) : playKanban(hero,en);
       return true;
     }
   };
