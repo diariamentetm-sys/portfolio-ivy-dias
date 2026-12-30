@@ -1323,19 +1323,14 @@ html:has(.ivy-case) .v2-postit-focus__quote {
   & > h4 { font-size: var(--case-h4) !important; }
 }
 
-/* Keep each section heading with its intro, then separate the next artifact. */
+/* Intro copy can be a single paragraph or a stack of paragraphs. */
 .ivy-case #case-content :is(.v2-case-section__head, .v2-editorial__title):has(
-  + :is(.v2-case-section__body, .v2-editorial__body) > p:first-child
+  + :is(.v2-case-section__body, .v2-editorial__body) > p:first-child,
+  + :is(.v2-case-section__body, .v2-editorial__body) > div:first-child > p.body-md:first-child
 ) h2 {
-  margin-bottom: calc(4vw - 20px) !important;
+  margin-bottom: clamp(8px, 4vw - 20px, 20px) !important;
 }
-@media (max-width: 760px) {
-  .ivy-case #case-content :is(.v2-case-section__head, .v2-editorial__title):has(
-    + :is(.v2-case-section__body, .v2-editorial__body) > p:first-child
-  ) h2 {
-    margin-bottom: 8px !important;
-  }
-}
+.ivy-case #case-content :is(.v2-case-section__body, .v2-editorial__body) > div:first-child:not(:last-child):has(> p.body-md:first-child),
 .ivy-case #case-content :is(.v2-case-section__body, .v2-editorial__body) > p:has(+ :not(p)):not(:not(p) ~ p) {
   padding-bottom: 15px;
 }
