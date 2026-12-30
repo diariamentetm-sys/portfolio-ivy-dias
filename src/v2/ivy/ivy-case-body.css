@@ -942,13 +942,25 @@ html:has(.ivy-case) .v2-postit-focus__quote {
   padding: 0;
   margin: 0;
 }
-.ivy-case .case-criteria .case-criteria__column > ul > li {
+.ivy-case #case-content .case-bullets {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+.ivy-case #case-content .case-bullets > li > .text-accent:first-child {
+  display: none;
+}
+.ivy-case #case-content .case-bullets > li,
+.ivy-case #case-content .case-criteria__column > ul > li {
+  font: 400 clamp(18px, 1.55vw, 28px)/1.45 var(--ivy-font) !important;
+  letter-spacing: -0.03em;
+  color: #000 !important;
   margin: 0;
   padding: 14px 16px;
   border-radius: 8px;
   background: #fff;
-  color: #000;
-  line-height: 1.45;
   overflow-wrap: anywhere;
 }
 .ivy-case .case-criteria li::before { content: none; }
@@ -1278,7 +1290,7 @@ html:has(.ivy-case) .v2-postit-focus__quote {
   .emotional-curve__card, .prototype-results__item, .validation-stats__item,
   .phase-roadmap__col, .v2-case-about__stat, .case-criteria__column,
   .case-mvp > div, .case-methods article, .risk-stage > div,
-  .case-scenarios li, .target-vote__band
+  .target-vote__band
 ):not(.post-it,.v2-case-scratch-sticky,:has(.v2-case-persona__quote,.validation-persona__quote)) {
   border-radius: var(--ivy-card-radius) !important;
   min-width: 0;
@@ -1326,4 +1338,32 @@ html:has(.ivy-case) .v2-postit-focus__quote {
 }
 .ivy-case #case-content :is(.v2-case-section__body, .v2-editorial__body) > p:has(+ :not(p)):not(:not(p) ~ p) {
   padding-bottom: 15px;
+}
+
+/* Shared pill silhouette, independent of card radius and phase colors. */
+.ivy-site.ivy-case #case-content :is(.case-scenarios li, .v2-case-about__tag,
+  .post-it-tag, .chip, .chip-filled, .pill, .sprint-agenda__chip, [class$="__pill"]) {
+  border-radius: 9999px !important;
+}
+.ivy-case #case-content :is(.case-scenarios li, .v2-case-about__tag, .chip, .chip-filled) {
+  font: 600 clamp(14px, 1.17vw, 18px)/1.3 var(--ivy-font) !important;
+  padding: 10px 15px !important;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ivy-case #case-content .v2-case-scratch-grid:not(.v2-case-scratch-grid--stickies)
+  > .v2-case-scratch-grid__item:has(> .v2-case-scratch-grid__micro):not(.v2-case-persona) {
+  min-height: 0;
+  justify-content: flex-start;
+  gap: var(--case-gap);
+  & > .v2-case-scratch-grid__micro {
+    margin: 0;
+    font-size: var(--case-h3) !important;
+    line-height: 1.1 !important;
+  }
+  & > .v2-case-scratch-grid__body {
+    font-size: clamp(16px, 1.32vw, 22px) !important;
+    line-height: 1.4 !important;
+  }
 }

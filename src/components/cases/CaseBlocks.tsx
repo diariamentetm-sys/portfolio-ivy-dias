@@ -542,7 +542,7 @@ export function ImagePlaceholder({ children }: { children: ReactNode }) {
 
 export function BulletList({ items }: { items: string[] }) {
   return (
-    <ul className="flex flex-col gap-3">
+    <ul className="case-bullets flex flex-col gap-3">
       {items.map((item) => (
         <li key={item} className="flex gap-3 body-md text-neutral-950">
           <span className="text-accent shrink-0">●</span>
