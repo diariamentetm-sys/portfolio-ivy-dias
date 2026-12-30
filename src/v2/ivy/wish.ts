@@ -1,9 +1,9 @@
 import "./wish.css";
 
 const endings = [
-  ["Seu pedido entrou no backlog.", "Your wish is in the backlog."],
-  ["Agora é com o universo.", "Now it’s up to the universe."],
-  ["O meu eu já fiz.", "I’ve already made mine."],
+  ["Meu portfólio de volta, por favor!", "My portfolio back, please!"],
+  ["Dá pra desfazer a última ação?", "Can we undo that last action?"],
+  ["Um Ctrl + Z no universo, por favor!", "One cosmic Ctrl + Z, please!"],
 ];
 const endingKey = "ivy.wish.next";
 let nextEnding = 0;
@@ -44,13 +44,9 @@ function glass(audio:AudioContext) {
 
 export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const duration=reduced?3400:14000;
+  const duration=reduced?3400:15600;
   const {width:w,height:h,left,top}=hero.getBoundingClientRect();
   const origin=trigger?.getBoundingClientRect();
-  const green=hero.querySelector<HTMLElement>(".ivy-home__sheet[data-green]")?.closest<HTMLElement>(".ivy-home__paper");
-  const target=green?.getBoundingClientRect();
-  const gx=target?target.left-left+target.width/2:w*.8;
-  const gy=target?target.top-top+target.height/2:h*.5;
   const ox=origin?origin.left-left+origin.width/2:w*.45;
   const oy=origin?origin.top-top+origin.height/2:h*.72;
   const papers=Array.from(hero.querySelectorAll<HTMLElement>(".ivy-home__paper"));
@@ -82,7 +78,7 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
     try { sessionStorage.setItem(endingKey,String(nextEnding)); } catch { /* In-memory fallback. */ }
   }
   const me=el("wish-me",scene,en?"me":"euzinho");
-  if(Math.max(gx,w*.68)>w-100) me.classList.add("wish-left");
+  if(w*.68>w-100) me.classList.add("wish-left");
   hero.classList.add("ivy-wishing");
   const animations:Animation[]=[];
   function run(node:Element,frames:Keyframe[]){
@@ -90,14 +86,32 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
     animations.push(a);
     return a;
   }
-  let video:HTMLVideoElement|undefined;
+  // Play the original 14 s timeline's opening beats, hold, then retrace them.
+  function rewind(node:Element,frames:Keyframe[]){
+    const beats=frames.map(f=>({...f,offset:Number(f.offset)*14000/(duration/2)}));
+    beats.push({...beats[beats.length-1],offset:1});
+    const a=node.animate(beats,
+      {duration:duration/2,iterations:2,direction:"alternate",fill:"both"});
+    animations.push(a);
+    return a;
+  }
+  const clips:HTMLVideoElement[]=[];
+  function clip(src:string){
+    const v=document.createElement("video");
+    v.muted=true;
+    v.playsInline=true;
+    v.preload="auto";
+    v.src="/wish/"+src;
+    clips.push(v);
+    return v;
+  }
   let frame=0, audio:AudioContext|undefined, sounded=false, stopped=false;
   function stop(){
     if(stopped)return;
     stopped=true;
     cancelAnimationFrame(frame);
     animations.forEach(a=>a.cancel());
-    if(video){video.pause();video.removeAttribute("src");video.load();}
+    for(const v of clips){v.pause();v.removeAttribute("src");v.load();}
     scene.remove();sky.remove();
     hero.classList.remove("ivy-wishing","ivy-collapse");
     window.removeEventListener("keydown",key);
@@ -111,54 +125,69 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
   window.addEventListener("keydown",key);
   window.addEventListener("resize",resize);
   document.addEventListener("visibilitychange",hide);
-  const clock=run(sky,reduced?[{opacity:.72},{opacity:.72}]:[
-    {opacity:0},{offset:.13,opacity:1},{offset:.72,opacity:1},{opacity:0}]);
+  const clock=reduced ? run(sky,[{opacity:.72},{opacity:.72}]) :
+    rewind(sky,[{offset:0,opacity:0},{offset:.13,opacity:1},{offset:.32,opacity:1}]);
   clock.onfinish=stop;
   me.style.opacity="0";
   if(reduced){
-    markShown();
     ask.remove();
-    end.textContent="⭐ "+end.textContent;
+    end.textContent="⭐";
+    end.style.top="23%";
     return stop;
   }
   hero.classList.add("ivy-collapse");
   try{audio=new AudioContext();}catch{ /* Silent playback. */ }
-  run(ask,[{opacity:0},{offset:.54,opacity:0},{offset:.58,opacity:1},{offset:.66,opacity:1},{offset:.70,opacity:0},{opacity:0}]);
-  run(end,[{opacity:0},{offset:.77,opacity:0},{offset:.81,opacity:1},{offset:.945,opacity:1},{opacity:0}]);
+  function caption(node:HTMLElement,start:number,finish:number){
+    run(node,[{opacity:0},{offset:start/15.6,opacity:0},{offset:(start+.24)/15.6,opacity:1},
+      {offset:(finish-.24)/15.6,opacity:1},{offset:finish/15.6,opacity:0},{opacity:0}]);
+  }
+  caption(ask,6.65,8.48);
+  caption(end,8.58,11.12);
   if(trigger)run(trigger,[{opacity:0},{opacity:0}]);
   const live=document.querySelector("#ivy-cursor-host .v2-board-presence__self");
-  if(live)run(live,[{offset:.17,opacity:1},{offset:.21,opacity:0},{offset:.80,opacity:0},{offset:.83,opacity:1}]);
+  if(live)run(live,[{offset:.17,opacity:1},{offset:.21,opacity:0},{offset:.85,opacity:0},{offset:.89,opacity:1}]);
   const cx=w/2, cy=h/2;
   const portal=el("wish-portal",sky);
-  video=document.createElement("video");
-  video.muted=true;
-  video.playsInline=true;
-  video.src="/wish/hole.mp4";
+  const video=clip("hole.mp4"),back=clip("return.mp4");
   portal.append(video);
-  void video.play().catch(()=>video?.remove());
+  void video.play().catch(()=>video.remove());
   const size=Math.min(w*.97,h*.89);
   const zoom=Math.hypot(w,h)*5.5/size;
   portal.style.width=size+"px";
-  run(portal,[
+  rewind(portal,[
     {offset:0,scale:"0",opacity:0},{offset:.045,scale:"0",opacity:1},
     {offset:.105,scale:".65"},{offset:.21,scale:"1",easing:"cubic-bezier(.72,0,.98,.5)"},
     {offset:.28,scale:String(zoom),opacity:1},{offset:.302,scale:String(zoom),opacity:0},
-    {scale:"0",opacity:0}
   ]);
-  const guest=new Image();
+  const actor=clip("look.mp4");
+  const guest=document.createElement("canvas");
   guest.className="wish-guest";
-  guest.alt="";
-  guest.src="/wish/guest.webp";
+  guest.width=446; guest.height=326;
   scene.append(guest);
-  // Two opposing cuts from the single transparent frame.
-  run(guest,[
-    {opacity:0},{offset:.325,opacity:0,transform:"translate(-54%,10%) rotate(-5deg)"},
-    {offset:.365,opacity:1,transform:"translate(-51%,0) rotate(-2deg)"},
-    {offset:.415,transform:"translate(-50%,0)",easing:"steps(1,end)"},
-    {offset:.417,transform:"translate(-50%,0) scaleX(-1)"},
-    {offset:.495,opacity:1,transform:"translate(-46%,0) scaleX(-1) rotate(-3deg)"},
-    {offset:.54,opacity:0,transform:"translate(-47%,12%) scaleX(-1)"},{opacity:0}
-  ]);
+  caption(guest,4.35,8.45);
+  const output=guest.getContext("2d");
+  // The lower half of the silent clip stores the alpha matte for iOS and desktop.
+  const buffer=document.createElement("canvas");
+  buffer.width=446; buffer.height=652;
+  const pixels=buffer.getContext("2d",{willReadFrequently:true});
+  let last=-1,started=false,returning=false;
+  function footage(t:number){
+    if(t>=11.4&&!returning){
+      returning=true;
+      portal.replaceChildren(back);
+      void back.play().catch(()=>back.remove());
+    }
+    if(t<4.35||t>8.45)return;
+    if(!started){started=true;void actor.play().catch(()=>{});}
+    const index=Math.floor(actor.currentTime*20);
+    if(!pixels||!output||actor.readyState<2||index===last)return;
+    last=index;
+    pixels.drawImage(actor,0,0);
+    const rgb=pixels.getImageData(0,0,446,326);
+    const matte=pixels.getImageData(0,326,446,326).data;
+    for(let i=0;i<matte.length;i+=4)rgb.data[i+3]=matte[i];
+    output.putImageData(rgb,0,0);
+  }
   // Individual transforms preserve the toolbar's existing horizontal centering.
   const parts=Array.from(hero.querySelectorAll<HTMLElement>(
     ".ivy-home__header,.ivy-home__sub,.ivy-home__down,.ivy-home__rail-slot,.ivy-crew,.ivy-home__playground"
@@ -169,10 +198,9 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
     const dx=cx-box.left-box.width/2,dy=cy-box.top-box.height/2;
     const rest={translate:"0px 0px",scale:"1",rotate:"0deg",opacity:getComputedStyle(node).opacity};
     const sink={translate:dx+"px "+dy+"px",scale:"0.001",rotate:"225deg",opacity:0};
-    run(node,[rest,{...rest,offset:.082+i*.008,easing:"ease-in"},
+    rewind(node,[{...rest,offset:0},{...rest,offset:.082+i*.008,easing:"ease-in"},
       {offset:.16+i*.005,translate:(dx*.55-dy*.21)+"px "+(dy*.55+dx*.21)+"px",rotate:"40deg",scale:".53",opacity:rest.opacity},
-      {...sink,offset:.217+i*.004},{...sink,offset:.77,rotate:"0deg",easing:"ease-out"},
-      {...rest,offset:.87},rest]);
+      {...sink,offset:.217+i*.004}]);
   });
   // Measure before animating. Paper transforms are anchored at the top left.
   const layout=papers.map(p=>{
@@ -200,37 +228,33 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
       return {offset:(delay+1.78*f)/14,transform:transform.toString(),
         opacity:opacity*Math.min(1,(1-f)*6)};
     });
-    const restore=p===green?10.7:8.75+.48*(i%17)/17;
-    const seed=new DOMMatrix().translate(p===green?x:cx,p===green?y:cy)
-      .scale(.06).translate(-x,-y).multiply(matrix);
-    run(p,[home,...spiral,{transform:seed.toString(),opacity:0,offset:restore/14,
-      easing:"cubic-bezier(.15,.74,.26,1)"},{...home,offset:(restore+(p===green ? .32:1.28))/14},home]);
+    rewind(p,[{...home,offset:0},...spiral]);
   });
-  const catchX=w*.56, catchY=h*.50;
-  const chase:Beat[]=[[7.5,w*.18,h*.75],[8.35,catchX,catchY],[8.65,catchX,catchY],
-    [9.5,(catchX+gx)/2,Math.min(gy,catchY)-h*.09],[10.7,gx,gy],[11.3,gx,gy+16]];
-  const flight:Beat[]=[[0,ox,oy],[.67,cx,cy],[7.42,cx,cy],[7.8,w*.74,h*.42],[8.35,catchX,catchY]];
+  const gx=cx,gy=cy;
+  const chase:Beat[]=[[8.42,w*.18,h*.78],[9.2,w*.4,h*.58],[10.34,w*.58,h*.60],[11.3,cx,cy]];
+  const flight:Beat[]=[[0,ox,oy],[.67,cx,cy],[8.46,w*.81,h*.23],[9.2,w*.4,h*.58]];
   function position(t:number):Point{
-    return at(t,t>=8.35?chase:flight);
+    return at(t,t>=9.2?chase:flight);
   }
   const draw=(g:CanvasRenderingContext2D)=>{
     const t=Number(clock.currentTime??0)/1000;
+    footage(t);
     g.clearRect(0,0,w,h);
 
     const [x,y]=position(t);
     const [mx,my]=at(t,chase);
-    me.style.opacity=String(Math.max(0,Math.min(1,(t-7.5)*3,(11.2-t)*3)));
+    me.style.opacity=String(Math.max(0,Math.min(1,(t-8.42)*3,(11.4-t)*3)));
     me.style.transform="translate("+mx+"px,"+my+"px)";
-    if(t>=10.7&&!sounded){sounded=true;if(audio)glass(audio);}
+    if(t>=11.3&&!sounded){sounded=true;if(audio)glass(audio);}
     g.save();
     g.fillStyle="#fffbd0";
-    if(t<.74 || (t>7.42 && t<10.85)){
+    if(t<.74 || (t>8.46 && t<11.42)){
       for(let j=40;j>0;j--){
-        const [u,v]=position(Math.max(0,t-j*.014));
+        const [u,v]=position(Math.max(t>8?8.46:0,t-j*.014));
         g.globalAlpha=(1-j/41)*.72;
         g.beginPath();g.arc(u,v+Math.sin(j*13)*j*.13,3.8-j*.08,0,Math.PI*2);g.fill();
       }
-      g.globalAlpha=Math.min(1,Math.max(0,(10.85-t)*7));
+      g.globalAlpha=Math.min(1,Math.max(0,(11.42-t)*7));
       g.translate(x,y);
       g.rotate(t<8.18?t*1.52:8.18*1.52);
       g.shadowColor="#ffe781";g.shadowBlur=23;
@@ -243,7 +267,7 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
       g.closePath();g.fill();
     }
     g.restore();
-    const f=(t-10.7)/1.05;
+    const f=(t-11.3)/1.05;
     if(f>0&&f<1){
       for(let i=0;i<42;i++){
         const r=(1-(1-f)**3)*(32+i%8*13);
@@ -252,8 +276,8 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
       }
       g.globalAlpha=1;
     }
-    if(t>=11.34) markShown();
-    if(t<11.8)frame=requestAnimationFrame(()=>draw(g));
+    if(t>=8.86 && t<11.12) markShown();
+    if(t<12.5)frame=requestAnimationFrame(()=>draw(g));
   };
   draw(ctx);
   return stop;
