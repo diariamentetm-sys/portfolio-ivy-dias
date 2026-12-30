@@ -691,7 +691,12 @@ export function HeroPlayground({
       }
       const width = boardRef.current?.clientWidth ?? 0;
       const sizePct = width > 0 ? (carry.size / width) * 100 : 18;
-      placeMatilhaShape(point, sizePct, carry.shape);
+      const insetX = Math.min(50, sizePct / 2);
+      const insetY = Math.min(50, 50 * carry.size / Math.max(boardRef.current?.clientHeight ?? 1, 1));
+      placeMatilhaShape({
+        x: Math.max(insetX, Math.min(100 - insetX, point.x)),
+        y: Math.max(insetY, Math.min(100 - insetY, point.y)),
+      }, sizePct, carry.shape);
       return true;
     },
     [placeMatilhaShape, toLocal],
@@ -751,18 +756,6 @@ export function HeroPlayground({
       setStickyGhost(null);
       setStampGhost(null);
       setSelectedId(null);
-      if (ivyHome) {
-        const width = board?.clientWidth ?? 1;
-        const sizePct = (defaultMatilhaSizePx(board) / Math.max(width, 1)) * 100;
-        const spawn = {
-          x: shape === "rect" ? 34 : 62,
-          y: 46,
-        };
-        setShapeGhost(null);
-        placeMatilhaShape(spawn, sizePct, shape);
-        setTool("select");
-        return;
-      }
       setTool("shapes");
       carryDropArmedRef.current = false;
       setShapeGhost({
@@ -772,7 +765,7 @@ export function HeroPlayground({
         size: defaultMatilhaSizePx(board),
       });
     },
-    [ivyHome, placeMatilhaShape],
+    [],
   );
 
   const removeShapeById = useCallback(
@@ -1078,7 +1071,7 @@ export function HeroPlayground({
       if (!event.isPrimary || event.button !== 0) return;
       // Capture before the post-its and draggable board items consume pointerdown.
       carryDropArmedRef.current = true;
-      if (stampGhostRef.current && event.target instanceof Element &&
+      if ((shapeGhostRef.current || stampGhostRef.current) && event.target instanceof Element &&
           !event.target.closest(".v2-hero-tool-rail, .v2-tool-popover") &&
           boardRef.current?.contains(event.target)) {
         event.stopPropagation();
@@ -1087,13 +1080,12 @@ export function HeroPlayground({
 
     const onRelease = (event: PointerEvent) => {
       if (!event.isPrimary || !carryDropArmedRef.current) return;
-      const stamping = Boolean(stampGhostRef.current);
       if (
         event.type !== "pointercancel" &&
         (dropCarriedShape(event.clientX, event.clientY) ||
           dropCarriedStamp(event.clientX, event.clientY))
       ) {
-        if (stamping) event.stopPropagation();
+        event.stopPropagation();
         return;
       }
       carryDropArmedRef.current = false;
@@ -1212,6 +1204,21 @@ export function HeroPlayground({
       if ((event.key === "Delete" || event.key === "Backspace") && selectedId) {
         event.preventDefault();
         deleteSelected();
+      }
+      if (shapeGhostRef.current && event.key.startsWith("Arrow")) {
+        const rect = boardRef.current?.getBoundingClientRect();
+        if (!rect) return;
+        event.preventDefault();
+        event.stopPropagation();
+        const step = event.shiftKey ? 32 : 8;
+        const dx = event.key === "ArrowRight" ? step : event.key === "ArrowLeft" ? -step : 0;
+        const dy = event.key === "ArrowDown" ? step : event.key === "ArrowUp" ? -step : 0;
+        setShapeGhost(prev => prev ? {
+          ...prev,
+          clientX: Math.max(rect.left + prev.size / 2, Math.min(rect.right - prev.size / 2, prev.clientX + dx)),
+          clientY: Math.max(rect.top + prev.size / 2, Math.min(rect.bottom - prev.size / 2, prev.clientY + dy)),
+        } : prev);
+        return;
       }
       if (event.key === "Enter" && (shapeGhostRef.current || stampGhostRef.current)) {
         event.preventDefault();
@@ -2228,8 +2235,14 @@ export function HeroPlayground({
                 top: shapeGhost.clientY,
                 width: shapeGhost.size,
                 height: shapeGhost.size,
+                display: "grid", placeItems: "center", textAlign: "center",
+                color: "#fff", fontSize: "clamp(11px, 1vw, 14px)", lineHeight: 1.2,
               }}
-            />,
+            >
+              <span style={{ width: "76%" }}>
+                {locale === "en" ? "Click or tap to place" : "Clique ou toque para colocar"}
+              </span>
+            </div>,
             document.body,
           )
         : null}
