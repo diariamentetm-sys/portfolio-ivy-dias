@@ -42,6 +42,49 @@ function glass(audio:AudioContext) {
   }
 }
 
+function drawVortex(g:CanvasRenderingContext2D,t:number,x:number,y:number,r:number){
+  const k=Math.min(1,t/.75,(3.12-t)/.52);
+  if(k<=0)return;
+  g.save();
+  g.translate(x,y);
+  g.rotate(-.24);
+  g.scale(k*r,k*r);
+  const halo=g.createRadialGradient(0,0,.8,0,0,2.7);
+  halo.addColorStop(0,"#fff4fc");
+  halo.addColorStop(.12,"#be94ffbc");
+  halo.addColorStop(.33,"#643dff55");
+  halo.addColorStop(1,"#4d33ff00");
+  g.fillStyle=halo;
+  g.fillRect(-3,-3,6,6);
+  function disk(front:boolean){
+    for(let i=0;i<32;i++){
+      const size=1.1+i*.054;
+      const start=t*3/(size*size)+i*2.4;
+      g.beginPath();
+      g.ellipse(0,0,size,size*.24,0,front?0:Math.PI,front?Math.PI:2*Math.PI);
+      g.lineWidth=.035;
+      g.strokeStyle=i%3?"#cdbaff44":"#fdf6ff88";
+      g.stroke();
+      g.save();
+      g.beginPath();
+      g.rect(-3,front?0:-1,6,1);
+      g.clip();
+      g.beginPath();
+      g.ellipse(0,0,size,size*.24,0,start,start+.8);
+      g.strokeStyle="#fffbe4ac";
+      g.stroke();
+      g.restore();
+    }
+  }
+  disk(false);
+  g.beginPath();
+  g.arc(0,0,1,0,Math.PI*2);
+  g.fillStyle="#030114";g.fill();
+  g.lineWidth=.045;g.strokeStyle="#fff4e8";g.stroke();
+  disk(true);
+  g.restore();
+}
+
 export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const duration=reduced?3400:14000;
@@ -54,7 +97,7 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
   const ox=origin?origin.left-left+origin.width/2:w*.45;
   const oy=origin?origin.top-top+origin.height/2:h*.72;
   const papers=Array.from(hero.querySelectorAll<HTMLElement>(".ivy-home__paper"));
-  const opacities=papers.map(p=>getComputedStyle(p).opacity);
+
   const el=(cls:string,parent:HTMLElement,label="")=>{
     const div=document.createElement("div");
     div.className=cls;
@@ -125,13 +168,39 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
   if(trigger)run(trigger,[{opacity:0},{opacity:0}]);
   const live=document.querySelector("#ivy-cursor-host .v2-board-presence__self");
   if(live)run(live,[{offset:.29,opacity:1},{offset:.315,opacity:0},{offset:.80,opacity:0},{offset:.83,opacity:1}]);
+  const cx=w/2, cy=h*.47;
+  const radius=Math.min(w*.085,h*.078);
+  // Measure before animating. Paper transforms are anchored at the top left.
+  const layout=papers.map(p=>{
+    const rect=p.getBoundingClientRect();
+    const style=getComputedStyle(p);
+    return {x:rect.left-left+rect.width/2,y:rect.top-top+rect.height/2,
+      matrix:new DOMMatrix(style.transform==="none"?undefined:style.transform),
+      opacity:Number(style.opacity)};
+  });
   papers.forEach((p,i)=>{
-    const base={translate:"0px 0px",rotate:"0deg",opacity:opacities[i]};
-    const drift=(v:number)=>({translate:Math.sin(i*9+v)*w*.048+"px "+Math.cos(i*17+v)*h*.14+"px",rotate:Math.sin(i+v)*40+"deg",opacity:p===green?0:.26});
-    run(p,[base,{...base,offset:.025+(i%11)*.004},{...drift(0),offset:.23},
-      {...drift(2),offset:.47},{...drift(4),offset:.62},
-      {...base,offset:p===green ? .765:.72+(i%9)*.004,opacity:p===green?0:base.opacity},
-      {...base,offset:.785},base]);
+    const {x,y,matrix,opacity}=layout[i];
+    if(!opacity)return;
+    const dx=x-cx,dy=y-cy;
+    const delay=.32+.5*Math.min(1,Math.hypot(dx,dy)/(.44*w))+.23*(i%13)/13;
+    const home={transform:matrix.toString(),opacity};
+    const spiral=Array.from({length:26},(_,j)=>{
+      const f=j/25;
+      const turn=f*f*5.6;
+      const r=1-f*f;
+      const nx=cx+r*(dx*Math.cos(turn)-dy*Math.sin(turn));
+      const ny=cy+r*(dx*Math.sin(turn)+dy*Math.cos(turn))*Math.min(1,h/w+.45);
+      const ty=ny+(y-cy)*(1-Math.min(1,h/w+.45))*(1-f)**3;
+      const transform=new DOMMatrix().translate(nx,ty).rotate(turn*95)
+        .scale(Math.max(.01,1-f**3)).translate(-x,-y).multiply(matrix);
+      return {offset:(delay+1.78*f)/14,transform:transform.toString(),
+        opacity:opacity*Math.min(1,(1-f)*6)};
+    });
+    const restore=p===green?10.7:8.75+.48*(i%17)/17;
+    const seed=new DOMMatrix().translate(p===green?x:cx,p===green?y:cy)
+      .scale(.06).translate(-x,-y).multiply(matrix);
+    run(p,[home,...spiral,{transform:seed.toString(),opacity:0,offset:restore/14,
+      easing:"cubic-bezier(.15,.74,.26,1)"},{...home,offset:(restore+(p===green ? .32:1.28))/14},home]);
   });
   const catchX=w*.56, catchY=h*.50;
   const chase:Beat[]=[[4.4,w*.16,h*.83],[5.35,w*.37,h*.59],[6.1,w*.62,h*.48],
@@ -147,6 +216,7 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
   const draw=(g:CanvasRenderingContext2D)=>{
     const t=Number(clock.currentTime??0)/1000;
     g.clearRect(0,0,w,h);
+    if(t<3.12) drawVortex(g,t,cx,cy,radius);
     const [x,y]=position(t);
     const [mx,my]=at(t,chase);
     me.style.opacity=String(Math.max(0,Math.min(1,(t-4.45)*3,(11.2-t)*3)));
