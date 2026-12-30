@@ -198,14 +198,20 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
   guest.className="wish-guest";
   const reverseStart=11.4;
   const isDafoe=file==="dafoe.mp4";
-  const guestEnd=isDafoe ? reverseStart+.24 : 8.45;
+  const guestStart=4.35;
+  const guestEnd=reverseStart+.24;
+  actor.addEventListener("loadedmetadata",()=>{
+    if(Number.isFinite(actor.duration) && actor.duration>0){
+      actor.playbackRate=Math.min(1,actor.duration/(guestEnd-guestStart));
+    }
+  },{once:true});
+  guest.style.width=isDafoe ? "min(98vw,67vh,680px)" : "min(98vw,48vh,680px)";
   if(isDafoe){
-    guest.style.width="min(98vw,67vh,680px)";
     guest.style.left="0";
     guest.style.transform="none";
   }
   scene.append(guest);
-  caption(guest,4.35,guestEnd);
+  caption(guest,guestStart,guestEnd);
   const output=guest.getContext("2d");
   // The lower half of the silent clip stores the alpha matte for iOS and desktop.
   const buffer=document.createElement("canvas");
@@ -218,7 +224,7 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
       portal.replaceChildren(back);
       void back.play().catch(()=>back.remove());
     }
-    if(t<4.35||t>guestEnd)return;
+    if(t<guestStart||t>guestEnd)return;
     if(!started){started=true;void actor.play().catch(()=>{});}
     const index=Math.floor(actor.currentTime*20);
     if(!pixels||!output||actor.readyState<2||index===last)return;
