@@ -28,6 +28,11 @@ function play(id,trigger){
    stamp.style.visibility='hidden'
  }
  let audio,frame
+ function complete(){
+   if(!current)return
+   stop()
+   if(!low)hero.dispatchEvent(new Event('ivy:reassemble'))
+ }
  function later(fn,t){timers.push(setTimeout(fn,t))}
  function run(n,k,d,delay=0,easing='ease-in-out'){const a=n.animate(k,{duration:d,delay,easing,fill:'both'});anim.push(a)}
  const close=node('pointer-events:auto;cursor:pointer;top:14px;right:14px;z-index:5;border:0;border-radius:50%;background:white;color:black;font:24px/42px sans-serif;width:44px;height:44px','button')
@@ -39,7 +44,13 @@ function play(id,trigger){
  if(prior?.isConnected)prior.focus({preventScroll:true})}
  document.addEventListener('keydown',key);document.addEventListener('visibilitychange',hidden)
  function msg(t){let n=node('bottom:12%;width:100%;text-align:center;color:white;text-shadow:0 2px 6px black;font:bold 26px system-ui');n.textContent=t;return n}
- if(id==='polegar'){close.style.right='calc(50% - 22px)'
+ function clearTitle(){
+   if(low)return
+   for(const el of hero.querySelectorAll('.ivy-home__papers,.ivy-home__sub,.ivy-home__down,.ivy-crew')){
+     run(el,[{opacity:getComputedStyle(el).opacity},{opacity:0}],275)
+   }
+ }
+ if(id==='polegar'){later(clearTitle,2800);close.style.right='calc(50% - 22px)'
  // Coordinates measured in the original 1199 x 1312 transparent sheet.
  const edges=[
  [[0,0],[1199,0]],
@@ -54,7 +65,7 @@ function play(id,trigger){
  const arm=document.createElement('div');wrap.append(arm)
  arm.style.cssText='position:absolute;left:0;width:100%;aspect-ratio:1199/1312;top:'+(-dy*s/1199)+'px;background:url("'+src('bracos.png')+'") center/contain no-repeat;clip-path:polygon('+line+')'
  run(wrap,low?[{opacity:0},{opacity:1},{opacity:0}]:[-105,-1,-9,0,-108].map((x,k)=>({translate:(r?-x:x)+'% 0',offset:[0,.24,.48,.72,1][k]})),2450,((i*5)%12)*65)
- }later(stop,3300)
+ }later(complete,3300)
  }else if(id==='alvo'){
    prepare()
    const box=hero.getBoundingClientRect(),hit=trigger?.getBoundingClientRect()
@@ -134,7 +145,7 @@ function play(id,trigger){
        scene.style.transform='scale('+(low?1:1.28-.28*q)+')'
        scene.style.filter='brightness('+(.55+.45*q)+')'
        if(u<1)frame=requestAnimationFrame(step)
-       else if(reverse)stop()
+       else if(reverse)complete()
      }
      frame=requestAnimationFrame(step)
    }
@@ -147,7 +158,7 @@ function play(id,trigger){
    const finish=()=>{
      if(current!==session)return
      if(!low)for(const {n,dir} of pieces)run(n,[{translate:dir*w*.24+'px 0'},{translate:'0px 0px'}],365,0,'ease-out')
-     animateTear(true)
+     clearTitle();animateTear(true)
    }
    video.onended=finish
    video.onerror=()=>{if(current===session)stop()}
@@ -161,7 +172,7 @@ function play(id,trigger){
    video.playbackRate=low?1:0.5
    video.play().catch(()=>{if(current===session)stop()})
    later(()=>{video.playbackRate=1},410)
-   later(stop,6500)
+   later(complete,6500)
  }else if(id==='luz'){
  const session=current
  audio=new Audio(src('disco.mp3'));audio.play().catch(()=>{if(session===current)msg('Som indisponível')})
@@ -172,7 +183,8 @@ function play(id,trigger){
  crowd.src=src('gatos-wide.mp4')
  crowd.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.85'
  stage.append(crowd)
- const finish=()=>{if(current===session)stop()}
+ const finish=()=>{if(current===session)complete()}
+ later(clearTitle,650)
  crowd.onended=crowd.onerror=crowd.onabort=finish
  // One timeline for the entire sticker, including the handoff to the live hero.
  run(root,[{opacity:1},{opacity:1,offset:.87,easing:'ease-in-out'},{opacity:0}],duration,0,'linear')
@@ -389,8 +401,9 @@ function play(id,trigger){
      }
      frame=requestAnimationFrame(draw)
    }
+   later(()=>run(canvas,[{opacity:1},{opacity:0}],300),5000)
    for(const {n} of notes){saved.push([n,n.style.visibility]);n.style.visibility='hidden'}
-   draw(start);later(stop,5400)
+   draw(start);later(clearTitle,4900);later(complete,5400)
  }
  return true
 }

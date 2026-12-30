@@ -128,6 +128,10 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
     animations.push(a);
     return a;
   }
+  function absorb(node:HTMLElement,frames:Keyframe[]){
+    const beats=frames.map(f=>({...f,offset:Number(f.offset)*14000/duration}));
+    run(node,[...beats,{...beats[beats.length-1],offset:1}]);
+  }
   const clips:HTMLVideoElement[]=[];
   function clip(src:string){
     const v=document.createElement("video");
@@ -160,7 +164,10 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
   document.addEventListener("visibilitychange",hide);
   const clock=reduced ? run(sky,[{opacity:.72},{opacity:.72}]) :
     rewind(sky,[{offset:0,opacity:0},{offset:.13,opacity:1},{offset:.32,opacity:1}]);
-  clock.onfinish=stop;
+  clock.onfinish=()=>{
+    stop();
+    if(!reduced)hero.dispatchEvent(new Event("ivy:reassemble"));
+  };
   me.style.opacity="0";
   if(reduced){
     ask.remove();
@@ -260,7 +267,8 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
         rotate:(angle*57.296)+"deg",scale:String(Math.max(.001,(1-f*f)*(1-.55*Math.sin(f*Math.PI)))),
         opacity:Number(rest.opacity)*Math.min(1,(1-f)*8)};
     });
-    rewind(node,[{...rest,offset:0},...orbit]);
+    const motion=node.matches(".ivy-home__sub,.ivy-home__down,.ivy-crew,.ivy-home__rail-slot")?absorb:rewind;
+    motion(node,[{...rest,offset:0},...orbit]);
   });
   // Measure before animating. Paper transforms are anchored at the top left.
   const layout=papers.map(p=>{
@@ -287,7 +295,7 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
       return {offset:(delay+1.96*f)/14,transform:transform.toString(),
         opacity:opacity*Math.min(1,(1-f)*6)};
     });
-    rewind(p,[{...home,offset:0},...spiral]);
+    absorb(p,[{...home,offset:0},...spiral]);
   });
   const gx=cx,gy=cy;
   const chase:Beat[]=[[8.42,w*.18,h*.78],[9.2,w*.4,h*.58],[10.34,w*.58,h*.60],[11.3,cx,cy]];

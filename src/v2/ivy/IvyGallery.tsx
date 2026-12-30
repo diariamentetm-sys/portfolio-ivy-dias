@@ -398,7 +398,8 @@ export function IvyGallery({
       cancelAnimationFrame(pending);
       crew?.removeAttribute("data-pending");
     };
-    if (!location.hash && !motion.matches && !destination) {
+    const startIntro = (replay=false) => {
+      if (motion.matches || destination || document.hidden) return;
       crew?.setAttribute("data-assembling", "");
       crew?.setAttribute("data-pending", "");
       // The toolbar moves into its portal after the initial render.
@@ -412,9 +413,11 @@ export function IvyGallery({
         crew?.removeAttribute("data-pending");
         introEnd = window.setTimeout(finishIntro, introMs);
       };
-      pending = requestAnimationFrame(start);
-    }
+      if(replay) start();
+      else pending = requestAnimationFrame(start);
+    };
     const finishIntro = () => {
+      clearTimeout(introEnd);
       cancelStart();
       intro.forEach(a => a.cancel());
       intro = [];
@@ -484,6 +487,17 @@ export function IvyGallery({
         lift(hit < 0 ? undefined : notes[hit]);
       });
     };
+    const replay = () => {
+      if (destination || motion.matches || document.hidden || !layer.isConnected) return;
+      finishIntro();
+      clearSleep(false);
+      lift();
+      last = performance.now();
+      startIntro(true);
+    };
+    const board = layer.parentElement;
+    board?.addEventListener("ivy:reassemble", replay);
+    if (!location.hash) startIntro();
     const events = ["pointerdown","keydown","wheel","scroll","resize","blur","pointerleave"];
     wake();
     window.addEventListener("pointermove", move, {passive:true});
@@ -493,6 +507,7 @@ export function IvyGallery({
     return () => {
       clearTimeout(timer);
       clearTimeout(introEnd);
+      board?.removeEventListener("ivy:reassemble", replay);
       cancelStart();
       crew?.removeAttribute("data-assembling");
       cancelAnimationFrame(frame);
