@@ -1,5 +1,6 @@
 /* Claro — requisitos por ordem de disposição (interactive board) */
 .claro-req-board {
+  container: claro-board / inline-size;
   --claro-ink: #121210;
   --claro-muted: #6e6e67;
   --claro-body: #4a4a45;
@@ -500,4 +501,39 @@
 .claro-req-board__footer-swatch.is-outline {
   background: #fff;
   border: 1px solid var(--claro-red-deep);
+}
+
+/* Keep the interactive offer beside all three requirement groups. */
+.ivy-case #case-content .claro-req-board .claro-req-board__group-title {
+  margin: 0 !important;
+  font: 700 16px/1.2 var(--claro-font) !important;
+}
+.claro-req-board__group-head { margin-bottom: 14px; }
+.claro-req-board__lists > * { min-width: 0; }
+.claro-req-board__item-label {
+  font: 500 13px/1.35 var(--claro-font);
+  overflow-wrap: anywhere;
+}
+@container claro-board (min-width: 960px) {
+  .claro-req-board__grid {
+    grid-template-columns: 296px minmax(0, 1fr);
+    gap: clamp(16px, 2cqi, 32px);
+    padding: clamp(16px, 2cqi, 32px);
+  }
+  .claro-req-board__lists {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 1.4cqi, 24px);
+  }
+  .claro-req-board__items { gap: 6px; }
+  .claro-req-board__item { gap: 8px; align-items: center; }
+  .claro-req-board__item-label { padding-top: 0; font-size: 12px; }
+  .claro-req-board__badge { width: 24px; height: 24px; }
+}
+@container claro-board (max-width: 959.99px) {
+  .claro-req-board__grid { grid-template-columns: minmax(0, 1fr); }
+  .claro-req-board__offer { position: static; width: min(100%, 320px); justify-self: center; }
+  .claro-req-board__lists { grid-template-columns: minmax(0, 1fr); }
+}
+@container claro-board (min-width: 704px) and (max-width: 959.99px) {
+  .claro-req-board__lists { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 }
