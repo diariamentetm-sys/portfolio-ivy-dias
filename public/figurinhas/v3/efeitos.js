@@ -28,10 +28,11 @@ function play(id,trigger){
    stamp.style.visibility='hidden'
  }
  let audio,frame
+ let titleCleared=false
  function complete(){
    if(!current)return
    stop()
-   if(!low)hero.dispatchEvent(new Event('ivy:reassemble'))
+   if(titleCleared)hero.dispatchEvent(new Event('ivy:reassemble'))
  }
  function later(fn,t){timers.push(setTimeout(fn,t))}
  function run(n,k,d,delay=0,easing='ease-in-out'){const a=n.animate(k,{duration:d,delay,easing,fill:'both'});anim.push(a)}
@@ -46,11 +47,12 @@ function play(id,trigger){
  function msg(t){let n=node('bottom:12%;width:100%;text-align:center;color:white;text-shadow:0 2px 6px black;font:bold 26px system-ui');n.textContent=t;return n}
  function clearTitle(){
    if(low)return
+   titleCleared=true
    for(const el of hero.querySelectorAll('.ivy-home__papers,.ivy-home__sub,.ivy-home__down,.ivy-crew')){
      run(el,[{opacity:getComputedStyle(el).opacity},{opacity:0}],275)
    }
  }
- if(id==='polegar'){later(clearTitle,2800);close.style.right='calc(50% - 22px)'
+ if(id==='polegar'){close.style.right='calc(50% - 22px)'
  // Coordinates measured in the original 1199 x 1312 transparent sheet.
  const edges=[
  [[0,0],[1199,0]],
@@ -158,7 +160,7 @@ function play(id,trigger){
    const finish=()=>{
      if(current!==session)return
      if(!low)for(const {n,dir} of pieces)run(n,[{translate:dir*w*.24+'px 0'},{translate:'0px 0px'}],365,0,'ease-out')
-     clearTitle();animateTear(true)
+     animateTear(true)
    }
    video.onended=finish
    video.onerror=()=>{if(current===session)stop()}

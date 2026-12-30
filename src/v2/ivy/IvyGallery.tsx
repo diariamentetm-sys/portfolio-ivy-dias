@@ -398,7 +398,7 @@ export function IvyGallery({
       cancelAnimationFrame(pending);
       crew?.removeAttribute("data-pending");
     };
-    const startIntro = (replay=false) => {
+    const startIntro = (replay=false, slideRail=true) => {
       if (motion.matches || destination || document.hidden) return;
       crew?.setAttribute("data-assembling", "");
       crew?.setAttribute("data-pending", "");
@@ -409,7 +409,7 @@ export function IvyGallery({
           pending = requestAnimationFrame(start);
           return;
         }
-        intro = assemble(layer, notes);
+        intro = assemble(layer, notes, slideRail);
         crew?.removeAttribute("data-pending");
         introEnd = window.setTimeout(finishIntro, introMs);
       };
@@ -487,13 +487,13 @@ export function IvyGallery({
         lift(hit < 0 ? undefined : notes[hit]);
       });
     };
-    const replay = () => {
+    const replay = (event: Event) => {
       if (destination || motion.matches || document.hidden || !layer.isConnected) return;
       finishIntro();
       clearSleep(false);
       lift();
       last = performance.now();
-      startIntro(true);
+      startIntro(true, event instanceof CustomEvent && event.detail?.restoreRail === true);
     };
     const board = layer.parentElement;
     board?.addEventListener("ivy:reassemble", replay);

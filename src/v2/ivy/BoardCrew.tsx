@@ -66,7 +66,7 @@ export function positionCrew(layer: HTMLElement, project: boolean, dot?: Point) 
   });
 }
 
-export function assemble(layer:HTMLElement, notes:HTMLElement[]) {
+export function assemble(layer:HTMLElement, notes:HTMLElement[], slideRail=true) {
   const board = layer.parentElement!;
   const crew = board.querySelector<HTMLElement>(".ivy-crew")!;
   const peers=Array.from(crew.querySelectorAll<HTMLElement>(".ivy-peer"));
@@ -89,7 +89,7 @@ export function assemble(layer:HTMLElement, notes:HTMLElement[]) {
   const x=bounds?.width ? bounds.left+bounds.width/2-rect.left : rect.width*.46;
   const y=bounds?.height ? bounds.top+bounds.height/2-rect.top : rect.height*.92;
   const pickup=move(x,y);
-  if(rail) fly(rail,[
+  if(rail && slideRail) fly(rail,[
     {opacity:0,translate:"0 145%",easing:"cubic-bezier(.2,.8,.2,1.08)"},
     {opacity:1,translate:"0 0"}
   ],220,510);

@@ -166,7 +166,7 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
     rewind(sky,[{offset:0,opacity:0},{offset:.13,opacity:1},{offset:.32,opacity:1}]);
   clock.onfinish=()=>{
     stop();
-    if(!reduced)hero.dispatchEvent(new Event("ivy:reassemble"));
+    if(!reduced)hero.dispatchEvent(new CustomEvent("ivy:reassemble",{detail:{restoreRail:true}}));
   };
   me.style.opacity="0";
   if(reduced){
