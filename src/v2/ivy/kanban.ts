@@ -87,7 +87,7 @@ export function playKanban(hero: HTMLElement, en: boolean) {
     [[0,a,y,-3],[3.75,a,y,-3],[4.16,(a+b)/2,y-16,8],...tug,
     [7.88,c+(mobile?6:30),finalY-15,13],[8.14,c,finalY,-3]],"var(--ivy-lime)");
   const msg=put("line",en?"There. Checked that off your list!":"Pronto. Resolvi essa pendência pra você.",
-    [[8.1,mobile?117:315,mobile?262:214,-4],[8.55,mobile?117:315,mobile?248:193,-4]]);
+    [[8.1,mobile?117:315,mobile?262:214,0],[8.55,mobile?117:315,mobile?248:193,0]]);
   if(!reduced){
     animate(msg,[{opacity:0},{offset:.652,opacity:0},{offset:.69,opacity:1},{opacity:1}]);
     const follow=(side:number):Beat[]=>tug.slice(1).map(([time,u,v])=>[time,u+side*(mobile?37:61),v-side*34]);
@@ -96,6 +96,12 @@ export function playKanban(hero: HTMLElement, en: boolean) {
       [3,c+39,bottom+5],[4.95,c+38,bottom+5],...follow(1),[7.85,c+36,54],[8.48,right,44]],"#fff");
     put("peer","hiring manager",[[2.91,-190,300],[3.75,a-31,y+20],[4.16,(a+b)/2-31,y+4],
       [4.6,b-31,y+20],[5.2,a-49,bottom+69],[7.44,a-49,bottom+69],[7.9,a-29,bottom],[8.27,-190,300]],"var(--ivy-lav)");
+    // Hand off to the actor, then release the live cursor as the scene clears.
+    const liveCursor = document.querySelector("#ivy-cursor-host .v2-board-presence__self");
+    if (liveCursor) animate(liveCursor, [
+      {offset:.36,opacity:1}, {offset:4.68/12.5,opacity:0},
+      {offset:.88,opacity:0}, {offset:.895,opacity:1}
+    ]);
     put("peer",en?"me":"euzinho",[[4.68,b,height+100],[5.2,b-42,y+90],...follow(-1),
       [7.86,c-65,finalY+40],[8.55,mobile?85:390,mobile?345:307]],"var(--ivy-lime)");
     for(let i=0;i<55;i++){

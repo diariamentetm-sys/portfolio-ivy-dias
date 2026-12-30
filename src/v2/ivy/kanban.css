@@ -10,7 +10,7 @@
 .ivy-kanban .ik-peer:before,.ivy-kanban .ik-peer:after{content:"";position:absolute;left:-15px;top:-20px;width:23px;height:25px;clip-path:polygon(0 0,100% 60%,52% 66%,27% 100%);background:#121212}
 .ivy-kanban .ik-peer:after{background:var(--ik);scale:.8}
 .ivy-kanban .left:is(.ik-peer):before,.ivy-kanban .left:is(.ik-peer):after{left:auto;right:-15px;transform:scaleX(-1)}
-.ivy-kanban .ik-line{color:var(--ivy-lime);text-align:center;width:500px;translate:-50% -50%;font:italic 800 43px/1.08 "DM Sans",sans-serif;letter-spacing:-.055em}
+.ivy-kanban .ik-line{color:var(--ivy-lime);text-align:center;width:500px;translate:-50% -50%;font:800 43px/1.04 var(--ivy-font);letter-spacing:-.045em}
 .ivy-kanban .ik-chip{background:var(--ik);width:10px;height:10px}
 .ivy-kanban.compact .ik-head{width:104px;margin-left:-52px;font-size:15px}
 .ivy-kanban.compact .ik-note{width:104px;height:104px;margin:-52px;font-size:16px;padding:4px}
