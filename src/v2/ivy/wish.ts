@@ -1,5 +1,17 @@
 import "./wish.css";
 
+const endings = [
+  ["Seu pedido entrou no backlog.", "Your wish is in the backlog."],
+  ["Agora é com o universo.", "Now it’s up to the universe."],
+  ["O meu eu já fiz.", "I’ve already made mine."],
+];
+const endingKey = "ivy.wish.next";
+let nextEnding = 0;
+try {
+  const saved = Number(sessionStorage.getItem(endingKey));
+  if (Number.isInteger(saved) && endings[saved]) nextEnding = saved;
+} catch { /* Keep rotating in memory when storage is disabled. */ }
+
 type Point = [number,number];
 type Beat = [number,number,number];
 
@@ -61,7 +73,14 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
   if(!ctx){scene.remove();sky.remove();return ()=>{};}
   ctx.scale(dpr,dpr);
   const ask=el("wish-copy",scene,en?"Quick, make a wish!":"Rápido, faz um pedido!");
-  const end=el("wish-copy wish-end",scene,en?"May this be the start of a good story.":"Que seja o começo de uma boa história.");
+  const end=el("wish-copy wish-end",scene,endings[nextEnding][en ? 1 : 0]);
+  let shown = false;
+  function markShown(){
+    if(shown) return;
+    shown = true;
+    nextEnding = (nextEnding+1) % endings.length;
+    try { sessionStorage.setItem(endingKey,String(nextEnding)); } catch { /* In-memory fallback. */ }
+  }
   const me=el("wish-me",scene,en?"me":"euzinho");
   if(Math.max(gx,w*.68)>w-100) me.classList.add("wish-left");
   hero.classList.add("ivy-wishing");
@@ -95,6 +114,7 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
   clock.onfinish=stop;
   me.style.opacity="0";
   if(reduced){
+    markShown();
     ask.remove();
     end.textContent="⭐ "+end.textContent;
     return stop;
@@ -162,6 +182,7 @@ export function playWish(hero:HTMLElement,en:boolean,trigger?:Element|null){
       }
       g.globalAlpha=1;
     }
+    if(t>=11.34) markShown();
     if(t<11.8)frame=requestAnimationFrame(()=>draw(g));
   };
   draw(ctx);
