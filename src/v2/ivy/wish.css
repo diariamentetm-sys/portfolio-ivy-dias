@@ -1,8 +1,5 @@
 .ivy-wish-sky,.ivy-wish{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.ivy-wish-sky{z-index:6;background:radial-gradient(ellipse at 70% 110%,#4a38ad 0%,#111966 44%,#06082d 90%)}
-.ivy-wish-sky:before,.ivy-wish-sky:after{content:"";position:absolute;inset:0;background:radial-gradient(#d5c9ff88 1px,transparent 1.5px) center/26px 26px}
-.ivy-wish-sky:after{background:radial-gradient(white 1px,transparent 2px) center/182px 130px;animation:ivyTwinkle 1.4s ease-in-out infinite alternate}
-@keyframes ivyTwinkle{to{opacity:.15}}
+.ivy-wish-sky{z-index:6;background:#000}
 .ivy-wish{z-index:75;color:white;font:800 clamp(26px,4vw,70px)/1.04 var(--ivy-font);letter-spacing:-.045em;text-align:center}
 .ivy-wish canvas:not(.wish-guest){position:absolute;inset:0;width:100%;height:100%}
 .ivy-wish .wish-copy{position:absolute;left:6%;right:6%;top:18%;transform:translateY(-50%);text-wrap:balance}
@@ -12,13 +9,10 @@
 .ivy-wish .wish-me:after{background:var(--ivy-lime);scale:.8}
 .ivy-wishing:not(.ivy-collapse) :is(.ivy-crew,.ivy-home__sub,.ivy-home__down){visibility:hidden}
 .ivy-wishing .ivy-home__paper{pointer-events:none!important}
-@media(prefers-reduced-motion:reduce){.ivy-wish-sky:after{animation:none}}
+
 .ivy-wish .wish-left{translate:calc(-100% - 28px) 0}
 .ivy-wish .wish-left:before,.ivy-wish .wish-left:after{left:auto;right:-15px;transform:scaleX(-1)}
 
-.ivy-collapse .ivy-wish-sky{background:#02030c radial-gradient(ellipse at 70% 85%,#28214e,transparent 58%)}
-.ivy-collapse .ivy-wish-sky:before{background:radial-gradient(#fff9 .6px,transparent 1.4px) 0 0/83px 107px,radial-gradient(#bcbdff99 .7px,transparent 1.5px) 15px 26px/137px 79px,radial-gradient(#fff5 .5px,transparent 1px) 9px 3px/47px 67px;transform:rotate(-13deg) scale(1.5)}
-.ivy-collapse .ivy-wish-sky:after{display:none}
 .ivy-wish .wish-guest{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(98vw,91vh,680px);height:auto;max-width:none;transform-origin:50% 70%}
 .wish-portal{position:absolute;left:50%;top:50%;translate:-50% -50%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:center/cover url("/wish/ring.webp");mask-image:radial-gradient(closest-side,black 68%,transparent 100%)}
 .wish-portal video{width:100%;height:100%;object-fit:cover}
