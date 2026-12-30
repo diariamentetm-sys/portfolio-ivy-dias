@@ -2235,14 +2235,8 @@ export function HeroPlayground({
                 top: shapeGhost.clientY,
                 width: shapeGhost.size,
                 height: shapeGhost.size,
-                display: "grid", placeItems: "center", textAlign: "center",
-                color: "#fff", fontSize: "clamp(11px, 1vw, 14px)", lineHeight: 1.2,
               }}
-            >
-              <span style={{ width: "76%" }}>
-                {locale === "en" ? "Click or tap to place" : "Clique ou toque para colocar"}
-              </span>
-            </div>,
+            />,
             document.body,
           )
         : null}
