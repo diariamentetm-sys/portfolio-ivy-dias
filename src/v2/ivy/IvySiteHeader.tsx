@@ -1,3 +1,4 @@
+import { IvySignature } from "./IvySignature";
 import { Link, useLocation } from "react-router-dom";
 import { useLocale } from "../../i18n/LocaleContext";
 import { swapLocaleInPath } from "../../i18n/localeRouting";
@@ -11,8 +12,7 @@ export function IvySiteHeader({ home = false }: { home?: boolean }) {
   return (
     <header className={home ? "ivy-home__header" : "ivy-site-header"}>
       <Link className="ivy-home__word" to={`/${locale}`}>
-        <img src={home ? "/ivy/ivy-dc-white.svg" : "/ivy/ivy-dc-black.svg"}
-          width="200" height="83" alt="Ivy DC" />
+        <IvySignature home={home} />
       </Link>
       <nav className="ivy-home__nav" aria-label={locale === "en" ? "Main" : "Principal"}>
         <Link to={`/${locale}/about`}>{locale === "en" ? "About" : "Sobre"}</Link>

@@ -1,0 +1,43 @@
+.ivy-home__word .ivy-signature {
+  display:block;
+  width:clamp(76px,7.5vw,128px);
+  height:auto;
+  overflow:visible;
+  pointer-events:none;
+  --sign-active:0;
+}
+@media(max-width:420px){.ivy-home__word .ivy-signature{width:17vw}}
+.ivy-signature .sign-face,.ivy-signature .sign-wink{opacity:0}
+.ivy-signature .sign-ink path,.ivy-signature .sign-eye,.ivy-signature .sign-smile{
+  transform-box:fill-box;
+  transform-origin:center;
+}
+.ivy-signature .sign-ink path{transition:transform 420ms cubic-bezier(.36,0,.2,1)}
+.ivy-signature .sign-ink{transition:opacity 100ms ease}
+.ivy-signature .sign-face{transition:opacity 100ms ease}
+.ivy-home__word:focus-visible{outline-offset:clamp(7px,1vw,12px)}
+.ivy-home__word:focus-visible .ivy-signature{--sign-active:1;--sign-wink:ivyWink;--sign-blink:ivyBlink;--sign-pop:ivySmile}
+@media (hover:hover) {
+  .ivy-home__word:hover .ivy-signature{--sign-active:1;--sign-wink:ivyWink;--sign-blink:ivyBlink;--sign-pop:ivySmile}
+}
+.ivy-signature .sign-ink{opacity:calc(1 - var(--sign-active))}
+.ivy-signature .sign-face{opacity:var(--sign-active)}
+.ivy-signature .sign-name{transform:translate(calc(7px * var(--sign-active)),calc(-7px * var(--sign-active)))}
+.ivy-signature .sign-d{transform:translate(calc(24px * var(--sign-active)),calc(40px * var(--sign-active))) rotate(calc(96deg * var(--sign-active)))}
+.ivy-signature .sign-c{transform:translate(calc(-22px * var(--sign-active)),calc(-5px * var(--sign-active))) scale(calc(1 - .2 * var(--sign-active)))}
+.ivy-signature .sign-left{transform:translate(calc(51px * var(--sign-active)),calc(5px * var(--sign-active)))}
+.ivy-signature .sign-right{transform:translate(calc(81px * var(--sign-active)),calc(5px * var(--sign-active)))}
+
+.ivy-signature :is(.sign-ink,.sign-face){transition-delay:calc(275ms * var(--sign-active))}
+.ivy-signature .sign-eye{animation:var(--sign-blink,none) 330ms ease-in-out 465ms}
+.ivy-signature .sign-wink{animation:var(--sign-wink,none) 330ms ease-in-out 465ms}
+.ivy-signature .sign-smile{animation:var(--sign-pop,none) 440ms ease-out 430ms}
+@keyframes ivyBlink{
+  0%,100%{transform:scaleY(1);opacity:1}
+  29%,68%{transform:scaleY(.08);opacity:0}
+}
+@keyframes ivyWink{0%,18%,80%,100%{opacity:0}32%,65%{opacity:1}}
+@keyframes ivySmile{42%{transform:translateY(-9px) scale(1.055)}}
+@media(prefers-reduced-motion:reduce){
+  .ivy-home__word .ivy-signature *{transition:none;animation:none}
+}
