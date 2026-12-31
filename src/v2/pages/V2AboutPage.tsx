@@ -54,7 +54,7 @@ function replayDots(bubble: HTMLButtonElement) {
   points.forEach(point => { point.style.removeProperty("animation-name"); });
 }
 
-function inflateVoice(button: HTMLButtonElement, active: boolean) {
+function inflateVoice(button: HTMLElement, active: boolean) {
   const stack = button.parentElement;
   if (!stack || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (!active && !button.hasAttribute("data-inflated")) return;
@@ -63,11 +63,11 @@ function inflateVoice(button: HTMLButtonElement, active: boolean) {
     node.offsetTop + node.offsetHeight / 2,
   ];
   const [x, y] = center(button);
-  stack.querySelectorAll<HTMLButtonElement>(".ivy-bubble").forEach(peer => {
+  stack.querySelectorAll<HTMLElement>(".ivy-bubble, .ivy-voice-mark").forEach(peer => {
     peer.toggleAttribute("data-inflated", active && peer === button);
     const [px, py] = center(peer);
-    const dx = (px - x) / button.offsetWidth;
-    const dy = (py - y) / button.offsetHeight;
+    const dx = (px - x) / Math.max(button.offsetWidth, peer.offsetWidth);
+    const dy = (py - y) / Math.max(button.offsetHeight, peer.offsetHeight);
     const distance = Math.hypot(dx, dy);
     const pressure = active && distance ? Math.max(0, Math.min(1, (1.65 - distance) * 1.55)) : 0;
     peer.style.setProperty("--push-x", dx * pressure * 9 + "%");
@@ -79,9 +79,32 @@ function inflateVoice(button: HTMLButtonElement, active: boolean) {
 }
 
 function Testimonials() {
+  const mural = useRef<HTMLDivElement>(null);
+  const approved = useApprovedTestimonials();
+  useLayoutEffect(() => {
+    const stack = mural.current;
+    if (!stack) return;
+    const place = () => {
+      const first = stack.querySelector<HTMLElement>("button:first-of-type");
+      const last = stack.querySelector<HTMLElement>("button:last-of-type");
+      if (!first || !last) return;
+      stack.querySelectorAll<HTMLElement>(".ivy-voice-mark").forEach((mark, i) => {
+        const anchor = i ? last : first;
+        const x = anchor.offsetLeft + anchor.offsetWidth * (i ? .94 : .06);
+        const y = anchor.offsetTop + anchor.offsetHeight * (i ? .96 : .04);
+        const half = mark.offsetWidth / 2;
+        mark.style.left = Math.max(0, Math.min(stack.clientWidth - 2 * half, x - half)) + "px";
+        mark.style.top = y - half + "px";
+      });
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(stack);
+    return () => observer.disconnect();
+  }, [approved.length]);
+
   const { t, locale } = useLocale();
   const en = locale === "en";
-  const approved = useApprovedTestimonials();
   const items = useMemo(() => {
     const originals = t.testimonials.items.map((row, i) => ({ ...row, id: "original-" + i }));
     const seen = new Set<string>();
@@ -130,7 +153,7 @@ function Testimonials() {
         <h2 id="ivy-voices-heading">{en ? "testimonials" : "depoimentos"}</h2>
         <p>{en ? "Pick a bubble to read a message." : "Toque em um balão para ler."}</p>
       </div>
-      <div className="ivy-voices-stack">
+      <div ref={mural} className="ivy-voices-stack">
         {items.map((item, i) => (
           <button key={item.id} type="button" className="ivy-bubble" aria-haspopup="dialog"
             onPointerEnter={event => {
@@ -155,6 +178,15 @@ function Testimonials() {
               <span className="ivy-bubble-name">{item.name.trim().split(/\s+/)[0]}</span>
             </span>
           </button>
+        ))}
+        {["&", "…"].map(symbol => (
+          <span key={symbol} aria-hidden="true" className="ivy-voice-mark"
+            onPointerEnter={event => {
+              if (event.pointerType === "mouse") inflateVoice(event.currentTarget, true);
+            }}
+            onPointerLeave={event => inflateVoice(event.currentTarget, false)}>
+            <span className="ivy-bubble-ink">{symbol}</span>
+          </span>
         ))}
       </div>
       <dialog ref={panel} className="ivy-career-panel ivy-voice-panel" aria-labelledby="ivy-author"
