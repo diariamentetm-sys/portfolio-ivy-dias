@@ -54,6 +54,30 @@ function replayDots(bubble: HTMLButtonElement) {
   points.forEach(point => { point.style.removeProperty("animation-name"); });
 }
 
+function inflateVoice(button: HTMLButtonElement, active: boolean) {
+  const stack = button.parentElement;
+  if (!stack || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!active && !button.hasAttribute("data-inflated")) return;
+  const center = (node: HTMLElement) => [
+    node.offsetLeft + node.offsetWidth / 2,
+    node.offsetTop + node.offsetHeight / 2,
+  ];
+  const [x, y] = center(button);
+  stack.querySelectorAll<HTMLButtonElement>(".ivy-bubble").forEach(peer => {
+    peer.toggleAttribute("data-inflated", active && peer === button);
+    const [px, py] = center(peer);
+    const dx = (px - x) / button.offsetWidth;
+    const dy = (py - y) / button.offsetHeight;
+    const distance = Math.hypot(dx, dy);
+    const pressure = active && distance ? Math.max(0, Math.min(1, (1.65 - distance) * 1.55)) : 0;
+    peer.style.setProperty("--push-x", dx * pressure * 9 + "%");
+    peer.style.setProperty("--push-y", dy * pressure * 10 + "%");
+    peer.style.setProperty("--press", String(1 - pressure * .075));
+    peer.style.setProperty("--shift", x < button.offsetWidth * .8 ? "9%" :
+      stack.clientWidth - x < button.offsetWidth * .8 ? "-9%" : "0%");
+  });
+}
+
 function Testimonials() {
   const { t, locale } = useLocale();
   const en = locale === "en";
@@ -110,11 +134,19 @@ function Testimonials() {
         {items.map((item, i) => (
           <button key={item.id} type="button" className="ivy-bubble" aria-haspopup="dialog"
             onPointerEnter={event => {
-              if (event.pointerType === "mouse") replayDots(event.currentTarget);
+              if (event.pointerType === "mouse") {
+                replayDots(event.currentTarget);
+                inflateVoice(event.currentTarget, true);
+              }
             }}
             onFocus={event => {
-              if (event.currentTarget.matches(":focus-visible")) replayDots(event.currentTarget);
+              if (event.currentTarget.matches(":focus-visible")) {
+                replayDots(event.currentTarget);
+                inflateVoice(event.currentTarget, true);
+              }
             }}
+            onPointerLeave={event => inflateVoice(event.currentTarget, false)}
+            onBlur={event => inflateVoice(event.currentTarget, false)}
             aria-label={(en ? "Read testimonial by " : "Ler depoimento de ") + item.name}
             style={{ animationDelay: Math.min(i, 6) * 65 + "ms" }}
             onClick={() => select(item.id)}>
