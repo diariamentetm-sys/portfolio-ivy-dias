@@ -148,7 +148,7 @@ function Testimonials() {
             onPointerLeave={event => inflateVoice(event.currentTarget, false)}
             onBlur={event => inflateVoice(event.currentTarget, false)}
             aria-label={(en ? "Read testimonial by " : "Ler depoimento de ") + item.name}
-            style={{ animationDelay: Math.min(i, 6) * 65 + "ms" }}
+            style={{ animationDelay: `${Math.min(i, 6) * 65}ms, -${(i * 1931) % 6700}ms` }}
             onClick={() => select(item.id)}>
             <span className="ivy-bubble-ink">
               <span className="ivy-dots" aria-hidden="true"><i/><i/><i/></span>

@@ -1771,21 +1771,25 @@ html:has(.ivy-case) {
 @media (prefers-reduced-motion: no-preference) {
   .ivy-voices-stack.is-inview > .ivy-bubble {
     animation: ivy-settle .88s ease-out backwards,
-      ivy-bob var(--bob-time, 6.8s) ease-in-out infinite;
+      ivy-bob var(--bob-time, 5.2s) ease-in-out infinite;
+    --dx: 2%;
+    --dy: 5.5%;
+    --roll: 2deg;
   }
-  .ivy-voices-stack.is-inview {
-    animation: ivy-drift 9s ease-in-out infinite;
-  }
-  .ivy-voices-stack > .ivy-bubble:nth-child(3n+2) { --bob-time: 7.6s; --bob-y: 2px; }
-  .ivy-voices-stack > .ivy-bubble:nth-child(3n) { --bob-time: 8.3s; --bob-y: -1px; }
-  @keyframes ivy-drift {
-    0%, 100% { translate: 0 0; }
-    35% { translate: 2px -4px; }
-    70% { translate: -2px 2px; }
+  .ivy-voices-stack > .ivy-bubble:nth-child(7n+2) { --bob-time: 4.7s; --dx: -2.4%; --dy: 6%; --roll: -2deg; }
+  .ivy-voices-stack > .ivy-bubble:nth-child(7n+3) { --bob-time: 6.1s; --dx: 2.8%; --dy: -5%; }
+  .ivy-voices-stack > .ivy-bubble:nth-child(7n+4) { --bob-time: 5.5s; --dx: -1.6%; --dy: -5.8%; --roll: -2.6deg; }
+  .ivy-voices-stack > .ivy-bubble:nth-child(7n+5) { --bob-time: 6.5s; --dx: -2.6%; --dy: 5.8%; }
+  .ivy-voices-stack > .ivy-bubble:nth-child(7n+6) { --bob-time: 4.9s; --dx: 1.8%; --dy: -6%; --roll: -1.8deg; }
+  .ivy-voices-stack > .ivy-bubble:nth-child(7n) { --bob-time: 5.8s; --dx: -2.2%; --dy: -5.2%; }
+  .ivy-voices-stack.is-inview > .ivy-bubble[data-inflated] {
+    animation-play-state: running, paused;
   }
   @keyframes ivy-bob {
-    0%, 100% { translate: 0 0; }
-    50% { translate: 0 var(--bob-y, -2px); }
+    0%, 100% { translate: 0 calc(-1 * var(--dy)); rotate: var(--roll); }
+    26% { translate: var(--dx) 0; rotate: 0deg; }
+    53% { translate: 0 var(--dy); rotate: calc(-1 * var(--roll)); }
+    77% { translate: calc(-1 * var(--dx)) 0; rotate: 0deg; }
   }
   @keyframes ivy-settle {
     0% { opacity:0; transform:translateX(var(--from)) scale(.5,.7); }
