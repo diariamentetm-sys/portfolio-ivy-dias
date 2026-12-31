@@ -1770,7 +1770,22 @@ html:has(.ivy-case) {
 }
 @media (prefers-reduced-motion: no-preference) {
   .ivy-voices-stack.is-inview > .ivy-bubble {
-    animation: ivy-settle .88s ease-out backwards;
+    animation: ivy-settle .88s ease-out backwards,
+      ivy-bob var(--bob-time, 6.8s) ease-in-out infinite;
+  }
+  .ivy-voices-stack.is-inview {
+    animation: ivy-drift 9s ease-in-out infinite;
+  }
+  .ivy-voices-stack > .ivy-bubble:nth-child(3n+2) { --bob-time: 7.6s; --bob-y: 2px; }
+  .ivy-voices-stack > .ivy-bubble:nth-child(3n) { --bob-time: 8.3s; --bob-y: -1px; }
+  @keyframes ivy-drift {
+    0%, 100% { translate: 0 0; }
+    35% { translate: 2px -4px; }
+    70% { translate: -2px 2px; }
+  }
+  @keyframes ivy-bob {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 var(--bob-y, -2px); }
   }
   @keyframes ivy-settle {
     0% { opacity:0; transform:translateX(var(--from)) scale(.5,.7); }
