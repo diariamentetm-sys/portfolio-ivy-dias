@@ -11,17 +11,17 @@ export const en: Dictionary = {
     contact: "Contact",
   },
   hero: {
-    tags: ["CX Strategy", "Service Design", "User Research"],
+    tags: ["Service Designer", "Product Design", "Customer Experience"],
     titleBefore: "Hi, I'm Ivy DC.\nI connect brands to",
     titleAccent: "real digital experiences.",
     subtitle:
       "For over 20 years I've turned business complexity into experiences that create real value — leading strategic CX Design, Service Design and User Research projects.",
     ctaWork: "View selected work →",
     ctaContact: "Get in touch",
-    role: "CX Designer | Service Designer",
-    roleTags: ["CX Designer", "Service Designer"],
-    location: "Product Designer",
-    locationTags: ["Product Designer"],
+    role: "Service Designer | Product Design",
+    roleTags: ["Service Designer", "Product Design"],
+    location: "Customer Experience",
+    locationTags: ["Customer Experience"],
     stats: [
       { value: "20+", label: "years of experience" },
       { value: "30+", label: "brands served" },
@@ -40,15 +40,15 @@ export const en: Dictionary = {
   },
   about: {
     eyebrow: "(01) About",
-    title: "Customer Experience strategist",
+    title: "Service Designer, Product Design and Customer Experience",
     introBefore: "Well...",
     introAfter:
-      "I'm Ivy DC. I started in advertising, moved into design and then into product. Today I work in Service Design, Product Discovery and Customer Experience.",
+      "I'm Ivy DC. I started in advertising, moved into design and then into product. Here’s how I describe my work today: Service Designer, Product Design and Customer Experience.",
     introMuted:
       "For over 20 years, I’ve worked on digital products, services and brands, leading teams and bringing people with different priorities together.",
     introClose:
       "What I care about is systems thinking, design depth and making the experience work end to end.",
-    p1: "I'm Ivy DC. I started in advertising, moved into design and then into product. Today I work in Service Design, Product Discovery and Customer Experience.",
+    p1: "I'm Ivy DC. I started in advertising, moved into design and then into product. Here’s how I describe my work today: Service Designer, Product Design and Customer Experience.",
     p2: "I have more than two decades in products, services and digital brands — technical leadership, endless agendas and stakeholders of every kind. What I care about is systems thinking, design depth and making the experience work end to end.",
     brandsLabel: "Brands I've collaborated with",
     brands:

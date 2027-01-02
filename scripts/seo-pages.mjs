@@ -20,9 +20,9 @@ const pagesByLocale = {
   pt: [
     {
       barePath: "/",
-      title: "Ivy DC | Customer Experience Specialist | UX & Service Design",
+      title: "Ivy DC | Service Designer, Product Design e Customer Experience",
       description:
-        "Portfólio de Ivy Dias de Campos: 20+ anos em CX, Service Design e User Research. Cases reais com TSE, Claro, Polícia Federal, TrustHub e fintechs B2B.",
+        "Ivy DC | Service Designer, Product Design e Customer Experience. Conheça projetos para Claro, Petrobras e TSE.",
       type: "website",
     },
     {
@@ -36,7 +36,7 @@ const pagesByLocale = {
       barePath: "/about",
       title: "Sobre | Ivy DC",
       description:
-        "Sobre Ivy Dias — CX, Service Design e experiência de produto.",
+        "Ivy Dias | Service Designer, Product Design e Customer Experience.",
       type: "website",
     },
     {
@@ -175,9 +175,9 @@ const pagesByLocale = {
   en: [
     {
       barePath: "/",
-      title: "Ivy DC | Customer Experience Specialist | UX & Service Design",
+      title: "Ivy DC | Service Designer, Product Design and Customer Experience",
       description:
-        "Explore two decades of work in customer experience, service design and user research, including projects for Claro, Petrobras and Brazil’s electoral court.",
+        "Ivy DC | Service Designer, Product Design and Customer Experience. Explore projects for Claro, Petrobras and Brazil’s electoral court.",
       type: "website",
     },
     {
@@ -191,7 +191,7 @@ const pagesByLocale = {
       barePath: "/about",
       title: "About | Ivy DC",
       description:
-        "About Ivy Dias — CX, Service Design and product experience.",
+        "Ivy Dias | Service Designer, Product Design and Customer Experience.",
       type: "website",
     },
     {

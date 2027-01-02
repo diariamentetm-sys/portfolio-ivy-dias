@@ -11,17 +11,17 @@ export const pt: Dictionary = {
     contact: "Contato",
   },
   hero: {
-    tags: ["CX Strategy", "Service Design", "User Research"],
+    tags: ["Service Designer", "Product Design", "Customer Experience"],
     titleBefore: "Olá, eu sou a Ivy DC,\ne conecto marcas a",
     titleAccent: "experiências digitais reais.",
     subtitle:
       "Há mais de 20 anos transformo complexidade de negócio em experiências que geram valor real — atuando como liderança técnica em projetos estratégicos de CX Design, Service Design e User Research.",
     ctaWork: "Ver trabalhos selecionados →",
     ctaContact: "Entrar em contato",
-    role: "CX Designer | Service Designer",
-    roleTags: ["CX Designer", "Service Designer"],
-    location: "Product Designer",
-    locationTags: ["Product Designer"],
+    role: "Service Designer | Product Design",
+    roleTags: ["Service Designer", "Product Design"],
+    location: "Customer Experience",
+    locationTags: ["Customer Experience"],
     stats: [
       { value: "20+", label: "anos de experiência" },
       { value: "30+", label: "marcas atendidas" },
@@ -40,15 +40,15 @@ export const pt: Dictionary = {
   },
   about: {
     eyebrow: "(01) Sobre",
-    title: "Estrategista de Customer Experience",
+    title: "Service Designer, Product Design e Customer Experience",
     introBefore: "Bom...",
     introAfter:
-      "me chamo Ivy DC e já fiz muita coisa em publicidade, design e produto. Hoje atuo como Service Designer, Product Discovery e Customer Experience.",
+      "me chamo Ivy DC e já fiz muita coisa em publicidade, design e produto. Hoje atuo como Service Designer, Product Design e Customer Experience.",
     introMuted:
       "Tenho mais de duas décadas em produtos, serviços e marcas digitais — liderança técnica, agendas intermináveis e stakeholders de todos os tipos.",
     introClose:
       "O que me interessa é visão sistêmica, profundidade de design e fazer a experiência funcionar de ponta a ponta.",
-    p1: "Me chamo Ivy DC e já fiz muita coisa em publicidade, design e produto. Hoje atuo como Service Designer, Product Discovery e Customer Experience.",
+    p1: "Me chamo Ivy DC e já fiz muita coisa em publicidade, design e produto. Hoje atuo como Service Designer, Product Design e Customer Experience.",
     p2: "Tenho mais de duas décadas em produtos, serviços e marcas digitais — liderança técnica, agendas intermináveis e stakeholders de todos os tipos. O que me interessa é visão sistêmica, profundidade de design e fazer a experiência funcionar de ponta a ponta.",
     brandsLabel: "Marcas com quem colaborei",
     brands:

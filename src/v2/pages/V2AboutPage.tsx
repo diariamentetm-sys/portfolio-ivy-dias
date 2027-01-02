@@ -252,8 +252,7 @@ function AboutIntro({
   close: string;
 }) {
   const typeBreak = locale === "en" ? "advertising," : "publicidade,";
-  const roleStart =
-    locale === "en" ? "Service Design, Product Discovery" : "Service Designer, Product Discovery";
+  const roleStart = "Service Designer, Product Design";
   const roleEnd = locale === "en" ? "Customer Experience." : "Customer Experience.";
   const vision = locale === "en" ? "systems thinking," : "visão sistêmica,";
   const marked =
@@ -332,12 +331,12 @@ export function V2AboutPage() {
       ? {
           title: "About | Ivy DC",
           description:
-            "About Ivy Dias — CX, Service Design and product experience.",
+            "Ivy Dias | Service Designer, Product Design and Customer Experience.",
         }
       : {
           title: "Sobre | Ivy DC",
           description:
-            "Sobre Ivy Dias — CX, Service Design e experiência de produto.",
+            "Ivy Dias | Service Designer, Product Design e Customer Experience.",
         };
 
   const timelineItems = useMemo(

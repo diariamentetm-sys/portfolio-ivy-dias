@@ -22,15 +22,15 @@ export function withIvyDcTitle(title: string) {
 
 export const homePageSeo: Record<Locale, PageSeoCopy> = {
   pt: {
-    title: "Ivy DC | Customer Experience Specialist | UX & Service Design",
+    title: "Ivy DC | Service Designer, Product Design e Customer Experience",
     description:
-      "Portfólio de Ivy Dias de Campos: 20+ anos em CX, Service Design e User Research. Cases reais com TSE, Claro, Polícia Federal, TrustHub e fintechs B2B.",
+      "Ivy DC | Service Designer, Product Design e Customer Experience. Conheça projetos para Claro, Petrobras e TSE.",
     ogImage: "/images/ivy-hero-glass-board.png",
   },
   en: {
-    title: "Ivy DC | Customer Experience Specialist | UX & Service Design",
+    title: "Ivy DC | Service Designer, Product Design and Customer Experience",
     description:
-      "Explore two decades of work in customer experience, service design and user research, including projects for Claro, Petrobras and Brazil’s electoral court.",
+      "Ivy DC | Service Designer, Product Design and Customer Experience. Explore projects for Claro, Petrobras and Brazil’s electoral court.",
     ogImage: "/images/ivy-hero-glass-board.png",
   },
 };

@@ -1,3 +1,4 @@
+import { homePageSeo } from "../../seo/pageMeta";
 import { useEffect, useRef, useState } from "react";
 import { IvySiteHeader } from "./IvySiteHeader";
 import { Link } from "react-router-dom";
@@ -26,16 +27,8 @@ export default function IvyHomePage() {
   return (
     <div className={`ivy-home${galleryOn ? " is-gallery" : ""}`}>
       <SeoHead
-        title={
-          locale === "en"
-            ? "Ivy DC | Customer Experience Specialist | UX & Service Design"
-            : "Ivy DC | Customer Experience Specialist | UX & Service Design"
-        }
-        description={
-          locale === "en"
-            ? "Explore two decades of work in customer experience, service design and user research, including projects for Claro, Petrobras and Brazil’s electoral court."
-            : "Portfólio de Ivy Dias de Campos: 20+ anos em CX, Service Design e User Research. Cases reais com TSE, Claro, Polícia Federal, TrustHub e fintechs B2B."
-        }
+        title={homePageSeo[locale].title}
+        description={homePageSeo[locale].description}
         path="/"
         locale={locale}
       />
@@ -46,7 +39,7 @@ export default function IvyHomePage() {
           aria-label="ivy.dc"
         >
           <IvySiteHeader home />
-          <h1 className="sr-only">Ivy DC | Service Design, Product Design &amp; Product Builder</h1>
+          <h1 className="sr-only">{homePageSeo[locale].title}</h1>
           <IvyGallery
             locale={locale === "en" ? "en" : "pt"}
             boardRef={boardRef}

@@ -642,7 +642,7 @@ export function IvyGallery({
       {!galleryOn && !returningHome && (
         <p style={{ ...copyStyle, pointerEvents: "none" }} className="ivy-home__sub">
           <span data-scene-subtitle="" style={{ display: "inline-block" }}>
-            Service Design / Product Design / Product Builder
+            {locale === "en" ? "Service Designer, Product Design and Customer Experience" : "Service Designer, Product Design e Customer Experience"}
           </span>
         </p>
       )}
