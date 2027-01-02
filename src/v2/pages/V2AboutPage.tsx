@@ -1,5 +1,4 @@
 import { useLayoutEffect, useRef, useState, useEffect, useMemo, type ReactNode } from "react";
-import { Link } from "react-router-dom";
 import { SeoHead } from "../../components/seo/SeoHead";
 import { useLocale } from "../../i18n/LocaleContext";
 import { useApprovedTestimonials, loadApprovedTestimonials } from "../data/approvedTestimonialsStore";
@@ -541,11 +540,6 @@ export function V2AboutPage() {
         </section>
       </main>
       <IvySiteFooter contactLead />
-      <nav className="ivy-about-home" aria-label={locale === "en" ? "Home" : "Início"}>
-        <Link to={`/${locale}`}>
-          {locale === "en" ? "← Back to home" : "← Voltar à home"}
-        </Link>
-      </nav>
     </div>
   );
 }

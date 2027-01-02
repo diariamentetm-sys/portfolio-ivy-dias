@@ -1,8 +1,7 @@
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
+import { HomeReturn } from "../ivy/IvySiteHeader";
 import { SeoHead } from "../../components/seo/SeoHead";
 import { useLocale } from "../../i18n/LocaleContext";
-import { useLocalizedPath } from "../../i18n/useLocalizedPath";
 import { PostItTypography } from "../components/PostItTypography";
 import { SiteHeader } from "../components/SiteHeader";
 import { layoutPostItText } from "../data/postitGlyphs";
@@ -29,7 +28,6 @@ const SAMPLES: Array<{
  */
 export function V2PostitFontPage() {
   const { locale } = useLocale();
-  const lp = useLocalizedPath();
 
   useEffect(() => {
     if (document.getElementById(V2_FONTS_ID)) return;
@@ -49,7 +47,6 @@ export function V2PostitFontPage() {
           heading: "Validation — Post-it Typography System",
           intro:
             "Same tile size (38px), gap 0, paperLook, and frozen ivy.dc glyphs. Home and case pages are unchanged until you approve.",
-          back: "← Back to home",
           note: "Base scale locked — long names grow horizontally, not by shrinking tiles.",
         }
       : {
@@ -59,7 +56,6 @@ export function V2PostitFontPage() {
           heading: "Validação — Post-it Typography System",
           intro:
             "Mesmo tile (38px), gap 0, paperLook e glyphs congelados de ivy.dc. Home e cases intactos até você aprovar.",
-          back: "← Voltar à home",
           note: "Escala-base travada — nomes longos crescem na horizontal, sem reduzir os Post-its.",
         };
 
@@ -82,9 +78,7 @@ export function V2PostitFontPage() {
         }}
       >
         <p style={{ margin: "0 0 12px" }}>
-          <Link to={lp("/")} style={{ fontWeight: 500, fontSize: 14 }}>
-            {copy.back}
-          </Link>
+          <HomeReturn />
         </p>
         <h1
           style={{

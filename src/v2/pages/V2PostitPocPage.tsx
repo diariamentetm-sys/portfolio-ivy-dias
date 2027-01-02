@@ -1,8 +1,7 @@
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
+import { HomeReturn } from "../ivy/IvySiteHeader";
 import { SeoHead } from "../../components/seo/SeoHead";
 import { useLocale } from "../../i18n/LocaleContext";
-import { useLocalizedPath } from "../../i18n/useLocalizedPath";
 import {
   ivyDcTileCount,
   PostItTypography,
@@ -20,7 +19,6 @@ const V2_FONTS_HREF =
  */
 export function V2PostitPocPage() {
   const { locale } = useLocale();
-  const lp = useLocalizedPath();
 
   useEffect(() => {
     if (document.getElementById(V2_FONTS_ID)) return;
@@ -41,7 +39,6 @@ export function V2PostitPocPage() {
           intro:
             "60 yellow Post-its from coordinates.json (tile 38px, gap 0, origin 70×92). Home and morph are untouched until you approve.",
           meta: `${ivyDcTileCount} tiles · canvas 1204×450 · text ivy.dc`,
-          back: "← Back to home",
         }
       : {
           title: "PostItTypography — ivy.dc | Ivy DC v2",
@@ -51,7 +48,6 @@ export function V2PostitPocPage() {
           intro:
             "60 Post-its amarelos de coordinates.json (tile 38px, gap 0, origem 70×92). Home e morph intactos até você aprovar.",
           meta: `${ivyDcTileCount} tiles · canvas 1204×450 · texto ivy.dc`,
-          back: "← Voltar ao v2",
         };
 
   return (
@@ -73,9 +69,7 @@ export function V2PostitPocPage() {
         }}
       >
         <p style={{ margin: "0 0 12px" }}>
-          <Link to={lp("/")} style={{ fontWeight: 500, fontSize: 14 }}>
-            {copy.back}
-          </Link>
+          <HomeReturn />
         </p>
         <h1
           style={{

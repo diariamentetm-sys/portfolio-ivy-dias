@@ -167,19 +167,8 @@ export function V2ContactPage() {
             ))}
           </ul>
         </div>
-
-        <p className="v2-contact__back">
-          <button
-            type="button"
-            onClick={() => void exitToHome()}
-            disabled={busy}
-            className="v2-contact__back-btn"
-          >
-            ← {locale === "en" ? "Back to home" : "Voltar à home"}
-          </button>
-        </p>
       </main>
-      <IvySiteFooter />
+      <IvySiteFooter onReturn={() => void exitToHome()} busy={busy} />
     </div>
   );
 }

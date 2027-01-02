@@ -490,26 +490,17 @@ body:has(.ivy-career-panel[open]) { overflow: hidden; }
   }
 }
 
-.ivy-about-home {
-  margin: 0;
-  padding: 0 4vw 4vw;
-}
 
-.ivy-about-home a {
-  color: inherit;
-}
 
 .ivy-site.ivy-contact-page {
   --ivy-mono: var(--ivy-font);
   background: #fff;
   font-family: var(--ivy-font);
 }
-.ivy-contact-page :is(.v2-contact__title, .v2-contact__arrow, .v2-contact__back-btn, .ivy-site-footer) {
+.ivy-contact-page :is(.v2-contact__title, .v2-contact__arrow, .ivy-site-footer) {
   font-family: var(--ivy-font);
 }
 .ivy-contact-page .v2-contact__title { font-weight: 800; }
-.ivy-contact-page .v2-contact__back { margin: clamp(20px, 2vw, 32px) 0 0; }
-.ivy-contact-page .v2-contact__back-btn { min-height: 44px; }
 .ivy-contact-page .ivy-site-footer { padding-block: clamp(24px, 3vw, 48px); }
 
 .v2-contact {
